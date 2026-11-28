@@ -160,3 +160,30 @@ main.ac-wrap { padding-block-end: calc(96px + env(safe-area-inset-bottom, 0px));
 @media (max-width: 860px) { .dv-game-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .dv-chips { grid-template-columns: 1fr 1fr; } }
 .pf-empty { padding: 14px 0; color: var(--fy-text-soft); }
+
+/* ===== V9 profile: identity card, three figures, two cards (tracks | achievements), collapsible device data ===== */
+.pf-head { padding-block: clamp(20px, 4vw, 40px) 0; }
+.pf-id { padding: clamp(18px, 3.4vw, 30px); border: 1px solid var(--fy-border); border-radius: 22px; background: linear-gradient(135deg, color-mix(in srgb, var(--fy-brand) 14%, var(--fy-surface)), var(--fy-surface) 62%); animation: pf-in .5s ease both; }
+.pf-avatar-lg { border: 3px solid color-mix(in srgb, var(--fy-brand) 55%, transparent); box-shadow: 0 14px 34px -18px var(--fy-brand); }
+.pf-strip { margin-block: 14px; border: 0; gap: 12px; grid-template-columns: repeat(3, 1fr); }
+.pf-fig { padding: 16px 18px; border: 1px solid var(--fy-border); border-radius: 18px; background: var(--fy-surface); animation: pf-in .5s ease both; transition: transform .25s ease, border-color .25s ease; }
+.pf-fig + .pf-fig { border-inline-start: 1px solid var(--fy-border); }
+.pf-fig:nth-child(2) { animation-delay: .06s; } .pf-fig:nth-child(3) { animation-delay: .12s; }
+.pf-fig:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--fy-brand) 50%, var(--fy-border)); }
+.pf-fig b { color: var(--fy-brand); }
+.pf-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-block-start: 0; }
+.pf-card { padding: clamp(16px, 3vw, 24px); border: 1px solid var(--fy-border); border-radius: 22px; background: var(--fy-surface); animation: pf-in .55s ease .1s both; }
+.pf-ach { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+.pf-badge { border-radius: 14px; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.pf-badge:hover { transform: translateY(-2px); }
+.pf-badge.is-earned { box-shadow: 0 14px 28px -20px var(--fy-brand); }
+.pf-course-link { border-radius: 12px; transition: background-color .25s ease, transform .25s ease; } .pf-course-link:hover { transform: translateX(calc(var(--fy-dir, 1) * -2px)); }
+.pf-data { margin-block: 14px 40px; padding: 4px 18px; border: 1px solid var(--fy-border); border-radius: 18px; background: var(--fy-surface); }
+.pf-data > summary { cursor: pointer; padding: 14px 0; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.pf-data > summary::-webkit-details-marker { display: none; } .pf-data > summary::after { content: "+"; font-size: 1.3rem; color: var(--fy-muted, inherit); transition: transform .3s ease; }
+.pf-data[open] > summary::after { transform: rotate(45deg); }
+.pf-data .ac-row { padding-block-end: 10px; }
+@keyframes pf-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 860px) { .pf-cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .pf-strip { gap: 8px; } .pf-fig { padding: 12px 12px; } .pf-fig span { font-size: .78rem; } .pf-id { flex-direction: column; text-align: center; } .pf-actions { justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .pf-id, .pf-fig, .pf-card { animation: none; } }

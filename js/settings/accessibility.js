@@ -18,6 +18,5 @@ mount("accessibility", async (body, { user }) => {
     card(T("ay.text"), T("ay.textD"), range({ id: "fs2", label: T("ay.text"), min: 90, max: 130, step: 10, value: a.fontScale, fmt: (v) => v + "%", onInput: set("fontScale") })),
     card(T("ay.contrast"), T("ay.contrastD"), segmented({ label: T("ay.contrast"), value: a.contrast, onChange: set("contrast"), options: [{ value: "normal", label: T("ay.normal") }, { value: "high", label: T("ay.high") }] })),
     card(T("ay.motion"), T("ay.motionD"), segmented({ label: T("ay.motion"), value: a.motion, onChange: set("motion"), options: [{ value: "system", label: T("ay.msys") }, { value: "reduce", label: T("ay.mreduce") }, { value: "full", label: T("ay.mfull") }] })),
-    card(T("ay.kb"), T("ay.kbD"), el("dl", { class: "st-keys" }, keys.flatMap(([k, d]) => [el("dt", { dir: "ltr" }, el("kbd", {}, k)), el("dd", {}, T(d))]))),
     el("div", { class: "st-actions" }, reset), st.node, storageNote(user));
 });
