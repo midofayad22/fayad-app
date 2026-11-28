@@ -21,3 +21,13 @@ test("no eval or new Function in site-origin scripts", () => {
   const bad = files.filter((f) => /^js\/.*\.js$|^(about|content)\/.*\.js$/.test(f) && !/^js\/playground\//.test(f) && f !== "js/game/zombie/sim.js" /* fetched as text and injected INTO the sandboxed opaque-origin frame; never executed on the site origin */ && /\beval\s*\(|new Function\s*\(/.test(fs.readFileSync(f, "utf8")));
   assert.deepEqual(bad, []);
 });
+
+test("hardening headers: clickjacking, HSTS, COOP, baseline CSP everywhere and a strict script-src CSP on the app pages", () => {
+  const cfg = JSON.parse(fs.readFileSync("vercel.json", "utf8"));
+  const all = Object.fromEntries(cfg.headers.find((h) => h.source === "/(.*)").headers.map((h) => [h.key, h.value]));
+  assert.equal(all["X-Frame-Options"], "DENY"); assert.match(all["Strict-Transport-Security"], /max-age=\d{7,}/); assert.equal(all["Cross-Origin-Opener-Policy"], "same-origin");
+  assert.match(all["Content-Security-Policy"], /frame-ancestors 'none'/); assert.match(all["Content-Security-Policy"], /object-src 'none'/);
+  const strict = cfg.headers.find((h) => /login\\\.html/.test(h.source)).headers[0].value;
+  assert.match(strict, /script-src 'self' 'sha256-/); assert.doesNotMatch(strict, /script-src[^;]*'unsafe-inline'/); assert.doesNotMatch(strict, /unsafe-eval/);
+  for (const f of ["login.html", "index.html", "dashboard.html", "profile.html"]) assert.doesNotMatch(fs.readFileSync(f, "utf8"), /\son(click|submit|load|error)=/, f + " has an inline handler the strict CSP would block");
+});
