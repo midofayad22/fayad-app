@@ -3,6 +3,8 @@
 // It only APPENDS authored, trusted cards to lesson.body (ids, quizzes, progress and existing text are untouched).
 // All explanations are original writing; the references are links to the primary documentation (MDN, web.dev, W3C/WHATWG, framework docs), never copied text.
 export const D = (ar, en) => ({ ar, en });
+/** Hard question: Q(qAr, qEn, [[optAr,optEn]×4], correctIndex, explainAr, explainEn) — same shape as content/<track>/quiz-extra.js. */
+export const Q = (qa, qe, o, c, ea, ee) => ({ question: { ar: qa, en: qe }, options: o.map(([ar, en]) => ({ ar, en })), correct: c, explain: { ar: ea, en: ee } });
 
 const UI = {
   ar: { deep: "تعمّق", interview: "أسئلة المقابلات", refs: "مراجع موثوقة", junior: "مبتدئ", mid: "متوسط", senior: "متقدم", open: "افتح المرجع", intro: "أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية." },
@@ -24,6 +26,7 @@ export function applyDeep(lessons, DEEP) {
     const l = lessons.find((x) => x.id === id);
     if (!l) throw new Error("deep content for unknown lesson " + id);
     const ar = cards(entry, "ar"), en = cards(entry, "en");
+    if (entry.quiz?.length && Array.isArray(l.quiz)) l.quiz = [...l.quiz, ...entry.quiz];   // harder "scenario" questions, appended after the existing ones
     const body = l.body && typeof l.body === "object" ? l.body : (l.body = { ar: "" });
     const enBase = typeof body.en === "string" && body.en ? body.en : body.ar;
     body.en = enBase + en; body.ar = body.ar + ar;
