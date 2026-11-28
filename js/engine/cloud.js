@@ -74,11 +74,14 @@ export async function syncGames() {
   } catch (e) { return { ok: false, reason: "error", message: String(e?.message || e) }; }
 }
 
-export async function leaderboard(limit = 20) {
+export async function leaderboard(limit = 20, scope = "all") {
   const c = client(); if (!c) return null;
   try {
     // v2 (migration 0007) adds avatar_url (only when the owner allows it) + is_me; until it is applied we fall back to the original function.
     // v3 (migration 0012) ranks the whole XP ledger: games + lessons + assessments + finished tracks. Falls back to v2 (games only) until applied.
+    // v4 (migration 0013) adds the games/tracks breakdown and the three boards (all | games | learn).
+    const v4 = await c.rpc("get_leaderboard_v4", { p_scope: scope, max_rows: limit });
+    if (!v4.error && Array.isArray(v4.data) && v4.data.every((r) => r && "display_name" in r && "game_points" in r)) return v4.data;
     const v3 = await c.rpc("get_leaderboard_v3", { max_rows: limit });
     if (!v3.error && Array.isArray(v3.data) && v3.data.every((r) => r && "display_name" in r)) return v3.data;
     const v2 = await c.rpc("get_leaderboard_v2", { max_rows: limit });

@@ -61,7 +61,13 @@
       <ul class="gh-grid" id="ghGrid"></ul>
       <section class="gh-lb" aria-labelledby="lbT">
         <h2 id="lbT" data-i18n="lb.title">لوحة الترتيب</h2>
+        <div class="lb-tabs" role="tablist" aria-labelledby="lbT">
+          <button type="button" role="tab" aria-selected="true" data-scope="all" data-i18n="lb.t.all">الترتيب الشامل</button>
+          <button type="button" role="tab" aria-selected="false" data-scope="games" data-i18n="lb.t.games">الألعاب</button>
+          <button type="button" role="tab" aria-selected="false" data-scope="learn" data-i18n="lb.t.learn">المسارات والمستويات</button>
+        </div>
         <p class="ac-note" id="lbMsg" role="status"></p>
+        <div class="lb-head" aria-hidden="true"><span>#</span><span data-i18n="lb.c.player">اللاعب</span><span data-i18n="lb.c.games">الألعاب</span><span data-i18n="lb.c.learn">المسارات</span><span data-i18n="lb.c.total">المجموع</span></div>
         <ol id="lbList" class="gh-lb-list"></ol>
         <p class="ac-note" data-i18n="lb.note">النقاط تُحسب على الخادم من قواعد ثابتة وبحدّ للمعدّل، لكن الخادم لا يستطيع إعادة تشغيل كودك للتأكد من الحل، فالترتيب ودّي وليس مسابقة محمية بالكامل.</p>
       </section>
