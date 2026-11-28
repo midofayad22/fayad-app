@@ -80,6 +80,7 @@ test("profile: signed-out state, export and reset clear every track including le
   const { ctx, page } = await open("/profile.html", "en", seed);
   await page.waitForSelector("#pAccount .ac-btn-primary");
   assert.equal(await page.locator("#pAccount a.ac-btn-primary").getAttribute("href"), "/login.html");
+  await page.click("#pDataT");
   const [dl] = await Promise.all([page.waitForEvent("download"), page.click("#pExport")]);
   assert.equal(dl.suggestedFilename(), "fayad-progress.json");
   page.once("dialog", (d) => d.accept());

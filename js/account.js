@@ -186,7 +186,7 @@ function addLast() {
 }
 
 async function renderAccount() {
-  const box = $("pAccount"), det = $("pDetails"); box.textContent = ""; det.textContent = "";
+  const box = $("pAccount"), det = $("pDetails") || document.createElement("dl"); box.textContent = "";
   const A = window.FAYAD_AUTH;
   let user = null, unavailable = false;
   if (!A) unavailable = true;
@@ -217,8 +217,7 @@ function renderProfile() {
   const s = stats(); const n = nf(); const g = s.totals; const en = document.documentElement.lang === "en";
   const box = $("pSummary"); box.textContent = "";
   const fig = (v, l) => { const d = el("div", "pf-fig"); d.append(el("b", "", v), el("span", "", l)); return d; };
-  box.append(fig(n.format(s.points), T("s.points")), fig(n.format(g.completed), T("s.completed")), fig(`\u2066${n.format(g.tracksDone)} / ${n.format(g.tracks)}\u2069`, T("s.tracks")),
-    fig(g.accuracy === null ? "—" : `${n.format(g.accuracy)}%`, T("pf.accuracy")));
+  box.append(fig(n.format(s.points), T("s.points")), fig(n.format(g.completed), T("s.completed")), fig(`\u2066${n.format(g.tracksDone)} / ${n.format(g.tracks)}\u2069`, T("s.tracks")));
   const list = $("pCourses"); list.textContent = "";
   const order = [...s.perTrack].filter((x) => x.started).sort((a, b) => b.percent - a.percent);   // never list courses the learner has not opened
   const unopened = s.perTrack.length - order.length;

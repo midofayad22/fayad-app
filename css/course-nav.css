@@ -101,3 +101,9 @@ html[data-motion="reduce"] .cn *, html[data-motion="reduce"] .sidebar[data-cn]::
 @media (forced-colors: active) { .cn-lesson[data-state="current"] { outline: 2px solid Highlight; } .cn-mark { forced-color-adjust: none; } }
 
 body.sb-lock .fy-controls--dock { display: none; }
+
+/* V9: the lesson sidebar is DOCKED under the navbar on every educational page (HTML/CSS/JS/…, Computer, Programming): it never slides under the bar
+   when the page scrolls, it scrolls on its own, and wheel/touch scrolling inside it never chains into the page. */
+@media (min-width: 961px) {
+  html .learning-layout > aside.sidebar { position: sticky; inset-block-start: calc(var(--nav-height, 64px) + env(safe-area-inset-top, 0px)); height: calc(100dvh - var(--nav-height, 64px) - env(safe-area-inset-top, 0px)); max-height: none; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; align-self: start; }
+}

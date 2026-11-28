@@ -18,6 +18,7 @@ for (const [track, f] of files) test(`${track}/${f}: bilingual pairs, tag parity
     (e.deep || []).forEach((d, i) => { pair(d.t, `deep[${i}].t`); pair(d.html, `deep[${i}].html`); assert.ok(d.html.en.length > 250, `${id} deep[${i}] too thin`); });
     (e.interview || []).forEach((q, i) => { assert.ok(["junior", "mid", "senior"].includes(q.lv), `${id} q${i} level`); pair(q.q, `q${i}`); pair(q.a, `a${i}`); assert.ok(q.a.en.length > 80, `${id} a${i} too thin`); });
     (e.refs || []).forEach((r, i) => { assert.match(r.u, ALLOWED, `${id} ref${i} domain: ${r.u}`); pair(r.t, `ref${i}`); });
+    (e.quiz || []).forEach((q, i) => { pair(q.question, `quiz${i}.question`); assert.equal(q.options.length, 4, `${id} quiz${i} needs 4 options`); q.options.forEach((o, j) => pair(o, `quiz${i}.opt${j}`)); assert.ok(Number.isInteger(q.correct) && q.correct >= 0 && q.correct < 4, `${id} quiz${i} correct`); pair(q.explain, `quiz${i}.explain`); assert.ok(new Set(q.options.map((o) => o.en)).size === 4, `${id} quiz${i} duplicate options`); });
     assert.equal(new Set((e.refs || []).map((r) => r.u)).size, (e.refs || []).length, `${id}: duplicate reference urls`);
   }
 });

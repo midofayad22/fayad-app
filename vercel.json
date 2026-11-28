@@ -27,6 +27,53 @@
         {
           "key": "Permissions-Policy",
           "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        },
+        {
+          "key": "X-DNS-Prefetch-Control",
+          "value": "off"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/(index\\.html|dashboard\\.html|profile\\.html|login\\.html|offline\\.html)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-UHRm7Ct7st2n7I8g3/YzgmjAQ6LFxN0wAl0luau6B10=' 'sha256-ANP9ruA2Zy9O+yy4tHRIfqhAdSuSjK3MmqSPIHqFQkQ=' https://cdn.jsdelivr.net/npm/@supabase/; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' data: https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://vsrysitexadvmmikcmfs.supabase.co wss://vsrysitexadvmmikcmfs.supabase.co https://cdn.jsdelivr.net; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/(about|settings|search)/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-UHRm7Ct7st2n7I8g3/YzgmjAQ6LFxN0wAl0luau6B10=' 'sha256-ANP9ruA2Zy9O+yy4tHRIfqhAdSuSjK3MmqSPIHqFQkQ=' https://cdn.jsdelivr.net/npm/@supabase/; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' data: https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://vsrysitexadvmmikcmfs.supabase.co wss://vsrysitexadvmmikcmfs.supabase.co https://cdn.jsdelivr.net; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-UHRm7Ct7st2n7I8g3/YzgmjAQ6LFxN0wAl0luau6B10=' 'sha256-ANP9ruA2Zy9O+yy4tHRIfqhAdSuSjK3MmqSPIHqFQkQ=' https://cdn.jsdelivr.net/npm/@supabase/; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' data: https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://vsrysitexadvmmikcmfs.supabase.co wss://vsrysitexadvmmikcmfs.supabase.co https://cdn.jsdelivr.net; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
         }
       ]
     },
