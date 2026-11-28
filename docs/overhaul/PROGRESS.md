@@ -180,3 +180,11 @@ Checklist: [x] Adventure mechanics v2  [x] Zombie web-lab (supersedes the JS-onl
 - Home: track picker preview → glide → enter flow; one-screen phone composition with swipe rail.
 - Slow celestial theme transition (sun→moon, stars, shooting star) and two-phase language swap; cross-document view transitions.
 - Sidebar roomier, guest CTAs vs account group; minimal footer (logo + social + "Learn. Build. Become."); About redesigned; learning pages share the site navbar style with brand-home logo.
+
+## V9 (2026-11-29)
+- Leaderboard unified over `xp_ledger` (migrations 0012/0013): three boards (all / games / learning), columns games · tracks · total.
+- iOS PWA safe-area strip, phone first-screen height tiers, footer logo hover, home "Hello, <name>", profile/settings redesign.
+- Computer/Programming pages unified with the educational design (`css/foundation-unify.css`, docked independent sidebar).
+- Security: CSP (strict on app pages, baseline `object-src/base-uri/form-action/frame-ancestors` everywhere), X-Frame-Options, HSTS, COOP, no inline handlers on app pages. Verified on Preview 95d3f43 (headers present). Course/play pages keep a baseline CSP because learner code runs in a sandboxed iframe.
+- Backend audit: RLS own-only on user tables; leaderboard RPCs SECURITY DEFINER exposing only display fields; no schema changes besides additive RPCs.
+- Pending: deep educational layer (explanations, interview Qs, references, hard quiz questions) for HTML 02–30, CSS, JS, advanced-js, bootstrap, tailwind, frameworks, computer, programming.
