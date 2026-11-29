@@ -3,7 +3,8 @@ import test from "node:test"; import assert from "node:assert/strict"; import { 
 const root = new URL("../content/", import.meta.url).pathname;
 const ALLOWED = /^https:\/\/(developer\.mozilla\.org|web\.dev|www\.w3schools\.com|html\.spec\.whatwg\.org|www\.w3\.org|javascript\.info|react\.dev|angular\.dev|vuejs\.org|getbootstrap\.com|tailwindcss\.com|tc39\.es|developer\.chrome\.com|git-scm\.com|docs\.github\.com|css-tricks\.com|www\.typescriptlang\.org|vueuse\.org|router\.vuejs\.org|pinia\.vuejs\.org|reactrouter\.com|nodejs\.org|angular\.io)\//;
 const shape = (h) => (String(h).match(/<[^>]+>/g) || []).join("");
-const codeBlocks = (h) => (String(h).match(/<code>[\s\S]*?<\/code>/g) || []).join("|");
+// Code samples may carry localized text (labels, comments); what must match is the number of blocks and the markup skeleton (tags, entities) inside them.
+const codeBlocks = (h) => (String(h).match(/<code>[\s\S]*?<\/code>/g) || []).map((c) => c.replace(/&lt;!--[\s\S]*?--&gt;/g, "&lt;!--&gt;").replace(/(alt|aria-label|title|placeholder)=&quot;[^&]*&quot;/g, "$1=&quot;&quot;").replace(/&gt;[^&<]*(?=&lt;)/g, "&gt;").replace(/\s+/g, " ")).join("|");
 const files = [];
 for (const t of readdirSync(root, { withFileTypes: true })) if (t.isDirectory()) for (const f of readdirSync(join(root, t.name))) if (/^dive(-[a-z0-9]+)?\.js$/.test(f)) files.push([t.name, f]);
 test("there is deep content", () => assert.ok(files.length >= 1));
