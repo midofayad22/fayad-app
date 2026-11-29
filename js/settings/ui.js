@@ -43,7 +43,8 @@ export function status() {
 }
 
 export function card(title, desc, ...body) {
-  return el("section", { class: "st-card" }, title ? el("h2", {}, title) : null, desc ? el("p", { class: "st-desc" }, desc) : null, ...body);
+  const hue = title ? 1 + ([...String(title)].reduce((a, c) => a + c.charCodeAt(0), 0) % 6) : 0;
+  return el("section", { class: "st-card", ...(hue ? { "data-hue": String(hue) } : {}) }, title ? el("h2", {}, title) : null, desc ? el("p", { class: "st-desc" }, desc) : null, ...body);
 }
 export function field(label, desc, control, id) {
   return el("div", { class: "st-field" }, el("div", { class: "st-field-t" }, el("label", { for: id || null, id: id ? id + "-l" : null }, label), desc ? el("small", {}, desc) : null), control);

@@ -101,3 +101,8 @@ html[dir="rtl"] .st-notif.unread { box-shadow: inset -3px 0 0 var(--fy-brand); }
 @media (prefers-reduced-motion: reduce) { input[type="checkbox"][role="switch"], input[type="checkbox"][role="switch"]::after { transition: none; } }
 .st-field-col { display: grid; align-items: start; gap: 6px; }
 .st-card .st-facts { padding-block-start: 12px; border-block-start: 1px solid var(--fy-border); }
+
+/* ===== V11 colour distribution: each settings card carries its own hue on a thin top edge + heading dot ===== */
+.st-card { border-block-start: 3px solid var(--hue-ink, var(--fy-brand)); }
+.st-card h2::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-inline-end: 9px; background: var(--hue-ink, var(--fy-brand)); }
+.st-card[data-hue] .st-seg [aria-pressed="true"], .st-card[data-hue] .st-seg [aria-checked="true"], .st-card[data-hue] .st-chips [aria-pressed="true"] { border-color: var(--hue-ink); background: var(--hue-soft); color: var(--hue-ink); box-shadow: inset 0 0 0 1px var(--hue-ink); }

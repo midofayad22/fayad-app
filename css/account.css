@@ -187,3 +187,20 @@ main.ac-wrap { padding-block-end: calc(96px + env(safe-area-inset-bottom, 0px));
 @media (max-width: 860px) { .pf-cols { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) { .pf-strip { gap: 8px; } .pf-fig { padding: 12px 12px; } .pf-fig span { font-size: .78rem; } .pf-id { flex-direction: column; text-align: center; } .pf-actions { justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .pf-id, .pf-fig, .pf-card { animation: none; } }
+
+/* ===== V11 colour distribution: profile / dashboard stat tiles ===== */
+.ac-stat:nth-child(6n+1) b { color: var(--fy-brand); }
+.ac-stat:nth-child(6n+2) b { color: var(--fy-hue-coral); }
+.ac-stat:nth-child(6n+3) b { color: var(--fy-hue-amber); }
+.ac-stat:nth-child(6n+4) b { color: var(--fy-hue-sky); }
+.ac-stat:nth-child(6n+5) b { color: var(--fy-hue-violet); }
+.ac-stat:nth-child(6n) b { color: var(--fy-hue-green); }
+.ac-stat { border-block-start: 3px solid transparent; }
+.ac-stat:nth-child(6n+2) { border-block-start-color: var(--fy-hue-coral); } .ac-stat:nth-child(6n+3) { border-block-start-color: var(--fy-hue-amber); }
+.ac-stat:nth-child(6n+4) { border-block-start-color: var(--fy-hue-sky); } .ac-stat:nth-child(6n+5) { border-block-start-color: var(--fy-hue-violet); }
+.ac-stat:nth-child(6n) { border-block-start-color: var(--fy-hue-green); } .ac-stat:nth-child(6n+1) { border-block-start-color: var(--fy-brand); }
+.dv-strip .ac-stat { border-block-start-width: 0; }
+.ac-ach-item:nth-child(3n+1) { --hue-ink: var(--fy-hue-amber); } .ac-ach-item:nth-child(3n+2) { --hue-ink: var(--fy-hue-violet); } .ac-ach-item:nth-child(3n) { --hue-ink: var(--fy-hue-rose); }
+.ac-ach-item { border-color: color-mix(in srgb, var(--hue-ink, var(--fy-border)) 40%, var(--fy-border)); }
+.dv-h { color: var(--fy-text); } .dv-h::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 10px; background: var(--fy-hue-violet); }
+.dv-h:nth-of-type(2n)::before { background: var(--fy-hue-coral); } .dv-h:nth-of-type(3n)::before { background: var(--fy-hue-sky); }
