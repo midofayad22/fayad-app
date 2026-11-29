@@ -4,21 +4,21 @@ import { ensureClient } from "/js/engine/cloud.js";
 export const F = (window.FAYAD = window.FAYAD || {});
 const D = {
   ar: {
-    "st.title": "الإعدادات", "st.sub": "تحكّم في حسابك وتجربة التعلّم. التغييرات تُطبَّق على المنصة كلها.", "st.nav": "أقسام الإعدادات", "st.home": "الرئيسية",
+    "ac.home": "الرئيسية", "ac.dashboard": "لوحة التقدم", "ac.profile": "الملف الشخصي", "ac.nav": "حسابي", "st.title": "الإعدادات", "st.index": "الإعدادات", "st.d.index": "تحكّم في حسابك وتجربة التعلّم. كل التغييرات تُحفظ تلقائيًا.", "st.notifications": "الإشعارات", "st.d.notifications": "كل إشعاراتك في مكان واحد: اقرأها أو احذفها في أي وقت.", "st.sub": "تحكّم في حسابك وتجربة التعلّم. التغييرات تُطبَّق على المنصة كلها.", "st.nav": "أقسام الإعدادات", "st.home": "الرئيسية",
     "st.profile": "الحساب والملف الشخصي", "st.appearance": "المظهر", "st.language": "اللغة والمنطقة", "st.learning": "تفضيلات التعلّم", "st.notifications": "الإشعارات",
     "st.security": "الخصوصية والأمان", "st.accessibility": "إمكانية الوصول",
     "st.d.profile": "الاسم والصورة وبيانات الحساب", "st.d.appearance": "الثيم واللون وحجم الخط", "st.d.language": "العربية أو الإنجليزية واتجاه الصفحة", "st.d.learning": "طريقة عرض الدروس والمحرر",
-    "st.d.notifications": "التذكيرات وسجل الإشعارات", "st.d.security": "كلمة المرور والجلسات وحذف الحساب", "st.d.accessibility": "نص أكبر وتباين وحركة أقل",
+    "st.d.security": "كلمة المرور والجلسات وحذف الحساب", "st.d.accessibility": "نص أكبر وتباين وحركة أقل",
     "st.saved": "تم الحفظ.", "st.error": "تعذّر الحفظ. حاول مرة أخرى.", "st.working": "جارٍ التنفيذ...", "st.reset": "إعادة الضبط الافتراضي", "st.resetDone": "أُعيدت الإعدادات إلى الافتراضي.",
     "st.guest": "أنت تستخدم المنصة كزائر: تُحفظ إعداداتك على هذا الجهاز فقط. سجّل الدخول لمزامنتها بين أجهزتك.", "st.signin": "تسجيل الدخول", "st.needAuth": "هذا القسم يحتاج إلى حساب. سجّل الدخول للمتابعة.",
     "st.offline": "تعذّر الاتصال بالخدمة الآن.", "st.syncNote": "إعداداتك محفوظة في حسابك وتتزامن بين أجهزتك.",
   },
   en: {
-    "st.title": "Settings", "st.sub": "Control your account and learning experience. Changes apply across the whole platform.", "st.nav": "Settings sections", "st.home": "Home",
+    "ac.home": "Home", "ac.dashboard": "Progress", "ac.profile": "Profile", "ac.nav": "My account", "st.title": "Settings", "st.index": "Settings", "st.index": "Settings", "st.d.index": "Control your account and learning experience. Every change saves automatically.", "st.notifications": "Notifications", "st.d.notifications": "All your notifications in one place: read or delete them any time.", "st.sub": "Control your account and learning experience. Changes apply across the whole platform.", "st.nav": "Settings sections", "st.home": "Home",
     "st.profile": "Account & profile", "st.appearance": "Appearance", "st.language": "Language & region", "st.learning": "Learning preferences", "st.notifications": "Notifications",
     "st.security": "Privacy & security", "st.accessibility": "Accessibility",
     "st.d.profile": "Name, picture and account details", "st.d.appearance": "Theme, accent colour and text size", "st.d.language": "Arabic or English and page direction", "st.d.learning": "How lessons and the editor look",
-    "st.d.notifications": "Reminders and notification history", "st.d.security": "Password, sessions and account deletion", "st.d.accessibility": "Larger text, contrast and reduced motion",
+    "st.d.security": "Password, sessions and account deletion", "st.d.accessibility": "Larger text, contrast and reduced motion",
     "st.saved": "Saved.", "st.error": "Could not save. Please try again.", "st.working": "Working...", "st.reset": "Reset to defaults", "st.resetDone": "Settings were reset to the defaults.",
     "st.guest": "You are using the platform as a guest: your settings are saved on this device only. Sign in to sync them across your devices.", "st.signin": "Sign in", "st.needAuth": "This section needs an account. Sign in to continue.",
     "st.offline": "The service can't be reached right now.", "st.syncNote": "Your settings are saved to your account and sync across your devices.",
@@ -35,21 +35,6 @@ export function el(tag, attrs, ...kids) {
   return n;
 }
 
-export const PAGES = ["profile", "appearance", "language", "learning", "notifications", "security", "accessibility"];
-let pagesLive = ["profile", "appearance", "language", "learning", "notifications", "security", "accessibility"];
-export const livePages = () => pagesLive;
-export function setLivePages(list) { pagesLive = list; }
-export const href = (p) => (p === "index" ? "/settings/index.html" : `/settings/${p}.html`);
-
-export function buildNav(active) {
-  const nav = el("nav", { class: "st-nav", "aria-label": T("st.nav") });
-  nav.append(el("a", { href: href("index"), class: active === "index" ? "on" : "", "aria-current": active === "index" ? "page" : null }, T("st.title")));
-  for (const p of pagesLive) nav.append(el("a", { href: href(p), class: p === active ? "on" : "", "aria-current": p === active ? "page" : null }, T("st." + p)));
-  // on phones the section list scrolls sideways: bring the current section into view so it is never hidden off-screen
-  requestAnimationFrame(() => { const on = nav.querySelector("a.on"); if (on && nav.scrollWidth > nav.clientWidth) on.scrollIntoView({ inline: "center", block: "nearest" }); });
-  return nav;
-}
-
 /** status line: role=status for progress/success, role=alert for errors */
 export function status() {
   const n = el("p", { class: "st-status", role: "status", "aria-live": "polite", hidden: true });
@@ -58,7 +43,8 @@ export function status() {
 }
 
 export function card(title, desc, ...body) {
-  return el("section", { class: "st-card" }, title ? el("h2", {}, title) : null, desc ? el("p", { class: "st-desc" }, desc) : null, ...body);
+  const hue = title ? 1 + ([...String(title)].reduce((a, c) => a + c.charCodeAt(0), 0) % 6) : 0;
+  return el("section", { class: "st-card", ...(hue ? { "data-hue": String(hue) } : {}) }, title ? el("h2", {}, title) : null, desc ? el("p", { class: "st-desc" }, desc) : null, ...body);
 }
 export function field(label, desc, control, id) {
   return el("div", { class: "st-field" }, el("div", { class: "st-field-t" }, el("label", { for: id || null, id: id ? id + "-l" : null }, label), desc ? el("small", {}, desc) : null), control);
@@ -103,20 +89,18 @@ export function storageNote(user) {
   return el("p", { class: "st-note" }, user ? T("st.syncNote") : [T("st.guest"), " ", el("a", { href: "/login.html" }, T("st.signin"))]);
 }
 
-/** mount(page, render): builds the frame, renders the page body, and re-renders on language change */
+/** mount(page, render): renders the page body into #stRoot and re-renders on language / account changes */
 export async function mount(page, render) {
   const root = document.getElementById("stRoot");
   let account = await accountState();
   const paint = async () => {
     root.textContent = "";
-    const titleKey = page === "index" ? "st.title" : "st." + page;
     const body = el("div", { class: "st-content" });
-    root.append(buildNav(page), el("section", { class: "st-main" }, el("header", { class: "st-head" }, el("h1", { id: "stTitle" }, T(titleKey)), el("p", {}, page === "index" ? T("st.sub") : T("st.d." + page))), body));
+    root.append(el("header", { class: "st-head" }, el("h1", { id: "stTitle" }, T("st." + page)), el("p", {}, T("st.d." + page))), body);
     await render(body, account);
     F.i18n?.apply?.(root);
   };
   window.addEventListener("fayad:langchange", paint);
-  window.addEventListener("fayad:prefschange", (e) => { if (e.detail?.changed?.includes("sync")) paint(); });
   document.addEventListener("fayad:prefssync", async () => { account = await accountState(); paint(); });
   await paint();
 }

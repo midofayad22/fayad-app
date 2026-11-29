@@ -14,6 +14,8 @@ import { create as createRunner } from "../playground/playground.js";
 import { upgradeEditor } from "./editor.js";
 import { createCourseNav } from "../course/nav.js";
 import { normalize } from "../course/structure.js";
+import { structureLesson } from "./lesson-structure.js";
+import { mountLab } from "./labs.js";
 
 // Two page profiles share this view: "foundation" (Programming Fundamentals: example, editor, final assessment) and
 // "foundation-lite" (Computer Basics: reading + one quiz question + practice text). Strings are kept exactly as each
@@ -307,6 +309,7 @@ export function mountFoundation({ doc = document, track, lessons, progress, lang
     el["lesson-counter"].textContent = L.lessonOf(numberOf(current), total);
     el["lesson-title"].textContent = t(l.title, lang);
     el["lesson-content"].innerHTML = t(l.body, lang) + (l.deep ? t(l.deep, lang) : ""); // authored, trusted content
+    structureLesson(el["lesson-content"], lang, doc); mountLab(el["lesson-content"], l.id, { lang, doc, track: track.id });
     if (lite) {
       el["content-title"].textContent = t(l.title, lang);
       el["lesson-icon"].innerHTML = `<i class="fa-solid ${l.icon}"></i>`;

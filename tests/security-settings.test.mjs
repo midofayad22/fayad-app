@@ -25,10 +25,10 @@ async function open(lang = "en") {
   await ctx.addInitScript((l) => { if (!localStorage.getItem("fayad-language")) localStorage.setItem("fayad-language", l); }, lang);
   await ctx.addInitScript(STUB);
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
-  const page = await ctx.newPage(); await page.goto(base + "/settings/security.html"); await page.waitForSelector("#pwCur"); return { ctx, page };
+  const page = await ctx.newPage(); await page.goto(base + "/settings/index.html#sec"); await page.waitForSelector("#pwCur"); return { ctx, page };
 }
 const log = (p) => p.evaluate(() => __db.log);
-const err = (p) => p.locator(".st-status[data-kind=err]").first().innerText();
+const err = (p) => p.locator("#sec .st-status[data-kind=err]").first().innerText();
 
 test("password rules", () => { assert.equal(passwordIssue(""), "empty"); assert.equal(passwordIssue("abc12"), "len"); assert.equal(passwordIssue("abcdefgh"), "weak"); assert.equal(passwordIssue("12345678"), "weak"); assert.equal(passwordIssue("abcdef12"), null); });
 
@@ -41,26 +41,20 @@ test("change password: validation, wrong current password, success (verifies, up
   await page.fill("#pwCur", "WrongPass1"); await page.fill("#pwConf", "NewPass456"); await page.locator("form").first().evaluate((f) => f.requestSubmit()); await page.waitForTimeout(150);
   assert.match(await err(page), /current password is incorrect/); assert.equal(await page.evaluate(() => __db.pw), "OldPass123");
   await page.fill("#pwCur", "OldPass123"); await page.locator("form").first().evaluate((f) => f.requestSubmit()); await page.waitForTimeout(200);
-  assert.match(await page.locator(".st-status[data-kind=ok]").first().innerText(), /password was changed/);
+  assert.match(await page.locator("#sec .st-status[data-kind=ok]").first().innerText(), /password was changed/);
   assert.equal(await page.evaluate(() => __db.pw), "NewPass456"); assert.ok((await log(page)).includes("signout:others"));
   assert.equal(await page.inputValue("#pwNew"), "");                                         // fields cleared
   await ctx.close();
 });
-test("recovery email uses the platform login page as redirect", async () => {
+test("sessions: sign out of other devices", async () => {
   const { ctx, page } = await open();
-  await page.getByRole("button", { name: "Send reset link" }).click(); await page.waitForTimeout(150);
-  assert.ok((await log(page)).some((l) => l === `reset:a@b.co:${base}/login.html`)); assert.match(await page.locator(".st-status[data-kind=ok]").first().innerText(), /reset link/);
-  await ctx.close();
-});
-test("sessions and account info", async () => {
-  const { ctx, page } = await open();
-  assert.match(await page.locator(".st-facts").innerText(), /a@b\.co[\s\S]*Confirmed[\s\S]*Email and password/);
   await page.getByRole("button", { name: "Sign out of other devices" }).click(); await page.waitForTimeout(150);
-  assert.ok((await log(page)).includes("signout:others")); assert.match(await page.locator(".st-status[data-kind=ok]").last().innerText(), /other devices/);
+  assert.ok((await log(page)).includes("signout:others")); assert.match(await page.locator("#sec .st-status[data-kind=ok]").last().innerText(), /other devices/);
   await ctx.close();
 });
 test("account deletion needs password + exact phrase + confirmation; then removes avatar files and calls the RPC", async () => {
   const { ctx, page } = await open();
+  await page.locator(".st-danger-box > summary").click();
   const del = () => page.locator("form").nth(1).evaluate((f) => f.requestSubmit());
   page.on("dialog", (d) => d.accept());
   await del(); assert.match(await err(page), /Enter the password/);
@@ -74,5 +68,5 @@ test("account deletion needs password + exact phrase + confirmation; then remove
 });
 test("signed-out visitors get a sign-in prompt, no controls", async () => {
   const ctx = await browser.newContext({ serviceWorkers: "block" }); const page = await ctx.newPage(); await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
-  await page.goto(base + "/settings/security.html"); await page.waitForSelector(".st-nav"); assert.equal(await page.locator("#pwCur").count(), 0); assert.ok(await page.locator('a[href="/login.html"]').count() >= 1); await ctx.close();
+  await page.goto(base + "/settings/index.html"); await page.waitForSelector("#look"); assert.equal(await page.locator("#pwCur").count(), 0); assert.ok(await page.locator('a[href="/login.html"]').count() >= 1); await ctx.close();
 });

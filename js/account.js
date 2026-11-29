@@ -200,7 +200,7 @@ async function renderAccount() {
     text.append(el("h1", "", name || email), name ? el("p", "pf-email", email) : el("span"));
     text.append(el("p", "pf-note", unavailable ? T("p.acc.unavail") : T("pf.signedIn")));
     const row = el("div", "pf-actions");
-    const edit = el("a", "ac-btn ac-btn-primary", T("pf.edit")); edit.href = "/settings/profile.html";
+    const edit = el("a", "ac-btn ac-btn-primary", T("pf.edit")); edit.href = "/settings/index.html#account";
     const out = el("button", "ac-btn", T("p.acc.signout")); out.type = "button";
     out.addEventListener("click", async () => { try { await A?.signOut(); } catch { /* handled by auth module */ } renderAccount(); });
     row.append(edit, out); text.append(row);

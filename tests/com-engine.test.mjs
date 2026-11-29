@@ -32,6 +32,10 @@ async function open(url = URL_NEW, seed = {}, viewport = { width: 1280, height: 
 }
 const stored = (page, k) => page.evaluate((key) => localStorage.getItem(key), k);
 const item = (n) => `.cn-lesson[data-lesson="${n}"]`; // legacy data-lesson is 0-based; the engine keeps that attribute 1-based
+const norm = (s) => s.replace(/\s+/g, " ").trim();
+// The lesson body is restructured for presentation (collapsible sections, map, lab): compare the authored TEXT, not the wrapper markup.
+const shownText = (page) => page.evaluate(() => { const c = document.querySelector("#lesson-content").cloneNode(true); c.querySelectorAll(".fx-lab,.fx-map,.fx-n").forEach((e) => e.remove()); return c.textContent; });
+const bodyText = (page, h) => page.evaluate((x) => { const d = document.createElement("div"); d.innerHTML = x; return d.textContent; }, h);
 const dom = (page, h) => page.evaluate((x) => { const d = document.createElement("div"); d.innerHTML = x; return d.innerHTML; }, h);
 
 test("boots without console errors; all 30 lessons are in the sidebar, the last one marked as the final test", async () => {
@@ -50,7 +54,7 @@ test("every lesson opens from the sidebar with its exact Arabic content", async 
     assert.equal(await page.locator("#lesson-title").innerText(), l.title.ar);
     assert.equal(await page.locator("#content-title").innerText(), l.title.ar);
     assert.equal(await page.locator("#lesson-counter").innerText(), `الدرس ${i + 1} من 30`);
-    assert.equal(await page.locator("#lesson-content").innerHTML(), await dom(page, l.body.ar));
+    assert.equal(norm(await shownText(page)), norm(await bodyText(page, l.body.ar)));
     assert.equal(await page.locator("#key-concept-text").textContent(), l.key.ar);
     assert.equal(await page.locator("#practice-text").textContent(), l.practice.prompt.ar);
     assert.equal(await page.locator("#lesson-icon i").getAttribute("class"), `fa-solid ${l.icon}`);

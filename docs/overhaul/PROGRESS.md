@@ -188,3 +188,7 @@ Checklist: [x] Adventure mechanics v2  [x] Zombie web-lab (supersedes the JS-onl
 - Security: CSP (strict on app pages, baseline `object-src/base-uri/form-action/frame-ancestors` everywhere), X-Frame-Options, HSTS, COOP, no inline handlers on app pages. Verified on Preview 95d3f43 (headers present). Course/play pages keep a baseline CSP because learner code runs in a sandboxed iframe.
 - Backend audit: RLS own-only on user tables; leaderboard RPCs SECURITY DEFINER exposing only display fields; no schema changes besides additive RPCs.
 - Pending: deep educational layer (explanations, interview Qs, references, hard quiz questions) for HTML 02–30, CSS, JS, advanced-js, bootstrap, tailwind, frameworks, computer, programming.
+
+## V10 / V11 notes
+- V10: Settings are a single page (`/settings/`), old URLs redirect; notifications tied to the real notification system; drawer compacted (no group headings, fits 320x568 without scrolling); mobile footer rebuilt; lesson structure (`structureLesson`) and COM simulation labs (`js/engine/labs.js`, `js/labs/*`). Programming labs are still a stub.
+- V11 colour distribution: six supporting hues (`--fy-hue-violet|coral|amber|sky|rose|green`, tokens.css, dark + light, all >= 4.5:1 as text) applied to home steps/segments/games band, drawer icons, profile stat tiles and settings cards (`data-hue`, stable per card title). Teal remains the brand colour for primary actions.

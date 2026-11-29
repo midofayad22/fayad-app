@@ -33,6 +33,11 @@ const settle = (page) => page.waitForFunction(() => !document.querySelector("#co
 const runCode = async (page, code) => { await page.fill("#code-editor", code); await page.click("#run-code-btn"); await settle(page); return page.locator("#console-output").innerText(); };
 const item = (n) => `.cn-lesson[data-lesson="${n}"]`;
 
+const norm = (s) => s.replace(/\s+/g, " ").trim();
+// The lesson body is restructured for presentation (collapsible sections, map, lab): compare the authored TEXT, not the wrapper markup.
+const shownText = (page) => page.evaluate(() => { const c = document.querySelector("#lesson-content").cloneNode(true); c.querySelectorAll(".fx-lab,.fx-map,.fx-n").forEach((e) => e.remove()); return c.textContent; });
+const bodyText = (page, h) => page.evaluate((x) => { const d = document.createElement("div"); d.innerHTML = x; return d.textContent; }, h);
+
 test("boots without console errors; the sidebar is built from data: 31 lessons + the final assessment", async () => {
   const { ctx, page, errors } = await open();
   assert.equal(await page.locator(".cn-lesson").count(), 32);
@@ -51,7 +56,7 @@ test("every lesson opens from the sidebar with its exact Arabic content", async 
     assert.equal(await page.locator("#lesson-level").innerText(), l.level.ar);
     assert.equal(await page.locator("#lesson-icon").getAttribute("class"), `fa-solid ${l.icon}`);
     // compare as parsed DOM (the browser serialises "&&" as "&amp;&amp;"), i.e. exactly what the legacy innerHTML assignment produced
-    assert.equal(await page.locator("#lesson-content").innerHTML(), await page.evaluate((h) => { const d = document.createElement("div"); d.innerHTML = h; return d.innerHTML; }, l.body.ar + (l.deep ? l.deep.ar : "")));
+    assert.equal(norm(await shownText(page)), norm(await bodyText(page, l.body.ar + (l.deep ? l.deep.ar : ""))));
     assert.equal(await page.locator("#key-description").textContent(), l.key.ar);
     assert.equal(await page.locator("#example-code").textContent(), l.example.code);
     assert.equal(await page.locator("#code-editor").inputValue(), l.exercise ? l.exercise.starter : l.example.code);

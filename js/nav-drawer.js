@@ -32,7 +32,7 @@ function item(href, iconName, label, { trail, cls = "" } = {}) {
   const a = el("a", "nd-item " + cls); a.href = href; a.innerHTML = icon(iconName, 20, "nd-ico"); a.append(el("span", "nd-label", label));
   if (trail) a.append(trail); if (here(href) && !href.includes("#")) a.setAttribute("aria-current", "page"); return a;
 }
-function group(title) { const s = el("section", "nd-sec"); s.setAttribute("aria-label", title); s.append(el("h2", "nd-h", title)); return s; }
+function group(title) { const s = el("section", "nd-sec"); s.setAttribute("aria-label", title); return s; }
 function currentCourse() { const p = norm(location.pathname); return Object.keys(PATH).find((id) => norm(PATH[id]) === p) || null; }
 
 let root, opener, installedCss = false;
@@ -78,7 +78,7 @@ function build() {
 
   if (user) {
     const acct = group(T("acct"));
-    acct.append(item("/profile.html", "user", T("profile")), item("/dashboard.html#achievements", "trophy", T("ach")));
+    acct.append(item("/profile.html", "user", T("profile")));
     { const nl = item("/settings/notifications.html", "bell", T("notif")); if (window.FAYAD?.unread) nl.append(el("span", "nd-badge", String(window.FAYAD.unread))); acct.append(nl); }
     acct.append(item("/settings/index.html", "settings", T("settings")));
     body.append(acct);
@@ -88,8 +88,8 @@ function build() {
 
   // account area (top of the drawer, under the header): a quiet row, not a call-to-action button
   const acctBox = el("div", "nd-account");
-  if (user) { const av = el("span", "nd-av", (user.name || user.email || "?").trim()[0].toUpperCase()); av.setAttribute("aria-hidden", "true"); if (user.avatar) { const im = new Image(); im.alt = ""; im.referrerPolicy = "no-referrer"; im.onload = () => { av.textContent = ""; av.append(im); }; im.src = user.avatar; } const w = el("span", "nd-who"); w.append(el("b", "", user.name || user.email.split("@")[0]), el("small", "", user.email)); const a = el("a", "nd-acct"); a.href = "/profile.html"; a.append(av, w); a.insertAdjacentHTML("beforeend", icon(lang() === "en" ? "chevron-right" : "chevron-left", 16, "nd-acct-go")); acctBox.append(a);
-    const so = el("button", "nd-signout", T("signout")); so.type = "button"; so.addEventListener("click", async () => { so.disabled = true; try { await window.FAYAD_AUTH?.client?.auth.signOut(); } catch { /* offline */ } try { Object.keys(localStorage).filter((k) => /^(sb-.*-auth-token|fayad-supabase-auth)$/.test(k) || k === "fayad-profile-v1").forEach((k) => localStorage.removeItem(k)); } catch { /* blocked */ } window.dispatchEvent(new CustomEvent("fayad-auth-changed", { detail: { event: "SIGNED_OUT", loggedIn: false, user: null, session: null } })); close(); }); acctBox.append(so); }
+  if (user) { const av = el("span", "nd-av", (user.name || user.email || "?").trim()[0].toUpperCase()); av.setAttribute("aria-hidden", "true"); if (user.avatar) { const im = new Image(); im.alt = ""; im.referrerPolicy = "no-referrer"; im.onload = () => { av.textContent = ""; av.append(im); }; im.src = user.avatar; } const w = el("span", "nd-who"); w.append(el("b", "", user.name || user.email.split("@")[0]), el("small", "", user.email)); const a = el("a", "nd-acct"); a.href = "/profile.html"; a.append(av, w); a.insertAdjacentHTML("beforeend", icon(lang() === "en" ? "chevron-right" : "chevron-left", 16, "nd-acct-go")); const row = el("div", "nd-acct-row"); row.append(a);
+    const so = el("button", "nd-signout", T("signout")); so.type = "button"; so.addEventListener("click", async () => { so.disabled = true; try { await window.FAYAD_AUTH?.client?.auth.signOut(); } catch { /* offline */ } try { Object.keys(localStorage).filter((k) => /^(sb-.*-auth-token|fayad-supabase-auth)$/.test(k) || k === "fayad-profile-v1").forEach((k) => localStorage.removeItem(k)); } catch { /* blocked */ } window.dispatchEvent(new CustomEvent("fayad-auth-changed", { detail: { event: "SIGNED_OUT", loggedIn: false, user: null, session: null } })); close(); }); row.append(so); acctBox.append(row); }
   else { const row = el("div", "nd-cta-row"); const si = el("a", "nd-cta nd-cta-main", T("signin")); si.href = "/login.html"; const su = el("a", "nd-cta nd-cta-ghost", T("signup")); su.href = "/login.html?mode=signup"; row.append(si, su); acctBox.append(el("p", "nd-guest-note", T("guestNote")), row); }
   panel.append(head, body, acctBox); wrap.append(back, panel); return wrap;
 }
