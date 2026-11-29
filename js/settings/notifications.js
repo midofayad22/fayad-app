@@ -1,13 +1,15 @@
 import { extend, T, el, mount, card, status, F } from "/js/settings/ui.js";
 import * as N from "/js/notifications.js";
 extend({
-  ar: { "nt.prefs": "أنواع الإشعارات", "nt.prefsD": "اختر ما تريد استلامه. الإيقاف يمنع إنشاء هذا النوع من الإشعارات مستقبلًا.", "nt.center": "مركز الإشعارات", "nt.unread": "غير مقروء", "nt.empty": "لا توجد إشعارات بعد. ستظهر هنا عند حدوث نشاط حقيقي مثل إنهاء درس أو كورس أو الوصول إلى نقاط جديدة.",
+  ar: { "nt.prefsLink": "اختيار أنواع الإشعارات",
+    "nt.prefs": "أنواع الإشعارات", "nt.prefsD": "اختر ما تريد استلامه. الإيقاف يمنع إنشاء هذا النوع من الإشعارات مستقبلًا.", "nt.center": "مركز الإشعارات", "nt.unread": "غير مقروء", "nt.empty": "لا توجد إشعارات بعد. ستظهر هنا عند حدوث نشاط حقيقي مثل إنهاء درس أو كورس أو الوصول إلى نقاط جديدة.",
     "nt.markAll": "تعليم الكل كمقروء", "nt.clear": "مسح السجل", "nt.confirmClear": "سيتم حذف كل الإشعارات نهائيًا. متابعة؟", "nt.del": "حذف", "nt.read": "تعليم كمقروء", "nt.more": "عرض المزيد", "nt.open": "فتح",
     "nt.note": "الإشعارات تظهر داخل المنصة عندما تفتحها. لا يوجد إرسال إشعارات للهاتف أو البريد.", "nt.guestH": "سجّل الدخول لتصلك الإشعارات", "nt.now": "الآن",
     "nc.reminder": "تذكير بالتعلّم", "nc.incomplete": "تقدّم غير مكتمل", "nc.points": "النقاط", "nc.achievement": "الإنجازات", "nc.completion": "إنهاء الكورسات", "nc.milestone": "محطات التعلّم", "nc.announcement": "إعلانات المنصة",
     "nd.reminder": "عند الانقطاع عن التعلّم 3 أيام أو أكثر (مرة أسبوعيًا كحد أقصى)", "nd.incomplete": "كورس بدأته ولم تتابعه منذ أسبوع (مرة شهريًا لكل كورس)", "nd.points": "عند الوصول إلى 100 و250 و500 و1000 نقطة وما بعدها", "nd.achievement": "أول درس وأول تحدٍّ تحلّه",
     "nd.completion": "عند إكمال كل دروس كورس", "nd.milestone": "عند إكمال 10 و25 و50 و100 درس", "nd.announcement": "أخبار مهمة من المنصة" },
-  en: { "nt.prefs": "Notification types", "nt.prefsD": "Choose what you want to receive. Turning a type off stops new notifications of that type from being created.", "nt.center": "Notification center", "nt.unread": "unread", "nt.empty": "No notifications yet. They appear here when something real happens, such as finishing a lesson or course or reaching new points.",
+  en: { "nt.prefsLink": "Choose notification types",
+    "nt.prefs": "Notification types", "nt.prefsD": "Choose what you want to receive. Turning a type off stops new notifications of that type from being created.", "nt.center": "Notification center", "nt.unread": "unread", "nt.empty": "No notifications yet. They appear here when something real happens, such as finishing a lesson or course or reaching new points.",
     "nt.markAll": "Mark all as read", "nt.clear": "Clear history", "nt.confirmClear": "All notifications will be permanently deleted. Continue?", "nt.del": "Delete", "nt.read": "Mark as read", "nt.more": "Show more", "nt.open": "Open",
     "nt.note": "Notifications appear inside the platform when you open it. There are no phone push or email notifications.", "nt.guestH": "Sign in to receive notifications", "nt.now": "Just now",
     "nc.reminder": "Learning reminders", "nc.incomplete": "Unfinished progress", "nc.points": "Points", "nc.achievement": "Achievements", "nc.completion": "Course completion", "nc.milestone": "Learning milestones", "nc.announcement": "Platform announcements",
@@ -60,13 +62,7 @@ mount("notifications", async (body, { client, user }) => {
   const clear = el("button", { type: "button", class: "st-btn st-btn-ghost st-btn-danger", onclick: async () => { if (!confirm(T("nt.confirmClear"))) return; if (await N.clearAll()) { items = []; done = true; paint(); tell(); } else st.err(); } }, T("nt.clear"));
   more.addEventListener("click", () => load(true));
 
-  const prefList = el("div", { class: "st-toggles" });
-  for (const c of N.CATEGORIES) {
-    const id = "np-" + c;
-    const cb = el("input", { type: "checkbox", id, role: "switch", checked: prefs[c] !== false });
-    cb.addEventListener("change", async () => { cb.disabled = true; const ok = await N.setPref(c, cb.checked); if (!ok) { cb.checked = !cb.checked; st.err(); } else st.ok(); cb.disabled = false; });
-    prefList.append(el("label", { class: "st-toggle", for: id }, cb, el("span", { class: "st-toggle-t" }, el("strong", {}, T("nc." + c)), el("small", {}, T("nd." + c)))));
-  }
-  body.append(card(T("nt.prefs"), T("nt.prefsD"), prefList), card(T("nt.center"), null, el("div", { class: "st-actions st-actions-tight" }, count, markAll, clear), listEl, more), st.node, el("p", { class: "st-note" }, T("nt.note")));
+  const back = el("a", { class: "st-btn st-btn-ghost", href: "/settings/index.html#notif" }, T("nt.prefsLink"));
+  body.append(card(null, null, el("div", { class: "st-actions st-actions-tight" }, count, markAll, clear)), listEl, more, st.node, el("div", { class: "st-actions" }, back));
   await load(false);
 });

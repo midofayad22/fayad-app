@@ -18,10 +18,10 @@ async function open(path, { w = 1280, h = 800, lang = "ar" } = {}) {
 const menu = (p) => p.locator(".fy-btn-menu").first();
 const openMenu = async (p) => { await menu(p).click(); await p.waitForSelector(".nd.on"); await p.waitForTimeout(350); };
 
-test("structure: three groups, expandable courses with real progress, every link resolves and has an icon", async () => {
+test("structure: compact list, expandable courses with real progress, every link resolves and has an icon", async () => {
   const { ctx, page } = await open("/about/about.html");
   await openMenu(page);
-  assert.equal(await page.locator(".nd-h").count(), 2);                       // guest: main / platform (the account group is for signed-in users only)
+  assert.equal(await page.locator(".nd-h").count(), 0);                       // compact drawer: no group headings, so it fits without scrolling
   assert.equal(await page.locator("#nd-courses-btn").getAttribute("aria-expanded"), "false");
   await page.click("#nd-courses-btn"); assert.equal(await page.locator("#nd-courses-btn").getAttribute("aria-expanded"), "true");
   assert.equal(await page.locator(".nd-course").count(), 11);

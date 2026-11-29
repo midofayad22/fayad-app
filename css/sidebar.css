@@ -101,3 +101,21 @@ html[data-theme="dark"] .nd-item[aria-current="page"] { color: #5eead4; }
 .nd-course { min-height: 42px; font-size: .88rem; } .nd-course .nd-ico { width: 16px; height: 16px; padding: 5px; border-radius: 9px; }
 .nd-sec-end { padding-block-start: 14px; }
 @media (prefers-reduced-motion: reduce) { .nd-item:hover, .nd-item:active { transform: none; } }
+
+/* ===== V10: compact sidebar — everything fits without scrolling on common phones; account row sits flush at the bottom ===== */
+.nd-panel { width: min(320px, 86vw); padding-block-end: 0; }
+.nd-head { height: 52px; }
+.nd-body { padding: 4px 12px 8px; }
+.nd-sec { gap: 2px; padding-block: 6px; }
+.nd-sec + .nd-sec { margin-block-start: 0; border-block-start: 1px solid var(--fy-border, rgba(0,0,0,.08)); }
+.nd-sec-end { margin-block-start: 0; padding-block-start: 6px; border-block-start: 1px solid var(--fy-border, rgba(0,0,0,.08)); }
+.nd-item { min-height: 46px; padding: 0 10px; gap: 12px; border-radius: 12px; font-size: .95rem; }
+.nd-ico { padding: 6px; border-radius: 10px; }
+.nd-course { min-height: 40px; }
+.nd-account { padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); }
+.nd-acct-row { display: flex; align-items: center; gap: 8px; }
+.nd-acct-row .nd-acct { flex: 1; min-width: 0; padding: 6px; }
+.nd-acct-row .nd-signout { flex: none; margin: 0; min-height: 40px; padding: 0 12px; font-size: .85rem; border-radius: 999px; white-space: nowrap; }
+.nd-acct-row .nd-acct-go { display: none; }
+@media (max-height: 760px) { .nd-item { min-height: 42px; } .nd-course { min-height: 36px; } .nd-sec { padding-block: 4px; } .nd-head { height: 48px; } }
+@media (max-height: 640px) { .nd-item { min-height: 38px; font-size: .9rem; } .nd-ico { padding: 5px; } .nd-course { min-height: 34px; } .nd-sec { padding-block: 2px; } .nd-head { height: 44px; } .nd-account { padding-block: 6px calc(6px + env(safe-area-inset-bottom, 0px)); } }

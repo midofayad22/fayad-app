@@ -1,4 +1,4 @@
-import { extend, T, el, mount, card, field, status } from "/js/settings/ui.js";
+import { extend, T, el, card, field, status } from "/js/settings/ui.js";
 import { passwordIssue, DELETE_PHRASE } from "/js/settings/validate.js";
 extend({
   ar: { "sc.guestH": "سجّل الدخول لإدارة الأمان", "sc.pw": "تغيير كلمة المرور", "sc.pwD": "أدخل كلمة المرور الحالية ثم الجديدة (8 أحرف على الأقل، وتحتوي على حرف ورقم).", "sc.cur": "كلمة المرور الحالية", "sc.new": "كلمة المرور الجديدة", "sc.conf": "تأكيد كلمة المرور الجديدة",
@@ -18,7 +18,7 @@ const fmt = (d) => { try { return new Date(d).toLocaleString(document.documentEl
 const mapErr = (e) => { const m = String(e?.message || e || "").toLowerCase(); if (/invalid login|invalid credentials/.test(m)) return "sc.e.cur"; if (/rate limit|too many/.test(m)) return "sc.e.rate"; if (/network|fetch|failed to/.test(m)) return "sc.e.net"; if (/same password|different from the old/.test(m)) return "sc.e.same"; if (/weak|at least|short/.test(m)) return "sc.e.weak"; return "sc.e.gen"; };
 const pwInput = (id, ac) => el("input", { type: "password", id, class: "st-input", autocomplete: ac, "aria-labelledby": id + "-l" });
 
-mount("security", async (body, { client, user }) => {
+export async function renderSecurity(body, { client, user }) {
   if (!user) { body.append(card(T("sc.guestH"), T("st.needAuth"), el("p", {}, el("a", { class: "st-btn", href: "/login.html" }, T("st.signin"))))); return; }
   /* ---- change password ---- */
   const pst = status(); const cur = pwInput("pwCur", "current-password"), nw = pwInput("pwNew", "new-password"), cf = pwInput("pwConf", "new-password");
@@ -41,10 +41,6 @@ mount("security", async (body, { client, user }) => {
     } catch (err) { pst.err(T(mapErr(err))); } finally { go.disabled = false; }
   });
 
-  /* ---- recovery ---- */
-  const rst = status(); const rec = el("button", { type: "button", class: "st-btn st-btn-ghost" }, T("sc.recBtn"));
-  rec.addEventListener("click", async () => { rec.disabled = true; rst.busy(); try { const { error } = await client.auth.resetPasswordForEmail(user.email, { redirectTo: location.origin + "/login.html" }); if (error) throw error; rst.ok(T("sc.ok.rec")); } catch (err) { rst.err(T(mapErr(err))); } finally { rec.disabled = false; } });
-
   /* ---- sessions ---- */
   const sst = status(); let exp = null; try { const { data } = await client.auth.getSession(); exp = data?.session?.expires_at ? data.session.expires_at * 1000 : null; } catch {}
   const out = async (scope, okMsg) => { sst.busy(); try { const { error } = await client.auth.signOut({ scope }); if (error) throw error; if (scope === "others") sst.ok(okMsg); else location.href = "/index.html"; } catch (err) { sst.err(T(mapErr(err))); } };
@@ -52,12 +48,6 @@ mount("security", async (body, { client, user }) => {
     el("button", { type: "button", class: "st-btn st-btn-ghost", onclick: () => out("local") }, T("sc.here")),
     el("button", { type: "button", class: "st-btn st-btn-ghost", onclick: () => out("others", T("sc.ok.others")) }, T("sc.others2")),
     el("button", { type: "button", class: "st-btn st-btn-ghost", onclick: () => out("global") }, T("sc.all")));
-
-  /* ---- info ---- */
-  const dl = el("dl", { class: "st-facts" }); const add = (k, v) => dl.append(el("dt", {}, k), el("dd", {}, v));
-  add(T("sc.email"), el("bdi", { dir: "ltr" }, user.email || "—")); add(T("sc.verified"), user.email_confirmed_at ? T("sc.yes") : T("sc.no"));
-  add(T("sc.methods"), (user.app_metadata?.providers || []).map((p) => (p === "email" ? T("sc.pwm") : p)).join(" · ") || "—");
-  add(T("sc.last"), fmt(user.last_sign_in_at)); add(T("sc.created"), fmt(user.created_at)); add(T("sc.mfa"), T("sc.mfaV"));
 
   /* ---- delete ---- */
   const dst = status(); const dpw = pwInput("delPw", "current-password"), dph = el("input", { type: "text", id: "delPhrase", class: "st-input", autocomplete: "off", dir: "ltr", spellcheck: "false", "aria-labelledby": "delPhrase-l" });
@@ -80,7 +70,6 @@ mount("security", async (body, { client, user }) => {
     } catch (err) { dst.err(T(mapErr(err))); dbtn.disabled = false; }
   });
 
-  body.append(card(T("sc.pw"), T("sc.pwD"), form), card(T("sc.rec"), T("sc.recD"), el("div", { class: "st-actions" }, rec), rst.node),
-    card(T("sc.sess"), T("sc.sessD"), exp ? el("p", { class: "st-desc" }, T("sc.cur2") + " ", el("bdi", {}, fmt(exp))) : null, sessBtns, sst.node), card(T("sc.info"), null, dl),
-    el("section", { class: "st-card st-danger" }, el("h2", {}, T("sc.del")), el("p", { class: "st-desc" }, T("sc.delD")), dform));
-});
+  const danger = el("details", { class: "st-danger-box" }, el("summary", {}, T("sc.del")), el("p", { class: "st-desc" }, T("sc.delD")), dform);
+  body.append(card(T("sc.pw"), T("sc.pwD"), form), card(T("sc.sess"), T("sc.sessD"), exp ? el("p", { class: "st-desc" }, T("sc.cur2") + " ", el("bdi", {}, fmt(exp))) : null, sessBtns, sst.node), danger);
+}

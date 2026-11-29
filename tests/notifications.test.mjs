@@ -65,7 +65,7 @@ test("renders real events bilingually (no fake samples), with unread state and t
 test("empty state is honest; guest sees sign-in, not notifications", async () => {
   let { ctx, page } = await open([]); assert.match(await page.locator(".st-empty").innerText(), /No notifications yet/); await ctx.close();
   const c2 = await browser.newContext({ serviceWorkers: "block" }); const p2 = await c2.newPage(); await c2.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
-  await p2.goto(base + "/settings/notifications.html"); await p2.waitForSelector(".st-nav"); assert.equal(await p2.locator(".st-notif").count(), 0); assert.ok(await p2.locator('a[href="/login.html"]').count() >= 1); await c2.close();
+  await p2.goto(base + "/settings/notifications.html"); await p2.waitForSelector(".st-content"); assert.equal(await p2.locator(".st-notif").count(), 0); assert.ok(await p2.locator('a[href="/login.html"]').count() >= 1); await c2.close();
 });
 test("mark read / mark all / delete / clear update the store and the unread counter", async () => {
   const { ctx, page } = await open(SEED);
@@ -80,12 +80,12 @@ test("mark read / mark all / delete / clear update the store and the unread coun
   await ctx.close();
 });
 test("category toggles are saved per category and loaded back", async () => {
-  let { ctx, page } = await open([]);
+  let { ctx, page } = await open([], { path: "/settings/index.html#notif" });
   assert.equal(await page.locator(".st-toggle input").count(), 7);
   await page.locator("#np-points").uncheck(); await page.waitForTimeout(150);
   assert.equal(await page.evaluate(() => __db.prefs.points), false); assert.equal(await page.evaluate(() => __db.prefs.reminder), undefined);
   await ctx.close();
-  ({ ctx, page } = await open([], { seedPrefs: { points: false } }));
+  ({ ctx, page } = await open([], { seedPrefs: { points: false }, path: "/settings/index.html#notif" }));
   assert.equal(await page.locator("#np-points").isChecked(), false); assert.equal(await page.locator("#np-reminder").isChecked(), true);
   await ctx.close();
 });
