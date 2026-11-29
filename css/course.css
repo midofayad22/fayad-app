@@ -1845,3 +1845,8 @@ html[lang="ar"] .explanation-card > h3 { letter-spacing: 0; text-transform: none
 .refs a:hover { border-color: var(--fy-course, var(--fy-brand)); transform: translateY(-2px); background: color-mix(in srgb, var(--fy-course, var(--fy-brand)) 7%, transparent); }
 .refs-src { font-size: .72rem; font-weight: 700; letter-spacing: .04em; color: var(--fy-course, var(--fy-brand)); } .refs-t { font-weight: 600; font-size: .92rem; }
 @media (prefers-reduced-motion: reduce) { .iq, .iq > summary::after, .refs a, .iq-a { transition: none; animation: none; } }
+
+/* V10 — code blocks inside the deep-dive cards: never widen the page; scroll sideways, LTR */
+.deep-card pre, .iq-a pre { max-width: 100%; margin: 4px 0 16px; padding: 12px 14px; overflow-x: auto; direction: ltr; text-align: left; border: 1px solid var(--fy-code-border); border-radius: 10px; background: var(--fy-code-bg); color: var(--fy-code-text); font-size: .9rem; line-height: 1.7; tab-size: 2; }
+.deep-card pre code, .iq-a pre code { padding: 0; background: none; border-radius: 0; font-size: inherit; white-space: pre; }
+.deep-card, .iq-card, .refs-card { min-width: 0; }

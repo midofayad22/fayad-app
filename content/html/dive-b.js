@@ -301,7 +301,7 @@ export const DEEP = {
       { lv: "mid", q: D("ما <code>srcset</code> و<code>sizes</code>؟", "What are <code>srcset</code> and <code>sizes</code>?"),
         a: D("<p><code>srcset</code> يقدّم قائمة ملفات بعروضها، و<code>sizes</code> يخبر المتصفح بالعرض الذي ستشغله الصورة في التخطيط ليختار الأنسب قبل تحميل CSS.</p>", "<p><code>srcset</code> lists candidate files with widths, and <code>sizes</code> tells the browser how wide the image will be in the layout so it can choose before CSS loads.</p>") },
       { lv: "senior", q: D("كيف تحسّن LCP لصورة رئيسية؟", "How do you improve LCP for a hero image?"),
-        a: D("<p>لا تضع <code>lazy</code> عليها، استخدم <code>fetchpriority=\"high\"</code>، صيغة حديثة (WebP/AVIF)، أبعادًا مناسبة، وحدد width وheight، وفكّر في preload عند الحاجة.</p>", "<p>Do not lazy-load it, use <code>fetchpriority=\"high\"</code>, a modern format (WebP/AVIF), right-sized dimensions, explicit width/height, and consider preload when needed.</p>") },
+        a: D("<p>لا تضع <code>lazy</code> عليها، استخدم <code>fetchpriority=\"high\"</code>، صيغة حديثة (WebP/AVIF)، أبعادًا مناسبة، وحدد width وheight، وفكّر في preload عند الحاجة.</p>", "<p>Do not put <code>lazy</code> on it, use <code>fetchpriority=\"high\"</code>, a modern format (WebP/AVIF), right-sized dimensions, explicit width/height, and consider preload when needed.</p>") },
     ],
     refs: [
       { s: "MDN", u: MDN + "img", t: D("عنصر img", "The img element") },
@@ -339,7 +339,7 @@ export const DEEP = {
     ],
     interview: [
       { lv: "junior", q: D("متى <code>ol</code> ومتى <code>ul</code>؟", "When <code>ol</code> versus <code>ul</code>?"),
-        a: D("<p><code>ol</code> إذا تغيّر المعنى بتغيّر الترتيب، وإلا <code>ul</code>.</p>", "<p><code>ol</code> if reordering changes meaning, otherwise <code>ul</code>.</p>") },
+        a: D("<p><code>ol</code> إذا تغيّر المعنى بتغيّر الترتيب، وإلا <code>ul</code>. خطوات الوصفة مرتبة، أما قائمة التسوق فلا.</p>", "<p><code>ol</code> if reordering changes meaning, otherwise <code>ul</code>. A recipe's steps are ordered; a shopping list is not.</p>") },
       { lv: "junior", q: D("كيف تبدأ قائمة مرقمة من 5؟", "How do you start a numbered list at 5?"),
         a: D("<p><code>&lt;ol start=\"5\"&gt;</code>. وللنوع <code>type</code>، وللعد التنازلي <code>reversed</code>.</p>", "<p><code>&lt;ol start=\"5\"&gt;</code>. Also <code>type</code> for style and <code>reversed</code> for counting down.</p>") },
       { lv: "mid", q: D("هل يصح وضع <code>&lt;ul&gt;</code> مباشرة داخل <code>&lt;ul&gt;</code>؟", "Is a <code>&lt;ul&gt;</code> directly inside a <code>&lt;ul&gt;</code> valid?"),
@@ -387,7 +387,7 @@ export const DEEP = {
       { lv: "junior", q: D("ما الفرق بين <code>th</code> و<code>td</code>؟", "Difference between <code>th</code> and <code>td</code>?"),
         a: D("<p><code>th</code> خلية رأس (عريضة ومتوسطة افتراضيًا ولها دلالة)، و<code>td</code> خلية بيانات.</p>", "<p><code>th</code> is a header cell (bold and centred by default, with meaning); <code>td</code> is a data cell.</p>") },
       { lv: "junior", q: D("هل نستخدم الجداول لتخطيط الصفحة؟", "Should tables be used for page layout?"),
-        a: D("<p>لا. يضر بالوصول والاستجابة. استخدم CSS Grid أو Flexbox.</p>", "<p>No. It harms accessibility and responsiveness. Use CSS Grid or Flexbox.</p>") },
+        a: D("<p>لا. يضر بالوصول والاستجابة. استخدم CSS Grid أو Flexbox، واترك الجداول للبيانات الجدولية فعلًا.</p>", "<p>No. It harms accessibility and responsiveness. Use CSS Grid or Flexbox, and keep tables for genuinely tabular data.</p>") },
       { lv: "mid", q: D("ماذا تفعل <code>colspan</code>؟", "What does <code>colspan</code> do?"),
         a: D("<p>تجعل الخلية تمتد عبر عدة أعمدة. تأكد أن مجموع الامتدادات يطابق عدد الأعمدة وإلا ينكسر الجدول.</p>", "<p>It stretches a cell across several columns. Make sure the spans add up to the column count or the table breaks.</p>") },
       { lv: "senior", q: D("كيف تجعل جدولًا معقدًا قابلًا للوصول؟", "How do you make a complex table accessible?"),
@@ -438,7 +438,7 @@ export const DEEP = {
         a: D("<p><code>section</code> قسم موضوعي ذو معنى (غالبًا بعنوان)، و<code>div</code> حاوية بلا معنى لأغراض التنسيق.</p>", "<p><code>section</code> is a meaningful thematic block (usually with a heading); <code>div</code> is a meaningless container for styling.</p>") },
       { lv: "mid", q: D("متى تستخدم <code>article</code>؟", "When use <code>article</code>?"),
         a: D("<p>لمحتوى يفهم مستقلًا: تدوينة، بطاقة منتج، تعليق، خبر. اختبار: هل يصلح للنشر عبر RSS وحده؟</p>", "<p>For content that makes sense alone: a post, product card, comment, news item. Test: would it work syndicated via RSS by itself?</p>") },
-      { lv: "senior", q: D("كيف تتصرف مع <code>header</code> وفوتر داخل <code>article</code>؟", "What about <code>header</code> and <code>footer</code> inside <code>article</code>?"),
+      { lv: "senior", q: D("كيف تتصرف مع <code>header</code> و<code>footer</code> داخل <code>article</code>؟", "What about <code>header</code> and <code>footer</code> inside <code>article</code>?"),
         a: D("<p>يصبحان رأسًا وتذييلًا لذلك العنصر وليسا معلمين عامين (banner/contentinfo) ما لم يكونا أبناء مباشرين لـ body.</p>", "<p>They become header and footer of that element and are not page-level landmarks (banner/contentinfo) unless they are scoped to body.</p>") },
     ],
     refs: [
