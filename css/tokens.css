@@ -337,20 +337,6 @@ html[data-editor-theme="light"][data-theme] .editor-panel .editor-top { color: #
 html[data-theme="light"] body { background-image: radial-gradient(900px 520px at 85% -8%, rgba(15,138,126,.14), transparent 70%), radial-gradient(700px 480px at -5% 12%, rgba(224,138,58,.12), transparent 70%); background-attachment: fixed; }
 html[data-theme="dark"] body { background-image: radial-gradient(900px 560px at 85% -10%, rgba(32,201,181,.10), transparent 70%), radial-gradient(700px 480px at -5% 10%, rgba(240,150,70,.07), transparent 70%); background-attachment: fixed; }
 
-/* ---------------- V11: SECONDARY HUES ----------------
-   Six supporting hues (violet, coral, amber, sky, rose, green) so teal is the brand, not the only colour on the page.
-   Each is contrast-checked as TEXT/ICON ink on its theme's surfaces; --hue-soft is a tint for backgrounds.
-   Use: data-hue="1".."6" on any element sets --hue / --hue-ink / --hue-soft for its subtree. */
-html[data-theme="dark"] {
-  --fy-hue-violet: #b9a2ff; --fy-hue-coral: #ff9a78; --fy-hue-amber: #f2c45c; --fy-hue-sky: #72c8ff; --fy-hue-rose: #ff8fa8; --fy-hue-green: #62dca4;
-}
-html[data-theme="light"] {
-  --fy-hue-violet: #5a3fc2; --fy-hue-coral: #b0400f; --fy-hue-amber: #7a5300; --fy-hue-sky: #0a5fa6; --fy-hue-rose: #a3193d; --fy-hue-green: #176b45;
-}
-[data-hue="1"] { --hue-ink: var(--fy-hue-violet); }
-[data-hue="2"] { --hue-ink: var(--fy-hue-coral); }
-[data-hue="3"] { --hue-ink: var(--fy-hue-amber); }
-[data-hue="4"] { --hue-ink: var(--fy-hue-sky); }
-[data-hue="5"] { --hue-ink: var(--fy-hue-rose); }
-[data-hue="6"] { --hue-ink: var(--fy-hue-green); }
-[data-hue] { --hue-soft: color-mix(in srgb, var(--hue-ink) 14%, transparent); --hue-line: color-mix(in srgb, var(--hue-ink) 38%, transparent); }
+/* Palette discipline: teal (brand) + deep navy (ink) + ONE warm accent (gold) for highlights/kickers/key numbers. */
+html[data-theme="dark"] { --fy-accent-warm: #f2c45c; }
+html[data-theme="light"] { --fy-accent-warm: #7a5300; }

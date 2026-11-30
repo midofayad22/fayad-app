@@ -92,9 +92,10 @@ test("hero: a guest sees one visible primary action (sign up), Sign in and the t
   await r.ctx.close();
 });
 
-test("footer: brand on one side, social links (real URLs) on the other, no link columns", async () => {
+test("footer: brand + social links (real URLs), three link columns whose targets exist, FAYBIT wordmark", async () => {
   const { ctx, page } = await open({}, "en");
-  assert.equal(await page.locator(".ft-logo").count(), 1); assert.equal(await page.locator(".ft-col").count(), 0);
+  assert.equal(await page.locator(".ft-logo").count(), 1); assert.equal(await page.locator(".ft-col").count(), 3); assert.equal(await page.locator(".ft-word span").count(), 6);
+  for (const h of await page.locator(".ft-col a").evaluateAll((l) => l.map((a) => a.getAttribute("href")))) { const r = await page.request.get(base + h); assert.equal(r.status(), 200, h); }
   const hrefs = await page.locator(".ft-social a").evaluateAll((l) => l.map((a) => a.href)); assert.ok(hrefs.length >= 3 && hrefs.every((h) => /^https:\/\//.test(h)), hrefs.join());
   assert.ok(hrefs.some((h) => h.includes("github.com/midofayad22")));
   await ctx.close();
