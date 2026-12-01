@@ -19,7 +19,7 @@
   function readTiles() {
     tiles = Array.prototype.slice.call(document.querySelectorAll("[data-course-card]")).map(function (a) {
       var q = function (s) { var e = a.querySelector(s); return e ? e.textContent.trim() : ""; };
-      return { id: a.getAttribute("data-course-card"), name: q(".tk-title strong") || q("strong"), lv: q(".tk-lv"), oc: q(".tk-oc"), topics: q(".tk-topics"), count: q(".hm-count"), href: a.getAttribute("href"), glyph: q(".tk-glyph") };
+      return { id: a.getAttribute("data-course-card"), name: q(".tk-title strong") || q("strong"), lv: q(".tk-lv"), oc: q(".tk-oc"), topics: q(".tk-topics"), count: q(".hm-count"), href: a.getAttribute("href"), glyph: q(".tk-glyph"), ic: (a.querySelector(".tk-glyph") || {}).getAttribute ? a.querySelector(".tk-glyph").getAttribute("data-ic") : "" };
     });
   }
 
@@ -46,7 +46,7 @@
     panel.innerHTML = "";
     var h = document.createElement("div"); h.className = "hm-pick-card";
     h.innerHTML = '<div class="hm-pick-top"><span class="hm-pick-glyph" aria-hidden="true"></span><div><strong class="hm-pick-name"></strong><span class="hm-pick-meta"></span></div></div><p class="hm-pick-oc"></p><p class="hm-pick-topics"></p><a class="hm-pick-go"></a>';
-    h.querySelector(".hm-pick-glyph").textContent = d.glyph || d.name.slice(0, 2);
+    var pg = h.querySelector(".hm-pick-glyph"); if (d.ic) pg.setAttribute("data-ic", d.ic); else pg.textContent = d.glyph || d.name.slice(0, 2);
     h.querySelector(".hm-pick-name").textContent = d.name;
     h.querySelector(".hm-pick-meta").textContent = [d.lv, d.count].filter(Boolean).join(" · ");
     h.querySelector(".hm-pick-oc").textContent = d.oc;
@@ -66,7 +66,7 @@
     tiles.forEach(function (d) {
       var b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("data-id", d.id); b.setAttribute("data-course", d.id);
       b.innerHTML = '<i aria-hidden="true"></i><span class="pk-t"><b></b><small></small></span>';
-      b.querySelector("i").textContent = d.glyph || d.name.slice(0, 2); b.querySelector("b").textContent = d.name; b.querySelector("small").textContent = d.count || d.lv || "";
+      if (d.ic) b.querySelector("i").setAttribute("data-ic", d.ic); else b.querySelector("i").textContent = d.glyph || d.name.slice(0, 2); b.querySelector("b").textContent = d.name; b.querySelector("small").textContent = d.count || d.lv || "";
       b.addEventListener("click", function () { if (cur === d.id && b.getAttribute("aria-selected") === "true") { goCourse(d.id); return; } cur = d.id; paintPanel(true); centerTab(b); });
       b.addEventListener("keydown", function (e) {
         var k = e.key, i = tiles.indexOf(d), n = null, rtl = getComputedStyle(tabsEl).direction === "rtl";

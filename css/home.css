@@ -653,3 +653,23 @@ html .navbar .logo:hover .logo-text { letter-spacing: .16em; }
 /* V10 — footer on phones: brand, then an evenly spaced row of social buttons, then a divider with equal space above and below the copyright. */
 @media (max-width: 720px) {
 }
+
+/* ===== V12 technology logos on course tiles (masks, so they take the course's own colours in both themes) ===== */
+[data-ic]::before { content: ""; display: block; width: var(--ic, 58%); height: var(--ic, 58%); background: currentColor; -webkit-mask: var(--ic-src) center / contain no-repeat; mask: var(--ic-src) center / contain no-repeat; }
+[data-ic="com"] { --ic-src: url(/assets/icons/tech/com.svg); }
+[data-ic="prg"] { --ic-src: url(/assets/icons/tech/prg.svg); }
+[data-ic="html"] { --ic-src: url(/assets/icons/tech/html.svg); }
+[data-ic="css"] { --ic-src: url(/assets/icons/tech/css.svg); }
+[data-ic="js"] { --ic-src: url(/assets/icons/tech/js.svg); }
+[data-ic="ajs"] { --ic-src: url(/assets/icons/tech/ajs.svg); }
+[data-ic="bs"] { --ic-src: url(/assets/icons/tech/bs.svg); }
+[data-ic="tw"] { --ic-src: url(/assets/icons/tech/tw.svg); }
+[data-ic="react"] { --ic-src: url(/assets/icons/tech/react.svg); }
+[data-ic="vue"] { --ic-src: url(/assets/icons/tech/vue.svg); }
+[data-ic="angular"] { --ic-src: url(/assets/icons/tech/angular.svg); }
+.tk-glyph[data-ic], .hm-pick-glyph[data-ic] { font-size: 0; }
+.tk-row .tk-glyph[data-ic] { --ic: 54%; } .tk-card .tk-glyph[data-ic] { --ic: 56%; } .tk-feature .tk-glyph[data-ic] { --ic: 56%; }
+.hm-pick-tabs button i[data-ic] { width: 18px; height: 18px; border-radius: 0; background: none; display: grid; place-items: center; color: var(--fy-course-ink, var(--fy-brand)); --ic: 100%; }
+.hm-pick-tabs button[aria-selected="true"] i[data-ic] { color: var(--fy-course-on, #fff); }
+.tk-art-html i:first-child { display: none; }
+@media (max-width: 600px) { .tk-feature .tk-art { min-height: 104px; } .tk-feature .tk-body { padding: 16px 18px 20px; } .tk-feature .tk-topics { display: none; } }
