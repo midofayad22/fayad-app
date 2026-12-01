@@ -344,3 +344,6 @@ html[data-theme="light"] { --fy-accent-warm: #7a5300; }
 /* Keyboard focus: every interactive element shows a visible ring (logos and the code editor were missing one). */
 a.logo:focus-visible, a.learning-logo:focus-visible, .nav-links a:focus-visible { outline: none; box-shadow: var(--fy-focus); border-radius: 10px; }
 .cm-editor.cm-focused { outline: none; box-shadow: var(--fy-focus); border-radius: 10px; }
+
+/* Touch: no browser default grey tap rectangle (it ignores border-radius); our own :active states give the feedback instead. */
+a, button, summary, label, [role="tab"], [role="button"] { -webkit-tap-highlight-color: transparent; }
