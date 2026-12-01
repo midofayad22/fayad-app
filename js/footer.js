@@ -18,8 +18,6 @@
     if (!("IntersectionObserver" in window)) return go();
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { go(); io.disconnect(); } }); }, { threshold: 0.25 });
     io.observe(word);
-    word.addEventListener("pointerenter", function () { word.classList.remove("is-wave"); void word.offsetWidth; word.classList.add("is-wave"); });
-    word.addEventListener("animationend", function (e) { if (e.animationName === "ft-wave") word.classList.remove("is-wave"); });
     var top = document.querySelector(".ft-top");
     if (top) top.addEventListener("click", function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
   }

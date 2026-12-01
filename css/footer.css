@@ -25,10 +25,9 @@
 @property --fa { syntax: "<number>"; inherits: true; initial-value: 0; }
 .ft-word { --fa: 0; transition: --fa .5s ease; --g1: color-mix(in srgb, var(--fy-brand) 55%, #fff); --g2: var(--fy-brand); --g3: color-mix(in srgb, var(--fy-brand) 62%, #04202a); }
 .ft-word:hover, .ft-word:focus-within { --fa: 1; }
-.ft-word span { display: inline-block; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--fy-text) 22%, transparent); transform: translateY(70%); opacity: 0;
+.ft-word span { display: inline-block; color: color-mix(in srgb, var(--fy-text) 9%, transparent); -webkit-text-stroke: 0; transform: translateY(70%); opacity: 0;
   background-image: linear-gradient(100deg, color-mix(in srgb, var(--g1) calc(var(--fa) * 100%), transparent), color-mix(in srgb, var(--g2) calc(var(--fa) * 100%), transparent) 50%, color-mix(in srgb, var(--g3) calc(var(--fa) * 100%), transparent));
   background-size: 600% 100%; background-position: calc(var(--i) * 20%) 0; -webkit-background-clip: text; background-clip: text; }
-.ft-word:hover span { -webkit-text-stroke-color: color-mix(in srgb, var(--g2) 80%, transparent); }
 .ft-word.is-in span { opacity: 1; transform: none; animation: ft-rise .9s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i) * 70ms); }
 .ft-word.is-wave span { animation: ft-wave .9s cubic-bezier(.3, .7, .3, 1); animation-delay: calc(var(--i) * 60ms); }
 @keyframes ft-rise { from { transform: translateY(70%); opacity: 0; } }
@@ -45,3 +44,19 @@
   .ft-word { font-size: 19.5vw; }
 }
 @media (max-width: 720px) { html body.has-bn .ft { padding-bottom: calc(76px + env(safe-area-inset-bottom)); } }
+
+/* brand-coloured hover on social links */
+.ft-social a { --b: var(--fy-brand); }
+.ft-social a[aria-label="GitHub"] { --b: var(--fy-text); } .ft-social a[aria-label="LinkedIn"] { --b: #0a66c2; } .ft-social a[aria-label="Facebook"] { --b: #1877f2; } .ft-social a[aria-label="Instagram"] { --b: #e4405f; }
+html[data-theme="dark"] .ft-social a[aria-label="LinkedIn"] { --b: #4aa3ff; } html[data-theme="dark"] .ft-social a[aria-label="Facebook"] { --b: #5b9cff; } html[data-theme="dark"] .ft-social a[aria-label="Instagram"] { --b: #ff7a93; }
+.ft-social a:hover, .ft-social a:focus-visible { color: var(--b); border-color: var(--b); background: color-mix(in srgb, var(--b) 12%, var(--fy-surface)); }
+/* breathing room: copyright row -> wordmark */
+.ft-bottom { margin-block-end: clamp(18px, 3vw, 36px); }
+@media (max-width: 560px) {
+  .ft-main { display: block; }
+  .ft-brand { display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; }
+  .ft-brand .ft-name small { display: none; }
+  .ft-col { display: none !important; }
+  .ft-bottom { margin-block: 16px 22px; justify-content: center; border-block-start: 1px solid var(--fy-border); }
+  .ft-bottom p { text-align: center; }
+}
