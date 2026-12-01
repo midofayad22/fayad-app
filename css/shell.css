@@ -401,3 +401,15 @@ b, strong { font-weight: var(--fy-fw-strong); }
    and (2) every sticky top bar sticks BELOW the status bar instead of sliding under it. Browsers without a safe-area inset get 0px: no change. */
 body::before { content: ""; position: fixed; z-index: 2400; inset-block-start: 0; inset-inline: 0; height: env(safe-area-inset-top, 0px); background: var(--fy-bg); pointer-events: none; }
 html .ac-top, html .gnav, html .learning-navbar, html .fy-bar, html .sidebar[data-cn], html .st-top, html .zg-top, html .arena-top { top: env(safe-area-inset-top, 0px); inset-block-start: env(safe-area-inset-top, 0px); }
+
+/* ===== V12 icon-button polish: calm tint on hover, tactile press, ring on keyboard focus ===== */
+.fy-controls--inline .fy-btn { transition: background-color .18s ease, color .18s ease, transform .12s ease, box-shadow .18s ease; }
+.fy-controls--inline .fy-btn svg { transition: transform .28s cubic-bezier(.3, .7, .3, 1); }
+.fy-controls--inline .fy-btn:hover { background: color-mix(in srgb, var(--fy-brand) 12%, transparent); color: var(--fy-brand); }
+.fy-controls--inline .fy-btn-theme:hover svg { transform: rotate(24deg); }
+.fy-controls--inline .fy-btn-search:hover svg { transform: scale(1.1); }
+.fy-controls--inline .fy-btn-menu:hover svg { transform: scaleX(.88); }
+.fy-controls--inline .fy-btn:active { transform: scale(.92); background: color-mix(in srgb, var(--fy-brand) 20%, transparent); }
+.fy-controls--inline .fy-btn:focus-visible { outline: none; box-shadow: var(--fy-focus); }
+@media (hover: none) { .fy-controls--inline .fy-btn:hover { background: transparent; color: var(--fy-text-muted, var(--fy-text)); } .fy-controls--inline .fy-btn:hover svg { transform: none; } .fy-controls--inline .fy-btn:active { background: color-mix(in srgb, var(--fy-brand) 16%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .fy-controls--inline .fy-btn svg { transition: none; } .fy-controls--inline .fy-btn:hover svg { transform: none; } }

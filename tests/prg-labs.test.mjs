@@ -10,7 +10,7 @@ async function open(id, w = 1100) {
   const ctx = await browser.newContext({ viewport: { width: w, height: 900 } }); const page = await ctx.newPage(); const errors = [];
   page.on("pageerror", (e) => errors.push(String(e))); await page.addInitScript(() => localStorage.setItem("fayad-language", "ar"));
   await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
-  await page.goto(`${base}/fundamentals/programming-basics/prg.html#lesson-${id > 20 ? id - 1 : id}`); await page.waitForSelector(".fx-lab"); return { ctx, page, errors };
+  await page.goto(`${base}/fundamentals/programming-basics/prg.html#lesson-${id}`); await page.waitForSelector(".fx-lab"); return { ctx, page, errors };
 }
 const done = (page) => page.locator(".fx-lab.is-done").count();
 const num = (s) => Number(s.replace("prg-", ""));
