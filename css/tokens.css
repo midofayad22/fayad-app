@@ -340,3 +340,7 @@ html[data-theme="dark"] body { background-image: radial-gradient(900px 560px at 
 /* Palette discipline: teal (brand) + deep navy (ink) + ONE warm accent (gold) for highlights/kickers/key numbers. */
 html[data-theme="dark"] { --fy-accent-warm: #f2c45c; }
 html[data-theme="light"] { --fy-accent-warm: #7a5300; }
+
+/* Keyboard focus: every interactive element shows a visible ring (logos and the code editor were missing one). */
+a.logo:focus-visible, a.learning-logo:focus-visible, .nav-links a:focus-visible { outline: none; box-shadow: var(--fy-focus); border-radius: 10px; }
+.cm-editor.cm-focused { outline: none; box-shadow: var(--fy-focus); border-radius: 10px; }
