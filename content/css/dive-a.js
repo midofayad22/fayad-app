@@ -47,16 +47,16 @@ export const DEEP = {
     deep: [
       { t: D("تشريح القاعدة وكيف يتعامل المتصفح مع الأخطاء", "Anatomy of a rule and how errors are handled"),
         html: D(
-          `<p>القاعدة = <strong>محدِّد</strong> + كتلة بين أقواس معقوصة تحوي <strong>تصريحات</strong> بصيغة <code>property: value;</code>. الفاصلة المنقوطة الأخيرة اختيارية لكن اكتبها دائمًا. التصريح الخاطئ يسقط وحده، أما <strong>قائمة المحدّدات</strong> فسلوكها أقسى: لو احتوت محدِّدًا غير صالح تسقط القاعدة كلها.</p>${pre(`h1, h2:not-real { color: red; }   /* القاعدة كلها ساقطة */
+          `<p>القاعدة = <strong>محدِّد</strong> + كتلة بين أقواس معقوصة تحوي <strong>تصريحات</strong> بصيغة <code>property: value;</code>. الفاصلة المنقوطة الأخيرة اختيارية لكن اكتبها دائمًا. التصريح الخاطئ يسقط وحده، أما <strong>قائمة المحدّدات</strong> فسلوكها أقسى: لو احتوت محدِّدًا غير صالح تسقط القاعدة كلها.</p>${pre(`h1, h2:not-real { color: red; }   /* dropped */
 p { color: blue; size: 3; margin: 1em; }`)}<p>في المثال الثاني يُتجاهل <code>size</code> فقط ويعمل الباقي. والتعليق الوحيد في CSS هو <code>/* ... */</code>؛ الصيغة <code>//</code> ليست تعليقًا وتفسد المحدِّد الذي يليها.</p>`,
-          `<p>A rule = a <strong>selector</strong> + a block in curly braces holding <strong>declarations</strong> written as <code>property: value;</code>. The last semicolon is optional but always write it. A bad declaration is dropped alone, but a <strong>selector list</strong> is harsher: if it contains one invalid selector, the whole rule is dropped.</p>${pre(`h1, h2:not-real { color: red; }   /* whole rule dropped */
+          `<p>A rule = a <strong>selector</strong> + a block in curly braces holding <strong>declarations</strong> written as <code>property: value;</code>. The last semicolon is optional but always write it. A bad declaration is dropped alone, but a <strong>selector list</strong> is harsher: if it contains one invalid selector, the whole rule is dropped.</p>${pre(`h1, h2:not-real { color: red; }   /* dropped */
 p { color: blue; size: 3; margin: 1em; }`)}<p>In the second example only <code>size</code> is ignored and the rest works. The only comment syntax in CSS is <code>/* ... */</code>; <code>//</code> is not a comment and corrupts the selector that follows it.</p>`) },
     ],
     interview: [
       { lv: "junior", q: D("سمِّ أجزاء قاعدة CSS.", "Name the parts of a CSS rule."),
         a: D("<p>المحدِّد، ثم كتلة التصريحات؛ وكل تصريح يتكون من خاصية وقيمة يفصل بينهما نقطتان وتنتهي بفاصلة منقوطة.</p>", "<p>The selector, then the declaration block; each declaration is a property and a value separated by a colon and ended with a semicolon.</p>") },
       { lv: "junior", q: D("كيف تكتب تعليقًا في CSS؟", "How do you write a comment in CSS?"),
-        a: D("<p>بالصيغة <code>/* تعليق */</code> وقد يمتد على عدة أسطر. لا توجد تعليقات سطرية بـ <code>//</code> في CSS العادي.</p>", "<p>With <code>/* comment */</code>, which can span several lines. Plain CSS has no <code>//</code> line comments.</p>") },
+        a: D("<p>بالصيغة <code>/* ... */</code> وقد يمتد على عدة أسطر. لا توجد تعليقات سطرية بـ <code>//</code> في CSS العادي.</p>", "<p>With <code>/* ... */</code>, which can span several lines. Plain CSS has no <code>//</code> line comments.</p>") },
       { lv: "mid", q: D("لماذا تسقط قاعدة كاملة عند وجود محدِّد خاطئ في قائمة مفصولة بفواصل؟", "Why does a whole rule fail when one selector in a comma list is invalid?"),
         a: D("<p>لأن القائمة تُحلَّل كوحدة واحدة؛ أي جزء غير مفهوم يجعل المحلل يتجاهل القاعدة بالكامل. هذا يهم عند استخدام محدِّدات حديثة قد لا يدعمها متصفح قديم، فافصلها في قاعدة مستقلة.</p>", "<p>The list is parsed as a unit, so any part the parser does not understand makes it discard the entire rule. This matters with modern selectors an older browser may not support, so put them in their own rule.</p>") },
       { lv: "senior", q: D("ما الفرق بين الخاصية القياسية والمخصصة <code>--x</code> من ناحية الصياغة؟", "How does a custom property <code>--x</code> differ syntactically from a standard one?"),
@@ -72,7 +72,7 @@ p { color: blue; size: 3; margin: 1em; }`)}<p>In the second example only <code>s
         [["h1 يحتاج فاصلة منقوطة", "h1 needs a semicolon"], ["المحدِّد غير الصالح أسقط القاعدة كلها", "The invalid selector dropped the entire rule"], ["الخاصية color لا تعمل على العناوين", "color does not work on headings"], ["الفاصلة تعني «و ليس»", "The comma means \"and not\""]], 1,
         "قائمة المحدّدات تُحلَّل كوحدة؛ أي جزء غير صالح يسقط القاعدة. الحل: قاعدتان منفصلتان.",
         "A selector list is parsed as a unit; one invalid part drops the rule. Fix: two separate rules."),
-      Q("ماذا يحدث لقاعدة <code>p { color: red; }</code> إذا سبقها سطر <code>// ملاحظة</code> في الملف ذاته؟", "What happens to <code>p { color: red; }</code> when a line <code>// note</code> precedes it in the same file?",
+      Q("ماذا يحدث لقاعدة <code>p { color: red; }</code> إذا سبقها سطر <code>// ...</code> في الملف ذاته؟", "What happens to <code>p { color: red; }</code> when a line <code>// ...</code> precedes it in the same file?",
         [["تعمل لأن // تعليق", "It works, // is a comment"], ["تعمل لكن الملاحظة تظهر في الصفحة", "It works but the note appears on the page"], ["تسقط لأن // يفسد المحدِّد الذي يتبعه", "It is dropped because // corrupts the selector that follows"], ["يتوقف الملف كله عن العمل", "The whole file stops working"]], 2,
         "// ليست تعليقًا؛ تُقرأ مع p كمحدِّد غير صالح فتسقط تلك القاعدة فقط وتستمر القواعد اللاحقة.",
         "// is not a comment; it is read with p as an invalid selector, so only that rule is dropped and later rules still work."),
@@ -86,7 +86,7 @@ p { color: blue; size: 3; margin: 1em; }`)}<p>In the second example only <code>s
           `<p>الخصوصية ثلاثة أعمدة تُقارَن من اليسار: (المعرّفات، الفئات والسمات والفئات الزائفة، العناصر والعناصر الزائفة). لا «تتجاوز» عشر فئات معرّفًا واحدًا لأن الأعمدة لا تُجمع معًا. والمحدِّد العام <code>*</code> والمُركِّبات (<code>&gt;</code> و<code>+</code>) لا تضيف شيئًا.</p>${pre(`#nav a          /* (1,0,1) */
 .menu .item a:hover /* (0,3,1) */
 :where(.a .b) p /* (0,0,1) */
-:is(#x, .y) p   /* (1,0,1) أعلى وسيط */`)}<p>الدالة <code>:where()</code> خصوصيتها صفر دائمًا فمناسبة لأنماط المكتبات، و<code>:is()</code> و<code>:not()</code> تأخذان خصوصية أعلى وسيط فيهما.</p>`,
+:is(#x, .y) p   /* (1,0,1) highest argument */`)}<p>الدالة <code>:where()</code> خصوصيتها صفر دائمًا فمناسبة لأنماط المكتبات، و<code>:is()</code> و<code>:not()</code> تأخذان خصوصية أعلى وسيط فيهما.</p>`,
           `<p>Specificity has three columns compared from the left: (ids, classes/attributes/pseudo-classes, elements/pseudo-elements). Ten classes never beat one id because the columns are not added together. The universal selector <code>*</code> and combinators (<code>&gt;</code>, <code>+</code>) add nothing.</p>${pre(`#nav a          /* (1,0,1) */
 .menu .item a:hover /* (0,3,1) */
 :where(.a .b) p /* (0,0,1) */
@@ -94,8 +94,8 @@ p { color: blue; size: 3; margin: 1em; }`)}<p>In the second example only <code>s
       { t: D("nth-child مقابل nth-of-type والمُركِّبات", "nth-child vs nth-of-type, and combinators"),
         html: D(
           `<p><code>:nth-child(n)</code> يعدّ كل الأشقاء ثم يتحقق أن العنصر المطلوب من النوع المذكور في الموضع n. أما <code>:nth-of-type(n)</code> فيعدّ الأشقاء من النوع نفسه فقط. والمُركِّبات: <code>a b</code> (أي سليل)، <code>a &gt; b</code> (ابن مباشر)، <code>a + b</code> (الشقيق التالي مباشرة)، <code>a ~ b</code> (كل الأشقاء اللاحقين).</p>${pre(`&lt;div&gt;&lt;h2&gt;&lt;/h2&gt;&lt;p&gt;1&lt;/p&gt;&lt;p&gt;2&lt;/p&gt;&lt;/div&gt;
-p:nth-child(2)    /* الأولى */
-p:nth-of-type(2)  /* الثانية */`)}`,
+p:nth-child(2)    /* the first p */
+p:nth-of-type(2)  /* the second p */`)}`,
           `<p><code>:nth-child(n)</code> counts all siblings and then checks that the element at position n is of the type named. <code>:nth-of-type(n)</code> counts only siblings of the same type. Combinators: <code>a b</code> (descendant), <code>a &gt; b</code> (direct child), <code>a + b</code> (next sibling immediately), <code>a ~ b</code> (all later siblings).</p>${pre(`&lt;div&gt;&lt;h2&gt;&lt;/h2&gt;&lt;p&gt;1&lt;/p&gt;&lt;p&gt;2&lt;/p&gt;&lt;/div&gt;
 p:nth-child(2)    /* the first p */
 p:nth-of-type(2)  /* the second p */`)}`) },
@@ -131,10 +131,10 @@ p:nth-of-type(2)  /* the second p */`)}`) },
     deep: [
       { t: D("صيغ الألوان والشفافية", "Color formats and transparency"),
         html: D(
-          `<p>الصيغة السداسية تأتي بـ 3 أو 4 أو 6 أو 8 خانات؛ الخانتان أو الخانة الأخيرة تمثل قناة الشفافية. وتقبل <code>rgb()</code> و<code>hsl()</code> قناة ألفا أيضًا. ‏HSL أسهل للتعديل لأنك تغيّر الإضاءة دون المساس بالدرجة.</p>${pre(`color: #f008;                 /* أحمر بشفافية ≈ 53% */
+          `<p>الصيغة السداسية تأتي بـ 3 أو 4 أو 6 أو 8 خانات؛ الخانتان أو الخانة الأخيرة تمثل قناة الشفافية. وتقبل <code>rgb()</code> و<code>hsl()</code> قناة ألفا أيضًا. ‏HSL أسهل للتعديل لأنك تغيّر الإضاءة دون المساس بالدرجة.</p>${pre(`color: #f008;                 /* red, alpha ≈ 53% */
 color: rgb(255 0 0 / 50%);
 color: hsl(174 80% 30%);
-border: 2px solid;            /* اللون = currentColor */`)}<p>انتبه: <code>opacity</code> على الأب تُضعف العنصر <em>وكل أبنائه</em> معًا ولا يمكن لابن أن «يستعيد» ظهوره، بينما لون بقناة ألفا يؤثر على ذلك اللون فقط. أما <code>currentColor</code> فهو لون النص الحالي، وهو القيمة الافتراضية للحدود.</p>`,
+border: 2px solid;            /* color = currentColor */`)}<p>انتبه: <code>opacity</code> على الأب تُضعف العنصر <em>وكل أبنائه</em> معًا ولا يمكن لابن أن «يستعيد» ظهوره، بينما لون بقناة ألفا يؤثر على ذلك اللون فقط. أما <code>currentColor</code> فهو لون النص الحالي، وهو القيمة الافتراضية للحدود.</p>`,
           `<p>Hex comes in 3, 4, 6 or 8 digits; the last one or two digits are the alpha channel. <code>rgb()</code> and <code>hsl()</code> accept alpha too. HSL is easier to adjust because you change lightness without touching the hue.</p>${pre(`color: #f008;                 /* red, alpha ≈ 53% */
 color: rgb(255 0 0 / 50%);
 color: hsl(174 80% 30%);
@@ -215,9 +215,9 @@ border: 2px solid;            /* color = currentColor */`)}<p>Careful: <code>opa
     deep: [
       { t: D("لماذا لا تظهر حدودك: النمط أولًا", "Why your border is invisible: style comes first"),
         html: D(
-          `<p>القيمة الابتدائية لـ <code>border-style</code> هي <code>none</code>، وعندها يصبح عرض الحد صفرًا فعليًا مهما كتبت في <code>border-width</code>. لذا لا يظهر شيء من <code>border: 4px red</code>. اكتب النمط دائمًا: <code>border: 4px solid red</code>. العرض الافتراضي <code>medium</code> يساوي 3px، واللون الافتراضي هو <code>currentColor</code>.</p>${pre(`.a { border: 4px red; }          /* لا شيء */
-.b { border: 4px solid red; }    /* ظاهر */
-.c { border-radius: 50%; }       /* قطع ناقص إن لم يكن مربعًا */`)}<p>و<code>border-radius</code> بالنسبة المئوية تُحسب من العرض والارتفاع كلٌّ على حدة، فتعطي دائرة فقط للمربع. للحصول على أطراف مستديرة كاملة (حبّة) استعمل قيمة كبيرة مثل <code>9999px</code>. والـ <code>outline</code> بخلاف الحد لا يشغل مساحة ولا يغيّر التخطيط.</p>`,
+          `<p>القيمة الابتدائية لـ <code>border-style</code> هي <code>none</code>، وعندها يصبح عرض الحد صفرًا فعليًا مهما كتبت في <code>border-width</code>. لذا لا يظهر شيء من <code>border: 4px red</code>. اكتب النمط دائمًا: <code>border: 4px solid red</code>. العرض الافتراضي <code>medium</code> يساوي 3px، واللون الافتراضي هو <code>currentColor</code>.</p>${pre(`.a { border: 4px red; }          /* nothing */
+.b { border: 4px solid red; }    /* visible */
+.c { border-radius: 50%; }       /* an ellipse if not square */`)}<p>و<code>border-radius</code> بالنسبة المئوية تُحسب من العرض والارتفاع كلٌّ على حدة، فتعطي دائرة فقط للمربع. للحصول على أطراف مستديرة كاملة (حبّة) استعمل قيمة كبيرة مثل <code>9999px</code>. والـ <code>outline</code> بخلاف الحد لا يشغل مساحة ولا يغيّر التخطيط.</p>`,
           `<p>The initial value of <code>border-style</code> is <code>none</code>, which makes the border width effectively zero no matter what <code>border-width</code> says. So <code>border: 4px red</code> shows nothing. Always write the style: <code>border: 4px solid red</code>. The default width <code>medium</code> equals 3px and the default color is <code>currentColor</code>.</p>${pre(`.a { border: 4px red; }          /* nothing */
 .b { border: 4px solid red; }    /* visible */
 .c { border-radius: 50%; }       /* an ellipse if not square */`)}<p><code>border-radius</code> in percent is computed from width and height separately, so you get a circle only for a square. For fully rounded ends (a pill) use a large value like <code>9999px</code>. Unlike a border, <code>outline</code> takes no space and does not change layout.</p>`) },
@@ -290,9 +290,9 @@ border: 2px solid;            /* color = currentColor */`)}<p>Careful: <code>opa
       { t: D("انهيار الهوامش: القواعد الفعلية", "Margin collapsing: the actual rules"),
         html: D(
           `<p>الهوامش <strong>الرأسية</strong> المتجاورة لعنصرين كتليين تنهار إلى واحد: الأكبر بينهما لا مجموعهما. إذا كان أحدهما سالبًا تُجمع أكبر قيمة موجبة مع أصغر قيمة سالبة. الهوامش الأفقية لا تنهار أبدًا. وكذلك لا تنهار هوامش عناصر flex أو grid.</p>${pre(`.a { margin-bottom: 30px; }
-.b { margin-top: 20px; }     /* المسافة 30 */
+.b { margin-top: 20px; }     /* gap is 30 */
 .c { margin-bottom: 30px; }
-.d { margin-top: -10px; }    /* المسافة 20 */`)}<p>ويحدث الانهيار أيضًا بين الأب وأول أو آخر ابن إن لم يفصل بينهما حد أو حشو أو سياق تنسيق جديد، فيبدو أن الأب نفسه تحرك. الحل: <code>padding</code> أو <code>border</code> أو <code>display: flow-root</code> على الأب. وتذكّر أن النسب في الهامش، حتى العلوي والسفلي، تُحسب من <em>عرض</em> الحاوية.</p>`,
+.d { margin-top: -10px; }    /* gap is 20 */`)}<p>ويحدث الانهيار أيضًا بين الأب وأول أو آخر ابن إن لم يفصل بينهما حد أو حشو أو سياق تنسيق جديد، فيبدو أن الأب نفسه تحرك. الحل: <code>padding</code> أو <code>border</code> أو <code>display: flow-root</code> على الأب. وتذكّر أن النسب في الهامش، حتى العلوي والسفلي، تُحسب من <em>عرض</em> الحاوية.</p>`,
           `<p>Adjacent <strong>vertical</strong> margins of two block elements collapse into one: the larger of the two, not their sum. If one is negative, the largest positive is added to the most negative. Horizontal margins never collapse. Margins of flex or grid items do not collapse either.</p>${pre(`.a { margin-bottom: 30px; }
 .b { margin-top: 20px; }     /* gap is 30 */
 .c { margin-bottom: 30px; }
@@ -371,8 +371,8 @@ border: 2px solid;            /* color = currentColor */`)}<p>Careful: <code>opa
   border: 5px solid;
   margin: 15px;
 }
-/* صندوق الحد: 200+20+10 = 230 */
-/* مع الهامش:  230+30     = 260 */`)}<p>القيمة التي يقرؤها <code>offsetWidth</code> هي 230 أي تشمل الحد والحشو دون الهامش. والنسبة المئوية للعرض تُحسب من عرض <em>محتوى</em> الأب. وإذا كنت تفحص أبعاد الصندوق فاستعمل أدوات المطور التي ترسم المحتوى والحشو والحد والهامش بألوان مختلفة.</p>`,
+/* border box: 200+20+10 = 230 */
+/* with margin: 230+30   = 260 */`)}<p>القيمة التي يقرؤها <code>offsetWidth</code> هي 230 أي تشمل الحد والحشو دون الهامش. والنسبة المئوية للعرض تُحسب من عرض <em>محتوى</em> الأب. وإذا كنت تفحص أبعاد الصندوق فاستعمل أدوات المطور التي ترسم المحتوى والحشو والحد والهامش بألوان مختلفة.</p>`,
           `<p>Every element is a box, from the inside out: content, padding, border, margin. In the default mode (<code>content-box</code>) <code>width</code> sets the content only, so the total horizontal space is content + padding + border + margin.</p>${pre(`.b {
   width: 200px;
   padding: 10px;
@@ -384,7 +384,7 @@ border: 2px solid;            /* color = currentColor */`)}<p>Careful: <code>opa
     ],
     interview: [
       { lv: "junior", q: D("اذكر طبقات نموذج الصندوق.", "List the layers of the box model."),
-        a: D("<p>من الداخل: المحتوى (content)، الحشو (padding)، الحد (border)، الهامش (margin).</p>", "<p>From the inside: content, padding, border, margin.</p>") },
+        a: D("<p>من الداخل إلى الخارج: المحتوى (content)، ثم الحشو (padding)، ثم الحد (border)، ثم الهامش (margin). الهامش خارج الصندوق ولا يُلوَّن بخلفيته.</p>", "<p>From the inside out: content, then padding, then border, then margin. The margin sits outside the box and is never painted with its background.</p>") },
       { lv: "junior", q: D("لماذا يتجاوز عنصر <code>width: 100%</code> مع حشو عرض حاويه؟", "Why does an element with <code>width: 100%</code> plus padding overflow its container?"),
         a: D("<p>لأن <code>content-box</code> يجعل 100% للمحتوى فقط ثم يضاف الحشو والحد فوقها. الحل <code>box-sizing: border-box</code> أو ترك <code>width: auto</code>.</p>", "<p>Because <code>content-box</code> makes 100% apply to the content only and padding and border are added on top. The fix is <code>box-sizing: border-box</code> or leaving <code>width: auto</code>.</p>") },
       { lv: "mid", q: D("ما الفرق بين صندوق الكتلة وصندوق السطر في الأبعاد؟", "How do block boxes and inline boxes differ regarding dimensions?"),
@@ -416,7 +416,7 @@ border: 2px solid;            /* color = currentColor */`)}<p>Careful: <code>opa
           `<p>مع <code>border-box</code> يشمل <code>width</code> المحتوى والحشو والحد، ولا يشمل الهامش أبدًا. وتنطبق <code>min-</code> و<code>max-width</code> على الصندوق نفسه. إن كان الحشو والحد وحدهما أكبر من العرض فلا يصبح المحتوى سالبًا؛ ينكمش إلى صفر ويكبر الصندوق عن العرض المطلوب.</p>${pre(`*, *::before, *::after {
   box-sizing: border-box;
 }
-/* أو للوراثة المرنة: */
+/* or the flexible inherit pattern: */
 html { box-sizing: border-box; }
 *, *::before, *::after { box-sizing: inherit; }`)}<p>الخاصية <strong>ليست موروثة</strong> افتراضيًا، فالقاعدة على <code>.card</code> لا تغيّر أبناءها. والمحدّد <code>*</code> لا يطابق العناصر الزائفة، لذلك نضيف <code>::before</code> و<code>::after</code>. وأسلوب الوراثة يسمح لمكوّن بالعودة إلى <code>content-box</code> محليًا دون كسر أبنائه.</p>`,
           `<p>With <code>border-box</code>, <code>width</code> includes content, padding and border, and never the margin. <code>min-</code> and <code>max-width</code> apply to that same box. If padding and border alone exceed the width, the content does not go negative; it shrinks to zero and the box grows beyond the requested width.</p>${pre(`*, *::before, *::after {
@@ -504,7 +504,7 @@ a { text-decoration: underline 2px teal; text-underline-offset: 3px; }`)}<p>Warn
       { t: D("قوائم الخطوط والاختصار font", "Font stacks and the font shorthand"),
         html: D(
           `<p>اكتب <code>font-family</code> كقائمة احتياط تنتهي بعائلة عامة (<code>sans-serif</code> أو <code>serif</code> أو <code>monospace</code>) وضع أسماء الخطوط ذات المسافات بين علامتي اقتباس. يختار المتصفح أول خط متوفر <em>لكل حرف</em>، فإن لم يوجد الحرف العربي في الخط الأول انتقل للتالي.</p>${pre(`body { font: 400 1rem/1.7 &quot;Cairo&quot;, system-ui, sans-serif; }
-.x { font: bold 18px; }   /* غير صالح: لا عائلة */`)}<p>الاختصار <code>font</code> يتطلب <strong>الحجم والعائلة معًا</strong>، وإلا سقط التصريح كله. كما أنه يعيد <code>line-height</code> إلى <code>normal</code> إن لم تكتبه بعد الشرطة المائلة. وللخطوط المخصصة استعمل <code>@font-face</code> مع <code>font-display: swap</code> لإظهار النص فورًا بخط بديل. وانتبه إلى أن <code>em</code> تتراكم بين المستويات المتداخلة بينما <code>rem</code> مرتبطة بالجذر.</p>`,
+.x { font: bold 18px; }   /* invalid: no family */`)}<p>الاختصار <code>font</code> يتطلب <strong>الحجم والعائلة معًا</strong>، وإلا سقط التصريح كله. كما أنه يعيد <code>line-height</code> إلى <code>normal</code> إن لم تكتبه بعد الشرطة المائلة. وللخطوط المخصصة استعمل <code>@font-face</code> مع <code>font-display: swap</code> لإظهار النص فورًا بخط بديل. وانتبه إلى أن <code>em</code> تتراكم بين المستويات المتداخلة بينما <code>rem</code> مرتبطة بالجذر.</p>`,
           `<p>Write <code>font-family</code> as a fallback stack ending in a generic family (<code>sans-serif</code>, <code>serif</code> or <code>monospace</code>) and quote font names containing spaces. The browser picks the first available font <em>per character</em>, so if an Arabic glyph is missing from the first font it moves on to the next.</p>${pre(`body { font: 400 1rem/1.7 &quot;Cairo&quot;, system-ui, sans-serif; }
 .x { font: bold 18px; }   /* invalid: no family */`)}<p>The <code>font</code> shorthand requires <strong>size and family together</strong>, otherwise the whole declaration is dropped. It also resets <code>line-height</code> to <code>normal</code> unless you write it after the slash. For custom fonts use <code>@font-face</code> with <code>font-display: swap</code> to show text immediately in a fallback. Note that <code>em</code> compounds across nested levels while <code>rem</code> is tied to the root.</p>`) },
     ],
@@ -540,7 +540,7 @@ a { text-decoration: underline 2px teal; text-underline-offset: 3px; }`)}<p>Warn
       { t: D("القيمة بلا وحدة تختلف عن النسبة", "A unitless value is not the same as a percentage"),
         html: D(
           `<p>الرقم بلا وحدة (<code>1.6</code>) يُورَّث <strong>كرقم</strong> ويضربه كل عنصر في حجم خطه هو. أما <code>1.6em</code> أو <code>160%</code> فتُحسب <em>مرة واحدة</em> عند الأب إلى طول مطلق (مثل 25.6px) ويرثه الأبناء كما هو، فتضيق الأسطر في العناوين الكبيرة وتتداخل.</p>${pre(`body { font-size: 16px; line-height: 150%; }
-h1   { font-size: 40px; }       /* سطر 24px: ضيق! */
+h1   { font-size: 40px; }       /* 24px line: cramped! */
 body { line-height: 1.5; }      /* h1 ← 60px */`)}<p>القيمة <code>normal</code> تعتمد على مقاييس الخط (غالبًا بين 1.1 و1.4). ويحتاج النص العربي عادةً ارتفاعًا أكبر (قرابة 1.6 إلى 1.8) بسبب علامات التشكيل والحروف الطويلة. ولا تضع <code>line-height</code> مساويًا للارتفاع لتوسيط عمودي إلا لسطر واحد فقط؛ أي التفاف يكسره.</p>`,
           `<p>A unitless number (<code>1.6</code>) is inherited <strong>as a number</strong> and each element multiplies it by its own font size. But <code>1.6em</code> or <code>160%</code> is computed <em>once</em> at the parent into an absolute length (like 25.6px) and children inherit that length as is, so big headings get cramped lines that overlap.</p>${pre(`body { font-size: 16px; line-height: 150%; }
 h1   { font-size: 40px; }       /* 24px line: cramped! */
@@ -553,7 +553,7 @@ body { line-height: 1.5; }      /* h1 ← 60px */`)}<p>The value <code>normal</c
         a: D("<p>معيار الوصول WCAG 1.4.12 يطلب ألّا تنكسر الصفحة عند ضبط ارتفاع السطر على 1.5 من حجم الخط، وهو قيمة شائعة لنص القراءة. لا توجد قيمة سحرية واحدة، لكن 1.5 فما فوق مريح للقراءة الطويلة.</p>", "<p>The WCAG 1.4.12 criterion requires pages not to break when line height is set to 1.5 times the font size, and it is a common value for reading text. There is no single magic value, but 1.5 or more is comfortable for long reading.</p>") },
       { lv: "mid", q: D("لماذا تتداخل أسطر عنوان كبير مع <code>line-height: 150%</code> على الجسم؟", "Why do a large heading's lines overlap with <code>line-height: 150%</code> on the body?"),
         a: D("<p>لأن النسبة تُحسب عند الجسم (مثلًا 24px) ويرثها العنوان كطول ثابت، فلا تكبر مع حجم خط العنوان. الحل رقم بلا وحدة.</p>", "<p>Because the percentage is computed at the body (say 24px) and the heading inherits that fixed length, so it does not grow with the heading's font size. The fix is a unitless number.</p>") },
-      { lv: "senior", q: D("كيف يؤثر ارتفاع السطر في صندوق السطر <code>inline</code>؟", "How does line-height affect an inline box and the line box?"),
+      { lv: "senior", q: D("كيف يؤثر ارتفاع السطر في صندوق السطر <code>inline</code>؟", "How does line-height affect an <code>inline</code> box and the line box?"),
         a: D("<p>يُضاف نصف الفرق (half-leading) فوق الخط وتحته، فيصبح لكل صندوق سطري ارتفاع، ثم يحسب المتصفح ارتفاع صندوق السطر من أعلى وأسفل كل المتداخلات بما فيها «القائمة الافتراضية» (strut) من خط الأب. لذلك قد يكبّر عنصر أصغر خطًا السطر دون أن تتوقعه.</p>", "<p>Half-leading is added above and below the glyphs, giving each inline box a height, and the browser then computes the line box from the top and bottom of all its contents including the parent's strut. That is why a smaller-font element can still change the line height unexpectedly.</p>") },
     ],
     refs: [
@@ -577,12 +577,12 @@ body { line-height: 1.5; }      /* h1 ← 60px */`)}<p>The value <code>normal</c
     deep: [
       { t: D("start وend بدل left وright", "start and end instead of left and right"),
         html: D(
-          `<p>القيمة الافتراضية لـ <code>text-align</code> هي <code>start</code> أي أول السطر بحسب اتجاه الكتابة: يمين في العربية ويسار في الإنجليزية. استعمل <code>start</code> و<code>end</code> بدل <code>left</code> و<code>right</code> كي تنعكس الصفحة تلقائيًا مع <code>dir="rtl"</code>.</p>${pre(`p { text-align: start; }     /* يمين في RTL */
-.n { text-align: end; }      /* يسار في RTL */
+          `<p>القيمة الافتراضية لـ <code>text-align</code> هي <code>start</code> أي أول السطر بحسب اتجاه الكتابة: يمين في العربية ويسار في الإنجليزية. استعمل <code>start</code> و<code>end</code> بدل <code>left</code> و<code>right</code> كي تنعكس الصفحة تلقائيًا مع <code>dir="rtl"</code>.</p>${pre(`p { text-align: start; }     /* right in RTL */
+.n { text-align: end; }      /* left in RTL */
 .j { text-align: justify; text-align-last: start; }`)}<p>الخاصية تحاذي <strong>المحتوى السطري</strong> داخل صندوق الكتلة، فهي لا توسّط صندوقًا كتليًا ذا عرض محدد؛ لذلك يبقى <code>div</code> بعرض 200px عند البداية حتى لو كان أبوه <code>text-align: center</code>، وتحتاج <code>margin-inline: auto</code>. أما الأبناء <code>inline-block</code> والصور فتتوسط. ويضبط <code>justify</code> كل الأسطر ما عدا الأخير، وللأخير <code>text-align-last</code>.</p>`,
           `<p>The default value of <code>text-align</code> is <code>start</code>, meaning the start of the line by writing direction: right in Arabic and left in English. Use <code>start</code> and <code>end</code> instead of <code>left</code> and <code>right</code> so the page flips automatically with <code>dir="rtl"</code>.</p>${pre(`p { text-align: start; }     /* right in RTL */
 .n { text-align: end; }      /* left in RTL */
-.j { text-align: justify; text-align-last: start; }`)}<p>The property aligns the <strong>inline content</strong> inside a block container, so it does not center a block box that has a set width; a <code>div</code> 200px wide stays at the start even when its parent has <code>text-align: center</code>, and needs <code>margin-inline: auto</code>. Inline-block children and images do get centered. And <code>justify</code> adjusts every line except the last, which <code>text-align-last</code> controls.</p>`) },
+.j { text-align: justify; text-align-last: start; }`)}<p>The property aligns the <strong>inline content</strong> inside a block container, so it does not center a block box that has a set width; a <code>div</code> 200px wide stays at the start even when its parent has <code>text-align: center</code>, and needs <code>margin-inline: auto</code>. <code>inline-block</code> children and images do get centered. And <code>justify</code> adjusts every line except the last, which <code>text-align-last</code> controls.</p>`) },
     ],
     interview: [
       { lv: "junior", q: D("كيف توسّط نصًا أفقيًا داخل عنصر؟", "How do you center text horizontally inside an element?"),
@@ -604,7 +604,7 @@ body { line-height: 1.5; }      /* h1 ← 60px */`)}<p>The value <code>normal</c
         [["اليمين", "Right"], ["اليسار", "Left"], ["المنتصف", "Center"], ["يُضبط على الحدّين justify", "Justified"]], 1,
         "end هو نهاية السطر بحسب الاتجاه؛ في RTL تبدأ الكتابة من اليمين فتنتهي عند اليسار.",
         "end is the line end by direction; in RTL writing starts at the right so it ends at the left."),
-      Q("الأب <code>text-align: center</code> وفيه <code>div</code> بعرض 200px ونص داخله، وصورة <code>display: inline-block</code>. ماذا يتوسط؟", "The parent has <code>text-align: center</code> containing a <code>div</code> 200px wide with text, and an <code>inline-block</code> image. What gets centered?",
+      Q("الأب <code>text-align: center</code> وفيه <code>div</code> بعرض 200px ونص داخله، وصورة <code>display: inline-block</code>. ماذا يتوسط؟", "The parent has <code>text-align: center</code> containing a <code>div</code> 200px wide with text, and an image with <code>display: inline-block</code>. What gets centered?",
         [["الـ div والصورة كلاهما", "Both the div and the image"], ["الصورة فقط، ونص الـ div يتوسط داخله لأنه يرث الخاصية، لكن صندوق الـ div نفسه يبقى عند البداية", "Only the image; the div's text centers inside it by inheritance, but the div box itself stays at the start"], ["لا شيء", "Nothing"], ["الـ div فقط", "Only the div"]], 1,
         "المحاذاة تطبَّق على المحتوى السطري: الصورة inline-block تتوسط، وصندوق div الكتلي لا يتحرك؛ يحتاج margin-inline: auto.",
         "Alignment applies to inline content: the inline-block image is centered, the block div box does not move; it needs margin-inline: auto."),
