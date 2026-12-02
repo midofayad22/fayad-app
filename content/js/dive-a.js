@@ -287,7 +287,7 @@ export const DEEP = {
       { t: D("كيف يقرر <code>==</code> وما الذي يضيفه الإسناد المنطقي", "How <code>==</code> decides, and what logical assignment adds"),
         html: D(
           p("<code>==</code> يطبق خوارزمية تحويل: <code>null</code> و<code>undefined</code> يتساويان فيما بينهما فقط ولا يساويان أي قيمة أخرى. إن كان أحد الطرفين رقمًا والآخر نصًا يتحول النص إلى رقم، والمنطقي يتحول إلى رقم، والكائن يتحول إلى قيمة أولية عبر <code>valueOf</code> ثم <code>toString</code>. ولهذا تظهر نتائج مثل <code>[] == &quot;&quot;</code> صحيحة.") + C04 +
-          p("وبعد أن يتسلل <code>&gt;=</code> إلى الأرقام فإنه لا يستخدم خوارزمية <code>==</code>: <code>null &gt;= 0</code> صحيحة لأن <code>null</code> يتحول إلى 0 في المقارنة العلاقية، مع أن <code>null == 0</code> خطأ."),
+          p("المعاملات العلائقية لا تستخدم خوارزمية <code>==</code>: <code>null &gt;= 0</code> صحيحة لأن <code>null</code> يتحول إلى 0 في المقارنة العلاقية، مع أن <code>null == 0</code> خطأ."),
           "<p><code>==</code> runs a coercion algorithm: <code>null</code> and <code>undefined</code> equal only each other and nothing else. If one side is a number and the other a string, the string becomes a number; a boolean becomes a number; an object becomes a primitive through <code>valueOf</code> then <code>toString</code>. That is why results like <code>[] == &quot;&quot;</code> come out true.</p>" + C04 +
           "<p>Relational operators do not use the <code>==</code> algorithm: <code>null &gt;= 0</code> is true because <code>null</code> becomes 0 in a relational comparison, even though <code>null == 0</code> is false.</p>") },
     ],
