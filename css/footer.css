@@ -23,8 +23,9 @@
 /* wordmark */
 .ft-word { display: flex; justify-content: center; direction: ltr; margin: 0; padding: 0 0 .06em; line-height: .8; font: 800 clamp(64px, 21.5vw, 330px)/.82 var(--fy-font-en, system-ui); letter-spacing: -.045em; user-select: none; cursor: default; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
 @property --fa { syntax: "<number>"; inherits: true; initial-value: 0; }
-.ft-word { --fa: 0; transition: --fa .5s ease; --g1: color-mix(in srgb, var(--fy-brand) 55%, #fff); --g2: var(--fy-brand); --g3: color-mix(in srgb, var(--fy-brand) 62%, #04202a); }
-.ft-word:hover, .ft-word:focus-within { --fa: 1; }
+.ft-word { --g1: color-mix(in srgb, var(--fy-brand) 55%, #fff); --g2: var(--fy-brand); --g3: color-mix(in srgb, var(--fy-brand) 62%, #04202a); }
+.ft-word span { --fa: 0; transition: --fa .75s cubic-bezier(.4, 0, .2, 1) calc(var(--i) * 120ms); }
+.ft-word:hover span, .ft-word:focus-within span { --fa: 1; }
 .ft-word span { display: inline-block; color: color-mix(in srgb, var(--fy-text) 9%, transparent); -webkit-text-stroke: 0; transform: translateY(70%); opacity: 0;
   background-image: linear-gradient(100deg, color-mix(in srgb, var(--g1) calc(var(--fa) * 100%), transparent), color-mix(in srgb, var(--g2) calc(var(--fa) * 100%), transparent) 50%, color-mix(in srgb, var(--g3) calc(var(--fa) * 100%), transparent));
   background-size: 600% 100%; background-position: calc(var(--i) * 20%) 0; -webkit-background-clip: text; background-clip: text; }
