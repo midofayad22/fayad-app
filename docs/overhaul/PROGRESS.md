@@ -191,4 +191,12 @@ Checklist: [x] Adventure mechanics v2  [x] Zombie web-lab (supersedes the JS-onl
 
 ## V10 / V11 notes
 - V10: Settings are a single page (`/settings/`), old URLs redirect; notifications tied to the real notification system; drawer compacted (no group headings, fits 320x568 without scrolling); mobile footer rebuilt; lesson structure (`structureLesson`) and COM simulation labs (`js/engine/labs.js`, `js/labs/*`). Programming labs are still a stub.
-- V11 colour distribution: six supporting hues (`--fy-hue-violet|coral|amber|sky|rose|green`, tokens.css, dark + light, all >= 4.5:1 as text) applied to home steps/segments/games band, drawer icons, profile stat tiles and settings cards (`data-hue`, stable per card title). Teal remains the brand colour for primary actions.
+- V11 (REVERTED in V12): six supporting hues (`--fy-hue-violet|coral|amber|sky|rose|green`, tokens.css, dark + light, all >= 4.5:1 as text) applied to home steps/segments/games band, drawer icons, profile stat tiles and settings cards (`data-hue`, stable per card title). Teal remains the brand colour for primary actions.
+
+## V12-V14 notes
+- Palette: teal brand + deep navy + one warm gold accent (`--fy-accent-warm`) only; the V11 hue tokens were removed.
+- Footer: grid footer + FAYBIT wordmark; per-letter `--fa` gradient transition staggered F to T on hover in and out; compact on phones.
+- Home first screen: laptop keeps hero + course picker (fits 910px viewport); phones (<=640px) hide the picker card and show hero copy + live code window across the full viewport (checked 320/360/390).
+- Domain: `fayad-learning.vercel.app` is attached to the faybit project as a 308 redirect to `faybit.vercel.app` (path preserved).
+- Deep layer (explanations, interview Qs, refs, quiz) now covers html, css, js, ajs, bs, tw, react, vue, angular; `tests/dive.test.mjs` green. Tailwind v3/v4 notes and one Angular ref anchor were not verified against docs.
+- Computer/Programming: every lesson except the review has a lab; no horizontal overflow at 320/360 on any lesson.

@@ -268,7 +268,7 @@ export const DEEP = {
         `تُجمَّع التحديثات وتُنفَّذ بعد انتهاء الشيفرة المتزامنة. استخدم ${k("await this.$nextTick()")} قبل قراءة الـ DOM.`,
         `Updates are batched and run after the synchronous code finishes. Use ${k("await this.$nextTick()")} before reading the DOM.`),
       Q(`ما نتيجة <code>const { n } = this.user; this.user.n = 5</code> على عرض يعتمد على المتغير <code>n</code> المستخلص؟`,
-        `What happens to a view that depends on the destructured variable <code>n</code> after <code>const { n } = this.user; this.user.n = 5</code>?`,
+        `After <code>const { n } = this.user; this.user.n = 5</code>, what happens to a view that depends on the destructured variable <code>n</code>?`,
         [[`يتحدث لأن user تفاعلي`, `It updates because user is reactive`],
          [`لا يتحدث لأن المتغير نسخة بدائية خارج التتبع`, `It does not update because the variable is a primitive copy outside tracking`],
          [`يتحدث بعد nextTick فقط`, `It updates only after nextTick`],

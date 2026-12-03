@@ -33,7 +33,7 @@ export class CartService {
     ],
     refs: [R("guide/di/creating-injectable-service", "إنشاء خدمة قابلة للحقن", "Creating an injectable service"), R("guide/di", "الحقن بالتبعيات", "Dependency injection")],
     quiz: [
-      Q("أين تُنشأ نسخة جديدة من خدمة مُدرجة في <code>providers</code> داخل <code>@Component</code>؟", "Where is a fresh instance created for a service listed in a component's <code>providers</code>?",
+      Q("أين تُنشأ نسخة جديدة من خدمة مُدرجة في <code>providers</code> داخل <code>@Component</code>؟", "Where is a fresh instance created for a service listed in the <code>providers</code> of a <code>@Component</code>?",
         [["مع كل مثيل من ذلك المكوّن", "With every instance of that component"], ["مرة واحدة للتطبيق", "Once for the whole app"], ["مرة لكل مسار", "Once per route"], ["لا تُنشأ أبدًا", "Never created"]], 0,
         "مزوّدات المكوّن تعيش بعمره.",
         "Component providers live as long as the component."),
@@ -163,7 +163,7 @@ submit() { if (this.form.valid) save(this.form.getRawValue()); }
     ],
     interview: [
       I("junior", "ما الفرق بين النماذج القائمة على القوالب والتفاعلية؟", "What is the difference between template-driven and reactive forms?", "الأولى تُعرَّف في القالب بـ <code>ngModel</code> وتناسب النماذج البسيطة. الثانية تُعرَّف في الصنف وتناسب النماذج المعقدة والديناميكية والمُختبرة.", "The first is defined in the template with <code>ngModel</code> and suits simple forms. The second is defined in the class and suits complex, dynamic, well-tested forms."),
-      I("junior", "ما الذي يمثله <code>FormControl</code>؟", "What does a <code>FormControl</code> represent?", "حقلًا واحدًا بقيمته وحالته (صالح، ملموس، متسخ) وأخطائه.", "A single field with its value, status (valid, touched, dirty) and errors."),
+      I("junior", "ما الذي يمثله <code>FormControl</code>؟", "What does a <code>FormControl</code> represent?", "حقلًا واحدًا في النموذج مع قيمته الحالية وحالته (صالح، ملموس، متسخ) وأي أخطاء تحقق.", "A single form field together with its current value, its status (valid, touched, dirty) and any validation errors."),
       I("mid", "لماذا <code>getRawValue()</code> مفيدة؟", "Why is <code>getRawValue()</code> useful?", "لأن <code>value</code> يستثني الحقول المعطّلة، بينما <code>getRawValue()</code> يعيد الجميع بما فيها المعطّلة.", "Because <code>value</code> omits disabled controls while <code>getRawValue()</code> returns all of them including disabled ones."),
       I("senior", "كيف تبني قسمًا ديناميكيًا يتكرر في النموذج؟", "How do you build a repeating dynamic section in a form?", "استعمل <code>FormArray</code> وأضف عناصره وأزلها برمجيًا، واعرضه بـ <code>@for</code> فوق <code>controls</code> مع <code>track</code> مناسب للحفاظ على الحالة.", "Use a <code>FormArray</code> and add or remove its items programmatically, rendering it with <code>@for</code> over <code>controls</code> with a suitable <code>track</code> to preserve state."),
     ],
@@ -359,7 +359,7 @@ export class TruncatePipe implements PipeTransform {
       I("mid", "لماذا يُفضَّل الأنبوب النقي على دالة في القالب؟", "Why prefer a pure pipe to a function call in a template?", "الدالة تُستدعى في كل دورة فحص، أما الأنبوب النقي فيُخزّن الناتج ويعيد حسابه فقط عند تغير المدخلات.", "A function is called on every change detection pass, whereas a pure pipe caches the result and recomputes only when inputs change."),
       I("senior", "كيف تتعامل مع تصفية قائمة كبيرة دون أنبوب غير نقي؟", "How do you filter a large list without an impure pipe?", "اشتق القائمة المصفاة بـ <code>computed</code> من إشارة المصدر وإشارة المرشح، فيُعاد الحساب فقط عند تغير أحدهما ويُخزَّن الناتج.", "Derive the filtered list with <code>computed</code> from the source signal and the filter signal, so it recomputes only when one changes and the result is cached."),
     ],
-    refs: [R("guide/templates/pipes", "الأنابيب", "Pipes"), R("guide/templates/pipes", "إنشاء أنبوب مخصص", "Creating custom pipes")],
+    refs: [R("guide/templates/pipes", "الأنابيب", "Pipes"), R("guide/templates/pipes#creating-custom-pipes", "إنشاء أنبوب مخصص", "Creating custom pipes")],
     quiz: [
       Q("أضفت عنصرًا بـ <code>push</code> إلى مصفوفة تدخل أنبوبًا نقيًا. ماذا يحدث للعرض؟", "You <code>push</code> an item into an array fed to a pure pipe. What happens to the view?",
         [["لا يتحدث الناتج لأن المرجع لم يتغير", "The output does not update because the reference is unchanged"], ["يتحدث دائمًا", "It always updates"], ["يرمي خطأ", "It throws an error"], ["يعيد تحميل الصفحة", "It reloads the page"]], 0,
