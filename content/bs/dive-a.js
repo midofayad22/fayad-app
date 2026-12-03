@@ -12,7 +12,7 @@ export const DEEP = {
       { t: D("ماذا يفعل ملف Bootstrap فعلًا داخل الصفحة", "What the Bootstrap files actually do inside the page"),
         html: D(
           `<p>Bootstrap ملفان: CSS يحوي فئات المكوّنات والأدوات و«Reboot» (طبقة تطبيع تضبط <code>box-sizing: border-box</code> وهوامش العناوين)، وJS يحوي المكوّنات التفاعلية. الملف <code>bootstrap.bundle.min.js</code> يضم مكتبة Popper اللازمة للقوائم المنسدلة والتلميحات، أما <code>bootstrap.min.js</code> وحده فيحتاج أن تضيف Popper بنفسك.</p>${pre(`<!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="bootstrap.min.css">
@@ -188,7 +188,7 @@ export const DEEP = {
         [["يزيل حشوة الأعمدة فقط ويبقى الهامش السالب", "Removes column padding only, keeping the negative margin"], ["يصفّر المجرى ويلغي الهامش السالب معًا", "Zeroes the gutter and cancels the negative margin together"], ["يخفي الأعمدة", "Hides the columns"], ["يضاعف المجرى", "Doubles the gutter"]], 1,
         "كل القيم مشتقة من --bs-gutter-x و --bs-gutter-y، فتصفيرها يصفّر الثلاثة معًا.",
         "All values derive from --bs-gutter-x and --bs-gutter-y, so zeroing them zeroes all three together."),
-      Q("<code>.order-last</code> على عنصر يعني أي قيمة للخاصية <code>order</code>؟", "Which value of the <code>order</code> property does <code>.order-last</code> mean?",
+      Q("<code>.order-last</code> على عنصر يعني أي قيمة للخاصية <code>order</code>؟", "<code>.order-last</code> on an element sets which value of the <code>order</code> property?",
         [["-1", "-1"], ["0", "0"], ["5", "5"], ["6", "6"]], 3,
         "أرقام order-0 إلى order-5 متاحة، وorder-last يساوي 6 وorder-first يساوي -1.",
         "order-0 to order-5 exist, order-last is 6 and order-first is -1."),
