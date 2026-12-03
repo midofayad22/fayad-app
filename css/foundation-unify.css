@@ -126,3 +126,6 @@ details.fx-sec[open] > summary { border-bottom: 1px solid var(--fy-border); }
 .fx-line small { color: var(--fy-text-muted); min-width: 1.5em; } .fx-line:hover:not(:disabled) { border-color: var(--fy-accent-warm); }
 .fx-line.ok { border-color: var(--fy-success); background: color-mix(in srgb, var(--fy-success) 22%, var(--fy-code-bg, #0b1620)); } .fx-line.bad { border-color: var(--fy-danger); }
 @media (max-width: 560px) { .fx-brow { grid-template-columns: 74px 1fr auto; } }
+
+/* V14 phones: lesson header reads like the web tracks (no decorative icon box eating the first screen) */
+@media (max-width: 640px) { .lesson-icon { display: none !important; } }
