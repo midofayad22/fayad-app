@@ -29,6 +29,7 @@ async function open(url = URL_NEW, seed = {}, viewport = { width: 1280, height: 
   return { ctx, page, errors };
 }
 const stored = (page, k) => page.evaluate((key) => localStorage.getItem(key), k);
+const strip = (h) => h.replace(/ role="heading" aria-level="3"/g, ""); // a11y attrs added to example h1 (intentional)
 const dom = (page, h) => page.evaluate((x) => { const d = document.createElement("div"); d.innerHTML = x; return d.innerHTML; }, h);
 const link = (n) => `.sidebar a.cn-lesson[data-lesson="${n}"]`;
 // quiz helpers: shuffled order, so buttons are found by their original index
@@ -49,10 +50,10 @@ test("every lesson (incl. the 8 the old sidebar never reached) opens from the si
     await pick(page, i + 1);
     assert.equal(await page.locator("#lessonTitle").innerText(), l.title.ar, `title ${i + 1}`);
     assert.equal(await page.locator("#lessonDescription").innerText(), l.description.ar);
-    assert.equal(await page.locator("#lessonBody").innerHTML(), await dom(page, l.body.ar));
+    assert.equal(strip(await page.locator("#lessonBody").innerHTML()), await dom(page, l.body.ar));
     assert.equal(await page.locator("#exampleCode").textContent(), l.example.code);
-    assert.equal(await page.locator("#exampleResult").innerHTML(), await dom(page, l.example.result.ar));
-    assert.equal(await page.locator("#exampleExplanation").innerHTML(), await dom(page, l.example.explanation.ar));
+    assert.equal(strip(await page.locator("#exampleResult").innerHTML()), await dom(page, l.example.result.ar));
+    assert.equal(strip(await page.locator("#exampleExplanation").innerHTML()), await dom(page, l.example.explanation.ar));
     assert.equal(await page.locator("#practiceText").textContent(), l.practice.prompt.ar);
     assert.equal(await page.locator("#jsEditor").inputValue(), l.practice.starterCode);
     assert.equal(await page.locator(".sidebar a.cn-lesson.active").getAttribute("data-lesson"), String(i + 1));
