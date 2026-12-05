@@ -20,6 +20,9 @@ import { create as createRunner } from "../playground/playground.js";
 import { upgradeEditor } from "./editor.js";
 import { createCourseNav } from "../course/nav.js";
 import { normalize } from "../course/structure.js";
+import { mountLab } from "./labs.js";
+import { structureLesson } from "./lesson-structure.js";
+import { mountExercise } from "./exercise.js";
 
 const DEFAULT_RESULT = "Hello FAYBIT";
 const BASE_PREVIEW_CSS = "body{font-family:Arial,Helvetica,sans-serif;padding:16px;line-height:1.7;color:#1b2b34;background:#fff}img{max-width:100%;height:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:8px}a{color:#0066cc}";
@@ -117,6 +120,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     });
   }
 
+  let exerciseHandle = null;
   const starterOf = (l) => l.practice?.starterCode ?? l.example?.code ?? "";
 
   function renderLesson() {
@@ -128,6 +132,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     el.lessonDescription.textContent = text(l.description); el.lessonDescription.hidden = !l.description;
     renderSections(l);
     el.lessonBody.innerHTML = l.body ? text(l.body) : ""; el.bodyCard.hidden = !l.body; // authored, trusted content
+    if (track.fx) { structureLesson(el.lessonBody, lang, doc); mountLab(el.lessonBody, l.id, { lang, doc, track: track.id }); } // foundation tracks: collapsible sections + simulation
     el.keyLabel.textContent = l.key?.title ? text(l.key.title) : ""; el.keyLabel.hidden = !l.key?.title;
     el.keyText.textContent = l.key ? text(l.key.text ?? l.key) : ""; el.keyCard.hidden = !l.key;
 
@@ -156,6 +161,8 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     paintSidebar(); paintProgress(); paintNav(); renderQuestion();
     if (win.location.hash !== `#lesson-${numberOf(l.id)}`) win.history.replaceState(null, "", `#lesson-${numberOf(l.id)}`);
     if (showPractice) clearResult();
+    exerciseHandle?.destroy(); exerciseHandle = null;
+    if (l.exercise) exerciseHandle = mountExercise({ doc, host: el.practiceCard, runnerHost: el.previewHost, x: l.exercise, lang, getCode: () => el.jsEditor.value, setCode: (c) => { el.jsEditor.value = c; } });
     if (runtime === "css" && ex) runExampleStage();
     else if (runtime === "dom-js" && ex) runExampleStageJs(ex.code ?? "");
   }
@@ -352,7 +359,10 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
 
   function lessonFromHash() {
     const m = /^#lesson-(\d+)$/.exec(win.location.hash);
-    return (m && state.order[Number(m[1]) - 1]) || null;
+    if (m) return state.order[Number(m[1]) - 1] || null;
+    const b = /^#(\d+)$/.exec(win.location.hash); // legacy foundation links: #14 -> <track>-14
+    const id = b && `${track.id}-${b[1].padStart(2, "0")}`;
+    return (id && state.order.includes(id) && id) || null;
   }
 
   function start() {
