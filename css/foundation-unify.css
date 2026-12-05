@@ -134,3 +134,35 @@ details.fx-sec[open] > summary { border-bottom: 1px solid var(--fy-border); }
 .fx-lab, .fx-lab-body, .fx-stage { min-width: 0; max-width: 100%; box-sizing: border-box; }
 .fx-stage .fx-code, .fx-lab pre { overflow-x: auto; max-width: 100%; }
 .fx-vars { flex-wrap: wrap; }
+
+/* ===== V15: Computer + Programming lesson blocks use the same card language as the web tracks ===== */
+#lessonBody { display: flex; flex-direction: column; gap: 18px; max-width: none; }
+#lessonBody > .lesson-section, #lessonBody > .fx-sec, #lessonBody > .fx-map, #lessonBody > .fx-lab, #lessonBody > .fx-practice, #lessonBody > article.content-card {
+  margin: 0; padding: clamp(16px, 4vw, 28px); border: 1px solid var(--border, var(--fy-border)); border-radius: var(--radius, 20px);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--fy-text) 6%, transparent), var(--fy-hover, transparent)); box-shadow: 0 12px 36px rgba(0, 0, 0, .18);
+}
+#lessonBody > .doc-objectives, #lessonBody > .doc-prereq { border-inline-start: 4px solid var(--fy-brand); }
+#lessonBody > .doc-prereq { border-inline-start-color: var(--fy-accent-warm); }
+#lessonBody > .doc-summary { border-color: color-mix(in srgb, var(--fy-brand) 45%, var(--fy-border)); background: color-mix(in srgb, var(--fy-brand) 9%, transparent); }
+#lessonBody .lesson-section h2, #lessonBody .lesson-section h3, #lessonBody .fx-sec h3 { margin: 0 0 10px; font-size: 1.15rem; line-height: 1.45; color: var(--fy-text); }
+#lessonBody .lesson-section h4 { margin: 16px 0 6px; font-size: 1rem; color: var(--fy-brand); }
+#lessonBody p { margin: 0 0 12px; line-height: 1.95; color: var(--text-secondary, var(--fy-text-muted)); }
+#lessonBody p:last-child { margin-bottom: 0; }
+#lessonBody ul, #lessonBody ol { margin: 0 0 12px; padding-inline-start: 22px; line-height: 1.9; }
+#lessonBody li { margin-bottom: 6px; }
+#lessonBody > .fx-practice { border-inline-start: 4px solid var(--fy-accent-warm); }
+#lessonBody > .fx-practice strong { display: block; margin-bottom: 6px; color: var(--fy-accent-warm); }
+#lessonBody .fx-sec > summary { min-height: 44px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+#lessonBody > .fx-map { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-block: 12px; }
+@media (max-width: 640px) { #lessonBody { gap: 14px; } #lessonBody > .fx-sec { padding: 4px 14px; } #lessonBody > .fx-sec[open] { padding-block-end: 16px; } }
+
+/* auto-checked exercise: a framed card with real buttons (was a dashed box with bare text buttons) */
+.fd-exercise { margin: 18px 0 0; padding: clamp(14px, 3.5vw, 22px); display: grid; gap: 12px; border: 1px solid color-mix(in srgb, var(--fy-accent-warm) 55%, var(--fy-border)); border-radius: 16px; background: color-mix(in srgb, var(--fy-accent-warm) 7%, transparent); }
+.fd-exercise h4 { margin: 0; color: var(--fy-accent-warm); font-size: 1rem; }
+.fd-ex-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.fd-ex-actions .editor-btn { min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--fy-border-strong, var(--fy-border)); background: var(--fy-surface); color: var(--fy-text); font: inherit; font-weight: 600; cursor: pointer; transition: background .15s, border-color .15s, transform .12s; }
+.fd-ex-actions .editor-btn.run { background: var(--fy-brand); border-color: var(--fy-brand); color: #031512; }
+.fd-ex-actions .editor-btn:hover { border-color: var(--fy-brand); } .fd-ex-actions .editor-btn:active { transform: scale(.97); }
+.fd-ex-actions .editor-btn:focus-visible { outline: 2px solid var(--fy-brand); outline-offset: 2px; }
+.fd-ex-status { padding: 0; } .fd-ex-status.ok { color: var(--fy-success); } .fd-ex-status.bad { color: var(--fy-danger); }
+.fd-ex-extra .fd-code { overflow-x: auto; max-width: 100%; padding: 12px; border-radius: 12px; background: var(--fy-bg); border: 1px solid var(--fy-border); }

@@ -1578,3 +1578,7 @@ import { EXTRA as QUIZ_A } from "./quiz-extra-a.js";
 import { EXTRA as QUIZ_B } from "./quiz-extra-b.js";
 applyExtraQuiz(lessons, QUIZ_A, "quizMore");
 applyExtraQuiz(lessons, QUIZ_B, "quizMore");
+
+import { applyDeep as applyDive } from "../_deep.js";
+import { DEEP as DIVE } from "./dive.js";
+applyDive(lessons, DIVE, "quizMore");
