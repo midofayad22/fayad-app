@@ -2000,3 +2000,7 @@ withEnglish(track, lessons, EN);
 import { applyExtraQuiz } from "../_quiz.js";
 import { EXTRA as QUIZ_EXTRA } from "./quiz-extra.js";
 applyExtraQuiz(lessons, QUIZ_EXTRA, "quizMore");
+
+import { applyDeep as applyDive } from "../_deep.js";
+import { DEEP as DIVE } from "./dive.js";
+applyDive(lessons, DIVE, "quizMore");

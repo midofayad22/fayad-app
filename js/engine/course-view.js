@@ -132,6 +132,9 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     el.lessonDescription.textContent = text(l.description); el.lessonDescription.hidden = !l.description;
     renderSections(l);
     el.lessonBody.innerHTML = l.body ? text(l.body) : ""; el.bodyCard.hidden = !l.body; // authored, trusted content
+    if (track.fx && el.lessonBody.firstElementChild && !el.lessonBody.querySelector(":scope > .lesson-section, :scope > details, :scope > article")) { // plain lessons: one card, like the web tracks
+      const card = doc.createElement("article"); card.className = "content-card"; while (el.lessonBody.firstChild) card.appendChild(el.lessonBody.firstChild); el.lessonBody.appendChild(card);
+    }
     if (track.fx) { structureLesson(el.lessonBody, lang, doc); mountLab(el.lessonBody, l.id, { lang, doc, track: track.id }); } // foundation tracks: collapsible sections + simulation
     el.keyLabel.textContent = l.key?.title ? text(l.key.title) : ""; el.keyLabel.hidden = !l.key?.title;
     el.keyText.textContent = l.key ? text(l.key.text ?? l.key) : ""; el.keyCard.hidden = !l.key;

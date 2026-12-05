@@ -21,12 +21,12 @@ export function cards(entry, l) {
   return out.join("");
 }
 
-export function applyDeep(lessons, DEEP) {
+export function applyDeep(lessons, DEEP, quizKey = "quiz") {
   for (const [id, entry] of Object.entries(DEEP)) {
     const l = lessons.find((x) => x.id === id);
     if (!l) throw new Error("deep content for unknown lesson " + id);
     const ar = cards(entry, "ar"), en = cards(entry, "en");
-    if (entry.quiz?.length && Array.isArray(l.quiz)) l.quiz = [...l.quiz, ...entry.quiz];   // harder "scenario" questions, appended after the existing ones
+    if (entry.quiz?.length) l[quizKey] = [...(l[quizKey] || []), ...entry.quiz];   // harder "scenario" questions, appended after the existing ones
     const body = l.body && typeof l.body === "object" ? l.body : (l.body = { ar: "" });
     const enBase = typeof body.en === "string" && body.en ? body.en : body.ar;
     body.en = enBase + en; body.ar = body.ar + ar;
