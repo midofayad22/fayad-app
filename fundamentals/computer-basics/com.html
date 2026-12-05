@@ -9,11 +9,9 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="FAYBIT" />
-
     <!-- Preferences: theme / language / direction resolved before first paint (no flash) -->
     <script src="/js/prefs.js"></script>
 
-    <!-- Site metadata (managed: canonical, icons, manifest, social, service worker) -->
     <link rel="canonical" href="https://faybit.vercel.app/fundamentals/computer-basics/com.html" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
@@ -33,212 +31,35 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script src="/js/sw-register.js" defer></script>
-
-
-    <meta
-      name="description"
-      content="مسار أساسيات الكمبيوتر في FAYBIT — تعلّم كيف تعمل أجهزة الكمبيوتر والبرمجيات والإنترنت من الصفر." />
-
+    <meta name="description" content="مسار أساسيات الكمبيوتر في FAYBIT — تعلّم كيف تعمل أجهزة الكمبيوتر والبرمجيات والإنترنت من الصفر." />
     <title>أساسيات الكمبيوتر | FAYBIT</title>
 
-    <link rel="stylesheet" href="com.css" />
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" data-fa />
-    <script src="/js/fa-lazy.js" defer></script>
-  
-    <!-- FAYBIT design system (loaded after page CSS so tokens win) -->
     <link rel="stylesheet" href="/css/tokens.css" />
-    <link rel="stylesheet" href="/css/theme.css" />
-    <link rel="stylesheet" href="/css/theme-overrides.css" />
-    <link rel="stylesheet" href="/css/shell.css" />
-    <link rel="stylesheet" href="/css/course-nav.css" />
-    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/course.css" />
     <link rel="stylesheet" href="/css/docs.css" />
+  <link rel="stylesheet" href="/css/course-nav.css" />
+    <link rel="stylesheet" href="/css/shell.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
     <link rel="stylesheet" href="/css/foundation-unify.css" />
+
+    <script src="/js/sw-register.js" defer></script>
     <script src="/js/i18n.js" defer></script>
     <script src="/js/shell.js" defer></script>
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
       <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"أساسيات الكمبيوتر","item":"https://faybit.vercel.app/fundamentals/computer-basics/com.html"}]}]}</script>
   </head>
 
   <body>
-    <header class="app-header">
-      <div class="header-content">
-        <a href="../../index.html" class="back-btn">
-          <i class="fa-solid fa-arrow-right"></i>
-          العودة إلى FAYBIT
-        </a>
-
-        <div class="course-icon">
-          <i class="fa-solid fa-computer"></i>
-        </div>
-
-        <span class="course-label">FOUNDATION TRACK</span>
-
-        <h1>أساسيات الكمبيوتر</h1>
-
-        <p>
-          تعلّم كيف يعمل الكمبيوتر من الداخل، وافهم مكوّناته وبرمجياته والبيانات والإنترنت وأنظمة التشغيل والأمن
-          السيبراني.
-        </p>
-
-        <div class="course-stats">
-          <div>
-            <strong>30</strong>
-            <span>درسًا</span>
-          </div>
-
-          <div>
-            <strong>30+</strong>
-            <span>اختبارًا</span>
-          </div>
-
-          <div>
-            <strong>1</strong>
-            <span>اختبار نهائي</span>
-          </div>
-        </div>
-      </div>
+    <header class="learning-navbar">
+      <a href="/index.html" class="learning-logo" aria-label="FAYBIT"><span class="course-mark" aria-hidden="true"></span></a>
+      <div class="learning-title"><span>FAYBIT</span><h1 class="path-title" id="pathTitle">مسار أساسيات الكمبيوتر</h1></div>
+      <div class="learning-actions"><a href="/index.html" class="back-btn" data-s="nav.back"></a></div>
     </header>
 
-    <main class="learning-layout">
-      <!-- ================= SIDEBAR ================= -->
-
-      <aside class="sidebar">
-        <div class="sidebar-header">
-          <div>
-            <span>مسار التعلم</span>
-            <h2>أساسيات الكمبيوتر</h2>
-          </div>
-
-          <i class="fa-solid fa-layer-group"></i>
-        </div>
-
-        <div class="progress-container">
-          <div class="progress-info">
-            <span>تقدمك</span>
-            <strong id="progress-text">0%</strong>
-          </div>
-
-          <div class="progress-bar">
-            <div id="progress-fill"></div>
-          </div>
-        </div>
-
-        <nav class="lesson-nav" id="lesson-nav" aria-label="دروس المسار">
-          <!-- built from /content/com/index.js by the shared lesson engine -->
-        </nav>
-      </aside>
-
-      <!-- ================= CONTENT ================= -->
-
-      <section class="lesson-area">
-        <div class="lesson-top">
-          <div>
-            <span class="lesson-counter" id="lesson-counter"> الدرس 1 من 20 </span>
-
-            <h2 id="lesson-title">ما هو الكمبيوتر؟</h2>
-          </div>
-
-          <div class="lesson-status" id="lesson-status">
-            <i class="fa-regular fa-circle"></i>
-            غير مكتمل
-          </div>
-        </div>
-
-        <article class="lesson-card">
-          <div class="lesson-icon" id="lesson-icon">
-            <i class="fa-solid fa-computer"></i>
-          </div>
-
-          <h2 id="content-title">ما هو الكمبيوتر؟</h2>
-
-          <div id="lesson-content"></div>
-
-          <!-- Key Concept -->
-
-          <div class="key-concept">
-            <div class="key-icon">
-              <i class="fa-solid fa-lightbulb"></i>
-            </div>
-
-            <div>
-              <strong>المفهوم الأساسي</strong>
-              <p id="key-concept-text">
-                الكمبيوتر جهاز إلكتروني يستقبل البيانات ويعالجها ويخزنها ثم ينتج معلومات يمكن للإنسان الاستفادة منها.
-              </p>
-            </div>
-          </div>
-
-          <!-- Knowledge Check -->
-
-          <section class="knowledge-check">
-            <div class="section-heading">
-              <div class="section-heading-icon">
-                <i class="fa-solid fa-brain"></i>
-              </div>
-
-              <div>
-                <span>اختبر فهمك</span>
-                <h3>سؤال سريع</h3>
-              </div>
-            </div>
-
-            <p id="quiz-question"></p>
-
-            <div class="quiz-options" id="quiz-options"></div>
-
-            <div id="quiz-result" class="quiz-result" aria-live="polite"></div>
-          </section>
-
-          <!-- Practice -->
-
-          <section class="practice-box">
-            <div class="section-heading">
-              <div class="section-heading-icon">
-                <i class="fa-solid fa-flask"></i>
-              </div>
-
-              <div>
-                <span>تطبيق عملي</span>
-                <h3>جرّب بنفسك</h3>
-              </div>
-            </div>
-
-            <p id="practice-text"></p>
-          </section>
-
-          <!-- Completion -->
-
-          <div class="lesson-actions">
-            <button id="complete-btn" class="complete-btn">
-              <i class="fa-solid fa-check"></i>
-              إكمال الدرس
-            </button>
-          </div>
-        </article>
-
-        <!-- Navigation -->
-
-        <div class="lesson-navigation">
-          <button id="prev-btn" class="nav-btn">
-            <i class="fa-solid fa-arrow-right"></i>
-            الدرس السابق
-          </button>
-
-          <button id="next-btn" class="nav-btn primary">
-            الدرس التالي
-            <i class="fa-solid fa-arrow-left"></i>
-          </button>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <p>© 2026 FAYBIT — منصة تعليمية لتعلّم البرمجة</p>
-
-      <p>Built by Abdullhamid Fayad</p>
-    </footer>
+    <!-- The lesson UI is built by the shared engine from /content/css/index.js -->
+    <main class="learning-layout" id="courseRoot"></main>
+    <noscript><p style="padding:24px">JavaScript is required to run the lessons / يلزم تفعيل JavaScript لعرض الدروس.</p></noscript>
 
     <script type="module" src="/js/engine/boot.js" data-track="com"></script>
   </body>

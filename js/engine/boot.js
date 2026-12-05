@@ -23,7 +23,14 @@ async function main() {
     if (problems.length) throw new Error("invalid course content: " + problems.slice(0, 3).join("; "));
     const progress = createProgress({ totals: { ...OTHER_TOTALS, [id]: lessons.length } });
     let state = null, view;
-    if (track.layout === "foundation" || track.layout === "foundation-lite") {
+    if ((track.layout === "foundation" || track.layout === "foundation-lite") && !document.getElementById("lesson-nav")) {
+      // Computer / Programming: shared course view (same design as the web tracks)
+      const { adaptFoundation } = await import("./foundation-adapt.js");
+      const a = adaptFoundation(track, lessons);
+      const { mountCourse } = (await viewsReady)?.[0] || await import("./course-view.js");
+      state = createState({ track: a.track, lessons: a.lessons, progress });
+      view = mountCourse({ track: a.track, lessons: a.lessons, state });
+    } else if (track.layout === "foundation" || track.layout === "foundation-lite") {
       const { mountFoundation } = (await viewsReady)?.[1] || await import("./foundation-view.js");
       view = mountFoundation({ track, lessons, progress });
     } else {

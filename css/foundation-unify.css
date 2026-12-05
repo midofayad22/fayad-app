@@ -129,3 +129,8 @@ details.fx-sec[open] > summary { border-bottom: 1px solid var(--fy-border); }
 
 /* V14 phones: lesson header reads like the web tracks (no decorative icon box eating the first screen) */
 @media (max-width: 640px) { .lesson-icon { display: none !important; } }
+
+/* labs never widen the lesson card on narrow phones */
+.fx-lab, .fx-lab-body, .fx-stage { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.fx-stage .fx-code, .fx-lab pre { overflow-x: auto; max-width: 100%; }
+.fx-vars { flex-wrap: wrap; }
