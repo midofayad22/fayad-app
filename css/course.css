@@ -1869,3 +1869,27 @@ ul.refs > li > a { display: flex; flex-direction: column; justify-content: cente
 #lessonBody:not(:has(> article, > section, > details, > nav)):not(:empty) { padding: clamp(16px, 4vw, 28px); border: 1px solid var(--border, var(--fy-border)); border-radius: var(--radius, 20px); background: linear-gradient(145deg, color-mix(in srgb, var(--fy-text) 6%, transparent), var(--fy-hover, transparent)); box-shadow: 0 12px 36px rgba(0, 0, 0, .18); }
 #lessonBody:not(:has(> article, > section, > details, > nav)) p { margin: 0 0 12px; line-height: 1.95; } #lessonBody:not(:has(> article, > section, > details, > nav)) p:last-child { margin-bottom: 0; }
 .deep-zone pre code, .deep-card pre code, .iq-a pre code { color: inherit; background: none; }
+
+/* ===== V16 reading size: +2px on lesson text, labels, code and the course sidebar (small Arabic text was hard to read) ===== */
+html body .lesson-content p, html body .lesson-content li, html body .lesson-content td, html body .lesson-content th, html body .lesson-content summary, html body .content-card p, html body .explanation-card p, html body #exampleExplanation, html body .practice-description, html body .fx-lab-intro, html body .fx-cap { font-size: 1.0625rem; line-height: 1.95; }
+html body .lesson-header p { font-size: 1.2rem; line-height: 1.85; max-width: 62ch; }
+html body .content-card h3, html body .lesson-section h3, html body .fx-sec h3 { font-size: 1.3rem; }
+html body .content-card h2, html body .lesson-section h2 { font-size: 1.7rem; }
+html body .lesson-section h4, html body .fx-sec h4 { font-size: 1.1rem; }
+html body .lesson-content code { font-size: .95em; }
+html body .lesson-content pre, html body .lesson-content pre code, html body .cm-editor, html body .cm-content, html body .cm-gutters { font-size: 15.5px; line-height: 1.75; }
+html body .info-label, html body .lesson-number, html body .iq-lv, html body .refs-src, html body .fx-lab-kicker, html body .fx-lab-badge, html body .code-ex-lang { font-size: .8125rem; letter-spacing: .02em; }
+html body .iq-q, html body .refs-t, html body .quiz-option, html body .answer-options button, html body .fx-t, html body .fx-chip, html body .fx-tog, html body .fd-ex-actions .editor-btn { font-size: 1.0625rem; }
+html body .copy-btn, html body .code-ex-copy, html body .reset-btn, html body .quiz-next-btn, html body .run-btn { font-size: 1rem; }
+html body .lesson-content table th, html body .lesson-content table td { font-size: 1rem; }
+/* course sidebar */
+html body .sidebar p, html body .sidebar small, html body .sidebar .sb-prog-text { font-size: .8125rem; }
+html body .sidebar b, html body .sidebar .cn-mod-c, html body .sidebar .cn-mark { font-size: .8125rem; }
+html body .sidebar .cn-name, html body .sidebar a.cn-lesson, html body .sidebar .cn-link, html body .sidebar .cn-continue { font-size: 1rem; }
+html body .sidebar strong { font-size: 1.0625rem; }
+@media (max-width: 640px) {
+  html body .lesson-content p, html body .lesson-content li, html body .content-card p, html body #exampleExplanation { font-size: 1.0625rem; }
+  html body .lesson-header p { font-size: 1.1rem; }
+  html body .content-card h2, html body .lesson-section h2 { font-size: 1.45rem; }
+}
+html body .lesson-content h3 { font-size: 1.15rem; } html body .lesson-content h2:not(.lesson-title) { font-size: 1.35rem; }

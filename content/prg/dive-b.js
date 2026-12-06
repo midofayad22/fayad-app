@@ -80,6 +80,27 @@ const Q21a = pre(`function g(n) {
 }
 g(2);`);
 
+const C22a = pre(`function balanced(s) {
+  const pairs = { ")": "(", "]": "[" };
+  const stack = [];
+  for (const ch of s) {
+    if (ch === "(" || ch === "[") stack.push(ch);
+    else if (ch in pairs) { if (stack.pop() !== pairs[ch]) return false; }
+  }
+  return stack.length === 0;
+}
+console.log(balanced("([])"), balanced("([)]"), balanced("((")); // true false false`);
+const C22b = pre(`class Queue {
+  constructor() { this.items = []; this.head = 0; }
+  enqueue(x) { this.items.push(x); }
+  dequeue() { return this.items[this.head++]; } // no element is moved
+  get size() { return this.items.length - this.head; }
+}
+const m = new Map([[1, "number"], ["1", "string"]]);
+console.log(m.size, new Set([NaN, NaN, [1], [1]]).size); // 2 3`);
+const Q22a = pre(`const s = new Set([1, "1", 1.0, NaN, NaN]);
+console.log(s.size);`);
+
 export const DEEP = {
   "prg-17": {
     deep: [
@@ -248,6 +269,40 @@ export const DEEP = {
     quiz: [
       Q(`ما الذي تطبعه الشيفرة بالترتيب؟${Q21a}`, `What does this code print, in order?${Q21a}`, [["<code>2 1 1 2</code>", "<code>2 1 1 2</code>"], ["<code>2 1 2 1</code>", "<code>2 1 2 1</code>"], ["<code>2 2 1 1</code>", "<code>2 2 1 1</code>"], ["<code>1 2</code>", "<code>1 2</code>"]], 0, "الطباعة الأولى قبل الاستدعاء الذاتي تعمل أثناء النزول (2 ثم 1)، والثانية بعده تعمل أثناء الانفكاك بالعكس (1 ثم 2).", "The first print, before the self-call, runs while descending (2 then 1); the second, after it, runs while unwinding in reverse (1 then 2)."),
       Q("ماذا يحدث عند استدعاء <code>h(-1)</code> للدالة <code>function h(n) { return n === 0 ? 0 : n + h(n - 1); }</code>؟", "What happens when calling <code>h(-1)</code> for <code>function h(n) { return n === 0 ? 0 : n + h(n - 1); }</code>?", [["<code>0</code>", "<code>0</code>"], ["<code>-1</code>", "<code>-1</code>"], ["<code>RangeError</code>", "<code>RangeError</code>"], ["<code>NaN</code>", "<code>NaN</code>"]], 2, "القيم تذهب -1 ثم -2 ثم -3 مبتعدة عن الصفر فلا تبلغ الحالة الأساسية أبدًا، فيمتلئ المكدّس ويحدث <code>RangeError</code>.", "The values go -1, -2, -3 moving away from zero and never reach the base case, so the stack fills and a <code>RangeError</code> occurs."),
+    ],
+  },
+  "prg-22": {
+    deep: [
+      {
+        t: D("تتبّع: فحص الأقواس بمكدّس", "Trace: checking brackets with a stack"),
+        html: D(
+          `<p>أفضل مثال يُظهر قوة <strong>المكدّس</strong> هو التحقق من توازن الأقواس. الفكرة: كل قوس فاتح ندفعه إلى المكدّس، وكل قوس مغلق يجب أن يطابق <em>آخر</em> فاتح لم يُغلق، أي أعلى المكدّس تمامًا:</p>${C22a}<p>تتبّع <code>"([)]"</code> بالخطوات: نقرأ <code>(</code> فندفعه، ثم <code>[</code> فندفعه (المكدّس: <code>( [</code>)، ثم <code>)</code> فنسحب <code>[</code> ونقارنه بـ <code>(</code> فلا يتطابقان، فنعيد <code>false</code> فورًا. وفي <code>"(("</code> تنتهي الحلقة والمكدّس غير فارغ، لذلك الجواب <code>false</code> أيضًا. هذا هو السبب نفسه الذي يجعل مكدّس الاستدعاءات يعمل: آخر دالة بدأت هي أول دالة تنتهي.</p>`,
+          `<p>The best example of the power of a <strong>stack</strong> is checking that brackets are balanced. The idea: push every opening bracket onto the stack, and every closing bracket must match the <em>latest</em> opening bracket not yet closed, which is exactly the top of the stack:</p>${C22a}<p>Trace <code>"([)]"</code> step by step: read <code>(</code> and push it, then <code>[</code> and push it (stack: <code>( [</code>), then <code>)</code> arrives, so we pop <code>[</code> and compare it with <code>(</code>; they differ, so we return <code>false</code> at once. In <code>"(("</code> the loop ends with a non-empty stack, so the answer is <code>false</code> too. This is the same reason the call stack works: the last function that started is the first one to finish.</p>`
+        ),
+      },
+      {
+        t: D("الكلفة الحقيقية وفخاخ Map وSet", "Real costs and the traps of Map and Set"),
+        html: D(
+          `<p>الطابور المبني على <code>shift()</code> يبدو بسيطًا لكنه قد يحرّك كل العناصر في كل سحب، أي كلفة <strong>O(n)</strong> للعملية. لذلك نحتفظ بمؤشر <code>head</code> ونتقدّم به بدل إزالة العناصر، فتصبح كل عملية <strong>O(1)</strong> (والثمن: ذاكرة لا تُحرَّر حتى نعيد بناء المصفوفة من وقت لآخر). أما <code>Map</code> و<code>Set</code> فيعتمدان على جدول تجزئة، لذلك البحث والإضافة متوسطهما O(1):</p>${C22b}<p>لاحظ: <code>1</code> و<code>"1"</code> مفتاحان مختلفان في <code>Map</code> (بينما الكائن العادي يحوّل المفاتيح إلى نصوص)، و<code>Set</code> يعتبر <code>NaN</code> مساويًا لنفسه فيخزنه مرة واحدة، لكنه يقارن المصفوفات <em>بالمرجع</em> فتبقى <code>[1]</code> و<code>[1]</code> عنصرين مختلفين.</p>`,
+          `<p>A queue built on <code>shift()</code> looks simple but may move every element on each removal, an <strong>O(n)</strong> operation. So we keep a <code>head</code> index and advance it instead of removing items, which makes each operation <strong>O(1)</strong> (the price: memory is not released until we rebuild the array now and then). <code>Map</code> and <code>Set</code> rely on a hash table, so lookup and insertion are O(1) on average:</p>${C22b}<p>Notice: <code>1</code> and <code>"1"</code> are different keys in a <code>Map</code> (a plain object would turn keys into strings), and a <code>Set</code> treats <code>NaN</code> as equal to itself and stores it once, but it compares arrays <em>by reference</em>, so <code>[1]</code> and <code>[1]</code> stay two different items.</p>`
+        ),
+      },
+    ],
+    interview: [
+      { lv: "junior", q: D("ما الفرق بين المكدّس والطابور؟", "What is the difference between a stack and a queue?"), a: D("المكدّس يعمل بمبدأ آخر داخل أول خارج (LIFO) فتضيف وتزيل من الطرف نفسه، ويناسب التراجع وفحص الأقواس. الطابور أول داخل أول خارج (FIFO) فتضيف من النهاية وتسحب من البداية، ويناسب الطلبات والمهام بالترتيب.", "A stack is last in, first out (LIFO), so you add and remove at the same end, which suits undo and bracket checking. A queue is first in, first out (FIFO), so you add at the end and take from the front, which suits requests and tasks processed in order.") },
+      { lv: "junior", q: D("متى تستخدم <code>Set</code> بدل المصفوفة؟", "When do you use a <code>Set</code> instead of an array?"), a: D("عندما تريد قيمًا فريدة أو تحتاج فحص الوجود بسرعة. <code>set.has(x)</code> متوسطه O(1) بينما <code>array.includes(x)</code> يمرّ على العناصر فهو O(n). وإزالة التكرار تصبح سطرًا واحدًا: <code>[...new Set(arr)]</code>.", "When you want unique values or need fast membership checks. <code>set.has(x)</code> is O(1) on average while <code>array.includes(x)</code> scans the items, so it is O(n). Removing duplicates becomes one line: <code>[...new Set(arr)]</code>.") },
+      { lv: "mid", q: D("لماذا قد يكون <code>shift()</code> مشكلة في طابور كبير؟", "Why can <code>shift()</code> be a problem in a large queue?"), a: D("لأن إزالة أول عنصر من مصفوفة تتطلب نظريًا إزاحة كل العناصر بعده، فتصبح العملية O(n) وتصبح معالجة n عنصرًا O(n²). الحل أن نحتفظ بمؤشر للرأس أو نستخدم قائمة مترابطة أو مكتبة طابور مخصصة.", "Because removing the first element of an array in theory requires shifting all the following elements, so the operation is O(n) and processing n items becomes O(n²). The fix is to keep a head index, use a linked list, or use a dedicated queue library.") },
+      { lv: "mid", q: D("ما الفرق بين <code>Map</code> والكائن العادي كقاموس؟", "What is the difference between a <code>Map</code> and a plain object used as a dictionary?"), a: D("<code>Map</code> يقبل أي نوع مفتاح (أرقام وكائنات) ويحافظ على ترتيب الإدخال ويوفر <code>size</code> مباشرة ولا يتعارض مع خصائص موروثة مثل <code>toString</code>. الكائن يحوّل مفاتيحه إلى نصوص وقد يرث مفاتيح غير مقصودة، لذلك الـ <code>Map</code> أنسب للبيانات الديناميكية.", "A <code>Map</code> accepts any key type (numbers, objects), keeps insertion order, gives <code>size</code> directly and does not clash with inherited properties like <code>toString</code>. An object converts keys to strings and may inherit unwanted keys, so a <code>Map</code> suits dynamic data better.") },
+      { lv: "senior", q: D("كيف تنفّذ ذاكرة مؤقتة LRU باستخدام هياكل بيانات؟", "How would you implement an LRU cache with data structures?"), a: D("نحتاج بحثًا وتحديث ترتيب الاستخدام بكلفة O(1). الحل الكلاسيكي: <code>Map</code> للوصول بالمفتاح مع قائمة مترابطة ثنائية لترتيب الحداثة. وفي JavaScript يكفي <code>Map</code> نفسه لأنه يحفظ ترتيب الإدخال: عند القراءة نحذف المفتاح ونعيد إدخاله، وعند الامتلاء نحذف أول مفتاح.", "We need lookup and recency updates in O(1). The classic solution: a <code>Map</code> for key access plus a doubly linked list for recency order. In JavaScript the <code>Map</code> alone is enough because it keeps insertion order: on a read we delete and re-insert the key, and when full we delete the first key.") },
+    ],
+    refs: [
+      mdn("Web/JavaScript/Reference/Global_Objects/Map", "توثيق Map في MDN", "Map reference on MDN"),
+      mdn("Web/JavaScript/Reference/Global_Objects/Set", "توثيق Set في MDN", "Set reference on MDN"),
+      jsi("map-set", "Map وSet في javascript.info", "Map and Set on javascript.info"),
+    ],
+    quiz: [
+      Q(`ما قيمة الناتج؟${Q22a}`, `What value is printed?${Q22a}`, [["<code>2</code>", "<code>2</code>"], ["<code>3</code>", "<code>3</code>"], ["<code>4</code>", "<code>4</code>"], ["<code>5</code>", "<code>5</code>"]], 1, "العناصر الفريدة: <code>1</code> و<code>\"1\"</code> (نوعان مختلفان) و<code>NaN</code> مرة واحدة لأن <code>Set</code> يعتبره مساويًا لنفسه، و<code>1.0</code> هو نفسه <code>1</code>. المجموع 3.", "The unique items are <code>1</code>, <code>\"1\"</code> (different types) and <code>NaN</code> once, because a <code>Set</code> treats it as equal to itself; <code>1.0</code> is the same value as <code>1</code>. Total: 3."),
+      Q("ماذا تُرجع <code>balanced(\"([)]\")</code> للدالة في البطاقة أعلاه ولماذا؟", "What does <code>balanced(\"([)]\")</code> return for the function in the card above, and why?", [["<code>true</code> لأن عدد الفاتح يساوي عدد المغلق", "<code>true</code> because opening and closing counts are equal"], ["<code>false</code> لأن القوس المغلق لا يطابق أعلى المكدّس", "<code>false</code> because the closing bracket does not match the top of the stack"], ["<code>undefined</code> لأن المكدّس يفرغ مبكرًا", "<code>undefined</code> because the stack empties early"], ["<code>TypeError</code> بسبب <code>in</code>", "<code>TypeError</code> because of <code>in</code>"]], 1, "عند قراءة <code>)</code> يكون أعلى المكدّس <code>[</code> وليس <code>(</code>، فالسحب لا يطابق ونعيد <code>false</code>؛ العدّ وحده لا يكفي، الترتيب مهم.", "When <code>)</code> is read the top of the stack is <code>[</code>, not <code>(</code>, so the pop does not match and we return <code>false</code>; counting alone is not enough, order matters."),
     ],
   },
 };
