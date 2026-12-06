@@ -1850,3 +1850,22 @@ html[lang="ar"] .explanation-card > h3 { letter-spacing: 0; text-transform: none
 .deep-card pre, .iq-a pre { max-width: 100%; margin: 4px 0 16px; padding: 12px 14px; overflow-x: auto; direction: ltr; text-align: left; border: 1px solid var(--fy-code-border); border-radius: 10px; background: var(--fy-code-bg); color: var(--fy-code-text); font-size: .9rem; line-height: 1.7; tab-size: 2; }
 .deep-card pre code, .iq-a pre code { padding: 0; background: none; border-radius: 0; font-size: inherit; white-space: pre; }
 .deep-card, .iq-card, .refs-card { min-width: 0; }
+
+/* ===== V15 layout: every lesson card spans the full content width; wide screens use the room; refs fill their row ===== */
+.body-card, .key-card { max-width: none; }
+.body-card { padding: 0; }
+#lessonBody > *, .lesson-content > article, .lesson-content > section { max-width: none; width: 100%; box-sizing: border-box; }
+@media (min-width: 1500px) { .lesson-content { max-width: 1240px; } }
+@media (min-width: 1800px) { .lesson-content { max-width: 1320px; } }
+ul.refs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+ul.refs > li { min-width: 0; margin: 0; }
+ul.refs > li > a { display: flex; flex-direction: column; justify-content: center; height: 100%; box-sizing: border-box; }
+.iq-card details, .iq-card .iq { width: 100%; }
+@media (min-width: 1100px) { .content-card:not(.refs-card) p, #exampleExplanation { max-width: none; } }
+.deep-zone { display: grid; gap: 18px; margin-block: 8px 28px; }
+.deep-zone-title { margin: 12px 0 0; font-size: 1.35rem; color: var(--fy-text); display: flex; align-items: center; gap: 12px; }
+.deep-zone-title::after { content: ""; flex: 1; height: 1px; background: var(--fy-border); }
+.deep-zone > .content-card { margin: 0; }
+#lessonBody:not(:has(> article, > section, > details, > nav)):not(:empty) { padding: clamp(16px, 4vw, 28px); border: 1px solid var(--border, var(--fy-border)); border-radius: var(--radius, 20px); background: linear-gradient(145deg, color-mix(in srgb, var(--fy-text) 6%, transparent), var(--fy-hover, transparent)); box-shadow: 0 12px 36px rgba(0, 0, 0, .18); }
+#lessonBody:not(:has(> article, > section, > details, > nav)) p { margin: 0 0 12px; line-height: 1.95; } #lessonBody:not(:has(> article, > section, > details, > nav)) p:last-child { margin-bottom: 0; }
+.deep-zone pre code, .deep-card pre code, .iq-a pre code { color: inherit; background: none; }

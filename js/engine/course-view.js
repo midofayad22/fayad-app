@@ -132,6 +132,14 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     el.lessonDescription.textContent = text(l.description); el.lessonDescription.hidden = !l.description;
     renderSections(l);
     el.lessonBody.innerHTML = l.body ? text(l.body) : ""; el.bodyCard.hidden = !l.body; // authored, trusted content
+    doc.getElementById("deepZone")?.remove(); // deep dive / interview / references go after the quiz, so the learning path stays: read, see, try, check, then go deeper
+    const deepCards = [...el.lessonBody.querySelectorAll(":scope > .deep-card, :scope > .iq-card, :scope > .refs-card")];
+    if (deepCards.length) {
+      const zone = doc.createElement("section"); zone.id = "deepZone"; zone.className = "deep-zone";
+      const h = doc.createElement("h2"); h.className = "deep-zone-title"; h.textContent = lang === "en" ? "Go deeper" : "تعمّق أكثر"; zone.appendChild(h);
+      deepCards.forEach((c) => zone.appendChild(c));
+      doc.querySelector(".lesson-navigation")?.before(zone);
+    }
     if (track.fx && el.lessonBody.firstElementChild && !el.lessonBody.querySelector(":scope > .lesson-section, :scope > details, :scope > article")) { // plain lessons: one card, like the web tracks
       const card = doc.createElement("article"); card.className = "content-card"; while (el.lessonBody.firstChild) card.appendChild(el.lessonBody.firstChild); el.lessonBody.appendChild(card);
     }
