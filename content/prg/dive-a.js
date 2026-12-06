@@ -192,4 +192,116 @@ for n in names:
         "المتصفحات تضم محرك JavaScript، أما اللغات الأخرى فتحتاج ترجمة إلى JavaScript أو WebAssembly أو تعمل على الخادم.", "Browsers include a JavaScript engine; other languages need compiling to JavaScript or WebAssembly, or run on the server."),
     ],
   },
+
+  "prg-06": {
+    deep: [
+      T("كيف يقرأ الحاسوب سطرًا واحدًا: الرموز والصياغة", "How the computer reads one line: tokens and syntax",
+        P("الحاسوب لا يقرأ الجملة كما نقرؤها نحن. أولًا يقطّع النص إلى قطع صغيرة تسمى <strong>رموز (tokens)</strong>، ثم يتأكد أن ترتيب الرموز يطابق قواعد اللغة. الصياغة (syntax) هي هذه القواعد: مثل قواعد الإملاء، حرف واحد خاطئ قد يجعل الجملة بلا معنى للآلة. تخيّل موظف استقبال حرفيًا يرفض أي استمارة فيها خانة ناقصة مهما كان المقصود واضحًا.", "The computer does not read a sentence the way we do. First it cuts the text into small pieces called <strong>tokens</strong>, then it checks that the order of tokens matches the language rules. Syntax is those rules: like spelling rules, one wrong character can make the sentence meaningless to the machine. Picture a literal receptionist who rejects any form with a missing box, however obvious the intent."),
+        P("خذ السطر التالي وانظر كيف يُقطَّع:", "Take the following line and see how it is cut up:"),
+        K(`let age = 25;
+// tokens: let | age | = | 25 | ;`),
+        UL(["<code>let</code> كلمة محجوزة تعني: أنشئ متغيرًا", "<code>let</code> is a keyword meaning: create a variable"], ["<code>age</code> اسم اخترناه نحن", "<code>age</code> is a name we chose"], ["<code>=</code> يعني: ضع القيمة التي على اليمين داخل الاسم", "<code>=</code> means: put the value on the right into the name"], ["<code>25</code> قيمة رقمية، و<code>;</code> تنهي العبارة", "<code>25</code> is a number value and <code>;</code> ends the statement"]),
+        P("أخطاء الصياغة الشائعة عند المبتدئين، وكلها يكتشفها المحلل قبل تنفيذ أي سطر:", "Common syntax mistakes among beginners, all caught by the parser before any line runs:"),
+        K(`console.log("Hello);     // string never closed
+if (x > 1 {               // missing )
+Console.log("A");         // ReferenceError: JavaScript is case-sensitive
+function f() {            // missing closing }`),
+        P("فخ لطيف: السطر الجديد قد يكون له معنى. إذا كتبت <code>return</code> ثم نزلت سطرًا، يضيف JavaScript فاصلة منقوطة تلقائيًا بعد <code>return</code> فتعود الدالة بـ <code>undefined</code>:", "A sneaky trap: a new line can carry meaning. If you write <code>return</code> and then break the line, JavaScript inserts a semicolon automatically after <code>return</code>, so the function returns <code>undefined</code>:"),
+        K(`function getFive() {
+  return
+    5;
+}
+console.log(getFive()); // undefined, not 5`)),
+    ],
+    interview: [
+      I("junior", "ما الفرق بين الصياغة (syntax) والمعنى (semantics)؟", "What is the difference between syntax and semantics?", "الصياغة هي شكل الكود الصحيح حسب قواعد اللغة، والمعنى هو ما يفعله الكود فعلًا. يمكن أن يكون الكود سليم الصياغة لكنه يعطي نتيجة خاطئة، مثل جمع بدل الطرح، وهذا خطأ منطقي لا يلتقطه المحلل.", "Syntax is the correct shape of code according to the language rules, while semantics is what the code actually does. Code can be syntactically valid yet produce a wrong result, such as adding instead of subtracting; that is a logic bug the parser cannot catch."),
+      I("junior", "هل JavaScript حساسة لحالة الأحرف؟", "Is JavaScript case-sensitive?", "نعم. <code>name</code> و<code>Name</code> متغيران مختلفان، و<code>console.log</code> تعمل أما <code>Console.log</code> فتسبب ReferenceError. أغلب أخطاء المبتدئين الصغيرة تأتي من اختلاف حرف كبير أو صغير.", "Yes. <code>name</code> and <code>Name</code> are different variables, and <code>console.log</code> works while <code>Console.log</code> throws a ReferenceError. Many small beginner errors come from a capital or lowercase letter mismatch."),
+      I("mid", "هل الفاصلة المنقوطة إلزامية في JavaScript؟", "Are semicolons mandatory in JavaScript?", "ليست إلزامية لأن الإدراج التلقائي للفاصلة (ASI) يضيفها في أغلب الحالات، لكن ASI له حالات غريبة مثل <code>return</code> متبوعة بسطر جديد. لذلك تلتزم الفرق بأسلوب واحد ثابت وبأداة تنسيق مثل Prettier.", "They are not mandatory because automatic semicolon insertion (ASI) adds them in most cases, but ASI has odd cases such as <code>return</code> followed by a new line. That is why teams settle on one consistent style plus a formatter like Prettier."),
+      I("senior", "كيف تقرأ رسالة SyntaxError لتجد الخطأ الحقيقي؟", "How do you read a SyntaxError message to find the real mistake?", "المحلل يبلغ عن المكان الذي تعطّل عنده وليس بالضرورة مكان الخطأ الحقيقي. قوس مفتوح ناقص قد يظهر الخطأ بعده بعدة أسطر. أبدأ من الموقع المذكور وأرجع للخلف بحثًا عن قوس أو علامة اقتباس غير مغلقة، وأستفيد من تلوين المحرر وتنسيقه التلقائي لكشف عدم التوازن.", "The parser reports where it got stuck, not necessarily where the real mistake is. A missing opening or closing bracket may surface several lines later. I start at the reported location and look backward for an unclosed bracket or quote, using editor highlighting and auto-formatting to reveal the imbalance."),
+    ],
+    refs: [
+      mdn("Web/JavaScript/Reference/Lexical_grammar", "MDN: القواعد اللفظية (Lexical grammar)", "MDN: Lexical grammar"),
+      jsi("structure", "javascript.info: بنية الكود", "javascript.info: Code structure"),
+    ],
+    quiz: [
+      Q("ما ناتج هذا الكود؟ <code>function f() { return\n 5; } console.log(f());</code> (علامة <code>\n</code> تعني سطرًا جديدًا)", "What does this code print? <code>function f() { return\n 5; } console.log(f());</code> (<code>\n</code> means a new line)",
+        [["<code>5</code>", "<code>5</code>"], ["<code>undefined</code>", "<code>undefined</code>"], ["<code>SyntaxError</code>", "<code>SyntaxError</code>"], ["<code>null</code>", "<code>null</code>"]], 1,
+        "الإدراج التلقائي للفاصلة المنقوطة يحوّل <code>return</code> إلى <code>return;</code> فتنتهي الدالة قبل الوصول إلى 5، والسطر 5 يصبح كودًا ميتًا غير منفّذ.", "Automatic semicolon insertion turns <code>return</code> into <code>return;</code>, so the function ends before reaching 5, and the 5 becomes unreachable dead code."),
+      Q("ماذا يحدث؟ <code>let userName = 'Ali'; console.log(username);</code>", "What happens? <code>let userName = 'Ali'; console.log(username);</code>",
+        [["يطبع <code>Ali</code>", "It prints <code>Ali</code>"], ["يطبع <code>undefined</code>", "It prints <code>undefined</code>"], ["<code>ReferenceError</code> لأن <code>username</code> غير معرّف", "<code>ReferenceError</code> because <code>username</code> is not defined"], ["<code>SyntaxError</code> قبل تشغيل أي سطر", "<code>SyntaxError</code> before any line runs"]], 2,
+        "الكود سليم الصياغة فيعمل، لكن الاسم <code>username</code> بحرف n صغير يختلف عن <code>userName</code>، فيبحث المحرك عنه ولا يجده أثناء التشغيل.", "The code is syntactically valid so it runs, but <code>username</code> with a small n differs from <code>userName</code>, so the engine looks it up at runtime and cannot find it."),
+    ],
+  },
+
+  "prg-07": {
+    deep: [
+      T("المتغير صندوق بعنوان: ماذا يحدث في الذاكرة", "A variable is a labeled box: what happens in memory",
+        P("الذاكرة مثل خزانة فيها آلاف الأدراج المرقمة. عندما تكتب <code>let score = 10;</code> يحجز المحرك دُرجًا، ويضع فيه القيمة 10، ويربط الاسم <code>score</code> بهذا الدرج. الاسم مجرد ملصق: عندما تكتب <code>score = 12</code> فإنك تغيّر محتوى الدرج، لا الملصق. أما <code>const</code> فتقفل الربط بين الملصق والدرج: لا يمكن توجيهه لدرج آخر.", "Memory is like a cabinet with thousands of numbered drawers. When you write <code>let score = 10;</code> the engine reserves a drawer, puts 10 inside and attaches the name <code>score</code> to it. The name is just a label: writing <code>score = 12</code> changes the drawer's content, not the label. <code>const</code> locks the link between label and drawer: it cannot be pointed at another drawer."),
+        P("تتبّع هذا البرنامج. لاحظ أن <code>b = a</code> ينسخ القيمة الحالية فقط:", "Trace this program. Notice that <code>b = a</code> copies only the current value:"),
+        K(`let a = 5;
+let b = a;   // b gets a copy of 5
+a = 9;
+console.log(a, b); // 9 5`),
+        UL(["السطر 1: <code>a = 5</code>", "Line 1: <code>a = 5</code>"], ["السطر 2: <code>a = 5</code> و<code>b = 5</code>", "Line 2: <code>a = 5</code> and <code>b = 5</code>"], ["السطر 3: <code>a = 9</code> و<code>b = 5</code> لم تتغير", "Line 3: <code>a = 9</code> and <code>b = 5</code> unchanged"]),
+        P("أخطاء شائعة: استخدام متغير قبل تعريفه (يعطي ReferenceError لأنه في \"المنطقة الميتة\" TDZ)، وإعادة تعيين <code>const</code> (TypeError)، وفهم خاطئ بأن <code>const</code> تجمّد المحتوى. فعلًا يمكنك تعديل داخل مصفوفة معرّفة بـ <code>const</code> لأن الربط ثابت لا المحتوى:", "Common bugs: using a variable before declaring it (a ReferenceError because it sits in the \"temporal dead zone\", TDZ), reassigning a <code>const</code> (TypeError), and wrongly believing <code>const</code> freezes contents. You can change the inside of a <code>const</code> array because the binding is fixed, not the content:"),
+        K(`const list = [1, 2];
+list.push(3);        // allowed
+console.log(list);   // [1, 2, 3]
+list = [9];          // TypeError: Assignment to constant variable`),
+        P("قاعدة عملية: ابدأ بـ <code>const</code> دائمًا، وغيّرها إلى <code>let</code> فقط إذا احتجت لإعادة التعيين، وتجنّب <code>var</code> القديمة.", "Practical rule: always start with <code>const</code>, switch to <code>let</code> only when you need reassignment, and avoid the old <code>var</code>.")),
+    ],
+    interview: [
+      I("junior", "ما الفرق بين <code>let</code> و<code>const</code>؟", "What is the difference between <code>let</code> and <code>const</code>?", "كلاهما محدود بالكتلة. <code>let</code> يسمح بإعادة تعيين القيمة لاحقًا، أما <code>const</code> فلا يسمح بإعادة تعيين الربط ويجب أن يُعطى قيمة عند التعريف. الأفضل استخدام <code>const</code> افتراضيًا لأنه يجعل الكود أسهل في التوقع.", "Both are block-scoped. <code>let</code> allows reassigning the value later, while <code>const</code> forbids reassigning the binding and must be given a value at declaration. Using <code>const</code> by default is better because it makes code easier to predict."),
+      I("junior", "هل <code>const</code> تجعل القيمة غير قابلة للتغيير؟", "Does <code>const</code> make the value immutable?", "لا. تمنع <code>const</code> إعادة ربط الاسم فقط. إذا كانت القيمة كائنًا أو مصفوفة يمكن تعديل محتواها. لتجميد الكائن فعلًا نستخدم <code>Object.freeze</code> وهو تجميد سطحي.", "No. <code>const</code> only prevents rebinding the name. If the value is an object or array its contents can be modified. To really freeze an object use <code>Object.freeze</code>, which is shallow."),
+      I("mid", "ما هي المنطقة الميتة الزمنية (TDZ)؟", "What is the temporal dead zone (TDZ)?", "هي الفترة من بداية الكتلة حتى سطر التصريح بمتغير <code>let</code> أو <code>const</code>. المتغير موجود لكنه غير مهيأ، وأي قراءة له تعطي ReferenceError. هذا أفضل من <code>var</code> التي تعطي <code>undefined</code> بصمت وتخفي الأخطاء.", "It is the period from the start of the block until the line that declares a <code>let</code> or <code>const</code> variable. The variable exists but is uninitialized, and reading it throws a ReferenceError. That beats <code>var</code>, which silently gives <code>undefined</code> and hides bugs."),
+      I("senior", "لماذا يفضّل كثيرون تجنب <code>var</code>؟", "Why do many developers avoid <code>var</code>?", "لأن <code>var</code> محدودة بالدالة لا بالكتلة، وترفع تصريحها إلى أعلى الدالة بقيمة <code>undefined</code>، وتسمح بإعادة التصريح، وفي الحلقات تشترك كل الدورات في متغير واحد مما يسبب أخطاء الإغلاق (closures). <code>let</code> و<code>const</code> يعالجان كل ذلك.", "Because <code>var</code> is function-scoped rather than block-scoped, hoists its declaration to the top of the function as <code>undefined</code>, allows redeclaration, and in loops all iterations share one variable, causing closure bugs. <code>let</code> and <code>const</code> fix all of that."),
+    ],
+    refs: [
+      mdn("Web/JavaScript/Reference/Statements/let", "MDN: عبارة let", "MDN: the let statement"),
+      mdn("Web/JavaScript/Reference/Statements/const", "MDN: عبارة const", "MDN: the const statement"),
+      jsi("variables", "javascript.info: المتغيرات", "javascript.info: Variables"),
+    ],
+    quiz: [
+      Q("ما ناتج هذا الكود؟ <code>const a = [1]; a.push(2); console.log(a.length);</code>", "What does this code print? <code>const a = [1]; a.push(2); console.log(a.length);</code>",
+        [["<code>1</code>", "<code>1</code>"], ["<code>2</code>", "<code>2</code>"], ["<code>TypeError</code>", "<code>TypeError</code>"], ["<code>undefined</code>", "<code>undefined</code>"]], 1,
+        "<code>const</code> تثبّت الربط بين الاسم والمصفوفة، لكن <code>push</code> يعدّل محتوى المصفوفة نفسها، فيصبح طولها 2 دون أي خطأ.", "<code>const</code> fixes the binding between the name and the array, but <code>push</code> modifies the array's content itself, so its length becomes 2 with no error."),
+      Q("ماذا يحدث؟ <code>console.log(v); let v = 3;</code>", "What happens? <code>console.log(v); let v = 3;</code>",
+        [["يطبع <code>undefined</code>", "It prints <code>undefined</code>"], ["يطبع <code>3</code>", "It prints <code>3</code>"], ["يطبع <code>null</code>", "It prints <code>null</code>"], ["<code>ReferenceError</code> بسبب TDZ", "<code>ReferenceError</code> because of the TDZ"]], 3,
+        "المتغير <code>v</code> موجود في الكتلة لكنه غير مهيأ حتى يصل التنفيذ لسطر <code>let</code>، فقراءته قبلها تعطي ReferenceError وليس <code>undefined</code>.", "<code>v</code> exists in the block but is uninitialized until execution reaches the <code>let</code> line, so reading it earlier throws a ReferenceError rather than giving <code>undefined</code>."),
+    ],
+  },
+
+  "prg-08": {
+    deep: [
+      T("لماذا للقيم أنواع: كيف يتصرف الحاسوب مع كل نوع", "Why values have types: how the computer treats each kind",
+        P("في الذاكرة كل شيء أصفار وواحدات. النوع هو ما يخبر الحاسوب كيف يفسّر هذه البتات: كعدد أم كحروف أم كصح/خطأ. وهو أيضًا يحدد العمليات المسموحة: يمكنك ضرب الأعداد، لكن ضرب كلمتين لا معنى له. تشبيه: علبة فيها مادة، والملصق (النوع) يقول هل هي سكر أم ملح، وبدونه قد تُفسد الوصفة.", "In memory everything is zeros and ones. The type tells the computer how to interpret those bits: as a number, as characters or as true/false. It also decides which operations are allowed: you can multiply numbers, but multiplying two words makes no sense. Analogy: a jar with a substance and a label (the type) saying whether it is sugar or salt; without it you may spoil the recipe."),
+        P("JavaScript لغة <strong>ديناميكية الأنواع</strong>: النوع يتبع القيمة لا المتغير، وأحيانًا تحوّل اللغة الأنواع تلقائيًا (coercion) وهذا مصدر مفاجآت. لنتتبع:", "JavaScript is <strong>dynamically typed</strong>: the type belongs to the value, not the variable, and sometimes the language converts types automatically (coercion), which is a source of surprises. Let us trace:"),
+        K(`console.log(typeof 42);        // "number"
+console.log(typeof "42");       // "string"
+console.log("5" + 3);           // "53"  (+ with a string joins text)
+console.log("5" - 3);           // 2     (- forces numbers)
+console.log(typeof null);       // "object" (a historic quirk)
+console.log(0.1 + 0.2);         // 0.30000000000000004`),
+        UL(["<code>+</code> مع نص تعني الدمج، فالرقم 3 يتحول إلى نص", "<code>+</code> with a string means joining, so the number 3 becomes text"], ["<code>-</code> لا معنى لها للنص، فيتحول <code>\"5\"</code> إلى رقم", "<code>-</code> has no text meaning, so <code>\"5\"</code> becomes a number"], ["الأعداد تُخزَّن بصيغة ثنائية عائمة، لذلك <code>0.1 + 0.2</code> ليست 0.3 تمامًا", "Numbers are stored in binary floating point, so <code>0.1 + 0.2</code> is not exactly 0.3"]),
+        P("نصيحة: قارن دائمًا بـ <code>===</code>، وحوّل الأنواع صراحةً بـ <code>Number()</code> و<code>String()</code>، وللمال استخدم الأعداد الصحيحة بوحدة أصغر مثل القروش.", "Tip: always compare with <code>===</code>, convert types explicitly with <code>Number()</code> and <code>String()</code>, and for money use integers in a smaller unit such as cents.")),
+    ],
+    interview: [
+      I("junior", "ما أنواع البيانات الأولية في JavaScript؟", "What are the primitive data types in JavaScript?", "هي string وnumber وboolean وnull وundefined وbigint وsymbol. القيم الأولية غير قابلة للتعديل وتُقارن بالقيمة، بينما الكائنات والمصفوفات والدوال تُقارن بالمرجع.", "They are string, number, boolean, null, undefined, bigint and symbol. Primitive values are immutable and compared by value, whereas objects, arrays and functions are compared by reference."),
+      I("junior", "ما الفرق بين <code>null</code> و<code>undefined</code>؟", "What is the difference between <code>null</code> and <code>undefined</code>?", "<code>undefined</code> تعني أن المتغير لم يُعطَ قيمة بعد أو أن الخاصية غير موجودة. <code>null</code> قيمة يضعها المبرمج عمدًا لتعني لا شيء. وتذكر أن <code>typeof null</code> يعطي <code>object</code> بسبب خطأ تاريخي في اللغة.", "<code>undefined</code> means a variable has not been given a value yet or a property is missing. <code>null</code> is a value the programmer deliberately sets to mean nothing. Also remember <code>typeof null</code> gives <code>object</code> because of a historic mistake in the language."),
+      I("mid", "لماذا <code>0.1 + 0.2 !== 0.3</code>؟ وكيف تقارن الأعداد العشرية؟", "Why is <code>0.1 + 0.2 !== 0.3</code>, and how do you compare decimals?", "لأن الأعداد تُخزن بصيغة IEEE 754 الثنائية، والكسر 0.1 لا يُمثَّل بدقة بالنظام الثنائي كما لا يُمثَّل 1/3 بدقة بالنظام العشري. نقارن بفرق صغير <code>Math.abs(a - b) &lt; Number.EPSILON</code> أو نعمل بأعداد صحيحة.", "Because numbers are stored in binary IEEE 754 format, and the fraction 0.1 cannot be represented exactly in binary, just as 1/3 cannot in decimal. We compare using a small tolerance <code>Math.abs(a - b) &lt; Number.EPSILON</code> or work with integers."),
+      I("senior", "ما هو التحويل الضمني للأنواع وما خطورته؟", "What is implicit type coercion and why is it risky?", "هو تحويل اللغة للقيم تلقائيًا أثناء العمليات، مثل <code>\"5\" * 2</code> التي تعطي 10 بينما <code>\"5\" + 2</code> تعطي <code>\"52\"</code>. الخطورة أن النتائج تعتمد على قواعد دقيقة يصعب تذكرها، لذلك نفضّل <code>===</code> والتحويل الصريح، ونستخدم TypeScript لكشف الأخطاء مبكرًا.", "It is the language converting values automatically during operations, for example <code>\"5\" * 2</code> gives 10 while <code>\"5\" + 2</code> gives <code>\"52\"</code>. The risk is that results depend on subtle rules that are hard to remember, so we prefer <code>===</code> and explicit conversion, and use TypeScript to catch errors early."),
+    ],
+    refs: [
+      mdn("Web/JavaScript/Data_structures", "MDN: أنواع وبنى البيانات في JavaScript", "MDN: JavaScript data types and data structures"),
+      jsi("types", "javascript.info: أنواع البيانات", "javascript.info: Data types"),
+    ],
+    quiz: [
+      Q("ما ناتج هذا الكود؟ <code>console.log('5' + 3, '5' - 3);</code>", "What does this code print? <code>console.log('5' + 3, '5' - 3);</code>",
+        [["<code>8 2</code>", "<code>8 2</code>"], ["<code>53 2</code>", "<code>53 2</code>"], ["<code>53 53</code>", "<code>53 53</code>"], ["<code>8 NaN</code>", "<code>8 NaN</code>"]], 1,
+        "العامل <code>+</code> مع نص يدمج النصوص فيعطي <code>'53'</code>، أما <code>-</code> فتجبر الطرفين على أن يكونا أرقامًا فتعطي 2.", "The <code>+</code> operator with a string joins text and gives <code>'53'</code>, while <code>-</code> forces both sides to numbers and gives 2."),
+      Q("ما ناتج هذا الكود؟ <code>console.log(0.1 + 0.2 === 0.3, typeof null);</code>", "What does this code print? <code>console.log(0.1 + 0.2 === 0.3, typeof null);</code>",
+        [["<code>true null</code>", "<code>true null</code>"], ["<code>false null</code>", "<code>false null</code>"], ["<code>true object</code>", "<code>true object</code>"], ["<code>false object</code>", "<code>false object</code>"]], 3,
+        "الجمع العشري الثنائي يعطي 0.30000000000000004 فالمقارنة خاطئة، و<code>typeof null</code> يعطي <code>'object'</code> بسبب خطأ تاريخي في اللغة.", "Binary floating-point addition gives 0.30000000000000004 so the comparison is false, and <code>typeof null</code> gives <code>'object'</code> because of a historic quirk of the language."),
+    ],
+  },
 };
