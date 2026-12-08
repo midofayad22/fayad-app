@@ -739,3 +739,66 @@ html body .hm-pick-card:active { transform: scale(.995); }
 }
 @media (max-width: 640px) { html body .hm-hero .hm-lead { display: block !important; color: var(--fy-text-soft); } html body .hm-hero-copy { align-items: flex-start; } }
 @media (max-width: 640px) and (max-height: 700px) { html body .hm-hero h1 { font-size: 1.85rem; } html body .hm-hero .hm-lead { font-size: .92rem; line-height: 1.7; } html body .hm-win-steps { display: none; } html body .hm-hero-grid { gap: 16px; } html body .hm-hero { padding-block-start: calc(var(--hm-nav, 64px) + 8px); } }
+
+/* ===== V17 signed-in hero: a personal dashboard (greeting + one large "continue" card + stage overview + other tracks) ===== */
+html.hero-back body .hm-hero, html.hero-back .hm-hero { min-height: 0; display: block; padding-block: calc(var(--hm-nav, 64px) + clamp(20px, 5vh, 56px)) clamp(28px, 6vh, 64px); }
+html.hero-back body .hm-hero-grid { display: flex; flex-direction: column; gap: clamp(16px, 3vh, 28px); max-width: 1060px; margin-inline: auto; justify-content: flex-start; }
+html.hero-back body .hm-hero-copy { display: block; width: 100%; }
+html.hero-back .hm-kicker, html.hero-back .hm-lead, html.hero-back .hm-win, html.hero-back .hm-pick, html.hero-back .hm-actions { display: none !important; }
+html.hero-back .hm-hero h1 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html.hero-back .hm-welcome { display: flex; align-items: center; gap: 16px; padding: 0; border: 0; background: none; }
+html.hero-back .hm-welcome[hidden] { display: none; }
+html.hero-back .hm-welcome-av { width: 64px; height: 64px; flex: none; font-size: 1.6rem; border-radius: 50%; }
+html.hero-back .hm-welcome-av img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+html.hero-back .hm-welcome-t { flex: 1; min-width: 0; display: grid; gap: 4px; }
+html.hero-back .hm-welcome-t strong { font-size: clamp(1.5rem, 1rem + 2vw, 2.4rem); line-height: 1.2; font-weight: 800; overflow-wrap: anywhere; }
+html.hero-back .hm-welcome-t span { color: var(--fy-text-soft); font-size: clamp(.98rem, .9rem + .3vw, 1.12rem); }
+html.hero-back .hm-welcome-me { flex: none; }
+html.hero-back body .hm-next, html.hero-back .hm-next { width: 100%; max-width: none; margin: 0; padding: clamp(18px, 3vw, 32px); gap: 18px 40px; border-radius: 24px; grid-template-columns: 1fr; position: relative; overflow: hidden; box-shadow: 0 30px 70px -36px color-mix(in srgb, var(--ink-accent) 40%, transparent); }
+html.hero-back .hm-next::before { content: ""; position: absolute; inset-block-start: 0; inset-inline: 0; height: 3px; background: linear-gradient(90deg, var(--ink-accent), color-mix(in srgb, var(--ink-accent) 15%, transparent)); }
+html.hero-back .hm-next-label { font-size: .95rem; letter-spacing: .02em; }
+html.hero-back .hm-next-head { gap: 16px; }
+html.hero-back .hm-next .hm-badge-lg { width: 64px; height: 64px; font-size: 1.2rem; border-radius: 18px; flex: none; }
+html.hero-back .hm-next-head strong { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); }
+html.hero-back .hm-next-head span:not(.hm-badge) { font-size: 1rem; }
+html.hero-back .hm-next .hm-bar { height: 10px; border-radius: 99px; }
+html.hero-back .hm-next-go { min-height: 54px; font-size: 1.08rem; }
+html.hero-back .hm-seg-title { display: block; margin: 0; color: var(--ink-soft); font-size: .92rem; font-weight: 700; }
+html.hero-back .hm-segs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+html.hero-back .hm-seg a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 10px; padding: 12px 14px; border: 1px solid var(--ink-line); border-radius: 14px; color: var(--ink-text); text-decoration: none; background: color-mix(in srgb, var(--ink-text) 4%, transparent); min-height: 64px; }
+html.hero-back .hm-seg a:hover { border-color: var(--ink-accent); }
+html.hero-back .hm-seg-bar { grid-column: 1 / -1; }
+html.hero-back .hm-next-more { display: grid; gap: 8px; }
+html.hero-back .hm-next-more[hidden] { display: none; }
+html.hero-back .hm-next-more h3 { margin: 0; color: var(--ink-soft); font-size: .92rem; font-weight: 700; }
+html.hero-back .hm-next-more div { display: flex; flex-wrap: wrap; gap: 8px; }
+html.hero-back .hm-next-more a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--ink-line); color: var(--ink-text); text-decoration: none; font-weight: 600; font-size: .92rem; }
+html.hero-back .hm-next-more a:hover { border-color: var(--ink-accent); }
+html.hero-back .hm-next-more small { color: var(--ink-accent); font-weight: 700; }
+@media (min-width: 900px) {
+  html.hero-back .hm-next { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-auto-flow: row; align-content: start; }
+  html.hero-back .hm-next > .hm-next-label, html.hero-back .hm-next > .hm-next-head, html.hero-back .hm-next > .hm-bar, html.hero-back .hm-next > .hm-next-go { grid-column: 1; }
+  html.hero-back .hm-next > .hm-seg-title, html.hero-back .hm-next > .hm-segs { grid-column: 2; }
+  html.hero-back .hm-next > .hm-seg-title { grid-row: 1; }
+  html.hero-back .hm-next > .hm-segs { grid-row: 2 / span 3; align-content: start; }
+  html.hero-back .hm-next > .hm-next-more { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  html.hero-back .hm-hero { padding-block: calc(var(--hm-nav, 64px) + 14px) calc(96px + env(safe-area-inset-bottom, 0px)); }
+  html.hero-back .hm-welcome { gap: 12px; flex-wrap: wrap; }
+  html.hero-back .hm-welcome-av { width: 52px; height: 52px; }
+  html.hero-back .hm-welcome-me { order: 3; width: 100%; justify-content: center; min-height: 44px; }
+  html.hero-back .hm-next { padding: 18px 16px; gap: 16px; border-radius: 20px; }
+  html.hero-back .hm-next .hm-badge-lg { width: 54px; height: 54px; }
+  html.hero-back .hm-seg-title, html.hero-back .hm-segs { display: grid !important; }
+  html.hero-back .hm-seg a { padding: 10px 12px; min-height: 58px; }
+  html.hero-back .hm-seg-name { font-size: .86rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+html.hero-back body .hm-hero .hm-lead, html.hero-back body .hm-hero .hm-kicker { display: none !important; }
+html.hero-back .hm-seg-title { border: 0; padding: 0; }
+@media (max-width: 640px) {
+  html.hero-back .hm-welcome { flex-wrap: nowrap; }
+  html.hero-back .hm-welcome-me { order: 0; width: auto; min-height: 40px; padding-inline: 14px; font-size: .85rem; }
+  html.hero-back .hm-welcome-t strong { font-size: 1.35rem; }
+}
+@media (max-width: 400px) { html.hero-back .hm-welcome-me { display: none; } }
