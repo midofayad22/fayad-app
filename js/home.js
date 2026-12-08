@@ -151,7 +151,7 @@
       "n.start.d": "الخطوة الأولى في المسار",
       "n.open": "افتح المسار",
       "n.continue": "تابع من حيث توقفت",
-      "n.resume": "تابع",
+      "n.resume": "تابع", "n.more": "مساراتك الأخرى",
     },
     en: {
       "w.hi": "Welcome back, {name}", "w.sum": "{done} of {total} lessons completed in tracks that record progress", "w.sumNone": "Start your first lesson and your progress will appear here", "w.me": "My account",
@@ -296,7 +296,7 @@
       "n.start.d": "The first step on the path",
       "n.open": "Open course",
       "n.continue": "Pick up where you left off",
-      "n.resume": "Continue",
+      "n.resume": "Continue", "n.more": "Your other tracks",
     },
   });
 
@@ -539,6 +539,17 @@
       goText.setAttribute("data-i18n", "n.open"); goText.textContent = F.i18n.t("n.open");
       bar.hidden = true;
       if (ctaText) { ctaText.setAttribute("data-i18n", "h.cta"); ctaText.textContent = F.i18n.t("h.cta"); }
+    }
+    var more = $("#nextMore"), list = $("#nextMoreList");
+    if (more && list) {
+      list.textContent = "";
+      F.catalog.tracks.forEach(function (o) {
+        var oi = p[o.id]; if (o.id === tr.id || !oi || !oi.started) return;
+        var a = document.createElement("a"), nm = document.createElement("span"), pc = document.createElement("small");
+        a.href = o.path.replace(/^\//, "") + (oi.current !== null ? "#lesson-" + (oi.current + 1) : "");
+        nm.textContent = NAMES[o.id]; pc.textContent = oi.percent !== null ? oi.percent + "%" : ""; a.appendChild(nm); a.appendChild(pc); list.appendChild(a);
+      });
+      more.hidden = !list.children.length;
     }
     if (cta) cta.setAttribute("href", deep);
     if (fin) { fin.setAttribute("href", deep); var ft = $("span", fin); if (ft && ctaText) ft.textContent = ctaText.textContent; }
