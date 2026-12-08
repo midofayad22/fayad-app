@@ -101,6 +101,76 @@ console.log(m.size, new Set([NaN, NaN, [1], [1]]).size); // 2 3`);
 const Q22a = pre(`const s = new Set([1, "1", 1.0, NaN, NaN]);
 console.log(s.size);`);
 
+const C23a = pre(`function binarySearch(a, target) {
+  let lo = 0, hi = a.length - 1, steps = 0;
+  while (lo <= hi) {
+    steps++;
+    const mid = Math.floor((lo + hi) / 2);
+    if (a[mid] === target) return { index: mid, steps };
+    if (a[mid] < target) lo = mid + 1; else hi = mid - 1;
+  }
+  return { index: -1, steps };
+}
+console.log(binarySearch([1, 3, 5, 7, 9, 11, 13], 13)); // { index: 6, steps: 3 }`);
+const C23b = pre(`const ids = [1, 2, 3, 4];
+const slow = [2, 3, 9].filter((x) => ids.includes(x)); // includes scans the array: O(n * m)
+const set = new Set(ids);
+const fast = [2, 3, 9].filter((x) => set.has(x));      // set lookup is O(1) on average: O(n + m)
+console.log(slow, fast); // [2, 3] [2, 3]`);
+const Q23a = pre(`let c = 0;
+for (let i = 1; i <= 16; i *= 2) c++;
+console.log(c);`);
+const Q23b = pre(`for (const o of orders) {
+  const u = users.find((x) => x.id === o.userId);
+  total[u.name] = (total[u.name] ?? 0) + o.amount;
+}`);
+
+const C24a = pre(`const data = [1, 2, 3, 4];
+const evens = data.filter((x) => x % 2 === 0);  // [2, 4]
+const squares = evens.map((x) => x * x);        // [4, 16]
+const total = squares.reduce((acc, x) => acc + x, 0); // 0+4=4, then 4+16=20
+console.log(total, data); // 20 [1, 2, 3, 4]  (data was not changed)`);
+const C24b = pre(`const nums = [3, 1, 2];
+const sorted = nums.sort();            // sort changes nums itself
+console.log(nums === sorted);          // true: same array
+const safe = [...nums].sort((a, b) => a - b); // copy first, then sort
+class Counter { #n = 0; inc() { return ++this.#n; } }
+const c = new Counter();
+const f = c.inc;
+try { f(); } catch (e) { console.log(e.name); } // TypeError: this was lost`);
+const Q24a = pre(`const a = [1, 2, 3];
+const b = a.reverse();
+console.log(a === b, a[0]);`);
+const Q24b = pre(`const f1 = (a) => a.push(1);
+const f2 = (x) => x * Math.random();
+const f3 = (a) => [...a, 1];
+const f4 = (x) => { log.push(x); return x; };`);
+
+const C25a = pre(`function run(code) {
+  const stack = [];
+  for (const [op, arg] of code) {
+    if (op === "push") stack.push(arg);
+    else {
+      const b = stack.pop(), a = stack.pop();
+      stack.push(op === "add" ? a + b : a * b);
+    }
+  }
+  return stack.pop();
+}
+// 2 + 3 * 4 as bytecode
+console.log(run([["push", 2], ["push", 3], ["push", 4], ["mul"], ["add"]])); // 14`);
+const C25b = pre(`// file A: a syntax error, so NOTHING runs
+console.log("start");
+let x = ;
+
+// file B: a runtime error, so "start" is printed first
+console.log("start");
+missingFunction();`);
+const Q25a = pre(`console.log("a");
+const x = 1;
+x = 2;
+console.log("b");`);
+
 export const DEEP = {
   "prg-17": {
     deep: [
@@ -303,6 +373,111 @@ export const DEEP = {
     quiz: [
       Q(`ما قيمة الناتج؟${Q22a}`, `What value is printed?${Q22a}`, [["<code>2</code>", "<code>2</code>"], ["<code>3</code>", "<code>3</code>"], ["<code>4</code>", "<code>4</code>"], ["<code>5</code>", "<code>5</code>"]], 1, "العناصر الفريدة: <code>1</code> و<code>\"1\"</code> (نوعان مختلفان) و<code>NaN</code> مرة واحدة لأن <code>Set</code> يعتبره مساويًا لنفسه، و<code>1.0</code> هو نفسه <code>1</code>. المجموع 3.", "The unique items are <code>1</code>, <code>\"1\"</code> (different types) and <code>NaN</code> once, because a <code>Set</code> treats it as equal to itself; <code>1.0</code> is the same value as <code>1</code>. Total: 3."),
       Q("ماذا تُرجع <code>balanced(\"([)]\")</code> للدالة في البطاقة أعلاه ولماذا؟", "What does <code>balanced(\"([)]\")</code> return for the function in the card above, and why?", [["<code>true</code> لأن عدد الفاتح يساوي عدد المغلق", "<code>true</code> because opening and closing counts are equal"], ["<code>false</code> لأن القوس المغلق لا يطابق أعلى المكدّس", "<code>false</code> because the closing bracket does not match the top of the stack"], ["<code>undefined</code> لأن المكدّس يفرغ مبكرًا", "<code>undefined</code> because the stack empties early"], ["<code>TypeError</code> بسبب <code>in</code>", "<code>TypeError</code> because of <code>in</code>"]], 1, "عند قراءة <code>)</code> يكون أعلى المكدّس <code>[</code> وليس <code>(</code>، فالسحب لا يطابق ونعيد <code>false</code>؛ العدّ وحده لا يكفي، الترتيب مهم.", "When <code>)</code> is read the top of the stack is <code>[</code>, not <code>(</code>, so the pop does not match and we return <code>false</code>; counting alone is not enough, order matters."),
+    ],
+  },
+  "prg-23": {
+    deep: [
+      {
+        t: D("البحث الثنائي: كيف يصبح O(log n) حقيقة لا شعارًا", "Binary search: how O(log n) becomes real, not a slogan"),
+        html: D(
+          `<p>الدرس يذكر <code>O(log n)</code> دون أن يريك كيف تنشأ. القصة: في مصفوفة <strong>مرتبة</strong> ننظر إلى العنصر الأوسط، فإن كان أصغر من الهدف ألقينا النصف الأيسر كله، وإلا ألقينا الأيمن. في كل خطوة يتبقى نصف المرشحين فقط:</p>${C23a}<p>تتبّع البحث عن <code>13</code> في سبعة عناصر: الخطوة 1 الوسط عند 3 (القيمة 7 أصغر) فنحتفظ بالمواضع 4-6؛ الخطوة 2 الوسط عند 5 (القيمة 11 أصغر) فيبقى الموضع 6؛ الخطوة 3 نجده. سبعة عناصر احتاجت 3 خطوات، ومليون عنصر يحتاج نحو 20 خطوة فقط لأن 2 مرفوعة للقوة 20 تقارب المليون. أي أن <code>log n</code> هو عدد مرات قسمة n على 2 حتى نصل إلى 1.</p><p>تشبيه: لعبة "أفكر برقم من 1 إلى 100": أول سؤال "هل هو أكبر من 50؟" يحذف نصف الاحتمالات. الخطأ الشائع أن تطبّق البحث الثنائي على مصفوفة غير مرتبة فيعطي نتائج خاطئة بصمت، وخطأ آخر هو كتابة <code>lo &lt; hi</code> بدل <code>lo &lt;= hi</code> فيفوت العنصر الأخير.</p>`,
+          `<p>The lesson mentions <code>O(log n)</code> without showing where it comes from. The story: in a <strong>sorted</strong> array we look at the middle element; if it is smaller than the target we throw away the whole left half, otherwise the right half. Each step leaves only half of the candidates:</p>${C23a}<p>Trace the search for <code>13</code> among seven items: step 1 the middle is at 3 (value 7, smaller) so we keep positions 4-6; step 2 the middle is at 5 (value 11, smaller) so only position 6 remains; step 3 we find it. Seven items took 3 steps, and a million items take only about 20 steps because 2 to the power 20 is close to a million. So <code>log n</code> is the number of times you can halve n until you reach 1.</p><p>Analogy: the game "I am thinking of a number from 1 to 100": the first question "is it above 50?" removes half the possibilities. A common mistake is applying binary search to an unsorted array, which silently gives wrong answers, and another is writing <code>lo &lt; hi</code> instead of <code>lo &lt;= hi</code>, which misses the last element.</p>`
+        ),
+      },
+      {
+        t: D("التكاليف الخفية داخل الحلقات", "Hidden costs inside loops"),
+        html: D(
+          `<p>أكثر مصادر البطء شيوعًا ليست حلقتين متداخلتين ظاهرتين، بل <strong>حلقة تستدعي دالة تخفي حلقة</strong>. فالدوال <code>includes</code> و<code>indexOf</code> و<code>find</code> تمسح المصفوفة عنصرًا عنصرًا، فاستدعاؤها داخل حلقة يجعل الكلفة n مضروبة في m:</p>${C23b}<p>الحل المعتاد هو دفع الكلفة مرة واحدة: نبني <code>Set</code> أو <code>Map</code> قبل الحلقة (O(n))، ثم كل بحث O(1) في المتوسط. تذكّر أيضًا أن الترتيب <code>sort</code> كلفته O(n log n)، فاستدعاؤه داخل حلقة يضاعف الكلفة، وأن إضافة عنصر إلى نهاية المصفوفة بـ <code>push</code> تكلّف O(1) بالمتوسط (amortized) بينما <code>unshift</code> تحرّك كل العناصر فتكلّف O(n).</p><p>قاعدة عملية: قبل أن "تحسّن" شيئًا، قِس باستخدام <code>console.time</code> على بيانات بحجم حقيقي، فالتعقيد يخبرك بالاتجاه والقياس يخبرك إن كان الأمر يستحق.</p>`,
+          `<p>The most common source of slowness is not two visible nested loops but <strong>a loop that calls a function hiding a loop</strong>. The functions <code>includes</code>, <code>indexOf</code> and <code>find</code> scan the array element by element, so calling them inside a loop makes the cost n times m:</p>${C23b}<p>The usual fix is to pay the cost once: build a <code>Set</code> or <code>Map</code> before the loop (O(n)), then each lookup is O(1) on average. Remember too that <code>sort</code> costs O(n log n), so calling it inside a loop multiplies the cost, and that adding to the end of an array with <code>push</code> is O(1) amortized while <code>unshift</code> moves every element and costs O(n).</p><p>A practical rule: before you "optimise" something, measure with <code>console.time</code> on realistically sized data; complexity tells you the direction and measurement tells you whether it is worth it.</p>`
+        ),
+      },
+    ],
+    interview: [
+      { lv: "junior", q: D("ما معنى Big-O ولماذا لا نقيس بالثواني؟", "What does Big-O mean and why don't we measure in seconds?"), a: D("هو وصف لكيفية نمو عدد الخطوات مع نمو حجم المدخل n، ويتجاهل الثوابت والحدود الصغيرة. لا نقيس بالثواني لأن الزمن يتغير مع الجهاز واللغة والحمل، بينما نمط النمو صفة في الخوارزمية نفسها.", "It describes how the number of steps grows as the input size n grows, ignoring constants and small terms. We do not use seconds because time changes with the machine, language and load, while the growth pattern is a property of the algorithm itself.") },
+      { lv: "junior", q: D("ما تعقيد حلقتين متتاليتين وحلقتين متداخلتين على n عنصر؟", "What is the complexity of two consecutive loops versus two nested loops over n items?"), a: D("المتتاليتان تعطيان n + n = 2n أي O(n) لأن الثابت 2 يُهمل. المتداخلتان تعطيان n × n أي O(n²). لذلك الشكل البنيوي للحلقات هو أول ما أنظر إليه عند تقدير الكلفة.", "Consecutive loops give n + n = 2n, which is O(n) because the constant 2 is dropped. Nested loops give n times n, which is O(n²). That is why the structural shape of the loops is the first thing I check when estimating cost.") },
+      { lv: "mid", q: D("لماذا يُعد <code>includes</code> داخل حلقة فخًا، وما البديل؟", "Why is <code>includes</code> inside a loop a trap, and what is the alternative?"), a: D("لأن <code>includes</code> نفسه O(n)، فوضعه داخل حلقة من n عنصر يعطي O(n²) دون أن يبدو ذلك في الشيفرة. البديل بناء <code>Set</code> مرة واحدة قبل الحلقة ثم استخدام <code>has</code> الذي متوسطه O(1)، مقابل ذاكرة إضافية.", "Because <code>includes</code> itself is O(n), so putting it inside a loop of n items gives O(n²) without it being obvious in the code. The alternative is to build a <code>Set</code> once before the loop and use <code>has</code>, which is O(1) on average, at the price of extra memory.") },
+      { lv: "mid", q: D("ما الفرق بين الحالة الأسوأ والمتوسطة؟ أعطِ مثالًا.", "What is the difference between worst case and average case? Give an example."), a: D("الحالة الأسوأ هي أكبر كلفة ممكنة لمدخل معين، والمتوسطة هي المتوقعة على مدخلات عادية. بحث جدول التجزئة متوسطه O(1) لكن أسوأ حالاته O(n) عند كثرة التصادمات، والترتيب السريع متوسطه O(n log n) وأسوأه O(n²) مع اختيار محور سيئ.", "The worst case is the largest possible cost for some input, the average case is the expected cost on typical inputs. Hash-table lookup is O(1) on average but O(n) in the worst case with many collisions, and quicksort is O(n log n) on average but O(n²) in the worst case with bad pivots.") },
+      { lv: "senior", q: D("ما المقصود بالكلفة المطفأة amortized مع <code>push</code>؟", "What does amortized cost mean for <code>push</code>?"), a: D("المصفوفة الديناميكية تضاعف سعتها عند الامتلاء، فبعض عمليات الإضافة نادرًا ما تكلّف O(n) لنسخ العناصر، لكن مجموع كلفة n إضافة يبقى O(n)، فمتوسط الإضافة الواحدة O(1). نقول إنها مطفأة لأن الكلفة النادرة تُوزَّع على كثير من العمليات الرخيصة.", "A dynamic array doubles its capacity when full, so a rare push costs O(n) to copy the elements, but the total cost of n pushes stays O(n), so one push averages O(1). We call it amortized because the rare expensive step is spread across many cheap operations.") },
+      { lv: "senior", q: D("متى تفضّل خوارزمية O(n²) على O(n log n) عمليًا؟", "When would you practically prefer an O(n²) algorithm over O(n log n)?"), a: D("عندما يكون n صغيرًا أو ثابتًا، لأن الثوابت المخفية وبساطة الشيفرة وتعامل الذاكرة المؤقتة تغلب النمو النظري. لهذا تستخدم مكتبات كثيرة الترتيب بالإدراج للمصفوفات الصغيرة داخل خوارزميات أسرع، وأقيس أولًا بدل الاعتماد على الرمز وحده.", "When n is small or bounded, because hidden constants, code simplicity and cache behaviour beat theoretical growth. That is why many libraries use insertion sort for small arrays inside faster algorithms, and I measure first instead of trusting the symbol alone.") },
+    ],
+    refs: [
+      wiki("Time_complexity", "التعقيد الزمني في ويكيبيديا", "Time complexity on Wikipedia"),
+      wiki("Binary_search_algorithm", "خوارزمية البحث الثنائي", "The binary search algorithm"),
+      mdn("Web/JavaScript/Reference/Global_Objects/Set", "توثيق Set في MDN", "Set reference on MDN"),
+    ],
+    quiz: [
+      Q(`كم مرة تُنفَّذ <code>c++</code> وما التعقيد؟${Q23a}`, `How many times does <code>c++</code> run, and what is the complexity?${Q23a}`, [["<code>4</code> مرات، O(1)", "<code>4</code> times, O(1)"], ["<code>5</code> مرات، O(log n)", "<code>5</code> times, O(log n)"], ["<code>16</code> مرة، O(n)", "<code>16</code> times, O(n)"], ["<code>17</code> مرة، O(n²)", "<code>17</code> times, O(n²)"]], 1, "قيم i هي 1 و2 و4 و8 و16 أي 5 مرات؛ المتغير يتضاعف كل دورة فعدد الدورات هو لوغاريتم n.", "The values of i are 1, 2, 4, 8 and 16, so 5 runs; the variable doubles each turn, so the number of turns is the logarithm of n."),
+      Q(`مع 100 ألف طلب و100 ألف مستخدم، ما تعقيد هذه الحلقة؟${Q23b}`, `With 100 thousand orders and 100 thousand users, what is the complexity of this loop?${Q23b}`, [["O(n)", "O(n)"], ["O(n log n)", "O(n log n)"], ["O(n²)", "O(n²)"], ["O(1)", "O(1)"]], 2, "<code>find</code> يمسح المستخدمين لكل طلب، أي نحو 10 مليارات مقارنة في الأسوأ. الإصلاح: بناء <code>Map</code> من المعرّف إلى المستخدم أولًا فتصبح الحلقة O(n).", "<code>find</code> scans the users for every order, about 10 billion comparisons in the worst case. The fix: build a <code>Map</code> from id to user first, making the loop O(n)."),
+    ],
+  },
+  "prg-24": {
+    deep: [
+      {
+        t: D("تتبّع خط الأنابيب الوظيفي ومعنى عدم التعديل", "Tracing the functional pipeline and what \"no mutation\" means"),
+        html: D(
+          `<p>الدرس يقارن الأساليب الثلاثة بالنتيجة فقط. لنفتح الأسلوب الوظيفي ونرى ما يحدث فعلًا في كل مرحلة، وكيف تنتقل البيانات من مصفوفة إلى أخرى دون لمس الأصل:</p>${C24a}<p>الخطوات: <code>filter</code> تُنشئ مصفوفة جديدة فيها الزوجيات فقط؛ <code>map</code> تُنشئ ثانية بالمربعات؛ <code>reduce</code> تبدأ من القيمة الابتدائية 0 ثم تطوي العناصر: 0+4 ثم 4+16 فتخرج 20. لاحظ أن <code>data</code> بقيت كما هي، وهذه هي الفائدة: يمكنك اختبار كل مرحلة بمفردها وطباعة ناتجها، ولا يتأثر جزء آخر من البرنامج.</p><p>الأسلوب الإجرائي يحقق الناتج نفسه بمتغير <code>total</code> يتغير في كل دورة، وهذا "حالة" يجب أن تتتبعها بذهنك. في الأسلوب الوظيفي تقلّ الحالة المتغيرة فيسهل الاستدلال على الشيفرة، لكن سلسلة طويلة جدًا قد تُنشئ مصفوفات وسيطة كثيرة فتكلّف ذاكرة. وتذكّر أن نسيان القيمة الابتدائية في <code>reduce</code> على مصفوفة فارغة يرمي <code>TypeError</code>.</p>`,
+          `<p>The lesson compares the three styles by result only. Let us open the functional style and see what really happens at each stage, and how data moves from one array to another without touching the original:</p>${C24a}<p>The steps: <code>filter</code> creates a new array holding only the even numbers; <code>map</code> creates another with the squares; <code>reduce</code> starts from the initial value 0 and folds the items: 0+4, then 4+16, giving 20. Notice that <code>data</code> stayed as it was, which is the benefit: you can test each stage alone and print its output, and no other part of the program is affected.</p><p>The procedural style reaches the same result with a <code>total</code> variable that changes every turn, which is "state" you must track in your head. The functional style reduces changing state, so the code is easier to reason about, but a very long chain may create many intermediate arrays that cost memory. Remember also that forgetting the initial value of <code>reduce</code> on an empty array throws a <code>TypeError</code>.</p>`
+        ),
+      },
+      {
+        t: D("فخاخ المزج بين الأساليب", "Traps when mixing paradigms"),
+        html: D(
+          `<p>لأن JavaScript تمزج الأساليب، قد تكتب شيفرة تبدو وظيفية وهي تعدّل بياناتها. <code>sort</code> و<code>reverse</code> و<code>push</code> و<code>splice</code> تغيّر المصفوفة نفسها، بينما <code>map</code> و<code>filter</code> و<code>slice</code> تُرجع نسخة. وفي الأسلوب الكائني فخّ مختلف: فصل الدالة عن كائنها يُضيع <code>this</code>:</p>${C24b}<p>الحقل الخاص <code>#n</code> يجسّد مبدأ الكبسلة: لا أحد من الخارج يغيّر العداد إلا عبر <code>inc</code>. لكن <code>f</code> نُزعت من <code>c</code> فصار <code>this</code> غير معرّف داخلها فرُمي <code>TypeError</code>. الحل: <code>c.inc()</code> مباشرة أو <code>c.inc.bind(c)</code> أو دالة سهمية تلتقطه.</p><p>الدالة النقية (pure) هي التي ترجع الناتج نفسه للمدخل نفسه ولا تغيّر شيئًا خارجها؛ ما عدا ذلك له "أثر جانبي". لا تجعل هدفك نقاء مطلقًا، بل اعزل الآثار الجانبية (الطباعة والشبكة) في حواف البرنامج واجعل قلبه نقيًا.</p>`,
+          `<p>Because JavaScript mixes paradigms, you can write code that looks functional while mutating its data. <code>sort</code>, <code>reverse</code>, <code>push</code> and <code>splice</code> change the array itself, while <code>map</code>, <code>filter</code> and <code>slice</code> return a copy. The object-oriented style has a different trap: detaching a method from its object loses <code>this</code>:</p>${C24b}<p>The private field <code>#n</code> shows the principle of encapsulation: nobody outside changes the counter except through <code>inc</code>. But <code>f</code> was pulled off <code>c</code>, so <code>this</code> is undefined inside it and a <code>TypeError</code> is thrown. The fix: call <code>c.inc()</code> directly, use <code>c.inc.bind(c)</code>, or an arrow function that captures it.</p><p>A pure function returns the same output for the same input and changes nothing outside itself; anything else has a "side effect". Do not aim for absolute purity; isolate side effects (printing, network) at the edges of the program and keep its core pure.</p>`
+        ),
+      },
+    ],
+    interview: [
+      { lv: "junior", q: D("ما الفرق بين الأسلوب الإجرائي والوظيفي؟", "What is the difference between the procedural and functional styles?"), a: D("الإجرائي سلسلة أوامر تغيّر متغيرات مشتركة خطوة بخطوة، أما الوظيفي فيركّب دوالَّ صغيرة تأخذ مدخلًا وتُرجع ناتجًا جديدًا دون تعديل الأصل. الأول يشبه وصفة بخطوات، والثاني يشبه أنبوبًا تمر فيه البيانات.", "Procedural is a series of commands that change shared variables step by step, while functional composes small functions that take input and return new output without modifying the original. The first resembles a recipe of steps, the second a pipe the data flows through.") },
+      { lv: "junior", q: D("ما هي الكبسلة encapsulation ولماذا تفيد؟", "What is encapsulation and why does it help?"), a: D("هي تجميع البيانات والسلوك في كائن واحد وإخفاء التفاصيل الداخلية خلف واجهة صغيرة. تفيد لأنك تغيّر التنفيذ الداخلي دون كسر بقية الشيفرة، وتمنع أي جزء من إفساد حالة الكائن بتعديلها مباشرة.", "It is bundling data and behaviour into one object and hiding the internal details behind a small interface. It helps because you can change the internals without breaking the rest of the code, and it stops any part from corrupting the object's state by editing it directly.") },
+      { lv: "mid", q: D("ما الدالة النقية وما فائدتها في الاختبار؟", "What is a pure function and how does it help testing?"), a: D("هي دالة تُرجع الناتج نفسه للمدخل نفسه ولا تقرأ حالة خارجية متغيرة ولا تعدّل شيئًا خارجها. اختبارها سهل لأنك تمرر مدخلًا وتقارن المخرج دون تجهيز قاعدة بيانات أو ساعة أو متغيرات عامة، ويمكن تخزين نتائجها مؤقتًا بأمان.", "It is a function that returns the same output for the same input, reads no changing outside state and modifies nothing outside itself. It is easy to test because you pass input and compare output with no database, clock or global setup, and its results can be cached safely.") },
+      { lv: "mid", q: D("لماذا يُعد <code>arr.sort()</code> مثالًا على فخ التعديل؟", "Why is <code>arr.sort()</code> an example of a mutation trap?"), a: D("لأنه يرتّب المصفوفة الأصلية في مكانها ويُرجع المرجع نفسه، فمن يظن أنه حصل على نسخة يفسد بيانات يعتمد عليها غيره. الأسلم نسخها أولًا بـ <code>[...arr]</code> أو استخدام <code>toSorted</code> في البيئات الحديثة.", "Because it sorts the original array in place and returns the same reference, so someone who thinks they got a copy corrupts data that others depend on. It is safer to copy first with <code>[...arr]</code> or use <code>toSorted</code> in modern environments.") },
+      { lv: "senior", q: D("كيف تختار الأسلوب المناسب لمسألة كبيرة؟", "How do you choose the right paradigm for a large problem?"), a: D("أنظر إلى طبيعة المسألة: تحويل بيانات وتدفقها يناسبه الوظيفي، وكيانات لها حالة وسلوك طويل العمر كالواجهات والألعاب يناسبها الكائني، وسكربتات قصيرة يكفيها الإجرائي. عمليًا أمزج: نواة نقية قابلة للاختبار وطبقة كائنية رقيقة تدير الحالة والآثار الجانبية.", "I look at the nature of the problem: data transformation and flow suits functional, entities with long-lived state and behaviour such as interfaces and games suit object-oriented, and short scripts are fine procedural. In practice I mix: a pure, testable core and a thin object layer that manages state and side effects.") },
+      { lv: "senior", q: D("ما كلفة النمط الوظيفي غير القابل للتعديل على الأداء؟", "What is the performance cost of immutable functional style?"), a: D("كل تحويل قد ينشئ نسخًا جديدة فتزيد الذاكرة وضغط جامع المهملات، وتتحول عملية O(1) كتعديل عنصر إلى O(n) بنسخ المصفوفة. الحل: لا أحسّن قبل القياس، وأستخدم هياكل مشتركة البنية عند الحاجة، أو أسمح بتعديل محلي محصور داخل دالة لا يراه أحد.", "Each transformation may create new copies, raising memory and garbage-collection pressure, and an O(1) operation like changing one item becomes O(n) by copying the array. The remedy: do not optimise before measuring, use structurally shared data structures when needed, or allow local mutation confined inside a function nobody else sees.") },
+    ],
+    refs: [
+      wiki("Programming_paradigm", "نماذج البرمجة في ويكيبيديا", "Programming paradigms on Wikipedia"),
+      mdn("Web/JavaScript/Reference/Global_Objects/Array/reduce", "توثيق reduce في MDN", "reduce reference on MDN"),
+      jsi("classes", "الأصناف في javascript.info", "Classes on javascript.info"),
+    ],
+    quiz: [
+      Q(`ما ناتج الطباعة؟${Q24a}`, `What is printed?${Q24a}`, [["<code>false 1</code>", "<code>false 1</code>"], ["<code>true 3</code>", "<code>true 3</code>"], ["<code>true 1</code>", "<code>true 1</code>"], ["<code>false 3</code>", "<code>false 3</code>"]], 1, "<code>reverse</code> تعكس المصفوفة نفسها وتُرجع المرجع ذاته، فـ <code>a === b</code> صحيحة، وصار أول عنصر في <code>a</code> هو 3.", "<code>reverse</code> reverses the array itself and returns the same reference, so <code>a === b</code> is true and the first item of <code>a</code> is now 3."),
+      Q(`أي دالة هنا نقية؟${Q24b}`, `Which function here is pure?${Q24b}`, [["<code>f1</code>", "<code>f1</code>"], ["<code>f2</code>", "<code>f2</code>"], ["<code>f3</code>", "<code>f3</code>"], ["<code>f4</code>", "<code>f4</code>"]], 2, "<code>f1</code> تعدّل مصفوفة المدخل، و<code>f2</code> ناتجها عشوائي، و<code>f4</code> تكتب في مصفوفة خارجية. فقط <code>f3</code> تبني نسخة جديدة وتُرجع الناتج نفسه للمدخل نفسه.", "<code>f1</code> mutates its input array, <code>f2</code> has a random result, and <code>f4</code> writes to an outside array. Only <code>f3</code> builds a new copy and returns the same output for the same input."),
+    ],
+  },
+  "prg-25": {
+    deep: [
+      {
+        t: D("آلة المكدّس: كيف ينفَّذ البايت كود فعلًا", "The stack machine: how bytecode really executes"),
+        html: D(
+          `<p>الدرس ذكر البايت كود والآلة الافتراضية. هذه آلة افتراضية حقيقية في عشرة أسطر: تعليمات بسيطة تعمل على <strong>مكدّس</strong>. العبارة <code>2 + 3 * 4</code> تُترجم إلى تعليمات بترتيب "بعدي" (الأعداد أولًا ثم العملية):</p>${C25a}<p>التتبّع، والمكدّس بعد كل تعليمة: <code>push 2</code> يعطي [2]؛ <code>push 3</code> يعطي [2, 3]؛ <code>push 4</code> يعطي [2, 3, 4]؛ <code>mul</code> تسحب 4 ثم 3 وتدفع 12 فيصير [2, 12]؛ <code>add</code> تسحب 12 ثم 2 وتدفع 14. لا توجد أقواس ولا أولويات هنا: المترجم حلّها مسبقًا حين رتّب التعليمات، لذلك الآلة نفسها غبية وسريعة.</p><p>هذا ما تفعله بايثون (ملفات <code>.pyc</code>) ومحرك V8 (Ignition) مع فارق الحجم. والـ JIT يراقب الدوال "الساخنة" التي تتكرر كثيرًا فيترجمها إلى كود آلة حقيقي أثناء التشغيل، ويتراجع عن ذلك إن تغيّرت أنواع القيم. تشبيه: المفسّر مترجم فوري يتكلم جملة بجملة، والمترجم كاتب كتاب مترجم كامل، والـ JIT مترجم فوري يكتب لنفسه ملاحظات مختصرة للعبارات التي يكررها المتحدث.</p>`,
+          `<p>The lesson mentioned bytecode and the virtual machine. Here is a real virtual machine in ten lines: simple instructions that work on a <strong>stack</strong>. The expression <code>2 + 3 * 4</code> is translated into instructions in "postfix" order (numbers first, then the operation):</p>${C25a}<p>The trace, with the stack after each instruction: <code>push 2</code> gives [2]; <code>push 3</code> gives [2, 3]; <code>push 4</code> gives [2, 3, 4]; <code>mul</code> pops 4 then 3 and pushes 12, giving [2, 12]; <code>add</code> pops 12 then 2 and pushes 14. There are no brackets or precedence here: the compiler resolved them earlier when it ordered the instructions, so the machine itself is dumb and fast.</p><p>This is what Python does (<code>.pyc</code> files) and what the V8 engine does (Ignition), only bigger. The JIT watches "hot" functions that repeat often and translates them to real machine code while running, backing off if the value types change. Analogy: an interpreter is a live translator speaking sentence by sentence, a compiler is the author of a fully translated book, and a JIT is a live translator who writes shorthand notes for the phrases the speaker keeps repeating.</p>`
+        ),
+      },
+      {
+        t: D("متى يظهر الخطأ: قبل التشغيل أم أثناءه؟", "When does the error appear: before or during the run?"),
+        html: D(
+          `<p>الفرق بين "مترجم" و"مفسّر" يظهر عمليًا في <strong>توقيت</strong> اكتشاف الأخطاء. الخطأ النحوي يُكتشف حين يُحلَّل الملف كله، قبل تنفيذ أي سطر، أما الخطأ التنفيذي فيُكتشف عند الوصول إلى سطره:</p>${C25b}<p>في الملف الأول لن تُطبع <code>start</code> أبدًا لأن المحلل رفض الملف كاملًا. في الثاني تُطبع ثم يُرمى <code>ReferenceError</code>. وهذا يصحّ حتى في لغات "مفسَّرة" مثل بايثون وJavaScript لأنها تحلل الملف كله أولًا ثم تنفّذه، لذلك الحدّ بين النوعين ضبابي كما قال الدرس.</p><p>أخطاء الأنواع تتبع المنطق نفسه: في C وRust يرفض المترجم البرنامج قبل أن يولد، وفي JavaScript يظهر خلل النوع وقت التشغيل فقط عند تنفيذ السطر. لذلك يُنصح بالمدقّقات (linters) وTypeScript لنقل الاكتشاف إلى مرحلة أبكر.</p>`,
+          `<p>The difference between "compiler" and "interpreter" shows in practice in <strong>when</strong> errors are discovered. A syntax error is found when the whole file is analysed, before any line runs, while a runtime error is found when its line is reached:</p>${C25b}<p>In the first file <code>start</code> is never printed because the parser rejected the entire file. In the second it prints and then a <code>ReferenceError</code> is thrown. This holds even for "interpreted" languages such as Python and JavaScript because they parse the whole file first and execute it afterwards, so the border between the two kinds is blurry, as the lesson said.</p><p>Type errors follow the same logic: in C and Rust the compiler rejects the program before it exists, while in JavaScript a type problem shows up only at run time when the line executes. That is why linters and TypeScript are recommended: they move discovery to an earlier stage.</p>`
+        ),
+      },
+    ],
+    interview: [
+      { lv: "junior", q: D("ما الفرق الأساسي بين المترجم والمفسّر؟", "What is the main difference between a compiler and an interpreter?"), a: D("المترجم يحوّل البرنامج كله إلى ملف تنفيذي أو بايت كود قبل التشغيل، فتظهر كثير من الأخطاء مبكرًا ويكون التنفيذ أسرع عادةً. المفسّر يقرأ الشيفرة وينفذها خطوة بخطوة فيبدأ فورًا لكنه أبطأ غالبًا. والواقع أن لغات كثيرة تمزج الاثنين.", "A compiler converts the whole program into an executable or bytecode before running, so many errors appear early and execution is usually faster. An interpreter reads and executes the code step by step, so it starts instantly but is often slower. In reality many languages combine both.") },
+      { lv: "junior", q: D("ما المراحل التي يمر بها النص حتى ينفَّذ؟", "What stages does text go through until it executes?"), a: D("المحلل المعجمي يقسّم النص إلى رموز، ثم المحلل النحوي يبني شجرة AST، ثم التحليل الدلالي يفحص الأسماء والأنواع، ثم توليد الكود أو التنفيذ المباشر. كل مرحلة تستقبل ناتج التي قبلها فقط، مما يسهل تتبع مكان الخلل.", "The lexer splits the text into tokens, then the parser builds an AST, then semantic analysis checks names and types, then code generation or direct execution. Each stage receives only the previous stage's output, which makes it easy to locate where a problem is.") },
+      { lv: "mid", q: D("ما البايت كود ولماذا تستخدمه لغات كثيرة؟", "What is bytecode and why do many languages use it?"), a: D("هو تمثيل وسيط مضغوط لتعليمات بسيطة لا يرتبط بمعالج محدد، تنفذه آلة افتراضية. يفيد في قابلية النقل بين الأنظمة، وفي أن التحليل المعقد يتم مرة واحدة ثم يتكرر التنفيذ بسرعة، ويمنح فرصة لتحسين الكود الساخن بالـ JIT.", "It is a compact intermediate representation of simple instructions, not tied to a specific processor, executed by a virtual machine. It helps portability across systems, lets the expensive analysis happen once while execution repeats quickly, and gives a chance to optimise hot code with a JIT.") },
+      { lv: "mid", q: D("لماذا يُعد وصف JavaScript بأنها \"مفسَّرة فقط\" غير دقيق؟", "Why is calling JavaScript \"only interpreted\" inaccurate?"), a: D("لأن المحركات الحديثة مثل V8 تحلل الكود وتولّد بايت كود ثم تنفذه، وترصد الدوال المتكررة وتترجمها إلى كود آلة محسّن أثناء التشغيل. فهي تجمع التفسير والترجمة معًا، والأوصاف خاصية للتنفيذ لا للغة نفسها.", "Because modern engines such as V8 parse the code, generate bytecode and run it, then spot repeated functions and compile them to optimised machine code while running. They combine interpreting and compiling, and these labels describe an implementation, not the language itself.") },
+      { lv: "senior", q: D("ما معنى إلغاء التحسين deoptimization في الـ JIT؟", "What is deoptimization in a JIT?"), a: D("يولّد الـ JIT كودًا سريعًا مبنيًا على افتراضات مرصودة، مثل أن المتغير دائمًا عدد صحيح. إن كُسر الافتراض عاد المحرك إلى الكود الأبطأ العام وأعاد المحاولة لاحقًا. لذلك تثبيت أنواع القيم وأشكال الكائنات يساعد الأداء.", "A JIT generates fast code based on observed assumptions, such as a variable always being an integer. If the assumption breaks, the engine falls back to the slower generic code and tries again later. That is why keeping value types and object shapes stable helps performance.") },
+      { lv: "senior", q: D("ما الفرق بين الترجمة المسبقة AOT والـ JIT؟", "What is the difference between AOT and JIT compilation?"), a: D("AOT تترجم كل شيء قبل التسليم فيبدأ التطبيق سريعًا بلا تكلفة ترجمة وقت التشغيل لكن بمعلومات أقل عن الاستخدام الفعلي. الـ JIT يترجم أثناء التشغيل مستفيدًا من ملف الاستخدام الحقيقي لكنه يدفع زمن إحماء وذاكرة إضافية.", "AOT compiles everything before delivery, so the app starts quickly with no run-time compilation cost but with less information about real usage. A JIT compiles while running, using the actual usage profile, but pays warm-up time and extra memory.") },
+    ],
+    refs: [
+      wiki("Compiler", "المترجم في ويكيبيديا", "Compiler on Wikipedia"),
+      wiki("Interpreter_(computing)", "المفسّر في ويكيبيديا", "Interpreter on Wikipedia"),
+      wiki("Just-in-time_compilation", "الترجمة في وقت التشغيل JIT", "Just-in-time compilation"),
+    ],
+    quiz: [
+      Q(`ماذا يحدث عند تشغيل هذا الملف في JavaScript؟${Q25a}`, `What happens when this file runs in JavaScript?${Q25a}`, [["يطبع <code>a</code> ثم يُرمى <code>TypeError</code>", "prints <code>a</code>, then a <code>TypeError</code> is thrown"], ["يُرمى <code>SyntaxError</code> ولا يُطبع شيء", "a <code>SyntaxError</code> is thrown and nothing prints"], ["يطبع <code>a</code> ثم <code>b</code>", "prints <code>a</code> then <code>b</code>"], ["يُرمى <code>TypeError</code> ولا يُطبع شيء", "a <code>TypeError</code> is thrown and nothing prints"]], 0, "تغيير ثابت <code>const</code> خطأ تنفيذي لا نحوي، فيُنفَّذ السطر الأول وتُطبع <code>a</code> ثم يفشل السطر الثالث.", "Reassigning a <code>const</code> is a runtime error, not a syntax error, so the first line runs and prints <code>a</code> and then the third line fails."),
+      Q("بايثون لغة مفسَّرة، فلماذا ملف فيه خطأ نحوي في آخر سطر لا ينفّذ أي سطر قبله؟", "Python is interpreted, so why does a file with a syntax error on its last line run none of the earlier lines?", [["لأن بايثون تترجم الملف كله إلى بايت كود قبل بدء التنفيذ", "because Python compiles the whole file to bytecode before execution begins"], ["لأن المفسّرات تقرأ الملف من النهاية", "because interpreters read the file from the end"], ["لأن الطباعة مؤجلة حتى نهاية البرنامج دائمًا", "because printing is always deferred until the program ends"], ["لأن الخطأ النحوي يُحذف تلقائيًا ثم يُعاد التشغيل", "because syntax errors are auto-removed and the program restarts"]], 0, "التحليل النحوي للملف بأكمله مرحلة سابقة للتنفيذ، فيُرفض الملف قبل أن تعمل أي تعليمة؛ هذا يوضح أن الحدّ بين المترجم والمفسّر ضبابي.", "Parsing the entire file is a stage before execution, so the file is rejected before any instruction runs; this shows that the border between compiler and interpreter is blurry."),
     ],
   },
 };

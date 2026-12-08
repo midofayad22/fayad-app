@@ -304,4 +304,420 @@ console.log(0.1 + 0.2);         // 0.30000000000000004`),
         "الجمع العشري الثنائي يعطي 0.30000000000000004 فالمقارنة خاطئة، و<code>typeof null</code> يعطي <code>'object'</code> بسبب خطأ تاريخي في اللغة.", "Binary floating-point addition gives 0.30000000000000004 so the comparison is false, and <code>typeof null</code> gives <code>'object'</code> because of a historic quirk of the language."),
     ],
   },
+  "prg-09": {
+    deep: [
+      T("المعاملات خطوة بخطوة: الأولوية والتحويل", "Operators step by step: precedence and coercion",
+        P("المعامل (operator) يأخذ قيمة أو أكثر ويُنتج قيمة جديدة، تمامًا مثل آلة حاسبة. مثلًا <code>5 + 3</code> تعطي 8. عندما تجتمع عدة معاملات في سطر واحد يحسبها المحرك حسب <strong>الأولوية</strong>: الضرب والقسمة قبل الجمع والطرح، والأقواس تتغلب على الكل. تتبّع هذا السطر:", "An operator takes one or more values and produces a new value, just like a calculator. For example <code>5 + 3</code> gives 8. When several operators share a line the engine evaluates them by <strong>precedence</strong>: multiplication and division before addition and subtraction, and parentheses beat everything. Trace this line:"),
+        K(`let r = 2 + 3 * 4 - 6 / 2;
+// step 1: 3 * 4 = 12
+// step 2: 6 / 2 = 3
+// step 3: 2 + 12 = 14
+// step 4: 14 - 3 = 11
+console.log(r); // 11`),
+        P("المعامل <code>+</code> مع النصوص يدمج بدل أن يجمع، وباقي المعاملات الحسابية تحوّل النص إلى رقم. هذا مصدر أخطاء كثيرة للمبتدئين:", "The <code>+</code> operator joins when a string is involved instead of adding, while the other arithmetic operators convert strings to numbers. This is a classic beginner trap:"),
+        K(`console.log("5" + 3);   // "53"  (string join)
+console.log("5" - 3);   // 2     (string becomes number)
+console.log(5 === "5"); // false (different types)
+console.log(5 == "5");  // true  (loose, avoid it)
+console.log(7 % 3);     // 1     (remainder)`),
+        P("تشبيه: <code>===</code> مثل موظف أمن يفحص الاسم والصورة معًا، أما <code>==</code> فيكتفي بأن الاسم يشبه. استخدم <code>===</code> دائمًا. وتذكّر أن <code>%</code> يعطي الباقي وهو مفيد لمعرفة الزوجي (<code>n % 2 === 0</code>).", "Analogy: <code>===</code> is a security guard checking both name and photo, while <code>==</code> is satisfied if the name looks similar. Always use <code>===</code>. Remember <code>%</code> gives the remainder, handy for checking even numbers (<code>n % 2 === 0</code>).")),
+      T("المعاملات المنطقية والدائرة القصيرة", "Logical operators and short-circuiting",
+        P("<code>&amp;&amp;</code> و<code>||</code> لا يعيدان true/false دائمًا، بل يعيدان إحدى القيمتين نفسها، ويتوقفان مبكرًا عندما تُحسم النتيجة (الدائرة القصيرة). <code>||</code> يعيد أول قيمة صادقة، و<code>&amp;&amp;</code> يعيد أول قيمة كاذبة.", "<code>&amp;&amp;</code> and <code>||</code> do not always return true/false; they return one of the operand values themselves and stop early once the result is decided (short-circuiting). <code>||</code> returns the first truthy value and <code>&amp;&amp;</code> returns the first falsy one."),
+        K(`let name = "";
+let shown = name || "Guest";   // "" is falsy -> "Guest"
+let count = 0;
+let a = count || 10;           // 10  (0 is falsy: bug?)
+let b = count ?? 10;           // 0   (?? only skips null/undefined)
+let user = null;
+console.log(user && user.name); // null, no crash`),
+        P("خطأ شائع: استخدام <code>||</code> لإعطاء قيمة افتراضية فيضيع الصفر أو النص الفارغ. استخدم <code>??</code> عندما يكون 0 قيمة صحيحة. القيم الكاذبة هي: <code>false, 0, \"\", null, undefined, NaN</code> وما عداها صادق.", "Common bug: using <code>||</code> for a default and losing a legitimate 0 or empty string. Use <code>??</code> when 0 is a valid value. The falsy values are <code>false, 0, \"\", null, undefined, NaN</code>; everything else is truthy.")),
+    ],
+    interview: [
+      I("junior", "ما الفرق بين <code>==</code> و<code>===</code>؟", "What is the difference between <code>==</code> and <code>===</code>?", "<code>===</code> يقارن القيمة والنوع معًا دون أي تحويل، فتكون <code>5 === \"5\"</code> خطأ. أما <code>==</code> فيحاول تحويل النوع أولًا بقواعد معقدة تعطي نتائج مفاجئة. القاعدة العملية هي استخدام <code>===</code> دائمًا تقريبًا.", "<code>===</code> compares value and type together with no conversion, so <code>5 === \"5\"</code> is false. <code>==</code> first tries to convert types using complicated rules that give surprising results. The practical rule is to use <code>===</code> almost always."),
+      I("junior", "ماذا يعطي <code>\"5\" + 3</code> و<code>\"5\" - 3</code>؟", "What do <code>\"5\" + 3</code> and <code>\"5\" - 3</code> give?", "الأولى تعطي النص <code>\"53\"</code> لأن <code>+</code> يدمج النصوص إذا كان أحد الطرفين نصًا. الثانية تعطي الرقم 2 لأن <code>-</code> لا معنى له مع النصوص فيحوّل النص إلى رقم. لذلك نحوّل المدخلات بـ <code>Number()</code> صراحةً.", "The first gives the string <code>\"53\"</code> because <code>+</code> concatenates when either side is a string. The second gives the number 2 because <code>-</code> has no string meaning so it converts the string to a number. That is why we convert inputs explicitly with <code>Number()</code>."),
+      I("mid", "ما الفرق بين <code>||</code> و<code>??</code>؟", "What is the difference between <code>||</code> and <code>??</code>?", "<code>||</code> يستبدل أي قيمة كاذبة (0 والنص الفارغ و false)، أما <code>??</code> فيستبدل <code>null</code> و<code>undefined</code> فقط. لذا في إعدادات مثل الكمية أو الحجم حيث الصفر صحيح نستخدم <code>??</code> حتى لا نفقد القيمة.", "<code>||</code> replaces any falsy value (0, empty string, false) while <code>??</code> replaces only <code>null</code> and <code>undefined</code>. So for settings such as quantity or volume, where zero is valid, we use <code>??</code> so the value is not lost."),
+      I("senior", "ما هي الدائرة القصيرة ولماذا هي مهمة؟", "What is short-circuit evaluation and why does it matter?", "في <code>a && b</code> لا يُقيَّم <code>b</code> إذا كان <code>a</code> كاذبًا، وفي <code>a || b</code> لا يُقيَّم الطرف الثاني إذا كان <code>a</code> صادقًا. هذا يحمي من الأخطاء (مثل <code>user && user.name</code>) ويؤجل العمليات المكلفة، لكن الآثار الجانبية داخل الطرف الثاني قد لا تحدث وهذا يربك القارئ.", "In <code>a && b</code>, <code>b</code> is not evaluated when <code>a</code> is falsy, and in <code>a || b</code> it is skipped when <code>a</code> is truthy. This guards against errors (like <code>user && user.name</code>) and defers costly work, but side effects in the second operand may not run, which can confuse readers."),
+    ],
+    refs: [
+      mdn("Web/JavaScript/Guide/Expressions_and_operators", "MDN: التعابير والمعاملات", "MDN: Expressions and operators"),
+      mdn("Web/JavaScript/Equality_comparisons_and_sameness", "MDN: المقارنة والتساوي", "MDN: Equality comparisons and sameness"),
+      jsi("operators", "javascript.info: المعاملات الأساسية", "javascript.info: Basic operators"),
+    ],
+    quiz: [
+      Q("ما ناتج <code>console.log(1 + 2 + \"3\")</code>؟", "What does <code>console.log(1 + 2 + \"3\")</code> print?",
+        [["<code>\"123\"</code>", "<code>\"123\"</code>"], ["<code>\"33\"</code>", "<code>\"33\"</code>"], ["<code>6</code>", "<code>6</code>"], ["<code>NaN</code>", "<code>NaN</code>"]], 1,
+        "التقييم من اليسار: <code>1 + 2</code> = 3 رقمًا، ثم <code>3 + \"3\"</code> يدمج فيصبح النص <code>\"33\"</code>.", "Evaluation goes left to right: <code>1 + 2</code> is the number 3, then <code>3 + \"3\"</code> concatenates into the string <code>\"33\"</code>."),
+      Q("ما قيمة <code>x</code> هنا؟ <code>let n = 0; let x = (n || 5) ?? 7;</code>", "What is <code>x</code>? <code>let n = 0; let x = (n || 5) ?? 7;</code>",
+        [["<code>0</code>", "<code>0</code>"], ["<code>5</code>", "<code>5</code>"], ["<code>7</code>", "<code>7</code>"], ["<code>undefined</code>", "<code>undefined</code>"]], 1,
+        "<code>0 || 5</code> يعطي 5 لأن 0 كاذب، ثم <code>5 ?? 7</code> يبقى 5 لأنه ليس null أو undefined.", "<code>0 || 5</code> gives 5 because 0 is falsy, then <code>5 ?? 7</code> stays 5 because it is neither null nor undefined."),
+    ],
+  },
+  "prg-10": {
+    deep: [
+      T("كيف يختار البرنامج مسارًا: تتبّع if / else if / else", "How a program picks a path: tracing if / else if / else",
+        P("الشرط يشبه مفترق طرق: يقيّم المحرك التعبير داخل الأقواس إلى صادق أو كاذب، وينفّذ كتلة واحدة فقط ثم يقفز لما بعد السلسلة. الترتيب مهم لأن أول شرط صادق يفوز وتُهمل الباقي.", "A condition is a fork in the road: the engine evaluates the expression in parentheses to truthy or falsy, runs exactly one block, then jumps past the chain. Order matters because the first truthy condition wins and the rest are skipped."),
+        K(`function grade(score) {
+  if (score >= 90) return "A";
+  else if (score >= 75) return "B";
+  else if (score >= 50) return "C";
+  else return "F";
+}
+console.log(grade(80)); // "B"`),
+        UL(["<code>grade(80)</code>: هل 80 >= 90؟ لا، ننتقل", "<code>grade(80)</code>: is 80 >= 90? No, move on"], ["هل 80 >= 75؟ نعم، نرجع \"B\" ونتوقف", "Is 80 >= 75? Yes, return \"B\" and stop"], ["لا يُفحص الشرط الثالث أبدًا", "The third condition is never checked"]),
+        P("خطأ شائع: ترتيب الشروط معكوسًا. لو كتبت <code>score >= 50</code> أولًا لحصل الجميع على C. وخطأ آخر: كتابة <code>=</code> بدل <code>===</code> داخل الشرط فتُسند القيمة بدل أن تُقارن:", "Common bug: ordering conditions backwards. If you wrote <code>score >= 50</code> first, everybody would get C. Another bug: writing <code>=</code> instead of <code>===</code> inside the condition, which assigns instead of comparing:"),
+        K(`let x = 3;
+if (x = 10) {            // assignment! always truthy
+  console.log("runs");
+}
+console.log(x);          // 10, silently changed`)),
+      T("الشرط الثلاثي وswitch والقيم الصادقة", "Ternary, switch and truthiness",
+        P("للاختيار بين قيمتين نستخدم المعامل الثلاثي <code>cond ? a : b</code>، وهو تعبير يعيد قيمة. أما عند مقارنة متغير واحد بقيم كثيرة فـ <code>switch</code> أوضح، لكن تذكّر <code>break</code> وإلا يتابع التنفيذ إلى الحالة التالية (fall-through).", "To pick between two values use the ternary <code>cond ? a : b</code>, which is an expression that returns a value. When comparing one variable against many values <code>switch</code> is clearer, but remember <code>break</code> or execution falls through into the next case."),
+        K(`const age = 20;
+const label = age >= 18 ? "adult" : "minor";
+
+switch (label) {
+  case "adult":
+    console.log("welcome");
+    break;            // without this, falls into the next case
+  case "minor":
+    console.log("ask a parent");
+    break;
+  default:
+    console.log("unknown");
+}`),
+        P("الشرط لا يحتاج true حرفيًا: أي قيمة صادقة تكفي. لذلك <code>if (items.length)</code> تعني \"إذا كان هناك عناصر\"، لكن انتبه أن <code>if (\"0\")</code> صادقة لأن النص غير الفارغ صادق.", "A condition does not need a literal true: any truthy value works. So <code>if (items.length)</code> means \"if there are items\", but beware that <code>if (\"0\")</code> is truthy because a non-empty string is truthy.")),
+    ],
+    interview: [
+      I("junior", "متى ننفذ كتلة <code>else</code>؟", "When does the <code>else</code> block run?", "تُنفَّذ عندما يكون الشرط في <code>if</code> (وكل <code>else if</code> السابقة) كاذبًا. تُنفذ كتلة واحدة فقط من السلسلة كلها، وإذا لم توجد <code>else</code> ولم يصدق أي شرط فلا يُنفَّذ شيء.", "It runs when the condition in the <code>if</code> (and every earlier <code>else if</code>) is falsy. Only one block of the whole chain runs, and if there is no <code>else</code> and no condition is truthy then nothing runs."),
+      I("junior", "ما الخطأ في <code>if (x = 5)</code>؟", "What is wrong with <code>if (x = 5)</code>?", "علامة <code>=</code> تُسند القيمة 5 إلى x وتعيد 5 وهي صادقة، فيدخل الشرط دائمًا ويتغير x. المقصود غالبًا <code>x === 5</code> للمقارنة. أدوات التحليل مثل ESLint تحذر من ذلك.", "The <code>=</code> sign assigns 5 to x and evaluates to 5, which is truthy, so the branch always runs and x changes. The intent was almost certainly <code>x === 5</code> to compare. Linters such as ESLint warn about this."),
+      I("mid", "متى تفضّل <code>switch</code> على <code>if / else if</code>؟", "When would you prefer <code>switch</code> over <code>if / else if</code>?", "عندما تقارن تعبيرًا واحدًا بعدة قيم ثابتة، فيصبح الكود أقصر وأوضح. لكنه يستعمل المقارنة الصارمة ويحتاج <code>break</code>، ولا يناسب النطاقات مثل <code>score >= 90</code> حيث تكون سلسلة if أنسب.", "When you compare one expression against several constant values, which makes the code shorter and clearer. It uses strict comparison and needs <code>break</code>, and it does not suit ranges like <code>score >= 90</code>, where an if chain fits better."),
+      I("senior", "كيف تقلّل التداخل العميق في الشروط؟", "How do you reduce deeply nested conditions?", "نستخدم الخروج المبكر (guard clauses): نفحص الحالات الخاطئة أولًا ونعمل <code>return</code> فورًا، فيبقى المسار الطبيعي مسطحًا. ويمكن أيضًا استخراج الشرط المعقد في دالة باسم واضح، أو استخدام جدول بحث (object) بدل سلسلة طويلة.", "Use early exits (guard clauses): check the bad cases first and <code>return</code> immediately so the happy path stays flat. You can also extract a complex condition into a well-named function, or use a lookup object instead of a long chain."),
+    ],
+    refs: [
+      mdn("Web/JavaScript/Reference/Statements/if...else", "MDN: if...else", "MDN: if...else"),
+      mdn("Web/JavaScript/Reference/Operators/Conditional_operator", "MDN: المعامل الشرطي", "MDN: Conditional (ternary) operator"),
+      jsi("ifelse", "javascript.info: الفروع الشرطية", "javascript.info: Conditional branching"),
+    ],
+    quiz: [
+      Q("ماذا يطبع؟ <code>switch (2) { case 2: console.log(\"a\"); case 3: console.log(\"b\"); break; default: console.log(\"c\"); }</code>", "What does it print? <code>switch (2) { case 2: console.log(\"a\"); case 3: console.log(\"b\"); break; default: console.log(\"c\"); }</code>",
+        [["<code>a</code> فقط", "<code>a</code> only"], ["<code>a</code> ثم <code>b</code>", "<code>a</code> then <code>b</code>"], ["<code>a</code> ثم <code>b</code> ثم <code>c</code>", "<code>a</code> then <code>b</code> then <code>c</code>"], ["<code>c</code> فقط", "<code>c</code> only"]], 1,
+        "لا يوجد <code>break</code> بعد الحالة 2 فيستمر التنفيذ إلى الحالة 3 (fall-through) ويتوقف عند أول <code>break</code>.", "There is no <code>break</code> after case 2 so execution falls through into case 3 and stops at the first <code>break</code>."),
+      Q("ما ناتج الدالة <code>f(\"0\")</code>؟ <code>function f(v){ if (v) return \"yes\"; return \"no\"; }</code>", "What does <code>f(\"0\")</code> return? <code>function f(v){ if (v) return \"yes\"; return \"no\"; }</code>",
+        [["<code>\"no\"</code> لأن 0 كاذب", "<code>\"no\"</code> because 0 is falsy"], ["<code>\"yes\"</code> لأن النص غير الفارغ صادق", "<code>\"yes\"</code> because a non-empty string is truthy"], ["<code>undefined</code>", "<code>undefined</code>"], ["خطأ TypeError", "a TypeError"]], 1,
+        "القيمة هنا نص <code>\"0\"</code> وليست الرقم 0، وكل نص غير فارغ صادق، فيدخل الشرط.", "The value is the string <code>\"0\"</code>, not the number 0, and every non-empty string is truthy, so the branch runs."),
+    ],
+  },
+  "prg-11": {
+    deep: [
+      T("تتبّع الحلقة: جدول التنفيذ دورة بدورة", "Tracing a loop: an iteration-by-iteration table",
+        P("حلقة <code>for</code> لها ثلاثة أجزاء: تهيئة تُنفَّذ مرة واحدة، وشرط يُفحص قبل كل دورة، وتحديث يُنفَّذ بعد كل دورة. تشبه عدّاد الجري: تبدأ من الصفر، وتسأل \"هل وصلت؟\" قبل كل لفة، وتزيد العدّاد بعدها. تتبّع هذا المثال:", "A <code>for</code> loop has three parts: an initializer that runs once, a condition checked before every round, and an update that runs after every round. It is like a lap counter: start at zero, ask \"are we done?\" before each lap, and bump the counter afterwards. Trace this example:"),
+        K(`let sum = 0;
+for (let i = 1; i <= 3; i++) {
+  sum = sum + i;
+}
+console.log(sum); // 6`),
+        UL(["البداية: <code>i = 1</code>، <code>sum = 0</code>", "Start: <code>i = 1</code>, <code>sum = 0</code>"], ["الدورة 1: الشرط صادق، <code>sum = 1</code> ثم <code>i = 2</code>", "Round 1: condition true, <code>sum = 1</code> then <code>i = 2</code>"], ["الدورة 2: <code>sum = 3</code> ثم <code>i = 3</code>", "Round 2: <code>sum = 3</code> then <code>i = 3</code>"], ["الدورة 3: <code>sum = 6</code> ثم <code>i = 4</code>، الشرط كاذب فتنتهي الحلقة", "Round 3: <code>sum = 6</code> then <code>i = 4</code>, the condition is false so the loop ends"]),
+        P("الحلقة <code>while</code> تفحص الشرط فقط وتترك التحديث لك، لذا إذا نسيته تدور إلى الأبد. وخطأ \"off-by-one\" الشهير يحدث عند استخدام <code>&lt;=</code> بدل <code>&lt;</code> مع طول المصفوفة:", "A <code>while</code> loop checks only the condition and leaves the update to you, so forgetting it makes it spin forever. The famous off-by-one bug happens when using <code>&lt;=</code> instead of <code>&lt;</code> with an array length:"),
+        K(`const a = [10, 20, 30];
+for (let i = 0; i <= a.length; i++) {  // bug: should be <
+  console.log(a[i]);                    // last round prints undefined
+}
+let n = 3;
+while (n > 0) {
+  console.log(n);
+  n--;                                  // forget this = infinite loop
+}`)),
+      T("اختيار الحلقة المناسبة و break و continue", "Choosing the right loop, plus break and continue",
+        P("استخدم <code>for</code> عندما تعرف عدد الدورات، و<code>while</code> عندما تنتظر حدوث حالة ما، و<code>for...of</code> لقراءة عناصر مصفوفة دون عدّاد. الكلمة <code>break</code> تخرج من الحلقة كلها، و<code>continue</code> تتخطى بقية الدورة الحالية فقط.", "Use <code>for</code> when you know the number of rounds, <code>while</code> when you wait for a state to happen, and <code>for...of</code> to read array items with no counter. <code>break</code> leaves the whole loop, while <code>continue</code> skips only the rest of the current round."),
+        K(`const nums = [4, 7, 0, 9];
+for (const n of nums) {
+  if (n === 0) continue;   // skip zero
+  if (n > 8) break;        // stop completely
+  console.log(n);          // 4 then 7
+}`),
+        P("نصيحة: لا تعدّل المصفوفة التي تدور عليها أثناء الحلقة، فالفهارس تتحرك وتفوّت عناصر. وللتحقق من حلقة غير منتهية ضع <code>console.log</code> للعدّاد في أول الكتلة.", "Tip: do not modify the array you are looping over, since indexes shift and elements get skipped. To debug an endless loop, put a <code>console.log</code> of the counter at the top of the block.")),
+    ],
+    interview: [
+      I("junior", "ما الفرق بين <code>for</code> و<code>while</code>؟", "What is the difference between <code>for</code> and <code>while</code>?", "<code>for</code> يجمع التهيئة والشرط والتحديث في سطر واحد ويناسب العدّ المعروف. <code>while</code> يحتاج فقط شرطًا، والتهيئة والتحديث تُكتبان يدويًا، ويناسب التكرار حتى تتحقق حالة غير معروفة العدد مسبقًا. كلاهما يعطيان النتيجة نفسها إذا كُتبا بشكل صحيح.", "<code>for</code> packs initialization, condition and update into one line and suits a known count. <code>while</code> needs only a condition, with initialization and update written by hand, and suits repeating until a state occurs that has an unknown count. Both give the same result when written correctly."),
+      I("junior", "ما هي الحلقة اللانهائية وكيف تتجنبها؟", "What is an infinite loop and how do you avoid it?", "هي حلقة لا يصبح شرطها كاذبًا أبدًا، غالبًا لأننا نسينا تحديث العدّاد أو كتبنا الشرط خطأ. نتجنبها بالتأكد من أن كل دورة تقرّب الشرط من الكذب، وبتجربة قيم صغيرة، وعند الطوارئ نغلق التبويب أو نوقف العملية.", "It is a loop whose condition never becomes false, usually because the counter update was forgotten or the condition is wrong. Avoid it by making sure every round moves the condition toward false, testing small values, and in an emergency closing the tab or killing the process."),
+      I("mid", "ما الفرق بين <code>for...of</code> و<code>for...in</code>؟", "What is the difference between <code>for...of</code> and <code>for...in</code>?", "<code>for...of</code> يمر على <strong>قيم</strong> الكائنات القابلة للتكرار مثل المصفوفات والنصوص. <code>for...in</code> يمر على <strong>أسماء</strong> الخصائص القابلة للعدّ في الكائن (كنصوص) وقد يشمل خصائص موروثة، لذلك لا نستخدمه مع المصفوفات.", "<code>for...of</code> walks the <strong>values</strong> of iterables such as arrays and strings. <code>for...in</code> walks the enumerable property <strong>names</strong> of an object (as strings) and may include inherited ones, so we do not use it with arrays."),
+      I("senior", "متى تستبدل الحلقة بـ <code>map</code> أو <code>filter</code> أو <code>reduce</code>؟", "When would you replace a loop with <code>map</code>, <code>filter</code> or <code>reduce</code>?", "عندما يكون الهدف تحويل مصفوفة إلى مصفوفة أخرى أو قيمة واحدة دون آثار جانبية، فهذه الدوال تعبّر عن النية بوضوح وتتجنب متغيرات العدّاد. نبقى مع الحلقة عند الحاجة إلى <code>break</code> المبكر أو الأداء الحرج أو منطق معقد بين الدورات.", "When the goal is turning an array into another array or a single value without side effects, those methods state the intent clearly and avoid counter variables. Stay with a loop when you need an early <code>break</code>, hot-path performance, or complex logic between rounds."),
+    ],
+    refs: [
+      mdn("Web/JavaScript/Reference/Statements/for", "MDN: عبارة for", "MDN: the for statement"),
+      mdn("Web/JavaScript/Reference/Statements/while", "MDN: عبارة while", "MDN: the while statement"),
+      jsi("while-for", "javascript.info: حلقات while و for", "javascript.info: Loops while and for"),
+    ],
+    quiz: [
+      Q("كم مرة يطبع؟ <code>for (let i = 0; i < 10; i += 3) console.log(i);</code>", "How many times does it print? <code>for (let i = 0; i < 10; i += 3) console.log(i);</code>",
+        [["3", "3"], ["4", "4"], ["10", "10"], ["5", "5"]], 1,
+        "قيم i هي 0 و3 و6 و9، وعند 12 يصبح الشرط كاذبًا. إذن 4 مرات.", "The values of i are 0, 3, 6 and 9; at 12 the condition is false. So 4 times."),
+      Q("ماذا يطبع؟ <code>for (const n of [1,2,3,4]) { if (n % 2) continue; console.log(n); }</code>", "What does it print? <code>for (const n of [1,2,3,4]) { if (n % 2) continue; console.log(n); }</code>",
+        [["1 ثم 3", "1 then 3"], ["2 ثم 4", "2 then 4"], ["1 ثم 2 ثم 3 ثم 4", "1 then 2 then 3 then 4"], ["لا شيء", "nothing"]], 1,
+        "<code>n % 2</code> يساوي 1 (صادق) للأعداد الفردية فتُتخطى بـ continue، وتبقى الزوجية 2 و4.", "<code>n % 2</code> is 1 (truthy) for odd numbers so they are skipped by continue, leaving the even numbers 2 and 4."),
+    ],
+  },
+  "prg-12": {
+    deep: [
+      T("ماذا يحدث عند استدعاء دالة: مكدس الاستدعاءات", "What happens when you call a function: the call stack",
+        P("الدالة وصفة طبخ مكتوبة مرة واحدة ويمكن تنفيذها متى شئت. تعريف الدالة لا يشغّلها، الاستدعاء هو الذي يشغّلها. عند الاستدعاء يضع المحرك \"إطارًا\" جديدًا فوق المكدس يحمل متغيراتها، وعند <code>return</code> يُزال الإطار ويعود التنفيذ لمكان الاستدعاء بالقيمة المعادة. تتبّع:", "A function is a recipe written once that you can run whenever you like. Defining a function does not run it; calling does. On a call the engine pushes a new \"frame\" onto the stack holding its variables, and on <code>return</code> the frame is removed and execution resumes at the call site with the returned value. Trace:"),
+        K(`function square(n) {
+  return n * n;
+}
+function sumSquares(a, b) {
+  return square(a) + square(b);
+}
+console.log(sumSquares(2, 3)); // 13`),
+        UL(["<code>sumSquares(2, 3)</code> يدخل المكدس", "<code>sumSquares(2, 3)</code> is pushed on the stack"], ["<code>square(2)</code> تدخل ثم تعيد 4 وتخرج", "<code>square(2)</code> is pushed, returns 4 and pops"], ["<code>square(3)</code> تدخل ثم تعيد 9 وتخرج", "<code>square(3)</code> is pushed, returns 9 and pops"], ["<code>4 + 9</code> = 13 يعيدها الاستدعاء الخارجي", "<code>4 + 9</code> = 13 is returned by the outer call"]),
+        P("أخطاء شائعة: نسيان <code>return</code> فتعطي الدالة <code>undefined</code>، وكتابة اسم الدالة بلا أقواس فتحصل على الدالة نفسها لا نتيجتها، وكتابة كود بعد <code>return</code> فلا يُنفَّذ أبدًا:", "Common bugs: forgetting <code>return</code> so the function gives <code>undefined</code>, writing the function name without parentheses so you get the function itself rather than its result, and writing code after <code>return</code>, which never runs:"),
+        K(`function add(a, b) { a + b; }          // no return
+console.log(add(1, 2));                  // undefined
+function twice(x) { return x * 2; }
+console.log(twice);                      // [Function: twice]
+console.log(twice(4));                   // 8`)),
+      T("ثلاث طرق لكتابة الدالة والدوال كقيم", "Three ways to write a function, and functions as values",
+        P("في JavaScript الدوال قيم عادية: تُخزَّن في متغير وتُمرَّر وتُعاد. هناك التصريح <code>function</code> (يُرفع إلى أعلى النطاق فيمكن استدعاؤه قبل سطره)، والتعبير، والدالة السهمية المختصرة.", "In JavaScript functions are ordinary values: you can store them in a variable, pass them and return them. There is the <code>function</code> declaration (hoisted, so callable before its line), the expression, and the compact arrow function."),
+        K(`console.log(a(1)); // 2: declarations are hoisted
+function a(x) { return x + 1; }
+
+const b = function (x) { return x + 1; };
+const c = (x) => x + 1;
+
+console.log([1, 2, 3].map(c)); // [2, 3, 4]`),
+        P("القاعدة الذهبية: كل دالة تقوم بمهمة واحدة باسم فعل واضح مثل <code>calculateTotal</code>. إذا احتجت كلمة \"و\" لوصفها فقسّمها إلى دالتين.", "Golden rule: each function does one job with a clear verb name such as <code>calculateTotal</code>. If describing it needs the word \"and\", split it into two functions.")),
+    ],
+    interview: [
+      I("junior", "ما الفرق بين تعريف الدالة واستدعائها؟", "What is the difference between defining and calling a function?", "التعريف يكتب الوصفة ويعطيها اسمًا دون تنفيذها. الاستدعاء <code>name()</code> يشغّلها فعلًا وينتج قيمة معادة. يمكن تعريف الدالة مرة واحدة واستدعاؤها آلاف المرات بمدخلات مختلفة.", "Definition writes the recipe and names it without running it. Calling <code>name()</code> actually runs it and produces a return value. You can define a function once and call it thousands of times with different inputs."),
+      I("junior", "ماذا تُعيد الدالة التي لا تحتوي <code>return</code>؟", "What does a function without <code>return</code> give back?", "تعيد <code>undefined</code>. ينفَّذ جسمها وقد تنتج آثارًا جانبية مثل الطباعة، لكن لا قيمة تُستخدم. وهذا من أكثر أخطاء المبتدئين عندما يكتبون <code>a + b;</code> وينسون <code>return</code>.", "It returns <code>undefined</code>. Its body runs and may produce side effects such as printing, but there is no usable value. This is one of the most common beginner mistakes, writing <code>a + b;</code> and forgetting <code>return</code>."),
+      I("mid", "ما الفرق بين تصريح الدالة وتعبير الدالة من حيث الرفع (hoisting)؟", "How do function declarations and function expressions differ regarding hoisting?", "التصريح <code>function f(){}</code> يُرفع بكامله فيمكن استدعاؤه قبل مكانه في الملف. أما <code>const f = function(){}</code> فالمتغير يخضع لـ TDZ، وأي استدعاء قبل السطر يعطي ReferenceError. لذلك نعرّف الدوال التعبيرية قبل استعمالها.", "A declaration <code>function f(){}</code> is hoisted entirely so it can be called before its position in the file. With <code>const f = function(){}</code> the variable is subject to the TDZ, and any call before the line throws a ReferenceError. So we define expression-style functions before use."),
+      I("senior", "ما معنى أن الدوال \"مواطنون من الدرجة الأولى\" في JavaScript؟", "What does it mean that functions are first-class citizens in JavaScript?", "أي أن الدالة قيمة مثل الأرقام: يمكن تخزينها في متغيرات ومصفوفات، وتمريرها كوسيط (callbacks)، وإعادتها من دوال أخرى (higher-order functions و closures). هذا أساس البرمجة الوظيفية ودوال مثل <code>map</code> و<code>filter</code> ومعالجات الأحداث.", "It means a function is a value like numbers: it can be stored in variables and arrays, passed as an argument (callbacks), and returned from other functions (higher-order functions and closures). This underlies functional programming and tools like <code>map</code>, <code>filter</code> and event handlers."),
+    ],
+    refs: [
+      mdn("Web/JavaScript/Guide/Functions", "MDN: دليل الدوال", "MDN: Functions guide"),
+      mdn("Web/JavaScript/Reference/Functions/Arrow_functions", "MDN: الدوال السهمية", "MDN: Arrow function expressions"),
+      jsi("function-basics", "javascript.info: أساسيات الدوال", "javascript.info: Functions"),
+    ],
+    quiz: [
+      Q("ماذا يطبع؟ <code>function f(){ return; } console.log(f());</code>", "What does it print? <code>function f(){ return; } console.log(f());</code>",
+        [["<code>null</code>", "<code>null</code>"], ["<code>0</code>", "<code>0</code>"], ["<code>undefined</code>", "<code>undefined</code>"], ["خطأ", "an error"]], 2,
+        "<code>return</code> بلا قيمة، مثل غياب return، تعيد <code>undefined</code>.", "A bare <code>return</code>, like having no return at all, gives <code>undefined</code>."),
+      Q("ماذا يحدث؟ <code>console.log(g(2)); const g = (x) => x * 2;</code>", "What happens? <code>console.log(g(2)); const g = (x) => x * 2;</code>",
+        [["يطبع 4", "it prints 4"], ["يطبع <code>undefined</code>", "it prints <code>undefined</code>"], ["<code>ReferenceError</code>", "a <code>ReferenceError</code>"], ["<code>TypeError: g is not a function</code> دائمًا", "always <code>TypeError: g is not a function</code>"]], 2,
+        "<code>const g</code> في المنطقة الميتة TDZ قبل سطر التعريف، فالاستدعاء المبكر يعطي ReferenceError.", "<code>const g</code> is in the TDZ before its definition line, so the early call throws a ReferenceError."),
+    ],
+  },
+  "prg-13": {
+    deep: [
+      T("المعاملات والوسائط: كيف تنتقل القيم", "Parameters and arguments: how values travel",
+        P("المعامل (parameter) هو اسم في تعريف الدالة، والوسيط (argument) هو القيمة الفعلية عند الاستدعاء. تخيل عامل مطعم: \"الطلب\" هو المعامل، و\"بيتزا\" هي الوسيط. عند الاستدعاء يُنشأ متغير محلي لكل معامل ويأخذ نسخة من الوسيط. تتبّع:", "A parameter is a name in the function definition and an argument is the actual value at the call. Think of a restaurant waiter: \"the order\" is the parameter and \"pizza\" is the argument. On a call a local variable is created per parameter and receives the argument. Trace:"),
+        K(`function greet(name, greeting = "Hello") {
+  return greeting + ", " + name;
+}
+console.log(greet("Sara"));          // "Hello, Sara"
+console.log(greet("Omar", "Hi"));    // "Hi, Omar"
+console.log(greet());                // "Hello, undefined"`),
+        UL(["<code>greet(\"Sara\")</code>: <code>name = \"Sara\"</code> و<code>greeting</code> تأخذ الافتراضي", "<code>greet(\"Sara\")</code>: <code>name = \"Sara\"</code> and <code>greeting</code> takes its default"], ["الوسيط الناقص يصبح <code>undefined</code> ثم تُطبَّق القيمة الافتراضية", "A missing argument becomes <code>undefined</code> and then the default applies"], ["الوسائط الزائدة تُتجاهل بلا خطأ", "Extra arguments are ignored without error"]),
+        P("الأنواع البدائية تُمرَّر بالنسخة، أما الكائنات والمصفوفات فيُمرَّر المرجع نفسه، لذا تعديلها داخل الدالة يغيّر الأصل. هذا مصدر أخطاء مخفية:", "Primitives are passed by copy, but objects and arrays pass the same reference, so changing them inside the function changes the original. This is a source of hidden bugs:"),
+        K(`function bump(n, list) {
+  n = n + 1;         // changes only the local copy
+  list.push(99);     // changes the caller's array!
+}
+let x = 1, arr = [];
+bump(x, arr);
+console.log(x, arr); // 1 [99]`)),
+      T("المعاملات المتبقية وترتيب الوسائط", "Rest parameters and argument order",
+        P("الوسائط تُطابَق بالترتيب لا بالاسم، فعكس الترتيب يعطي نتائج خاطئة بصمت. وعندما لا نعرف عدد الوسائط نستخدم المعامل المتبقي <code>...rest</code> الذي يجمعها في مصفوفة حقيقية.", "Arguments are matched by position, not name, so swapping the order silently gives wrong results. When the number of arguments is unknown, use the rest parameter <code>...rest</code>, which collects them into a real array."),
+        K(`function total(...nums) {
+  let sum = 0;
+  for (const n of nums) sum += n;
+  return sum;
+}
+console.log(total(1, 2, 3, 4)); // 10
+
+function area({ w, h }) { return w * h; }  // named via an object
+console.log(area({ h: 2, w: 5 }));         // 10, order is irrelevant`),
+        P("نصيحة: إذا زادت المعاملات عن ثلاثة، مرّر كائنًا واحدًا بخصائص مسمّاة فيصبح الاستدعاء مقروءًا ولا يهم الترتيب.", "Tip: when a function takes more than three parameters, pass a single object with named properties so the call is readable and order stops mattering.")),
+    ],
+    interview: [
+      I("junior", "ما الفرق بين المعامل (parameter) والوسيط (argument)؟", "What is the difference between a parameter and an argument?", "المعامل هو الاسم الذي نكتبه في تعريف الدالة كحاوية للمدخل. الوسيط هو القيمة الفعلية التي نمررها عند الاستدعاء. في <code>function f(a){}</code> الاسم <code>a</code> معامل، وفي <code>f(5)</code> العدد 5 وسيط.", "A parameter is the name we write in the function definition as a container for input. An argument is the actual value we pass at the call. In <code>function f(a){}</code> the name <code>a</code> is a parameter, and in <code>f(5)</code> the number 5 is an argument."),
+      I("junior", "ماذا يحدث إذا مررنا وسائط أقل أو أكثر من المعاملات؟", "What happens if we pass fewer or more arguments than parameters?", "الوسائط الناقصة تجعل المعاملات المقابلة <code>undefined</code> دون خطأ، والزائدة تُتجاهل (ويمكن قراءتها بـ <code>...rest</code>). لذلك نضع قيمًا افتراضية أو نتحقق من المدخلات داخل الدالة.", "Missing arguments leave the matching parameters <code>undefined</code> with no error, and extra ones are ignored (but can be read with <code>...rest</code>). So we add default values or validate inputs inside the function."),
+      I("mid", "هل JavaScript تمرر بالقيمة أم بالمرجع؟", "Does JavaScript pass by value or by reference?", "دائمًا بالقيمة، لكن قيمة الكائن هي مرجع إلى مكانه في الذاكرة. لذا تعديل خصائص الكائن داخل الدالة يظهر خارجها، أما إعادة إسناد المعامل لكائن جديد فلا يؤثر على الأصل. لتفادي ذلك ننسخ الكائن أولًا بـ spread أو <code>structuredClone</code>.", "Always by value, but an object's value is a reference to its place in memory. So changing an object's properties inside the function shows outside, while reassigning the parameter to a new object does not affect the original. To avoid that, copy the object first with spread or <code>structuredClone</code>."),
+      I("senior", "ما مخاطر القيم الافتراضية للمعاملات؟", "What are the pitfalls of default parameter values?", "تُحسب القيمة الافتراضية عند كل استدعاء، فالكائن أو المصفوفة الافتراضية جديد كل مرة (وهذا جيد). لكنها تُفعَّل فقط مع <code>undefined</code> وليس <code>null</code> أو 0. ويمكنها الإشارة لمعاملات سابقة فقط، ويؤثر ترتيب المعاملات في طريقة الاستدعاء.", "The default is evaluated on every call, so a default object or array is fresh each time (good). But it activates only for <code>undefined</code>, not <code>null</code> or 0. It can reference only earlier parameters, and parameter order affects how calls are written."),
+    ],
+    refs: [
+      mdn("Web/JavaScript/Reference/Functions/Default_parameters", "MDN: القيم الافتراضية للمعاملات", "MDN: Default parameters"),
+      mdn("Web/JavaScript/Reference/Functions/rest_parameters", "MDN: المعاملات المتبقية", "MDN: Rest parameters"),
+      jsi("function-basics", "javascript.info: أساسيات الدوال", "javascript.info: Function basics"),
+    ],
+    quiz: [
+      Q("ماذا يطبع؟ <code>function f(a, b = a * 2) { return b; } console.log(f(3, null));</code>", "What does it print? <code>function f(a, b = a * 2) { return b; } console.log(f(3, null));</code>",
+        [["<code>6</code>", "<code>6</code>"], ["<code>null</code>", "<code>null</code>"], ["<code>0</code>", "<code>0</code>"], ["<code>undefined</code>", "<code>undefined</code>"]], 1,
+        "القيمة الافتراضية تُفعَّل مع <code>undefined</code> فقط، و<code>null</code> قيمة مقصودة فتبقى كما هي.", "The default only applies to <code>undefined</code>; <code>null</code> is an intentional value so it stays."),
+      Q("ماذا يطبع؟ <code>function f(o){ o.x = 2; o = { x: 3 }; } const p = { x: 1 }; f(p); console.log(p.x);</code>", "What does it print? <code>function f(o){ o.x = 2; o = { x: 3 }; } const p = { x: 1 }; f(p); console.log(p.x);</code>",
+        [["<code>1</code>", "<code>1</code>"], ["<code>2</code>", "<code>2</code>"], ["<code>3</code>", "<code>3</code>"], ["<code>undefined</code>", "<code>undefined</code>"]], 1,
+        "<code>o.x = 2</code> يعدّل الكائن الأصلي عبر المرجع، أما <code>o = {x:3}</code> فيعيد ربط المعامل المحلي فقط ولا يغيّر <code>p</code>.", "<code>o.x = 2</code> modifies the original object through the reference, but <code>o = {x:3}</code> only rebinds the local parameter and does not change <code>p</code>."),
+    ],
+  },
+  "prg-14": {
+    deep: [
+      T("النطاق: من يرى من؟ سلسلة النطاقات", "Scope: who can see what? The scope chain",
+        P("النطاق مثل غرف في بيت: تستطيع الغرفة الداخلية رؤية ما في الممرّ الخارجي، لكن الممر لا يرى ما بداخل الغرف. عندما تبحث JavaScript عن اسم تبدأ من النطاق الحالي ثم تصعد للخارجي حتى النطاق العام، وتتوقف عند أول تطابق. هناك نطاق عام، ونطاق دالة، ونطاق كتلة <code>{ }</code> لـ <code>let</code> و<code>const</code>.", "Scope is like rooms in a house: an inner room can see the hallway outside, but the hallway cannot see inside the rooms. When JavaScript looks up a name it starts in the current scope and climbs outward to the global scope, stopping at the first match. There is global scope, function scope, and block scope <code>{ }</code> for <code>let</code> and <code>const</code>."),
+        K(`const x = "global";
+function outer() {
+  const y = "outer";
+  function inner() {
+    const z = "inner";
+    console.log(x, y, z); // all three found by climbing
+  }
+  inner();
+  console.log(z);          // ReferenceError: z is not defined
+}
+outer();`),
+        UL(["داخل <code>inner</code>: <code>z</code> محلي، و<code>y</code> من <code>outer</code>، و<code>x</code> من العام", "Inside <code>inner</code>: <code>z</code> is local, <code>y</code> comes from <code>outer</code>, <code>x</code> from global"], ["في <code>outer</code> الاسم <code>z</code> غير موجود في أي نطاق أعلى فيحدث ReferenceError", "In <code>outer</code> the name <code>z</code> exists in no scope upward, so a ReferenceError occurs"]),
+        P("التظليل (shadowing): إذا عرّفت اسمًا بنفس اسم متغير خارجي فإن الداخلي يخفي الخارجي دون تغييره:", "Shadowing: if you declare a name equal to an outer variable, the inner one hides the outer without changing it:"),
+        K(`let level = 1;
+function test() {
+  let level = 2;      // new variable, shadows the outer one
+  console.log(level); // 2
+}
+test();
+console.log(level);   // 1`)),
+      T("الإغلاق (closure) وفخ var في الحلقات", "Closures and the var-in-loops trap",
+        P("الدالة تتذكر النطاق الذي وُلدت فيه حتى بعد انتهاء النطاق الخارجي، وهذا هو الإغلاق (closure). مثل حقيبة ظهر تحمل متغيرات الدالة الأم. يُستخدم لعدّادات ومتغيرات خاصة.", "A function remembers the scope where it was born even after the outer scope has finished; that is a closure. It is like a backpack carrying the parent function's variables. It is used for counters and private variables."),
+        K(`function makeCounter() {
+  let n = 0;
+  return () => ++n;   // remembers n
+}
+const c = makeCounter();
+console.log(c(), c(), c()); // 1 2 3
+
+const fs = [];
+for (var i = 0; i < 3; i++) fs.push(() => i);
+console.log(fs.map((f) => f())); // [3, 3, 3] with var
+// with let each round gets its own i: [0, 1, 2]`),
+        P("السبب: <code>var</code> تعطي متغيرًا واحدًا للدالة كلها فتشترك فيه الدوال الثلاث، أما <code>let</code> فتنشئ متغيرًا جديدًا لكل دورة. ومن الأخطاء الشائعة أيضًا إسناد قيمة لاسم غير معرّف فيُنشأ متغير عام بالخطأ في الوضع غير الصارم.", "The reason: <code>var</code> gives one variable for the whole function shared by all three functions, while <code>let</code> creates a fresh variable per round. Another common bug is assigning to an undeclared name, which creates an accidental global in sloppy mode.")),
+    ],
+    interview: [
+      I("junior", "ما هو النطاق (scope)؟", "What is scope?", "هو المنطقة من الكود التي يمكن الوصول فيها إلى متغير. المتغير المعرّف داخل دالة يكون محليًا لا يُرى من الخارج، والمتغير العام يُرى من كل مكان. تقليل النطاق يقلل الأخطاء ويمنع تعارض الأسماء.", "It is the region of code where a variable can be accessed. A variable declared in a function is local and invisible outside, while a global variable is visible everywhere. Keeping scope small reduces bugs and prevents name clashes."),
+      I("junior", "لماذا نتجنب المتغيرات العامة؟", "Why do we avoid global variables?", "لأن أي جزء من البرنامج يستطيع تغييرها، فيصعب تتبع من غيّرها، وقد تتصادم الأسماء مع مكتبات أخرى، ويصعب اختبار الدوال التي تعتمد عليها. الأفضل تمرير القيم كوسائط وحصر المتغيرات في أضيق نطاق.", "Because any part of the program can change them, making it hard to trace who did, names can collide with other libraries, and functions depending on them are hard to test. It is better to pass values as arguments and keep variables in the narrowest scope."),
+      I("mid", "ما هو الإغلاق (closure) وأين نستخدمه؟", "What is a closure and where do we use it?", "هو دالة تحتفظ بإمكانية الوصول إلى متغيرات نطاقها الخارجي حتى بعد انتهاء تنفيذ ذلك النطاق. نستخدمه لإنشاء بيانات خاصة، وعدّادات، ودوال مصنعية، ومعالجات أحداث تتذكر حالتها، وفي التخزين المؤقت (memoization).", "It is a function that keeps access to the variables of its outer scope even after that scope has finished running. We use it for private data, counters, factory functions, event handlers that remember state, and memoization."),
+      I("senior", "اشرح لماذا تعطي <code>var</code> نتائج غريبة في حلقة مع <code>setTimeout</code>.", "Explain why <code>var</code> behaves strangely in a loop with <code>setTimeout</code>.", "لأن <code>var</code> محدودة بالدالة، فكل الدورات تشترك في متغير واحد، وعندما تعمل دوال المؤقت بعد انتهاء الحلقة يكون المتغير قد وصل لقيمته النهائية. <code>let</code> تنشئ ربطًا جديدًا لكل دورة، أو نلتف بدالة فورية تلتقط القيمة.", "Because <code>var</code> is function-scoped, all iterations share one variable, and when the timer callbacks run after the loop ends it already has its final value. <code>let</code> creates a fresh binding per iteration, or you can wrap in an immediately-invoked function that captures the value."),
+    ],
+    refs: [
+      mdn("Glossary/Scope", "MDN: مسرد النطاق", "MDN: Scope (glossary)"),
+      mdn("Web/JavaScript/Closures", "MDN: الإغلاقات", "MDN: Closures"),
+      jsi("closure", "javascript.info: النطاق والإغلاق", "javascript.info: Variable scope, closure"),
+    ],
+    quiz: [
+      Q("ماذا يطبع؟ <code>const fs=[]; for (let i=0;i&lt;3;i++) fs.push(()=>i); console.log(fs[0](), fs[2]());</code>", "What does it print? <code>const fs=[]; for (let i=0;i&lt;3;i++) fs.push(()=>i); console.log(fs[0](), fs[2]());</code>",
+        [["<code>3 3</code>", "<code>3 3</code>"], ["<code>0 2</code>", "<code>0 2</code>"], ["<code>0 0</code>", "<code>0 0</code>"], ["<code>undefined undefined</code>", "<code>undefined undefined</code>"]], 1,
+        "<code>let</code> ينشئ ربطًا جديدًا لـ i في كل دورة، فتلتقط كل دالة قيمتها الخاصة: 0 و2.", "<code>let</code> creates a new binding of i per iteration, so each function captures its own value: 0 and 2."),
+      Q("ماذا يطبع؟ <code>let v = 1; function f(){ console.log(v); let v = 2; } f();</code>", "What does it print? <code>let v = 1; function f(){ console.log(v); let v = 2; } f();</code>",
+        [["<code>1</code>", "<code>1</code>"], ["<code>2</code>", "<code>2</code>"], ["<code>undefined</code>", "<code>undefined</code>"], ["<code>ReferenceError</code>", "<code>ReferenceError</code>"]], 3,
+        "الـ <code>let v</code> الداخلي يظلّل الخارجي في كامل جسم الدالة، فالقراءة قبل تعريفه تقع في TDZ وتعطي ReferenceError.", "The inner <code>let v</code> shadows the outer one across the whole function body, so reading it before its declaration hits the TDZ and throws a ReferenceError."),
+    ],
+  },
+  "prg-15": {
+    deep: [
+      T("المصفوفة في الذاكرة: الفهرس يبدأ من الصفر", "The array in memory: why the index starts at zero",
+        P("المصفوفة صف من الخانات المرقمة تحمل قيمًا بالترتيب، كقطار عرباته مرقمة من 0. الفهرس هو بُعد العربة عن الأول، لذلك الأولى بُعدها صفر والأخيرة رقمها <code>length - 1</code>. قراءة فهرس غير موجود لا تسبب خطأ بل تعطي <code>undefined</code>.", "An array is a row of numbered slots holding values in order, like train cars numbered from 0. The index is the distance from the first car, so the first is at distance zero and the last is at <code>length - 1</code>. Reading a missing index is not an error; it gives <code>undefined</code>."),
+        K(`const fruits = ["apple", "banana", "cherry"];
+console.log(fruits[0]);            // "apple"
+console.log(fruits[fruits.length - 1]); // "cherry"
+console.log(fruits[5]);            // undefined
+fruits.push("date");               // add to end
+fruits.pop();                      // remove from end
+console.log(fruits.length);        // 3`),
+        UL(["<code>push</code> و<code>pop</code> يعملان على النهاية وهما سريعان", "<code>push</code> and <code>pop</code> work at the end and are fast"], ["<code>unshift</code> و<code>shift</code> يعملان على البداية ويزيحان كل العناصر", "<code>unshift</code> and <code>shift</code> work at the start and shift every element"], ["<code>length</code> يتغير تلقائيًا", "<code>length</code> updates automatically"]),
+        P("تتبّع <code>map</code> و<code>filter</code>: كلاهما يعيد مصفوفة جديدة دون تعديل الأصلية. أما <code>sort</code> فيعدّل الأصلية، وبلا دالة مقارنة يرتب كنصوص فيضع 10 قبل 2:", "Trace <code>map</code> and <code>filter</code>: both return a new array without changing the original. <code>sort</code>, however, mutates the original and with no compare function sorts as strings, placing 10 before 2:"),
+        K(`const n = [1, 2, 3, 4];
+console.log(n.map((x) => x * 2));       // [2, 4, 6, 8]
+console.log(n.filter((x) => x % 2 === 0)); // [2, 4]
+console.log([10, 2, 1].sort());          // [1, 10, 2]  (strings!)
+console.log([10, 2, 1].sort((a, b) => a - b)); // [1, 2, 10]`)),
+      T("المصفوفات مراجع: النسخ والمقارنة", "Arrays are references: copying and comparing",
+        P("المصفوفة كائن، فالمتغير يحمل مرجعًا إليها. إسناد <code>b = a</code> لا ينسخ العناصر بل يجعل الاسمين يشيران إلى المصفوفة نفسها، والمقارنة بـ <code>===</code> تقارن المراجع لا المحتوى.", "An array is an object, so the variable holds a reference to it. Assigning <code>b = a</code> does not copy the elements but makes both names point to the same array, and comparing with <code>===</code> compares references, not content."),
+        K(`const a = [1, 2];
+const b = a;
+b.push(3);
+console.log(a);                 // [1, 2, 3]  same array!
+const c = [...a];               // real (shallow) copy
+c.push(4);
+console.log(a.length, c.length); // 3 4
+console.log([1] === [1]);       // false
+console.log(JSON.stringify(a) === JSON.stringify(b)); // true`),
+        P("خطأ شائع: تعديل المصفوفة داخل حلقة تدور عليها، وكذلك استخدام <code>for...in</code> عليها. استخدم <code>for...of</code> أو <code>forEach</code>. ولاحظ أن النسخ بـ spread سطحي: العناصر التي هي كائنات تبقى مشتركة.", "Common bug: mutating an array inside a loop that iterates over it, or using <code>for...in</code> on it. Use <code>for...of</code> or <code>forEach</code>. Note that spread copying is shallow: elements that are objects stay shared.")),
+    ],
+    interview: [
+      I("junior", "لماذا يبدأ فهرس المصفوفة من الصفر؟", "Why does an array index start at zero?", "لأن الفهرس يمثل الإزاحة (offset) عن عنوان أول عنصر في الذاكرة، والعنصر الأول إزاحته صفر. هذه عادة موروثة من لغات مثل C وصارت معيارًا. لذلك آخر عنصر فهرسه <code>length - 1</code>.", "Because the index represents an offset from the address of the first element in memory, and the first element has an offset of zero. It is a convention inherited from languages such as C and became standard. So the last element has the index <code>length - 1</code>."),
+      I("junior", "ما الفرق بين <code>push</code> و<code>pop</code> و<code>shift</code> و<code>unshift</code>؟", "What is the difference between <code>push</code>, <code>pop</code>, <code>shift</code> and <code>unshift</code>?", "<code>push</code> يضيف عنصرًا في النهاية و<code>pop</code> يزيل الأخير ويعيده. <code>unshift</code> يضيف في البداية و<code>shift</code> يزيل الأول ويعيده. العمليات على البداية أبطأ لأن كل العناصر تتحرك لتعيد ترقيمها.", "<code>push</code> adds an element at the end and <code>pop</code> removes and returns the last one. <code>unshift</code> adds at the start and <code>shift</code> removes and returns the first. Operations at the start are slower because every element moves to be renumbered."),
+      I("mid", "ما الفرق بين <code>map</code> و<code>forEach</code>؟", "What is the difference between <code>map</code> and <code>forEach</code>?", "<code>map</code> يعيد مصفوفة جديدة بنتائج الدالة لكل عنصر ويُستخدم للتحويل. <code>forEach</code> لا يعيد شيئًا ويُستخدم للآثار الجانبية مثل الطباعة. استخدام <code>map</code> وتجاهل نتيجته خطأ شائع يدل على أن <code>forEach</code> هو المقصود.", "<code>map</code> returns a new array with the function's result for each element and is used for transformation. <code>forEach</code> returns nothing and is used for side effects such as printing. Using <code>map</code> and ignoring its result is a common smell indicating <code>forEach</code> was meant."),
+      I("senior", "كيف تنسخ مصفوفة ولماذا لا يكفي <code>b = a</code>؟", "How do you copy an array and why is <code>b = a</code> not enough?", "<code>b = a</code> ينسخ المرجع فيشير الاسمان إلى المصفوفة نفسها. للنسخ السطحي نستخدم <code>[...a]</code> أو <code>a.slice()</code>، وللنسخ العميق مع كائنات متداخلة نستخدم <code>structuredClone(a)</code>. النسخ السطحي يترك الكائنات الداخلية مشتركة.", "<code>b = a</code> copies the reference so both names point to the same array. For a shallow copy use <code>[...a]</code> or <code>a.slice()</code>, and for a deep copy with nested objects use <code>structuredClone(a)</code>. A shallow copy leaves inner objects shared."),
+    ],
+    refs: [
+      mdn("Web/JavaScript/Reference/Global_Objects/Array", "MDN: كائن Array", "MDN: The Array object"),
+      mdn("Web/JavaScript/Guide/Indexed_collections", "MDN: المجموعات المفهرسة", "MDN: Indexed collections"),
+      jsi("array", "javascript.info: المصفوفات", "javascript.info: Arrays"),
+    ],
+    quiz: [
+      Q("ماذا يطبع؟ <code>const a=[1,2,3]; const b=a; b.pop(); console.log(a.length);</code>", "What does it print? <code>const a=[1,2,3]; const b=a; b.pop(); console.log(a.length);</code>",
+        [["<code>3</code>", "<code>3</code>"], ["<code>2</code>", "<code>2</code>"], ["<code>1</code>", "<code>1</code>"], ["<code>undefined</code>", "<code>undefined</code>"]], 1,
+        "<code>b</code> و<code>a</code> يشيران إلى المصفوفة نفسها، فحذف عنصر عبر b يظهر في a ويصبح الطول 2.", "<code>b</code> and <code>a</code> point to the same array, so removing an element through b shows in a and the length becomes 2."),
+      Q("ما ناتج <code>[3, 20, 100].sort()</code>؟", "What does <code>[3, 20, 100].sort()</code> return?",
+        [["<code>[3, 20, 100]</code>", "<code>[3, 20, 100]</code>"], ["<code>[100, 20, 3]</code>", "<code>[100, 20, 3]</code>"], ["<code>[100, 3, 20]</code>", "<code>[100, 3, 20]</code>"], ["<code>[20, 100, 3]</code>", "<code>[20, 100, 3]</code>"]], 1,
+        "بلا دالة مقارنة يرتب <code>sort</code> العناصر كنصوص: \"100\" ثم \"20\" ثم \"3\" فتكون النتيجة <code>[100, 20, 3]</code>. للأرقام نستخدم <code>(a, b) => a - b</code>.", "Without a compare function <code>sort</code> orders elements as strings: \"100\", \"20\", \"3\" (here the printed result is <code>[100, 20, 3]</code> as strings order). For numbers use <code>(a, b) => a - b</code>."),
+    ],
+  },
+  "prg-16": {
+    deep: [
+      T("الكائن: خصائص وقيم ومرجع واحد", "The object: properties, values and one reference",
+        P("الكائن حاوية من أزواج <strong>مفتاح: قيمة</strong>، مثل بطاقة هوية فيها حقول مسمّاة. الوصول بالنقطة <code>user.name</code> أو بالأقواس <code>user[\"name\"]</code> (وهي ضرورية عندما يكون المفتاح في متغير أو يحوي مسافة). قراءة مفتاح غير موجود تعطي <code>undefined</code>.", "An object is a container of <strong>key: value</strong> pairs, like an ID card with named fields. Access with dot <code>user.name</code> or brackets <code>user[\"name\"]</code> (needed when the key is in a variable or contains a space). Reading a missing key gives <code>undefined</code>."),
+        K(`const user = { name: "Sara", age: 25, skills: ["js", "css"] };
+user.age = 26;                 // update
+user.city = "Cairo";           // add
+delete user.skills;            // remove
+const key = "name";
+console.log(user[key]);        // "Sara"
+console.log(user.phone);       // undefined
+console.log("age" in user);    // true`),
+        UL(["الأسطر 2-4: نعدّل الكائن نفسه حتى لو كان معرّفًا بـ <code>const</code>", "Lines 2-4: we mutate the same object even though it is declared with <code>const</code>"], ["<code>user[key]</code> يستخدم قيمة المتغير كاسم للخاصية", "<code>user[key]</code> uses the variable's value as the property name"], ["<code>in</code> يفحص وجود المفتاح لا قيمته", "<code>in</code> checks for the key's existence, not its value"]),
+        P("خطأ شائع: قراءة خاصية من قيمة غير موجودة: <code>user.address.street</code> تنهار إذا كان <code>address</code> غير معرّف (TypeError). الحل هو التسلسل الاختياري <code>?.</code>:", "Common bug: reading a property of a missing value: <code>user.address.street</code> crashes if <code>address</code> is undefined (TypeError). The fix is optional chaining <code>?.</code>:"),
+        K(`console.log(user.address?.street);        // undefined, no crash
+console.log(user.address?.street ?? "n/a"); // "n/a"
+// console.log(user.address.street);        // TypeError`)),
+      T("الكائنات مراجع ودمج الكائنات والمرور على الخصائص", "Objects are references, merging and iterating keys",
+        P("مثل المصفوفات، الكائن يُمرَّر ويُنسخ بالمرجع. <code>b = a</code> لا ينشئ نسخة. للنسخ السطحي استخدم spread <code>{ ...a }</code>، وهو أيضًا يدمج كائنين حيث تفوز القيمة الأخيرة. وللمرور على الخصائص استخدم <code>Object.keys</code> و<code>Object.values</code> و<code>Object.entries</code>.", "Like arrays, objects are passed and copied by reference. <code>b = a</code> creates no copy. For a shallow copy use spread <code>{ ...a }</code>, which also merges two objects where the last value wins. To iterate properties use <code>Object.keys</code>, <code>Object.values</code> and <code>Object.entries</code>."),
+        K(`const a = { x: 1, y: 2 };
+const b = a;           // same object
+b.x = 99;
+console.log(a.x);      // 99
+
+const c = { ...a, y: 5, z: 7 };  // copy + override + add
+console.log(c);        // { x: 99, y: 5, z: 7 }
+
+for (const [k, v] of Object.entries(c)) {
+  console.log(k + "=" + v);
+}`),
+        P("وفي الدوال: عندما يكون الكائن عمليًا وصفًا لشيء (مستخدم، منتج) استخدمه، وعندما تحتاج قائمة مرتبة من عناصر متشابهة استخدم المصفوفة، وغالبًا نجمع الاثنين: مصفوفة من الكائنات.", "In practice: use an object when it describes one thing (a user, a product), use an array for an ordered list of similar items, and very often combine both: an array of objects.")),
+    ],
+    interview: [
+      I("junior", "ما الفرق بين الوصول بالنقطة والوصول بالأقواس؟", "What is the difference between dot and bracket access?", "<code>obj.name</code> أقصر لكنه يتطلب اسم خاصية ثابتًا وصالحًا. <code>obj[\"name\"]</code> يقبل أي نص أو متغير، فنستخدمه عندما يكون المفتاح ديناميكيًا أو يحتوي على مسافة أو شرطة. كلاهما يعطي النتيجة نفسها للمفاتيح العادية.", "<code>obj.name</code> is shorter but needs a fixed, valid property name. <code>obj[\"name\"]</code> accepts any string or variable, so we use it when the key is dynamic or contains a space or dash. Both give the same result for ordinary keys."),
+      I("junior", "ماذا يحدث عند قراءة خاصية غير موجودة؟", "What happens when you read a property that does not exist?", "تعيد <code>undefined</code> دون خطأ. لكن قراءة خاصية من <code>undefined</code> نفسه (مثل <code>a.b.c</code> حيث b غير موجودة) تسبب TypeError. نستخدم <code>?.</code> للحماية ونفحص الوجود بـ <code>in</code> أو <code>Object.hasOwn</code>.", "It returns <code>undefined</code> without an error. But reading a property of <code>undefined</code> itself (like <code>a.b.c</code> where b is missing) throws a TypeError. Use <code>?.</code> for protection and check existence with <code>in</code> or <code>Object.hasOwn</code>."),
+      I("mid", "كيف تنسخ كائنًا؟ وما الفرق بين النسخ السطحي والعميق؟", "How do you copy an object, and what is the difference between shallow and deep copy?", "النسخ السطحي <code>{ ...obj }</code> أو <code>Object.assign</code> ينسخ الخصائص الأولى فقط، فالكائنات الداخلية تبقى مشتركة. النسخ العميق <code>structuredClone(obj)</code> ينسخ كل المستويات (دون الدوال). تجنب <code>JSON.parse(JSON.stringify())</code> لأنه يفقد التواريخ والدوال و<code>undefined</code>.", "A shallow copy <code>{ ...obj }</code> or <code>Object.assign</code> copies only the top-level properties, so inner objects stay shared. A deep copy <code>structuredClone(obj)</code> copies all levels (except functions). Avoid <code>JSON.parse(JSON.stringify())</code> because it loses dates, functions and <code>undefined</code>."),
+      I("senior", "متى تستخدم <code>Map</code> بدل الكائن العادي؟", "When would you use a <code>Map</code> instead of a plain object?", "عندما تكون المفاتيح غير نصية أو غير معروفة مسبقًا أو كثيرة التغير، فـ <code>Map</code> يقبل أي نوع مفتاح، ويحافظ على ترتيب الإدخال، وله خاصية <code>size</code>، ولا يتعارض مع مفاتيح موروثة مثل <code>toString</code>. الكائن العادي أنسب لبيانات ثابتة الشكل ولـ JSON.", "When keys are non-string, not known in advance, or change frequently: <code>Map</code> accepts any key type, keeps insertion order, has a <code>size</code> property and does not clash with inherited keys like <code>toString</code>. A plain object suits fixed-shape data and JSON."),
+    ],
+    refs: [
+      mdn("Web/JavaScript/Guide/Working_with_objects", "MDN: العمل مع الكائنات", "MDN: Working with objects"),
+      mdn("Web/JavaScript/Reference/Operators/Optional_chaining", "MDN: التسلسل الاختياري", "MDN: Optional chaining"),
+      jsi("object", "javascript.info: الكائنات", "javascript.info: Objects"),
+    ],
+    quiz: [
+      Q("ماذا يطبع؟ <code>const o = { a: { b: 1 } }; const c = { ...o }; c.a.b = 2; console.log(o.a.b);</code>", "What does it print? <code>const o = { a: { b: 1 } }; const c = { ...o }; c.a.b = 2; console.log(o.a.b);</code>",
+        [["<code>1</code>", "<code>1</code>"], ["<code>2</code>", "<code>2</code>"], ["<code>undefined</code>", "<code>undefined</code>"], ["<code>TypeError</code>", "<code>TypeError</code>"]], 1,
+        "الـ spread ينسخ سطحيًا: الكائن الداخلي <code>a</code> يبقى مشتركًا بين <code>o</code> و<code>c</code> فيظهر التعديل في الأصل.", "Spread copies shallowly: the inner object <code>a</code> stays shared between <code>o</code> and <code>c</code>, so the change shows in the original."),
+      Q("ماذا يعطي؟ <code>const u = { name: \"A\" }; console.log(u.profile?.age ?? \"none\");</code>", "What does it give? <code>const u = { name: \"A\" }; console.log(u.profile?.age ?? \"none\");</code>",
+        [["<code>TypeError</code>", "<code>TypeError</code>"], ["<code>undefined</code>", "<code>undefined</code>"], ["<code>\"none\"</code>", "<code>\"none\"</code>"], ["<code>null</code>", "<code>null</code>"]], 2,
+        "<code>u.profile</code> غير موجود فيتوقف <code>?.</code> ويعيد <code>undefined</code> دون خطأ، ثم يستبدله <code>??</code> بـ \"none\".", "<code>u.profile</code> is missing so <code>?.</code> short-circuits to <code>undefined</code> with no error, and <code>??</code> then replaces it with \"none\"."),
+    ],
+  },
 };
