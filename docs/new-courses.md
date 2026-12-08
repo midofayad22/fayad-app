@@ -7,7 +7,7 @@ reverting means removing the course from `js/catalog.js` and the homepage.
 | Course | id | Lessons | Runtime | Page |
 |---|---|---|---|---|
 | Advanced JavaScript | `ajs` | 22 | `js` (Worker) | `/advanced-javascript/advanced-javascript.html` |
-| Bootstrap 5 (5.3.8) | `bs` | 20 | `html` + vendored Bootstrap | `/bootstrap-learning/bootstrap-learning.html` |
+| Bootstrap 5 (5.3.9) | `bs` | 20 | `html` + vendored Bootstrap | `/bootstrap-learning/bootstrap-learning.html` |
 | Tailwind CSS (v4.3.3) | `tw` | 20 | `html` + vendored `@tailwindcss/browser` | `/tailwind-learning/tailwind-learning.html` |
 
 Advanced JavaScript does not repeat the basic JavaScript course: it covers scope/closures/`this`, functional patterns, prototypes and classes,
