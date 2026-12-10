@@ -39,3 +39,21 @@ body[data-track] .ar-preview.is-live, body[data-track] .ar-preview { background-
   .gd-howto-steps li { padding: 8px 10px; font-size: .92rem; line-height: 1.5; }
   .gd-howto-steps b { width: 24px; height: 24px; font-size: .8rem; }
 }
+
+/* phones: put the thing you type into right after the goal, not below every board */
+@media (max-width: 860px) {
+  html body .fqg-play > * { order: 6; }
+  html body .fqg-play > .fqg-bar { order: 0; } html body .fqg-play > .fqg-brief { order: 1; }
+  html body .fqg-boards { display: contents; }
+  html body .fqg-boards > .fqg-fig:first-child { order: 2; }
+  html body .fqg-work { order: 3; }
+  html body .fqg-boards > .fqg-fig:last-child { order: 4; }
+  html body .sqg-play > * { order: 6; }
+  html body .sqg-play > .sqg-bar { order: 0; } html body .sqg-play > .sqg-brief { order: 1; }
+  html body .sqg-grid { display: contents; }
+  html body .sqg-grid > .sqg-fig:first-child { order: 2; }
+  html body .sqg-play > .sqg-war { order: 3; }
+  html body .sqg-play > .sqg-console { order: 4; }
+  html body .sqg-grid > .sqg-fig:last-child { order: 7; }
+  html body .sqg-play > .sqg-side { order: 8; }
+}

@@ -204,3 +204,4 @@ Checklist: [x] Adventure mechanics v2  [x] Zombie web-lab (supersedes the JS-onl
 ## Final pass
 - Bootstrap vendored upgraded to 5.3.9 (latest 5.3.x; not v6). Tailwind content verified against v4 behaviour; Angular pipes anchor verified.
 - Signed-in home hero redesigned; deep layer complete for all 11 tracks.
+- Games UX pass: deferred preview (no render per keystroke), game-ds.css shared design system, how-to-play strips, phone ordering (task→input→board) for Flex/Selector, one-row level scroller in arenas.
