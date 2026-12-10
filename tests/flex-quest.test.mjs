@@ -16,7 +16,7 @@ async function open(hash = "", { vp = { width: 1280, height: 900 }, solved = 0, 
   const errors = []; page.on("pageerror", (e) => { if (!/serviceWorker/.test(e.message)) errors.push(e.message); });
   await page.goto(base + "/play/flex-quest.html" + hash); return { page, ctx, errors };
 }
-const type = async (page, css) => { await page.locator("#fqCss").evaluate((t, v) => { t.value = v; t.dispatchEvent(new Event("input", { bubbles: true })); }, css); };
+const type = async (page, css) => { await page.locator("#fqCss").evaluate((t, v) => { t.value = v; t.dispatchEvent(new Event("input", { bubbles: true })); }, css); await page.click(".gk-apply-btn"); };
 
 test("all 24 levels: reference and alternative solutions match, starters do not", { timeout: 120000 }, async () => {
   const { page, ctx } = await open(""); await page.waitForFunction(() => window.__fq);

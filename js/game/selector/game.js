@@ -156,7 +156,7 @@ function win(q, sp) {
   document.dispatchEvent(new CustomEvent("fayad:gamepoints", { detail: { points: r.data.points } }));
 }
 
-$("sqInput").addEventListener("input", check);
+$("sqInput").addEventListener("input", check); /* single-line query: matching is a cheap DOM lookup, so it stays instant */
 $("sqHint").addEventListener("click", () => { const l = lvl(), n = $("sqHints").children.length; if (n >= l.hints.length) { $("sqMsg").textContent = T("noHint"); return; } hinted = true; $("sqHintBox").hidden = false; const li = document.createElement("li"); li.textContent = l.hints[n][lang()]; if (/[.#:\[>+~(]/.test(li.textContent) && li.textContent.length < 40 && !/[ء-ي]/.test(li.textContent)) li.dir = "ltr"; $("sqHints").appendChild(li); });
 $("sqSol").addEventListener("click", () => { solShown = true; $("sqMsg").textContent = T("solShown"); $("sqInput").value = lvl().want; check(); });
 $("sqReset").addEventListener("click", () => openLevel(lvl().id));

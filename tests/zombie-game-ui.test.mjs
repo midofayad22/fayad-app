@@ -21,7 +21,7 @@ async function open(w, h, { lang = "ar", m = null, touch = false, solved = 0 } =
   return { ctx, page, errs };
 }
 const frameOf = (page) => page.frames().find((f) => f !== page.mainFrame());
-async function setCode(page, name, text) { await page.click(`.zg-tabs button[data-tab=build]`); const tab = page.locator("#zbTabs .ar-tab", { hasText: name === "js" ? "JavaScript" : name.toUpperCase() }); await tab.click(); await page.locator(`#zbEditors .ar-pane[data-name=${name}] textarea`).fill(text); }
+async function setCode(page, name, text) { await page.click(`.zg-tabs button[data-tab=build]`); const tab = page.locator("#zbTabs .ar-tab", { hasText: name === "js" ? "JavaScript" : name.toUpperCase() }); await tab.click(); await page.locator(`#zbEditors .ar-pane[data-name=${name}] textarea`).fill(text); await page.click(".gk-apply-btn"); }
 async function applySolution(page, m) { for (const n of m.edit) await setCode(page, n, m.solution[n]); }
 /** Real mouse play: click the nearest zombie inside gun range ~ every 0.9s, press #rescue early, grab crates, until the result card shows. */
 async function playByMouse(page, m, { touch = false, maxMs = 120000 } = {}) {

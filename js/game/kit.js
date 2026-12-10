@@ -50,3 +50,30 @@ export function armDrag(el, begin, threshold = 7) {
   let suppress = false;
   el.addEventListener("click", (e) => { if (suppress) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 }
+
+/* Deferred live preview: typing never triggers rendering by itself.
+   - "apply" button + Ctrl/Cmd+Enter run `apply` on demand;
+   - an optional auto-update switch (OFF by default, remembered) runs `apply` only after a real pause (`idle` ms);
+   - identical code is never re-applied; while code differs from the last applied one the bar shows a "pending" dot. */
+export function deferredApply({ ta, host, apply, onDirty, idle = 1400, key = "fy-auto-preview", label, btnClass = "", kbd: showKbd = true }) {
+  const ar = document.documentElement.lang !== "en";
+  const L = label || (ar ? "تحديث المعاينة" : "Update preview");
+  let auto = false; try { auto = localStorage.getItem(key) === "1"; } catch { /* storage unavailable */ }
+  let timer = 0, last = ta.value, pending = false;
+  const bar = document.createElement("div"); bar.className = "gk-apply";
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "gk-apply-btn " + btnClass;
+  const dot = document.createElement("i"); dot.className = "gk-apply-dot"; dot.setAttribute("aria-hidden", "true");
+  const txt = document.createElement("span"); txt.textContent = L; const kbd = document.createElement("kbd"); kbd.textContent = "Ctrl ↵";
+  btn.append(dot, txt); if (showKbd) btn.append(kbd);
+  const sw = document.createElement("label"); sw.className = "gk-apply-auto";
+  const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = auto;
+  const st = document.createElement("span"); st.textContent = ar ? "تحديث تلقائي بعد التوقف عن الكتابة" : "Auto-update after you stop typing";
+  sw.append(cb, st); bar.append(btn, sw); host.appendChild(bar);
+  const paint = () => { bar.classList.toggle("is-pending", pending); };
+  const run = () => { clearTimeout(timer); if (ta.value === last && !pending) return; last = ta.value; pending = false; paint(); apply(); };
+  btn.addEventListener("click", run);
+  cb.addEventListener("change", () => { auto = cb.checked; try { localStorage.setItem(key, auto ? "1" : "0"); } catch { /* ignore */ } if (auto && pending) { clearTimeout(timer); timer = setTimeout(run, idle); } });
+  ta.addEventListener("input", () => { pending = ta.value !== last; paint(); onDirty?.(); clearTimeout(timer); if (auto && pending) timer = setTimeout(run, idle); });
+  ta.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(); } });
+  return { run, reset(v) { last = v ?? ta.value; pending = false; paint(); clearTimeout(timer); } };
+}
