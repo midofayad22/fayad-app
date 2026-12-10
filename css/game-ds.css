@@ -57,3 +57,11 @@ body[data-track] .ar-preview.is-live, body[data-track] .ar-preview { background-
   html body .sqg-grid > .sqg-fig:last-child { order: 7; }
   html body .sqg-play > .sqg-side { order: 8; }
 }
+
+/* code editors in every game: one readable size, no giant empty block */
+html body .zg-right .cm-editor, html body .ar-editors .cm-editor, html body .fqg-editor .cm-editor { font-size: 16px; line-height: 1.7; }
+html body .zg-right .cm-content, html body .ar-editors .cm-content, html body .fqg-editor .cm-content, html body .zg-right .cm-gutters, html body .ar-editors .cm-gutters, html body .fqg-editor .cm-gutters { font-size: 16px; }
+html body .zg-right .cm-editor, html body .zg-right .ar-ta { min-height: 150px; }
+html body .zg-right .gk-apply .gk-apply-btn { background: var(--fy-brand, #14b8a6); color: #04201c; border: 0; font-weight: 800; opacity: 1; }
+html body .zg-right .gk-apply .gk-apply-btn span { color: inherit; }
+@media (max-width: 480px) { html body .zg-right .cm-editor, html body .ar-editors .cm-editor { font-size: 15px; } }
