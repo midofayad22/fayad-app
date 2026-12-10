@@ -6,6 +6,7 @@
 import { create as createRunner } from "/js/playground/playground.js";
 import { upgradeEditor } from "/js/engine/editor.js";
 import { read, award } from "/js/game/store.js";
+import { mountHowTo } from "/js/game/howto.js";
 import { TRACKS, loadChallenges } from "/js/game/tracks.js";
 import { BASE_POINTS, filesFor, parseChecks } from "/js/game/challenge-lib.js";
 
@@ -130,3 +131,8 @@ $("arWinStay").addEventListener("click", () => { $("arWin").hidden = true; });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("arWin").hidden) $("arWin").hidden = true; });
 document.addEventListener("fayad:langchange", () => { if (ch) { const keep = learner(); open(idx); ch.edit.forEach((n) => (areas[n].value = keep[n])); } });
 init();
+
+mountHowTo({ host: $("arLevels").parentNode, before: $("arLevels"), key: "arena", titles: { ar: "كيف تلعب؟", en: "How to play" }, steps: [
+  { ar: "اختر مرحلة من الشريط، واقرأ «الهدف» و«المتطلبات» على اليمين.", en: "Pick a level from the strip and read the goal and requirements." },
+  { ar: "عدّل الكود في المحرر. لن تتحدث النتيجة أثناء الكتابة.", en: "Edit the code in the editor. Nothing re-renders while you type." },
+  { ar: "اضغط «تشغيل» (أو Ctrl+Enter) لترى النتيجة وتُفحص المتطلبات. «تلميح» يساعدك دون حرق الحل.", en: "Press Run (or Ctrl+Enter) to see the result and check the requirements. Hints help without giving the answer away." } ] });
