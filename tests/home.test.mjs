@@ -264,7 +264,7 @@ test("homepage sections flow continuously: never overlap, never overflow sideway
     const { ctx, page } = await open({}, lang);
     await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(1500);
     const r = await page.evaluate(() => [...document.querySelectorAll("main > section")].map((s) => { const b = s.getBoundingClientRect(); return { id: s.id, top: b.top + scrollY, bottom: b.bottom + scrollY, h: b.height, sh: s.scrollHeight }; }));
-    assert.equal(r.length, 4);
+    assert.equal(r.length, 5);
     r.forEach((s, i) => {
             assert.ok(s.h > 150, `${lang}@${w}x${h}: #${s.id} collapsed (${s.h})`);
       if (i) assert.ok(s.top >= r[i - 1].bottom - 1, `${lang}@${w}x${h}: #${s.id} overlaps previous`);

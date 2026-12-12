@@ -213,3 +213,8 @@ Checklist: [x] Adventure mechanics v2  [x] Zombie web-lab (supersedes the JS-onl
 - Overflow sweep: 20 pages x 10 widths (320–1920) x light/dark: no horizontal overflow, no page errors.
 - Full suite run per file: all pass. `search` perf test flaked only under parallel load (passes alone); `zombie-sim` passes alone (slow).
 - Open items for owner: enable Leaked Password Protection in Supabase dashboard; test real auth on Preview; merge/Production is owner's decision.
+
+## Design v3 (2026-12-12) — direction from the owner's three mockups
+- Tokens: light = warm paper (#f6f1e8 family), dark = deep teal (#061a1e family); contrast test green.
+- `css/editorial.css` is the shared layer (loaded last on home/about/settings/dashboard/profile/login/track landing pages): flat nav with underline (no pill indicator), small radii (buttons 10 / cards 12 / chips 6), always-dark editor window with file tabs, feature strip, heading-column + edge-barred track cards, per-game tinted cards.
+- Home test updated: 5 sections (feature strip added).
