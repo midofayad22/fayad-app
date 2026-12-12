@@ -65,9 +65,9 @@ test("previous/next walk all lessons in order; boundaries are disabled", async (
 
 test("legacy sections: lesson 1 shows its two articles; other lessons no longer show lesson-1 text", async () => {
   const { ctx, page } = await open();
-  assert.equal(await page.locator(".content-card").count(), 2);
+  assert.equal(await page.locator(".content-card:not(.deep-zone .content-card)").count(), 2);
   await pick(page, 7);
-  assert.equal(await page.locator(".content-card").count(), 0);
+  assert.equal(await page.locator(".content-card:not(.deep-zone .content-card)").count(), 0);
   await ctx.close();
 });
 
@@ -85,7 +85,7 @@ test("opening a lesson never completes it; completion needs every quiz question 
   assert.equal(await stored(page, "fayad-js-completed-lessons"), "[0]");
   const v1 = JSON.parse(await stored(page, "fayad-progress-v1"));
   assert.deepEqual(v1.tracks.js.completed, ["js-01"]);
-  assert.equal(v1.tracks.js.quiz["js-01"].attempts, 6);
+  assert.equal(v1.tracks.js.quiz["js-01"].attempts, 8); // 6 lesson questions + 2 deep-dive questions
   assert.equal(await page.locator("#lessonTitle").innerText(), lessons[1].title.ar); // moved to the next lesson
   assert.equal(await page.locator('.sidebar a.cn-lesson[data-lesson="1"] .cn-mark').innerText(), "✓");
   assert.equal(await page.locator("#progressText").innerText(), "4%");

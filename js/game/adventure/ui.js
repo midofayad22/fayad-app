@@ -402,7 +402,7 @@ function modal(l, s, earned, before, newUnlock, doneWorld) {
 }
 
 /* ---------------- controls ---------------- */
-$("advRun").addEventListener("click", play);
+$("advRun").addEventListener("click", () => { clearTimeout(advT); play(); });
 $("advStop").addEventListener("click", () => { stopRun(); resetBoard(); renderProg(); $("advLive").textContent = ""; });
 $("advUndo").addEventListener("click", undo);
 function setMode(on) {

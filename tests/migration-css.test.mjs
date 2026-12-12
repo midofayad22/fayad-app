@@ -23,8 +23,8 @@ test("every title, description, code, question, answer and correct index is iden
     assert.equal(l.title.ar, o.titleAr); assert.equal(l.title.en, o.title);
     assert.equal(l.description.ar, o.descriptionAr); assert.equal(l.description.en, o.description);
     assert.equal(l.example.code, o.code);
-    assert.equal(l.quiz.length, legacy.quizCount);
-    l.quiz.forEach((q, j) => {
+    assert.ok(l.quiz.length >= legacy.quizCount, "legacy questions are kept (deep-dive questions are appended after them)");
+    l.quiz.slice(0, legacy.quizCount).forEach((q, j) => {
       assert.equal(q.question.ar, o.questions[j].questionAr); assert.equal(q.question.en, o.questions[j].question);
       assert.deepEqual(q.options.map((x) => x.ar), o.questions[j].answersAr);
       assert.deepEqual(q.options.map((x) => x.en), o.questions[j].answers);

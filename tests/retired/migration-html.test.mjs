@@ -28,8 +28,8 @@ test("every title, description, body, example, result, explanation, practice and
     assert.equal(l.example.explanation.ar, o.explanation);
     assert.equal(l.practice.prompt.ar, o.practice);
     assert.equal(l.practice.starterCode, o.starterCode);
-    assert.equal(l.quiz.length, 3);
-    l.quiz.forEach((q, j) => {
+    assert.ok(l.quiz.length >= 3, "legacy questions are kept (deep-dive questions are appended after them)");
+    l.quiz.slice(0, 3).forEach((q, j) => {
       assert.equal(q.question.ar, o.questions[j].question);
       assert.deepEqual(q.options.map((x) => x.ar), o.questions[j].options);
       assert.equal(q.correct, o.questions[j].correct);

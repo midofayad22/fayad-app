@@ -18,8 +18,8 @@ test("every Arabic title, description, example code, explanation and quiz is byt
     assert.equal(l.description.ar, o.description, `description ${i + 1}`);
     assert.equal(l.example.code, o.code, `code ${i + 1}`);
     assert.equal(l.example.explanation?.ar ?? "", o.explanation || "", `explanation ${i + 1}`);
-    assert.equal(l.quiz.length, o.questions.length);
-    l.quiz.forEach((q, j) => {
+    assert.ok(l.quiz.length >= o.questions.length, "legacy questions are kept (deep-dive questions are appended after them)");
+    l.quiz.slice(0, o.questions.length).forEach((q, j) => {
       assert.equal(q.question.ar, o.questions[j].question);
       assert.deepEqual(q.options.map((x) => x.ar), o.questions[j].answers);
       assert.equal(q.correct, o.questions[j].correct);

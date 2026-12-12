@@ -7,7 +7,7 @@ export function mountHowTo({ host, before, key, steps, titles }) {
   if (before && before.parentNode === host) host.insertBefore(root, before); else host.prepend(root);
   const save = (v) => { try { localStorage.setItem("fy-howto-" + key, v ? "1" : "0"); } catch { /* ignore */ } };
   function paint() {
-    const l = lang(); root.textContent = ""; root.classList.toggle("is-closed", closed);
+    const l = lang(); root.setAttribute("aria-label", titles[l]); root.textContent = ""; root.classList.toggle("is-closed", closed);
     if (closed) {
       const b = document.createElement("button"); b.type = "button"; b.className = "gd-howto-open"; b.textContent = "? " + (l === "en" ? "How to play" : "كيف ألعب؟");
       b.addEventListener("click", () => { closed = false; save(false); paint(); }); root.appendChild(b); return;
