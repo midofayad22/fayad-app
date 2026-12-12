@@ -26,8 +26,8 @@ test("every field of every lesson and question is identical to the legacy data",
     assert.equal(l.key.title.ar, o.keyTitle); assert.equal(l.key.text.ar, o.keyDescription);
     assert.equal(l.example.code, o.example); assert.equal(l.example.result.ar, o.result); assert.equal(l.example.explanation.ar, o.explanation.replace("</code تراقب", "</code> تراقب")) // legacy typo (missing ">") fixed in the content;
     assert.equal(l.practice.prompt.ar, o.challenge); assert.equal(l.practice.starterCode, o.starterCode);
-    assert.equal(l.quiz.length, 3);
-    l.quiz.forEach((q, j) => {
+    assert.ok(l.quiz.length >= 3, "legacy questions are kept (deep-dive questions are appended after them)");
+    l.quiz.slice(0, 3).forEach((q, j) => {
       assert.equal(q.question.ar, o.questions[j].question);
       assert.deepEqual(q.options.map((x) => x.ar), o.questions[j].options);
       assert.equal(q.correct, o.questions[j].correct);

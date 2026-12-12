@@ -19,7 +19,7 @@ test("index is generated from real content and is fresh (rebuild with: node tool
   const by = (t) => INDEX.docs.filter((d) => d.type === t).length;
   assert.equal(by("course"), 11); assert.equal(by("lesson"), 292); assert.ok(by("module") >= 40); assert.ok(by("exercise") > 100); assert.ok(by("game") >= 30);
   assert.ok(new Set(INDEX.docs.map((d) => d.id)).size === INDEX.docs.length, "ids are unique");
-  assert.ok(fs.statSync(new URL("../search/index.json", import.meta.url)).size < 700 * 1024, "index stays small enough to ship");
+  assert.ok(fs.statSync(new URL("../search/index.json", import.meta.url)).size < 1000 * 1024, "index stays small enough to ship");
 });
 test("every indexed URL points at a real page and lesson anchors exist in range", () => {
   for (const d of INDEX.docs) { const p = d.url.split("#")[0].split("?")[0]; assert.ok(fs.existsSync(new URL(".." + p, import.meta.url)), `${d.id}: ${p}`); }

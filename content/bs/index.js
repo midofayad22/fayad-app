@@ -1,8 +1,8 @@
-// Bootstrap 5 course content (shared lesson schema). Previews run in the sandboxed runner with the vendored Bootstrap 5.3.8.
+// Bootstrap 5 course content (shared lesson schema). Previews run in the sandboxed runner with the vendored Bootstrap 5.3.9.
 import { A } from "./lessons-a.js";
 import { B } from "./lessons-b.js";
 
-export const BOOTSTRAP_VERSION = "5.3.8";
+export const BOOTSTRAP_VERSION = "5.3.9";
 const RAW = [...A, ...B];
 const id = (i) => `bs-${String(i + 1).padStart(2, "0")}`;
 

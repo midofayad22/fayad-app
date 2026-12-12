@@ -406,7 +406,7 @@ export const DEEP = {
         `The cause is usually an encoding mismatch between writing and reading, such as saving as UTF-8 and opening as Latin-1 so each byte is read as a separate symbol. Diagnose by inspecting the raw bytes (such as D8 A8 for beh) against the expected encoding, then standardise on UTF-8 in the file, the HTTP header and the database.`)],
     refs: [wk("Binary_number", `ويكيبيديا: النظام الثنائي`, `Wikipedia: Binary number`), wk("UTF-8", `ويكيبيديا: UTF-8`, `Wikipedia: UTF-8`), wk("Hexadecimal", `ويكيبيديا: النظام الست عشري`, `Wikipedia: Hexadecimal`)],
     quiz: [
-      Q(`كم بايتًا يحتاج النص «Hi ب» (حرفان لاتينيان ومسافة وحرف عربي) في UTF-8؟`, `How many bytes does the text "Hi ب" (two Latin letters, a space and one Arabic letter) need in UTF-8?`,
+      Q(`كم بايتًا يحتاج النص <code>"Hi é"</code> (حرفان لاتينيان ومسافة وحرف عربي) في UTF-8؟`, `How many bytes does the text <code>"Hi é"</code> (two Latin letters, a space and one Arabic letter) need in UTF-8?`,
         [[`5 بايتات`, `5 bytes`], [`4 بايتات`, `4 bytes`], [`8 بايتات`, `8 bytes`], [`3 بايتات`, `3 bytes`]], 0,
         `الأحرف اللاتينية والمسافة بايت لكل منها (3) والحرف العربي بايتان: المجموع 5.`,
         `The Latin letters and the space take one byte each (3) and the Arabic letter takes two: total 5.`),

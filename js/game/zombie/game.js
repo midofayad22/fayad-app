@@ -2,6 +2,7 @@
 import { create as createRunner } from "/js/playground/playground.js";
 import { upgradeEditor } from "/js/engine/editor.js";
 import { read, award } from "/js/game/store.js";
+import { deferredApply } from "/js/game/kit.js";
 import { MISSIONS, LOCS, threats, BASE } from "/js/game/zombie/missions.js";
 import { worldFiles } from "/js/game/zombie/world.js";
 
@@ -160,9 +161,16 @@ function buildEditors(keep) {
     ta.addEventListener("input", edited);
     upgradeEditor(ta, { language: name === "html" ? "html" : name, onRun: start });
   });
-  $("zbRunNote").textContent = lang() === "ar" ? "تتحدث المعاينة تلقائيًا. «ابدأ الموجة» يبدأ الخطر الحقيقي." : "The preview updates automatically. “Start wave” begins the real danger.";
+  $("zbRunNote").textContent = lang() === "ar" ? "اضغط «تحديث المعاينة» لترى النتيجة. «ابدأ الموجة» يبدأ الخطر الحقيقي." : "Press “Update preview” to see the result. “Start wave” begins the real danger.";
+  if (da) da.reset(Object.values(areas).map((a) => a.value).join("\u0000"));
 }
-function edited() { clearTimeout(previewTimer); previewTimer = setTimeout(() => { if (mode === "running") { mode = "prep"; $("zbStart").disabled = false; setBanner("prep"); $("zbTip").textContent = T("edited"); } if (mode === "prep") { hud({ hp: m.shelterHp, hpMax: m.shelterHp, sv: surv(), svT: surv(), ammo: m.ammo || 0, sup: m.supplies || 0, z: 0, t: 0 }, true); preview(); } }, 500); }
+let proxy = null, da = null;
+function ensureApply() {
+  if (da) return;
+  proxy = document.createElement("textarea"); proxy.hidden = true;
+  da = deferredApply({ ta: proxy, host: $("zbEditors").parentElement, kbd: false, btnClass: "zg-btn", apply: () => { if (mode === "prep") { hud({ hp: m.shelterHp, hpMax: m.shelterHp, sv: surv(), svT: surv(), ammo: m.ammo || 0, sup: m.supplies || 0, z: 0, t: 0 }, true); preview(); } }, onDirty: () => { if (mode === "running") { mode = "prep"; $("zbStart").disabled = false; setBanner("prep"); $("zbTip").textContent = T("edited"); } } });
+}
+function edited() { ensureApply(); proxy.value = Object.values(areas).map((a) => a.value).join("\u0000"); proxy.dispatchEvent(new Event("input")); }
 function setCode(name, text) { const ta = areas[name]; if (ta.__fyEditor) ta.__fyEditor.dispatch({ changes: { from: 0, to: ta.__fyEditor.state.doc.length, insert: text } }); ta.value = text; }
 function setTab(name, quiet) { document.querySelectorAll(".zg-tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === name)); document.querySelectorAll(".zg-panel").forEach((p) => (p.hidden = p.dataset.panel !== name)); }
 

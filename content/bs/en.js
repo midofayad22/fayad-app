@@ -8,7 +8,7 @@ export const EN = {
  "bs-01.title": "Introduction: What Is Bootstrap and How Do We Start",
  "bs-01.description": "A ready-made CSS/JS framework for quickly building responsive interfaces, starting with the first page and the correct setup steps.",
  "bs-01.sections.0.title": "What is Bootstrap?",
- "bs-01.sections.0.html": "<p><strong>Bootstrap</strong> is an open-source library that provides a ready-made CSS file (buttons, grid, forms, components) and a JavaScript file for interactive components. You write <strong>classes</strong> on HTML elements instead of writing CSS from scratch. This course is based on version <strong>5.3</strong> (installed locally in the preview: 5.3.8).</p>",
+ "bs-01.sections.0.html": "<p><strong>Bootstrap</strong> is an open-source library that provides a ready-made CSS file (buttons, grid, forms, components) and a JavaScript file for interactive components. You write <strong>classes</strong> on HTML elements instead of writing CSS from scratch. This course is based on version <strong>5.3</strong> (installed locally in the preview: 5.3.9).</p>",
  "bs-01.sections.1.title": "Basic setup",
  "bs-01.sections.1.html": "<p>Any Bootstrap page needs: <code>&lt;!doctype html&gt;</code>, <code>&lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"&gt;</code> (the basis of responsiveness), a link to the CSS file, and then the <code>bootstrap.bundle.min.js</code> file at the end of the page if you use interactive components. The preview here adds these files for you automatically.</p>",
  "bs-01.key": "Write classes on elements, and don't forget the viewport tag, or the design won't respond on mobile.",

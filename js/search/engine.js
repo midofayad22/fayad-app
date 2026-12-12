@@ -83,6 +83,7 @@ function conceptsIn(tokens, lex) {
 }
 
 // ---- index -----------------------------------------------------------------------------------------------------------
+const TRACK_WORDS = { css: new Set(["css"]), html: new Set(["html"]), js: new Set(["js", "javascript"]), react: new Set(["react"]), vue: new Set(["vue"]), angular: new Set(["angular"]), tw: new Set(["tailwind"]), bs: new Set(["bootstrap"]) };
 const FIELD_WEIGHT = { title: 1, kw: 0.8, track: 0.55, heads: 0.6, desc: 0.4, body: 0.22 };
 const TYPE_PRIOR = { course: 1.25, module: 1.0, lesson: 1.05, topic: 0.95, exercise: 0.9, game: 1.0, page: 0.85 };
 const L2 = ["ar", "en"];
@@ -132,8 +133,11 @@ export function createSearch(index, { synonyms = SYNONYMS } = {}) {
     for (const rec of docs) {
       if (types && !types.includes(rec.d.type)) continue;
       let sum = 0, matched = 0, conceptScore = 0;
-      for (const c of q.concepts) if (rec.concepts.has(c)) conceptScore = Math.max(conceptScore, 0.95); else if (rec.weakConcepts.has(c)) conceptScore = Math.max(conceptScore, 0.5);
-      const tokScores = q.toks.map((t, i) => fieldHit(rec, t, i === q.toks.length - 1));
+      const trackWords0 = rec.d.type === "course" ? null : TRACK_WORDS[rec.d.track], trackConc = new Set(); if (trackWords0) for (const w of trackWords0) for (const c of lex.single.get(w) || []) trackConc.add(c);
+      for (const c of q.concepts) if (trackConc.has(c)) continue; else if (rec.concepts.has(c)) conceptScore = Math.max(conceptScore, 0.95); else if (rec.weakConcepts.has(c)) conceptScore = Math.max(conceptScore, 0.5);
+      // inside a track, the track's own name (css in a CSS lesson title) says little: it must not outrank the lesson the other words name
+      const trackWords = rec.d.type === "course" ? null : TRACK_WORDS[rec.d.track];
+      const tokScores = q.toks.map((t, i) => { const h = fieldHit(rec, t, i === q.toks.length - 1); return trackWords && trackWords.has(t) ? Math.min(h, FIELD_WEIGHT.track) : h; });
       // a token that is part of a concept phrase is satisfied when the document carries that concept
       const conceptTokens = new Set(); if (conceptScore) for (const c of q.concepts) if (rec.concepts.has(c) || rec.weakConcepts.has(c)) q.toks.forEach((t, i) => { if (lex.single.get(t)?.has(c) || [...lex.phrases].some(([k, ids]) => ids.has(c) && k.split(" ").includes(t))) conceptTokens.add(i); });
       q.toks.forEach((t, i) => { const s = Math.max(tokScores[i], conceptTokens.has(i) ? conceptScore * 0.9 : 0); if (s > 0) { sum += s; matched++; } });

@@ -381,6 +381,13 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     el.previousButton.addEventListener("click", () => { const id = state.prevId(); if (id) { go(id); win.scrollTo({ top: 0, behavior: "smooth" }); } });
     el.nextButton.addEventListener("click", () => { const id = state.nextId(); if (id) { go(id); win.scrollTo({ top: 0, behavior: "smooth" }); } });
     el.quizNextButton.addEventListener("click", onQuizNext);
+    // copy buttons of authored code examples (.code-ex) anywhere in the lesson (body or deep zone)
+    doc.addEventListener("click", (e) => {
+      const b = e.target.closest?.(".code-ex-copy"); if (!b) return;
+      const code = b.closest(".code-ex")?.querySelector("code")?.textContent || "";
+      const done = () => { const o = b.textContent; b.textContent = lang === "en" ? "Copied" : "تم النسخ"; setTimeout(() => { b.textContent = o; }, 1500); };
+      try { win.navigator.clipboard.writeText(code).then(done, () => {}); } catch { /* clipboard unavailable */ }
+    });
     el.runButton.addEventListener("click", run);
     // VS Code-like editor (lazy, optional): never blocks the lesson, the plain textarea keeps working if it fails to load
     const edLang = runtime === "css" ? "css" : runtime === "sim-react" ? "jsx" : runtime === "html" || runtime === "sim-angular" ? "html" : "js";

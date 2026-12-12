@@ -2,7 +2,8 @@
 // A track is added to COVERED when its extra questions land; tracks not listed are reported by the last test (never silently ignored).
 import test, { before, after } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
+import { createRequire } from "node:module";
+const { chromium } = createRequire(import.meta.url)("playwright");
 import { startServer } from "./static-server.mjs";
 
 const COVERED = ["com", "prg", "html", "css", "js", "ajs", "bs", "tw", "react", "vue"];
@@ -41,12 +42,12 @@ test("html lesson: five questions run to completion and the explanation appears 
   const page = await ctx.newPage(); await page.goto(`${base}/html-learning/html-learning.html#lesson-3`);
   await page.waitForFunction(() => document.documentElement.dataset.engine === "ready");
   const { lessons } = await import("../content/html/index.js"); const l = lessons[2];
-  assert.equal(await page.locator("#quizTotalQuestions").textContent(), "5");
+  const n = l.quiz.length; assert.equal(await page.locator("#quizTotalQuestions").textContent(), String(n)); // lesson questions + deep-dive questions
   let explained = 0;
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < n; i++) {
     const q = l.quiz[i]; await page.locator(`#answerOptions button[data-index="${q.correct}"]`).click();
     if (q.explain) { await page.locator(".answer-explain").waitFor(); assert.equal((await page.locator(".answer-explain").textContent()).trim(), q.explain.en); explained++; }
-    if (i < 4) await page.locator("#quizNextButton").click();
+    if (i < n - 1) await page.locator("#quizNextButton").click();
   }
   assert.ok(explained >= 2); assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); await ctx.close();
 });

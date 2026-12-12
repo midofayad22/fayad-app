@@ -74,7 +74,7 @@
   var KEY = "fayad-prefs-v1";
   var DEFAULTS = {
     themeMode: "dark", accent: "teal", fontScale: 100, contrast: "normal", motion: "system",
-    reading: "comfortable", sections: "expanded", explainLang: "auto", editorSize: 14, editorTheme: "dark",
+    reading: "comfortable", sections: "expanded", explainLang: "auto", editorSize: 16, editorTheme: "dark",
   };
   var ENUMS = {
     themeMode: ["light", "dark", "system"],

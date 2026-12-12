@@ -4,6 +4,7 @@
 */
 const F = window.FAYAD;
 import { read, award } from "/js/game/store.js";
+import { mountHowTo } from "/js/game/howto.js";
 import { LEVELS, CHAPTERS, BASE_POINTS, LIME, PAINT } from "./levels.js";
 import { specificity, specPerPart, splitSelector } from "./specificity.js";
 
@@ -156,7 +157,7 @@ function win(q, sp) {
   document.dispatchEvent(new CustomEvent("fayad:gamepoints", { detail: { points: r.data.points } }));
 }
 
-$("sqInput").addEventListener("input", check);
+$("sqInput").addEventListener("input", check); /* single-line query: matching is a cheap DOM lookup, so it stays instant */
 $("sqHint").addEventListener("click", () => { const l = lvl(), n = $("sqHints").children.length; if (n >= l.hints.length) { $("sqMsg").textContent = T("noHint"); return; } hinted = true; $("sqHintBox").hidden = false; const li = document.createElement("li"); li.textContent = l.hints[n][lang()]; if (/[.#:\[>+~(]/.test(li.textContent) && li.textContent.length < 40 && !/[ء-ي]/.test(li.textContent)) li.dir = "ltr"; $("sqHints").appendChild(li); });
 $("sqSol").addEventListener("click", () => { solShown = true; $("sqMsg").textContent = T("solShown"); $("sqInput").value = lvl().want; check(); });
 $("sqReset").addEventListener("click", () => openLevel(lvl().id));
@@ -167,3 +168,8 @@ window.addEventListener("hashchange", route);
 document.addEventListener("fayad:langchange", () => { if (!$("sqPlay").hidden) { const v = $("sqInput").value; openLevel(lvl().id).then?.(() => {}); $("sqInput").value = v; check(); } else renderMap(); });
 window.__sq = { LEVELS, specificity, evaluate(levelId, sel) { location.hash = "#" + levelId; return new Promise((res) => setTimeout(() => { $("sqInput").value = sel; check(); res({ solved, msg: $("sqCount").textContent }); }, 30)); } };
 route();
+
+{ const map = $("sqMap"); mountHowTo({ host: map, before: map.querySelector(".sqg-hero")?.nextElementSibling || null, key: "selector", titles: { ar: "كيف تلعب؟", en: "How to play" }, steps: [
+  { ar: "اقرأ المطلوب: أي العناصر يجب أن يختارها المحدد؟", en: "Read the task: which elements must the selector pick?" },
+  { ar: "اكتب محدد CSS في الخانة؛ الرادار يضيء العناصر التي أصبتها فورًا.", en: "Type a CSS selector; the radar lights up the elements you hit instantly." },
+  { ar: "أصب كل الأهداف ولا تصب غيرها لتفوز بالنجوم.", en: "Hit every target and nothing else to earn the stars." } ] }); }

@@ -200,3 +200,10 @@ Checklist: [x] Adventure mechanics v2  [x] Zombie web-lab (supersedes the JS-onl
 - Domain: `fayad-learning.vercel.app` is attached to the faybit project as a 308 redirect to `faybit.vercel.app` (path preserved).
 - Deep layer (explanations, interview Qs, refs, quiz) now covers html, css, js, ajs, bs, tw, react, vue, angular; `tests/dive.test.mjs` green. Tailwind v3/v4 notes and one Angular ref anchor were not verified against docs.
 - Computer/Programming: every lesson except the review has a lab; no horizontal overflow at 320/360 on any lesson.
+
+## Final pass
+- Bootstrap vendored upgraded to 5.3.9 (latest 5.3.x; not v6). Tailwind content verified against v4 behaviour; Angular pipes anchor verified.
+- Signed-in home hero redesigned; deep layer complete for all 11 tracks.
+- Games UX pass: deferred preview (no render per keystroke), game-ds.css shared design system, how-to-play strips, phone ordering (task→input→board) for Flex/Selector, one-row level scroller in arenas.
+
+- Retired migration-{angular,html,react,vue,prg,com}: they asserted byte-parity with the pre-overhaul legacy data; content has since been deliberately extended (deep layer, expanded lessons). migration-css/js still pass.

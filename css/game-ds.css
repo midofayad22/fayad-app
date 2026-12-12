@@ -1,0 +1,67 @@
+/* ===== FAYBIT game design system (shared by hub, arenas, Flex Quest, Selector Quest, Zombie) =====
+   One palette: teal brand + deep navy surfaces + a single warm gold accent (current/attention). */
+:root { --gd-gold: #f5b942; --gd-ok: #2dd4bf; --gd-radius: 16px; }
+
+/* how-to-play strip */
+.gd-howto { margin: 0 0 16px; padding: 14px 16px; border: 1px solid var(--fy-border-strong, rgba(127,127,127,.3)); border-radius: var(--gd-radius); background: color-mix(in srgb, var(--fy-brand, #14b8a6) 9%, var(--fy-surface, #0f1c2e)); }
+.gd-howto.is-closed { padding: 0; border: 0; background: none; margin-bottom: 8px; }
+.gd-howto-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.gd-howto-t { margin: 0; font-size: 1.05rem; font-weight: 800; }
+.gd-howto-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.gd-howto-steps li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--fy-text, #fff) 5%, transparent); font-size: .98rem; line-height: 1.6; }
+.gd-howto-steps b { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--gd-gold); color: #1a1202; font: 800 .9rem var(--fy-font-en, system-ui); }
+.gd-howto-x, .gd-howto-open { min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--fy-border-strong, rgba(127,127,127,.4)); background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.gd-howto-x:hover, .gd-howto-open:hover { border-color: var(--fy-brand, #14b8a6); }
+.gd-howto-x:focus-visible, .gd-howto-open:focus-visible { outline: 2px solid var(--fy-brand, #14b8a6); outline-offset: 2px; }
+@media (max-width: 720px) { .gd-howto-steps { grid-template-columns: 1fr; } }
+
+/* arenas: one identity (brand teal + gold current level) instead of three unrelated skins */
+body[data-track] { --ar-accent: var(--fy-brand, #14b8a6); }
+body[data-track] .ar-head { background: linear-gradient(135deg, color-mix(in srgb, var(--fy-brand, #14b8a6) 14%, var(--fy-surface, #0f1c2e)), var(--fy-surface, #0f1c2e)); }
+body[data-track] .ar-head::before { background: none !important; }
+body[data-track="js"] .ar-h1::before, body[data-track="css"] .ar-h1::before, body[data-track="html"] .ar-h1::before { background: var(--fy-brand, #14b8a6); color: #04201c; border: 0; }
+body[data-track] .ar-brief { border-image: none; border-radius: var(--gd-radius); border: 1px solid var(--fy-border-strong, rgba(127,127,127,.3)); border-inline-start: 5px solid var(--fy-brand, #14b8a6); box-shadow: none; }
+body[data-track] .ar-lv, body[data-track="js"] .ar-lv, body[data-track="html"] .ar-lv { border-radius: 12px; border-style: solid; font-family: var(--fy-font-en, system-ui); background: var(--fy-surface, #0f1c2e); color: var(--fy-text, #fff); border-color: var(--fy-border-strong, rgba(127,127,127,.35)); }
+body[data-track] .ar-lv.is-done, body[data-track="js"] .ar-lv.is-done { background: var(--fy-brand, #14b8a6); color: #04201c; border-color: transparent; }
+body[data-track] .ar-lv.is-cur { box-shadow: 0 0 0 3px color-mix(in srgb, var(--gd-gold) 55%, transparent); border-color: var(--gd-gold); }
+body[data-track="js"] .ar-console { background: #050b10; color: #e6edf3; border: 1px solid var(--fy-border-strong, rgba(127,127,127,.3)); }
+body[data-track] .ar-checks li::before { content: "○"; } body[data-track] .ar-checks li.ok::before { content: "●"; color: var(--gd-ok); }
+body[data-track="js"] .ar-checks li::before { font-family: inherit; }
+body[data-track] .ar-preview.is-live, body[data-track] .ar-preview { background-image: none; }
+@media (max-width: 720px) {
+  /* level map becomes a one-row scroller so the task is on the first screen */
+  body[data-track] .ar-levels { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; padding-block: 10px; scrollbar-width: thin; }
+  body[data-track] .ar-lv { flex: none; scroll-snap-align: center; }
+}
+@media (max-width: 720px) {
+  .gd-howto { padding: 12px; }
+  .gd-howto-steps { gap: 6px; }
+  .gd-howto-steps li { padding: 8px 10px; font-size: .92rem; line-height: 1.5; }
+  .gd-howto-steps b { width: 24px; height: 24px; font-size: .8rem; }
+}
+
+/* phones: put the thing you type into right after the goal, not below every board */
+@media (max-width: 860px) {
+  html body .fqg-play > * { order: 6; }
+  html body .fqg-play > .fqg-bar { order: 0; } html body .fqg-play > .fqg-brief { order: 1; }
+  html body .fqg-boards { display: contents; }
+  html body .fqg-boards > .fqg-fig:first-child { order: 2; }
+  html body .fqg-work { order: 3; }
+  html body .fqg-boards > .fqg-fig:last-child { order: 4; }
+  html body .sqg-play > * { order: 6; }
+  html body .sqg-play > .sqg-bar { order: 0; } html body .sqg-play > .sqg-brief { order: 1; }
+  html body .sqg-grid { display: contents; }
+  html body .sqg-grid > .sqg-fig:first-child { order: 2; }
+  html body .sqg-play > .sqg-war { order: 3; }
+  html body .sqg-play > .sqg-console { order: 4; }
+  html body .sqg-grid > .sqg-fig:last-child { order: 7; }
+  html body .sqg-play > .sqg-side { order: 8; }
+}
+
+/* code editors in every game: one readable size, no giant empty block */
+html body .zg-right .cm-editor, html body .ar-editors .cm-editor, html body .fqg-editor .cm-editor { font-size: 16px; line-height: 1.7; }
+html body .zg-right .cm-content, html body .ar-editors .cm-content, html body .fqg-editor .cm-content, html body .zg-right .cm-gutters, html body .ar-editors .cm-gutters, html body .fqg-editor .cm-gutters { font-size: 16px; }
+html body .zg-right .cm-editor, html body .zg-right .ar-ta { min-height: 150px; }
+html body .zg-right .gk-apply .gk-apply-btn { background: var(--fy-brand, #14b8a6); color: #04201c; border: 0; font-weight: 800; opacity: 1; }
+html body .zg-right .gk-apply .gk-apply-btn span { color: inherit; }
+@media (max-width: 480px) { html body .zg-right .cm-editor, html body .ar-editors .cm-editor { font-size: 15px; } }

@@ -30,8 +30,8 @@ test("title, description, explanation, code are identical to the legacy data in 
 
 test("the legacy generated quiz (6 questions per lesson) is preserved: questions, English options, correct index", () => {
   lessons.forEach((l, i) => {
-    assert.equal(l.quiz.length, legacy.quizCount);
-    l.quiz.forEach((q, j) => {
+    assert.ok(l.quiz.length >= legacy.quizCount, "legacy questions are kept (deep-dive questions are appended after them)");
+    l.quiz.slice(0, legacy.quizCount).forEach((q, j) => {
       const o = legacy.quiz[i][j];
       assert.deepEqual(q.question, o.question);
       assert.deepEqual(q.options.map((x) => x.en), o.answers.map((x) => x.en));

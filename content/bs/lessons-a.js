@@ -3,7 +3,7 @@
 export const A = [
   {
     t: "مقدمة: ما هو Bootstrap وكيف نبدأ", d: "إطار CSS/JS جاهز لبناء واجهات متجاوبة بسرعة، مع الصفحة الأولى بخطوات الإعداد الصحيحة.",
-    s: [["ما هو Bootstrap؟", "<p><strong>Bootstrap</strong> مكتبة مفتوحة المصدر توفر ملف CSS جاهزًا (أزرار، شبكة، نماذج، مكونات) وملف JavaScript للمكونات التفاعلية. تكتب <strong>فئات (classes)</strong> على عناصر HTML بدل كتابة CSS من الصفر. هذا الكورس مبني على الإصدار <strong>5.3</strong> (المثبت محليًا في المعاينة: 5.3.8).</p>"],
+    s: [["ما هو Bootstrap؟", "<p><strong>Bootstrap</strong> مكتبة مفتوحة المصدر توفر ملف CSS جاهزًا (أزرار، شبكة، نماذج، مكونات) وملف JavaScript للمكونات التفاعلية. تكتب <strong>فئات (classes)</strong> على عناصر HTML بدل كتابة CSS من الصفر. هذا الكورس مبني على الإصدار <strong>5.3</strong> (المثبت محليًا في المعاينة: 5.3.9).</p>"],
         ["الإعداد الأساسي", "<p>أي صفحة Bootstrap تحتاج: <code>&lt;!doctype html&gt;</code> و<code>&lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"&gt;</code> (أساس التجاوب)، ورابط ملف CSS، ثم ملف <code>bootstrap.bundle.min.js</code> في آخر الصفحة إن استخدمت المكونات التفاعلية. المعاينة هنا تضيف هذه الملفات لك تلقائيًا.</p>"]],
     key: "اكتب الفئات على العناصر، ولا تنسَ وسم viewport وإلا لن يتجاوب التصميم على الهاتف.",
     code: `<div class="container py-4">

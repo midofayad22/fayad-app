@@ -2,6 +2,8 @@
 const F = window.FAYAD;
 import { read, award } from "/js/game/store.js";
 import { upgradeEditor } from "/js/engine/editor.js";
+import { deferredApply } from "/js/game/kit.js";
+import { mountHowTo } from "/js/game/howto.js";
 import { LEVELS, CHAPTERS, BASE_POINTS } from "./levels.js";
 import { makeBoard, compare } from "./board.js";
 
@@ -73,7 +75,8 @@ async function openLevel(n) {
 
 function setCode(css) {
   const ta = $("fqCss"); ta.value = css;
-  if (!editorUp) { editorUp = true; upgradeEditor(ta, { language: "css" }); }
+  if (!editorUp) { editorUp = true; upgradeEditor(ta, { language: "css", onRun: () => da.run() }); }
+  da.reset(css);
 }
 
 async function refresh(animate = true) {
@@ -98,7 +101,7 @@ function win() {
   document.dispatchEvent(new CustomEvent("fayad:gamepoints", { detail: { points: r.data.points } }));
 }
 
-$("fqCss").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => refresh(true), 180); });
+const da = deferredApply({ ta: $("fqCss"), host: $("fqCss").parentElement, apply: () => refresh(true), key: "fy-auto-preview", btnClass: "fqg-btn primary" });
 $("fqHint").addEventListener("click", () => {
   const l = lvl(); if (hintN >= l.hints.length) { $("fqMsg").textContent = T("noHint"); return; }
   hinted = true; $("fqHintBox").hidden = false; const li = document.createElement("li"); li.textContent = l.hints[hintN++][lang()]; if (/[;{]/.test(li.textContent)) li.dir = "ltr"; $("fqHints").appendChild(li);
@@ -114,3 +117,8 @@ window.addEventListener("hashchange", route);
 document.addEventListener("fayad:langchange", () => { if (!$("fqPlay").hidden) { const keep = $("fqCss").value; openLevel(lvl().id).then(() => { setCode(keep); refresh(false); }); } else renderMap(); });
 window.__fq = { LEVELS, makeBoard, compare };
 route();
+
+{ const map = $("fqMap"); mountHowTo({ host: map, before: map.querySelector(".fqg-hero")?.nextElementSibling || null, key: "flex", titles: { ar: "كيف تلعب؟", en: "How to play" }, steps: [
+  { ar: "انظر إلى «الخطة (الهدف)»: هذا ترتيب الصناديق المطلوب.", en: "Look at the target board: that is the layout you need." },
+  { ar: "اكتب CSS (مثل display:flex و justify-content) في المحرر.", en: "Type CSS (display:flex, justify-content…) in the editor." },
+  { ar: "اضغط «تحديث المعاينة» أو Ctrl+Enter لتتحرك الصناديق، حتى تطابق الخطة.", en: "Press Update preview or Ctrl+Enter to move the boxes until they match the target." } ] }); }

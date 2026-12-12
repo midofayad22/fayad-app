@@ -1820,7 +1820,7 @@ html[lang="ar"] .explanation-card > h3 { letter-spacing: 0; text-transform: none
 .learning-navbar .learning-logo:active { transform: scale(.96); }
 .learning-navbar .learning-logo img, .learning-navbar .learning-logo .course-mark { transition: transform .45s cubic-bezier(.2,.8,.2,1); }
 .learning-navbar .learning-logo:hover img, .learning-navbar .learning-logo:hover .course-mark { transform: rotate(-8deg) scale(1.08); }
-.learning-navbar .learning-logo:focus-visible { outline: none; box-shadow: var(--fy-focus); }
+.learning-navbar .learning-logo:focus-visible { outline: 2px solid var(--fy-course, var(--fy-brand)); outline-offset: 2px; box-shadow: none; }
 .learning-navbar .learning-title { flex: 1; min-width: 0; display: flex; align-items: center; padding-inline-start: 16px; margin: 0; border-inline-start: 1px solid var(--fy-border-strong, var(--fy-border)); }
 .learning-navbar .learning-title > span { display: none; }
 .learning-navbar .learning-title .path-title { margin: 0; font-size: .95rem; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1877,7 +1877,7 @@ html body .content-card h3, html body .lesson-section h3, html body .fx-sec h3 {
 html body .content-card h2, html body .lesson-section h2 { font-size: 1.7rem; }
 html body .lesson-section h4, html body .fx-sec h4 { font-size: 1.1rem; }
 html body .lesson-content code { font-size: .95em; }
-html body .lesson-content pre, html body .lesson-content pre code, html body .cm-editor, html body .cm-content, html body .cm-gutters { font-size: 15.5px; line-height: 1.75; }
+html body .lesson-content pre, html body .lesson-content pre code, html body .cm-editor, html body .cm-content, html body .cm-gutters { font-size: var(--fy-editor-size, 15.5px); line-height: 1.75; }
 html body .info-label, html body .lesson-number, html body .iq-lv, html body .refs-src, html body .fx-lab-kicker, html body .fx-lab-badge, html body .code-ex-lang { font-size: .8125rem; letter-spacing: .02em; }
 html body .iq-q, html body .refs-t, html body .quiz-option, html body .answer-options button, html body .fx-t, html body .fx-chip, html body .fx-tog, html body .fd-ex-actions .editor-btn { font-size: 1.0625rem; }
 html body .copy-btn, html body .code-ex-copy, html body .reset-btn, html body .quiz-next-btn, html body .run-btn { font-size: 1rem; }
@@ -1893,3 +1893,6 @@ html body .sidebar strong { font-size: 1.0625rem; }
   html body .content-card h2, html body .lesson-section h2 { font-size: 1.45rem; }
 }
 html body .lesson-content h3 { font-size: 1.15rem; } html body .lesson-content h2:not(.lesson-title) { font-size: 1.35rem; }
+
+/* long inline code in deep cards must wrap instead of widening the page (320px) */
+html body .lesson-content :not(pre) > code { overflow-wrap: anywhere; word-break: break-word; white-space: normal; }

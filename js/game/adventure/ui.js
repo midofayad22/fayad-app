@@ -402,7 +402,7 @@ function modal(l, s, earned, before, newUnlock, doneWorld) {
 }
 
 /* ---------------- controls ---------------- */
-$("advRun").addEventListener("click", play);
+$("advRun").addEventListener("click", () => { clearTimeout(advT); play(); });
 $("advStop").addEventListener("click", () => { stopRun(); resetBoard(); renderProg(); $("advLive").textContent = ""; });
 $("advUndo").addEventListener("click", undo);
 function setMode(on) {
@@ -419,7 +419,7 @@ $("advModeCode").addEventListener("click", () => {
   if (sizeOf(prog) && $("advCodeTa").value.replace(/\/\/.*$/gm, "").trim() === "") $("advCodeTa").value = toJS(prog); // the blocks you built, as real JavaScript
   setMode(true); resetBoard();
 });
-$("advCodeTa").addEventListener("input", () => { if (!running) { resetBoard(); $("advMsg").textContent = ""; } updateSize(); });
+let advT = 0; $("advCodeTa").addEventListener("input", () => { clearTimeout(advT); advT = setTimeout(() => { if (!running) { resetBoard(); $("advMsg").textContent = ""; } updateSize(); }, 300); });
 $("advClear").addEventListener("click", () => { if (!sizeOf(prog)) return; mutate(() => { prog = { main: [], fn: [] }; sel = prog.main; }); });
 $("advSpeed").addEventListener("click", () => { speed = speed === 1 ? 2 : speed === 2 ? 3 : 1; $("advSpeed").textContent = speed + "×"; });
 $("advHint").addEventListener("click", () => {

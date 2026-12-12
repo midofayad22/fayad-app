@@ -4,7 +4,7 @@ Served from the site's own origin so lesson previews work in the sandbox without
 
 | Path | Package | Version | License |
 |---|---|---|---|
-| `bootstrap-5.3.8/` | bootstrap (CSS, RTL CSS, JS bundle) | 5.3.8 | MIT |
+| `bootstrap-5.3.9/` | bootstrap (CSS, RTL CSS, JS bundle) | 5.3.9 | MIT |
 | `tailwindcss-browser-4.3.3/` | @tailwindcss/browser (in-browser Tailwind CSS v4 compiler) | 4.3.3 | MIT |
 | `vue-3.5.13/` | vue (global production build with template compiler) | 3.5.13 | MIT |
 

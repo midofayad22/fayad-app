@@ -24,8 +24,8 @@ test("every field of every lesson and question is identical to the legacy data",
     assert.equal(l.body.ar, o.content); assert.equal(l.key.ar, o.keyIdea);
     assert.equal(l.example.code, o.code); assert.equal(l.example.explanation.ar, o.explanation);
     assert.equal(l.practice.prompt.ar, o.practice);
-    assert.equal(l.quiz.length, legacy.quizCount);
-    l.quiz.forEach((q, j) => {
+    assert.ok(l.quiz.length >= legacy.quizCount, "legacy questions are kept (deep-dive questions are appended after them)");
+    l.quiz.slice(0, legacy.quizCount).forEach((q, j) => {
       assert.equal(q.question.ar, o.questions[j].question);
       assert.deepEqual(q.options.map((x) => x.ar), o.questions[j].answers);
       assert.equal(q.correct, o.questions[j].correct);

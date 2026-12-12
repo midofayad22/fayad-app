@@ -1,7 +1,8 @@
 // AST tree diagrams (prg-27, prg-30): readable in light/dark, desktop/mobile, AR/EN; no overlap, no page overflow.
 import test, { before, after } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
+import { createRequire } from "node:module";
+const { chromium } = createRequire(import.meta.url)("playwright");
 import { startServer } from "./static-server.mjs";
 
 let server, browser, base;

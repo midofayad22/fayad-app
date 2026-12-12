@@ -25,13 +25,14 @@ for (const lang of ["ar", "en"]) {
     const r = await page.evaluate(() => ({ objectives: !!document.querySelector(".doc-objectives li"), code: !!document.querySelector(".code-ex pre code"), table: !!document.querySelector(".doc-table"), ex: !!document.querySelector(".doc-exercise"), ovf: document.documentElement.scrollWidth > innerWidth, dir: document.documentElement.dir, lang: document.documentElement.lang }));
     assert.deepEqual([r.objectives, r.code, r.table, r.ex, r.ovf], [true, true, true, true, false]);
     assert.equal(r.dir, lang === "ar" ? "rtl" : "ltr");
-    if (lang === "en") assert.ok(!/[؀-ۿ]/.test(await page.locator("#lesson-content").innerText()), "English mode has no Arabic");
+    if (lang === "en") assert.ok(!/[؀-ۿ]/.test(await page.locator(".lesson-content").first().innerText()), "English mode has no Arabic");
     await ctx.close();
   });
 }
 
 test("code example: copy button copies the code and exercises reveal their solution", async () => {
   const { ctx, page } = await open("/fundamentals/computer-basics/com.html#lesson-22", { lang: "en" });
+  await page.locator("details:has(.code-ex-copy) > summary").first().click().catch(() => {});
   const code = await page.locator(".code-ex code").first().innerText();
   await page.locator(".code-ex-copy").first().click();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), code);
@@ -74,7 +75,7 @@ test("search results open the SAME lesson the index names (anchors follow sideba
   const { lessons } = await import("../content/com/index.js");
   for (const id of ["com-20", "com-21", "com-25", "com-30"]) {
     const doc = INDEX.docs.find((d) => d.id === id); const { ctx, page } = await open(doc.url.replace("/fundamentals/computer-basics/", "/fundamentals/computer-basics/"), { lang: "ar" });
-    assert.equal(await page.locator("#lesson-title").innerText(), lessons.find((l) => l.id === id).title.ar, id);
+    assert.equal(await page.locator("#lessonTitle").innerText(), lessons.find((l) => l.id === id).title.ar, id);
     await ctx.close();
   }
 });
