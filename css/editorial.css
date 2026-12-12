@@ -1,0 +1,115 @@
+/* =========================================================
+   FAYBIT — editorial layer (v2). Loaded after home.css / shell.css.
+   Principles: one teal brand + one warm gold accent; technology colour is only a thin identifier
+   (top rule + logo ink); small, purposeful radii (buttons 10, cards 12, chips 6) instead of pills;
+   hairlines and whitespace instead of shadows, glows and gradients.
+   ========================================================= */
+:root {
+  --ed-r-btn: 10px;
+  --ed-r-card: 12px;
+  --ed-r-chip: 6px;
+  --ed-gold: #85560f;
+  --ed-rule: var(--fy-border);
+}
+html[data-theme="dark"] { --ed-gold: #e5a45b; }
+
+/* ---- navigation: flat links with an underline marker, no pill track ---- */
+.nav-links { padding: 0; gap: 4px; border: 0; border-radius: 0; background: none; }
+.navbar .nav-link { border-radius: 0; padding: 0 14px; min-height: 44px; font-weight: 500; }
+.navbar .nav-link:hover { background: none; color: var(--fy-text); }
+.navbar .nav-link::after { display: block; content: ""; position: absolute; inset-inline: 14px; inset-block-end: 6px; height: 2px; background: var(--fy-brand); transform: scaleX(0); transition: transform var(--fy-dur) var(--fy-ease); }
+.navbar .nav-link.active::after, .navbar .nav-link:hover::after { transform: scaleX(1); }
+.navbar .nav-link:hover:not(.active)::after { background: var(--fy-border-strong); }
+.nav-signin-btn, .navbar .nav-signin-btn { border-radius: var(--ed-r-btn); }
+
+/* ---- hero ---- */
+html[data-theme="dark"] .hm-hero { background-image: none; }
+.hm-kicker { font-weight: 500; letter-spacing: .02em; color: var(--ed-gold); }
+.hm-kicker::before { content: ""; width: 28px; height: 2px; background: var(--ed-gold); }
+.hm-hero h1 { font-weight: 600; letter-spacing: -.03em; }
+html[dir="rtl"] .hm-hero h1 { font-weight: 600; }
+.hm-t2 { color: var(--fy-brand); }
+.hm-cta { border-radius: var(--ed-r-btn); box-shadow: none; }
+.hm-cta2 { text-decoration-thickness: 1.5px; }
+.hm-win { border-radius: var(--ed-r-card); box-shadow: none; border: 1px solid var(--fy-border-strong); background: var(--fy-surface); overflow: hidden; }
+.hm-win-body { min-height: 190px; }
+.hm-win-code { font-size: .875rem; line-height: 1.9; }
+.hm-win-tag { border-radius: var(--ed-r-chip); }
+.hm-win-steps b { border-radius: var(--ed-r-chip); }
+.hm-pick, .hm-next { border-radius: var(--ed-r-card); box-shadow: none; }
+.hm-pick-tabs > * { border-radius: var(--ed-r-btn); }
+.hm-next-go { border-radius: var(--ed-r-btn); }
+
+/* ---- section headers: editorial, left-ruled ---- */
+.tk-sec { background: var(--fy-bg-soft); border-block: 1px solid var(--ed-rule); }
+.tk-head { max-width: 62ch; padding-inline-start: 22px; border-inline-start: 3px solid var(--fy-brand); }
+.tk-head h2, .hm-how h2, .pl-head h2 { font-weight: 600; letter-spacing: -.02em; }
+.tk-label { font-size: var(--fy-text-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--fy-text-muted); }
+html[dir="rtl"] .tk-label { letter-spacing: 0; text-transform: none; font-size: var(--fy-text-sm); }
+.tk-label::after { background: var(--ed-rule); }
+
+/* ---- track cards: neutral surface; technology identified by a 2px top rule + ink logo ---- */
+.tk { border-radius: var(--ed-r-card); background: var(--fy-surface); box-shadow: inset 0 2px 0 color-mix(in srgb, var(--fy-course) 70%, transparent); }
+.tk::before { display: none; }
+.tk:hover { transform: translateY(-2px); border-color: var(--fy-border-strong); box-shadow: inset 0 2px 0 var(--fy-course); }
+.tk-glyph { background: var(--fy-surface-2); color: var(--fy-course-ink); box-shadow: none; border: 1px solid var(--fy-border); }
+.tk-row .tk-glyph, .tk-feature .tk-glyph, .tk-half .tk-glyph { border-radius: 10px; }
+.tk-card .tk-glyph { background: var(--fy-surface-2); color: var(--fy-course-ink); border: 0; border-bottom: 1px solid var(--fy-border); border-radius: 0; box-shadow: none; }
+.tk-card .tk-glyph::after { display: none; }
+.tk-card .tk-go { background: var(--fy-surface); color: var(--fy-text-soft); border: 1px solid var(--fy-border); }
+.tk-card:hover .tk-go { background: var(--fy-brand); color: var(--fy-on-brand); border-color: var(--fy-brand); }
+.tk-lv { padding: 1px 7px; border-radius: var(--ed-r-chip); background: color-mix(in srgb, var(--ed-gold) 14%, transparent); color: var(--ed-gold); font-weight: 600; }
+.tk-meta > span { border-radius: var(--ed-r-chip); background: transparent; border: 1px solid var(--fy-border); }
+.tk-go, .tk-nav { border-radius: var(--ed-r-btn); }
+.tk:hover .tk-go { background: var(--fy-brand); color: var(--fy-on-brand); }
+.tk-feature .tk-art, .tk-half .tk-art { background: var(--fy-surface-2); }
+.tk-art i { background: var(--fy-course-ink); }
+
+/* ---- how it works: one row of four, numbered, hairline-separated ---- */
+.hm-how { border-block-end: 1px solid var(--ed-rule); }
+.hm-how-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+.hm-how h2 { max-width: 20ch; padding-inline-start: 22px; border-inline-start: 3px solid var(--ed-gold); }
+.hm-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-block-start: 1px solid var(--ed-rule); }
+.hm-steps li { display: grid; grid-template-columns: 1fr; gap: 14px; align-content: start; padding: 24px clamp(14px, 2vw, 28px) 8px; border-inline-start: 1px solid var(--ed-rule); }
+.hm-steps li:first-child { border-inline-start: 0; padding-inline-start: 0; }
+.hm-steps li b { font: 500 var(--fy-text-sm) var(--fy-font-code); color: var(--fy-brand); -webkit-text-stroke: 0; font-size: .875rem; letter-spacing: .04em; }
+.hm-steps li b::before { content: "0"; }
+.hm-steps li strong { font-size: var(--fy-text-lg); color: var(--fy-text); }
+.hm-steps li span { color: var(--fy-text-soft); line-height: 1.8; }
+@media (max-width: 860px) {
+  .hm-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hm-steps li:nth-child(odd) { border-inline-start: 0; padding-inline-start: 0; }
+  .hm-steps li:nth-child(n+3) { border-block-start: 1px solid var(--ed-rule); margin-block-start: 16px; }
+}
+@media (max-width: 520px) {
+  .hm-steps { grid-template-columns: 1fr; }
+  .hm-steps li, .hm-steps li:nth-child(odd) { border-inline-start: 0; padding-inline-start: 0; }
+  .hm-steps li + li { border-block-start: 1px solid var(--ed-rule); margin-block-start: 12px; }
+}
+
+/* ---- games section: same shape language ---- */
+.pl-head h2 { font-weight: 600; }
+
+/* the sliding pill indicator is replaced by the underline above */
+.nav-ind { display: none; }
+
+/* hero path picker: selection uses the platform teal; technology colour stays a 6px dot */
+.hm-pick-tabs button { border-radius: var(--ed-r-btn); }
+.hm-pick-tabs button[aria-selected="true"] { background: var(--fy-brand); color: var(--fy-on-brand); }
+.hm-pick-tabs button[aria-selected="true"] i { background: var(--fy-on-brand); }
+.hm-pick-card { border-radius: var(--ed-r-card); background: var(--fy-surface-2); }
+.hm-pick-go, .hm-pick-card a.hm-cta { border-radius: var(--ed-r-btn); }
+
+/* games band: calmer rhythm, flat surface instead of a glow */
+#games.pl { background: var(--ink); padding-block: clamp(48px, 7vw, 96px); }
+
+/* game cards: platform teal + gold only (the games keep their own personality inside their pages) */
+.gt, .gt-flex, .gt-sel, .gt-adv, .gt-zombie, .gt-arena { --gc: var(--fy-brand); }
+.gt-adv, .gt-zombie { --gc: var(--ed-gold); }
+.gt { border-radius: var(--ed-r-card); }
+.gt::before { display: none; }
+.gt:hover { transform: translateY(-2px); box-shadow: none; }
+.gt-play { border-radius: var(--ed-r-btn); }
+.gt-vis { border-radius: 8px; }
+.pl-demo { border-radius: var(--ed-r-card); }
+.pl-demo-lab { border-radius: var(--ed-r-chip); }
