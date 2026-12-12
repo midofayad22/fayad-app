@@ -207,3 +207,9 @@ Checklist: [x] Adventure mechanics v2  [x] Zombie web-lab (supersedes the JS-onl
 - Games UX pass: deferred preview (no render per keystroke), game-ds.css shared design system, how-to-play strips, phone ordering (task→input→board) for Flex/Selector, one-row level scroller in arenas.
 
 - Retired migration-{angular,html,react,vue,prg,com}: they asserted byte-parity with the pre-overhaul legacy data; content has since been deliberately extended (deep layer, expanded lessons). migration-css/js still pass.
+
+## Final QA pass (2026-12-12)
+- Hub + Adventure reviewed at 390/1440; hub unified to teal/gold (commit 70784dd).
+- Overflow sweep: 20 pages x 10 widths (320–1920) x light/dark: no horizontal overflow, no page errors.
+- Full suite run per file: all pass. `search` perf test flaked only under parallel load (passes alone); `zombie-sim` passes alone (slow).
+- Open items for owner: enable Leaked Password Protection in Supabase dashboard; test real auth on Preview; merge/Production is owner's decision.
