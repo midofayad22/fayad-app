@@ -88,7 +88,11 @@
     <script src="/js/home.js" defer></script>
     <script src="/js/home-tracks.js" defer></script>
     <script src="/js/home-hero.js" defer></script>
+    <script src="/js/nav-menu.js" defer></script>
     <script src="/js/motion.js" defer></script>
+  
+    <link rel="stylesheet" href="/css/editorial.css" />
+    <link rel="stylesheet" href="/css/home-v3.css" />
   </head>
   <body class="fayad-page has-bn">
     <a class="fy-skip" href="#main" data-i18n="common.skip">تخطي إلى المحتوى</a>
@@ -101,9 +105,11 @@
 
       <nav class="nav-links" aria-label="التنقل الرئيسي" data-i18n-attr="aria-label:nav.label">
         <a href="#home" class="nav-link active" data-i18n="nav.home">الرئيسية</a>
-        <a href="#courses" class="nav-link" data-i18n="nav.courses">المسارات</a>
+        <div class="nav-dd"><a href="#courses" class="nav-link" data-i18n="nav.courses">المسارات</a><button type="button" class="nav-dd-btn" aria-expanded="false" aria-haspopup="true" aria-controls="ddPaths" aria-label="قائمة المسارات" data-i18n-attr="aria-label:nav.courses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu nav-menu-wide" id="ddPaths" hidden><div class="nav-menu-col"><p data-i18n="st.1.s">الأساسيات</p><a href="fundamentals/computer-basics/com.html">Computer Fundamentals</a><a href="fundamentals/programming-basics/prg.html">Programming Fundamentals</a></div><div class="nav-menu-col"><p data-i18n="st.2.s">أساسيات الويب</p><a href="html-learning/html-learning.html">HTML</a><a href="css-learning/css-learning.html">CSS</a><a href="javascript-learning/javascript-learning.html">JavaScript</a></div><div class="nav-menu-col"><p data-i18n="st.3.s">تعمّق</p><a href="advanced-javascript/advanced-javascript.html">Advanced JavaScript</a><a href="bootstrap-learning/bootstrap-learning.html">Bootstrap 5</a><a href="tailwind-learning/tailwind-learning.html">Tailwind CSS</a></div><div class="nav-menu-col"><p data-i18n="st.4.s">أطر العمل</p><a href="angular-learning/angular-learning.html">Angular</a><a href="react-learning/react-learning.html">React</a><a href="vue-learning/vue-learning.html">Vue</a></div></div></div>
         <a href="#how" class="nav-link" data-i18n="nav.how">كيف تتعلم</a>
-        <a href="#games" class="nav-link" data-i18n="menu.game">الألعاب</a>
+        <div class="nav-dd"><a href="#games" class="nav-link" data-i18n="menu.game">الألعاب</a><button type="button" class="nav-dd-btn" aria-expanded="false" aria-haspopup="true" aria-controls="ddGames" aria-label="قائمة الألعاب" data-i18n-attr="aria-label:menu.game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu" id="ddGames" hidden><div class="nav-menu-col"><a href="play/index.html" data-i18n="menu.hub">مركز الألعاب</a><a href="play/flex-quest.html">Flex Quest</a><a href="play/selector-quest.html">Selector Quest</a><a href="play/adventure.html" data-i18n="gm.adv.t">المغامرة الكبرى</a><a href="play/zombie.html">Zombie Survival</a></div></div></div>
         <a href="about/about.html" class="nav-link" data-i18n="nav.about">عن المنصة</a>
       </nav>
 
@@ -121,7 +127,7 @@
               <div class="hm-welcome-t"><strong id="hmWelcomeHi"></strong><span id="hmWelcomeSum"></span></div>
               <a class="hm-welcome-me" href="/profile.html" id="hmWelcomeMe"></a>
             </div>
-            <p class="hm-kicker" data-i18n="h.kicker">منصة FAYBIT التعليمية</p>
+            <p class="hm-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg><span data-i18n="h.kicker">منصة FAYBIT التعليمية</span></p>
             <h1 id="heroTitle"><span class="hm-t1" data-i18n="h.t1">من أول سطر كود</span> <span class="hm-t2" data-i18n="h.t2">إلى تطبيق ويب حقيقي</span></h1>
             <p class="hm-lead" data-i18n="h.desc2">تتعلم تطوير الويب خطوة بخطوة بالعربية والإنجليزية: تقرأ الدرس، تجرّب الكود في محرر داخل الصفحة، ثم تختبر فهمك وتتمرّن.</p>
             <div class="hm-actions" data-for="guest">
@@ -131,28 +137,21 @@
             <div class="hm-actions" data-for="user">
               <a class="hm-cta" id="heroCta" href="fundamentals/computer-basics/com.html"><span data-i18n="h.cta">ابدأ من الأساسيات</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </div>
+            <div class="hs" data-for="guest">
+              <p class="hs-t" data-i18n="hs.t">ما ستتعلّمه</p>
+              <div class="hs-chips"><a class="hs-chip" data-course="html" href="html-learning/html-learning.html" title="HTML"><span class="hs-ic" data-ic="html" aria-hidden="true"></span><span>HTML</span></a><a class="hs-chip" data-course="css" href="css-learning/css-learning.html" title="CSS"><span class="hs-ic" data-ic="css" aria-hidden="true"></span><span>CSS</span></a><a class="hs-chip" data-course="js" href="javascript-learning/javascript-learning.html" title="JavaScript"><span class="hs-ic" data-ic="js" aria-hidden="true"></span><span>JavaScript</span></a><a class="hs-chip" data-course="tw" href="tailwind-learning/tailwind-learning.html" title="Tailwind"><span class="hs-ic" data-ic="tw" aria-hidden="true"></span><span>Tailwind</span></a><a class="hs-chip" data-course="react" href="react-learning/react-learning.html" title="React"><span class="hs-ic" data-ic="react" aria-hidden="true"></span><span>React</span></a><a class="hs-chip" data-course="angular" href="angular-learning/angular-learning.html" title="Angular"><span class="hs-ic" data-ic="angular" aria-hidden="true"></span><span>Angular</span></a><a class="hs-chip" data-course="vue" href="vue-learning/vue-learning.html" title="Vue"><span class="hs-ic" data-ic="vue" aria-hidden="true"></span><span>Vue</span></a></div>
+              <ul class="hs-facts"><li data-i18n="hs.f1">11 مسارًا</li><li data-i18n="hs.f2">5 ألعاب برمجة</li><li data-i18n="hs.f3">عربي + English</li></ul>
+            </div>
           </div>
 
           <div class="hm-win" id="hmWin" aria-hidden="true">
-            <div class="hm-win-bar"><i></i><i></i><i></i><span>index.html</span></div>
+            <div class="hm-win-bar"><span class="hm-dots"><i></i><i></i><i></i></span><span class="hm-tab on"><b class="hf hf-html">H</b>index.html</span><span class="hm-tab"><b class="hf hf-css">C</b>style.css</span><span class="hm-tab"><b class="hf hf-js">JS</b>main.js</span><span class="hm-run"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span data-i18n="win.run">تشغيل</span></span></div>
             <div class="hm-win-body">
-              <pre class="hm-win-code" dir="ltr"><code><b>&lt;h1</b> <em>class</em>=<u>"title"</u><b>&gt;</b>
-  Hello, <span data-hello>FAYBIT</span>
-<b>&lt;/h1&gt;</b>
-<b>&lt;style&gt;</b>
-  .title { <em>color</em>: <u>teal</u>; }
-<b>&lt;/style&gt;</b></code></pre>
-              <div class="hm-win-out"><span class="hm-win-tag" data-i18n="win.live">معاينة حيّة</span><strong dir="ltr">Hello, <span data-hello>FAYBIT</span></strong></div>
+              <pre class="hm-win-code" dir="ltr"><code><span class="l"><b>&lt;h1</b> <em>class</em>=<u>"title"</u><b>&gt;</b></span><span class="l">  Hello, <span data-hello>FAYBIT</span></span><span class="l"><b>&lt;/h1&gt;</b></span><span class="l"><b>&lt;style&gt;</b></span><span class="l">  .title { <em>color</em>: <u>teal</u>; }</span><span class="l"><b>&lt;/style&gt;</b></span></code></pre>
+              <div class="hm-win-out"><span class="hm-win-tag" data-i18n="win.live">معاينة حيّة</span><img class="hm-win-logo" src="/assets/brand/logo-mark.svg" alt="" width="44" height="44" /><strong dir="ltr">Hello, <span data-hello>FAYBIT</span></strong><small data-i18n="win.cap">تعلّم، جرّب، وطوّر مهاراتك</small></div>
             </div>
-            <ol class="hm-win-steps"><li><b>1</b><span data-i18n="pk.s1">اقرأ الدرس</span></li><li><b>2</b><span data-i18n="pk.s2">جرّب الكود</span></li><li><b>3</b><span data-i18n="pk.s3">اختبر نفسك</span></li></ol>
+            <ol class="hm-win-steps"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/></svg><span data-i18n="pk.s1">اقرأ الدرس</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><span data-i18n="pk.s2">جرّب الكود</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"/></svg><span data-i18n="pk.s3">اختبر نفسك</span></li></ol>
           </div>
-
-          <aside class="hm-pick" id="hmPick" aria-labelledby="pickLabel" hidden>
-            <div class="hm-pick-head"><h2 class="hm-pick-label" id="pickLabel" data-i18n="pk.label">اختر مسارك</h2><p class="hm-pick-sub" data-i18n="pk.sub">اضغط على أي مسار لمعاينته قبل البدء</p></div>
-            <div class="hm-pick-tabs" id="pickTabs" role="tablist" data-i18n-attr="aria-label:pk.label"></div>
-            <div class="hm-pick-panel" id="pickPanel" role="tabpanel" aria-live="polite"></div>
-          </aside>
-
           <aside class="hm-next" id="nextStep" aria-labelledby="nextLabel" data-course="com">
             <h2 class="hm-next-label" id="nextLabel" data-i18n="n.start">ابدأ من هنا</h2>
             <div class="hm-next-head">
@@ -174,160 +173,136 @@
         </div>
       </section>
 
-      <section id="courses" class="tk-sec" aria-labelledby="coursesTitle">
-        <div class="hm-wrap">
-          <header class="tk-head rv">
+      <section class="hm-strip" aria-label="مميزات المنصة" data-i18n-attr="aria-label:st.label"><div class="hm-wrap"><ul><li><span class="hm-strip-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span><strong data-i18n="st1.t">تعلّم بالتطبيق</strong><span data-i18n="st1.d">محرر ومعاينة حيّة داخل كل درس.</span></span></li><li><span class="hm-strip-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"/></svg></span><span><strong data-i18n="st2.t">اختبر نفسك</strong><span data-i18n="st2.d">أسئلة بعد كل درس مع شرح للإجابة.</span></span></li><li><span class="hm-strip-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="3"/><path d="M8 10v5M5.5 12.5h5M15.5 11.5h.01M18 13.5h.01"/></svg></span><span><strong data-i18n="st3.t">ألعاب برمجة</strong><span data-i18n="st3.d">تحديات تكتب فيها كودًا حقيقيًا.</span></span></li><li><span class="hm-strip-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><strong data-i18n="st4.t">تابع تقدمك</strong><span data-i18n="st4.d">يُحفظ تلقائيًا في كل مسار.</span></span></li></ul></div></section>
+
+      <section id="courses" class="rd" aria-labelledby="coursesTitle">
+        <div class="hm-wrap rd-grid">
+          <header class="rd-head rv">
+            <p class="rd-kicker" data-i18n="rd.kicker">ابدأ من الأساسيات</p>
             <h2 id="coursesTitle" data-i18n="tk.title">اختر مسارك</h2>
-            <p data-i18n="tk.sub">ابدأ من الأساسيات أو انتقل مباشرة إلى ما تحتاجه. تقدمك في كل مسار يُحفظ تلقائيًا.</p>
+            <p class="rd-sub" data-i18n="tk.sub">ابدأ من الأساسيات أو انتقل مباشرة إلى ما تحتاجه. تقدمك في كل مسار يُحفظ تلقائيًا.</p>
+            <a class="rd-btn" href="fundamentals/computer-basics/com.html"><span data-i18n="rd.btn">ابدأ من أول مسار</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </header>
-
-          <div class="tk-group">
-            <h3 class="tk-label rv" data-i18n="tk.found">قبل أن تبدأ</h3>
-            <div class="tk-found">
-              <a class="tk tk-row" href="fundamentals/computer-basics/com.html" data-course="com" data-course-card="com" style="--i:0">
-                <span class="tk-glyph" data-ic="com" aria-hidden="true"></span>
-                <span class="tk-body">
-                  <span class="tk-title"><strong>Computer Fundamentals</strong><span class="tk-lv" data-i18n="lv.b">مبتدئ</span></span>
-                  <span class="tk-oc" data-i18n="oc.com">تفهم كيف يعمل الحاسوب من العتاد إلى الشبكات والأمن السيبراني.</span>
-                  <span class="tk-meta"><span class="hm-count" data-lessons-for="com"></span><span data-i18n="pr.com">دون متطلبات</span></span>
-                  <span class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></span>
-                  <span class="hm-progress-label" hidden></span>
-                </span>
-                <span class="tk-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-              </a>
-              <a class="tk tk-row" href="fundamentals/programming-basics/prg.html" data-course="prg" data-course-card="prg" style="--i:1">
-                <span class="tk-glyph" data-ic="prg" aria-hidden="true"></span>
-                <span class="tk-body">
-                  <span class="tk-title"><strong>Programming Fundamentals</strong><span class="tk-lv" data-i18n="lv.b">مبتدئ</span></span>
-                  <span class="tk-oc" data-i18n="oc.prg">تفكّر كمبرمج: متغيرات وشروط وحلقات ودوال، وتحلّ مسائل صغيرة بنفسك.</span>
-                  <span class="tk-meta"><span class="hm-count" data-lessons-for="prg"></span><span data-i18n="pr.prg">مفضّل: أساسيات الحاسوب</span></span>
-                  <span class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></span>
-                  <span class="hm-progress-label" hidden></span>
-                </span>
-                <span class="tk-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-              </a>
+          <div class="rd-stages">
+          <section class="rd-stage rv" aria-labelledby="rdS1">
+            <h3 class="rd-stage-h" id="rdS1"><b>1</b><span data-i18n="st.1.s">الأساسيات</span><small data-i18n="tk.found">قبل أن تبدأ</small></h3>
+            <div class="rd-cards rd-cards-2">
+            <a class="rc" href="fundamentals/computer-basics/com.html" data-course="com" data-course-card="com" style="--i:0">
+              <span class="rc-top"><span class="rc-glyph" data-ic="com" aria-hidden="true"></span><span class="rc-lv" data-i18n="lv.b">مبتدئ</span></span>
+              <span class="rc-title"><strong>Computer Fundamentals</strong></span>
+              <span class="rc-oc" data-i18n="oc.com">تفهم كيف يعمل الحاسوب من العتاد إلى الشبكات والأمن السيبراني.</span>
+              <span class="rc-meta"><span class="rc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5A2.5 2.5 0 006.5 23H20"/></svg><span class="hm-count" data-lessons-for="com"></span></span><span class="rc-pre" data-i18n="pr.com">دون متطلبات</span></span>
+              <span class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></span>
+              <span class="hm-progress-label" hidden></span>
+              <span class="rc-go"><span data-i18n="rc.go">ابدأ الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="rc" href="fundamentals/programming-basics/prg.html" data-course="prg" data-course-card="prg" style="--i:1">
+              <span class="rc-top"><span class="rc-glyph" data-ic="prg" aria-hidden="true"></span><span class="rc-lv" data-i18n="lv.b">مبتدئ</span></span>
+              <span class="rc-title"><strong>Programming Fundamentals</strong></span>
+              <span class="rc-oc" data-i18n="oc.prg">تفكّر كمبرمج: متغيرات وشروط وحلقات ودوال، وتحلّ مسائل صغيرة بنفسك.</span>
+              <span class="rc-meta"><span class="rc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5A2.5 2.5 0 006.5 23H20"/></svg><span class="hm-count" data-lessons-for="prg"></span></span><span class="rc-pre" data-i18n="pr.prg">مفضّل: أساسيات الحاسوب</span></span>
+              <span class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></span>
+              <span class="hm-progress-label" hidden></span>
+              <span class="rc-go"><span data-i18n="rc.go">ابدأ الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
             </div>
-          </div>
-
-          <div class="tk-group">
-            <h3 class="tk-label rv" data-i18n="tk.core">الأساس: ثلاث لغات خلف كل صفحة ويب</h3>
-            <div class="tk-core">
-              <a class="tk tk-feature" href="html-learning/html-learning.html" data-course="html" data-course-card="html" style="--i:0">
-                <span class="tk-art tk-art-html" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                <span class="tk-glyph" data-ic="html" aria-hidden="true"></span>
-                <span class="tk-body">
-                  <span class="tk-title"><strong>HTML</strong><span class="tk-lv" data-i18n="lv.b">مبتدئ</span></span>
-                  <span class="tk-oc" data-i18n="oc.html">تبني صفحة ويب سليمة البنية بعناصر دلالية ونماذج وجداول وإمكانية وصول.</span>
-                <span class="tk-topics" data-i18n="t.html">بنية الصفحة والنصوص والروابط والجداول والنماذج والعناصر الدلالية وإمكانية الوصول.</span>
-                  <span class="tk-meta"><span class="hm-count" data-lessons-for="html"></span><span data-i18n="pr.html">دون متطلبات</span></span>
-                  <span class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></span>
-                  <span class="hm-progress-label" hidden></span>
-                </span>
-                <span class="tk-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-              </a>
-              <a class="tk tk-half" href="css-learning/css-learning.html" data-course="css" data-course-card="css" style="--i:1">
-                <span class="tk-art tk-art-css" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="tk-glyph" data-ic="css" aria-hidden="true"></span>
-                <span class="tk-body">
-                  <span class="tk-title"><strong>CSS</strong><span class="tk-lv" data-i18n="lv.b">مبتدئ</span></span>
-                  <span class="tk-oc" data-i18n="oc.css">تصمّم صفحات متجاوبة: المحددات والتتابع ونموذج الصندوق وFlexbox وGrid.</span>
-                  <span class="tk-meta"><span class="hm-count" data-lessons-for="css"></span><span data-i18n="pr.css">يتطلب: HTML</span></span>
-                  <span class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></span>
-                  <span class="hm-progress-label" hidden></span>
-                </span>
-                <span class="tk-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-              </a>
-              <a class="tk tk-half" href="javascript-learning/javascript-learning.html" data-course="js" data-course-card="js" style="--i:2">
-                <span class="tk-art tk-art-js" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="tk-glyph" data-ic="js" aria-hidden="true"></span>
-                <span class="tk-body">
-                  <span class="tk-title"><strong>JavaScript</strong><span class="tk-lv" data-i18n="lv.i">متوسط</span></span>
-                  <span class="tk-oc" data-i18n="oc.js">تجعل الصفحة تتفاعل: أساسيات اللغة وDOM والأحداث والوحدات وPromises وFetch.</span>
-                  <span class="tk-meta"><span class="hm-count" data-lessons-for="js"></span><span data-i18n="pr.js">يتطلب: HTML وCSS</span></span>
-                  <span class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></span>
-                  <span class="hm-progress-label" hidden></span>
-                </span>
-                <span class="tk-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-              </a>
+          </section>
+          <section class="rd-stage rv" aria-labelledby="rdS2">
+            <h3 class="rd-stage-h" id="rdS2"><b>2</b><span data-i18n="st.2.s">أساسيات الويب</span><small data-i18n="tk.core">الأساس: ثلاث لغات خلف كل صفحة ويب</small></h3>
+            <div class="rd-cards rd-cards-3">
+            <a class="rc" href="html-learning/html-learning.html" data-course="html" data-course-card="html" style="--i:2">
+              <span class="rc-top"><span class="rc-glyph" data-ic="html" aria-hidden="true"></span><span class="rc-lv" data-i18n="lv.b">مبتدئ</span></span>
+              <span class="rc-title"><strong>HTML</strong></span>
+              <span class="rc-oc" data-i18n="oc.html">تبني صفحة ويب سليمة البنية بعناصر دلالية ونماذج وجداول وإمكانية وصول.</span><span class="rc-topics" data-i18n="t.html">بنية الصفحة والنصوص والروابط والجداول والنماذج والعناصر الدلالية وإمكانية الوصول.</span>
+              <span class="rc-meta"><span class="rc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5A2.5 2.5 0 006.5 23H20"/></svg><span class="hm-count" data-lessons-for="html"></span></span><span class="rc-pre" data-i18n="pr.html">دون متطلبات</span></span>
+              <span class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></span>
+              <span class="hm-progress-label" hidden></span>
+              <span class="rc-go"><span data-i18n="rc.go">ابدأ الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="rc" href="css-learning/css-learning.html" data-course="css" data-course-card="css" style="--i:3">
+              <span class="rc-top"><span class="rc-glyph" data-ic="css" aria-hidden="true"></span><span class="rc-lv" data-i18n="lv.b">مبتدئ</span></span>
+              <span class="rc-title"><strong>CSS</strong></span>
+              <span class="rc-oc" data-i18n="oc.css">تصمّم صفحات متجاوبة: المحددات والتتابع ونموذج الصندوق وFlexbox وGrid.</span>
+              <span class="rc-meta"><span class="rc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5A2.5 2.5 0 006.5 23H20"/></svg><span class="hm-count" data-lessons-for="css"></span></span><span class="rc-pre" data-i18n="pr.css">يتطلب: HTML</span></span>
+              <span class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></span>
+              <span class="hm-progress-label" hidden></span>
+              <span class="rc-go"><span data-i18n="rc.go">ابدأ الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="rc" href="javascript-learning/javascript-learning.html" data-course="js" data-course-card="js" style="--i:4">
+              <span class="rc-top"><span class="rc-glyph" data-ic="js" aria-hidden="true"></span><span class="rc-lv" data-i18n="lv.i">متوسط</span></span>
+              <span class="rc-title"><strong>JavaScript</strong></span>
+              <span class="rc-oc" data-i18n="oc.js">تجعل الصفحة تتفاعل: أساسيات اللغة وDOM والأحداث والوحدات وPromises وFetch.</span>
+              <span class="rc-meta"><span class="rc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5A2.5 2.5 0 006.5 23H20"/></svg><span class="hm-count" data-lessons-for="js"></span></span><span class="rc-pre" data-i18n="pr.js">يتطلب: HTML وCSS</span></span>
+              <span class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></span>
+              <span class="hm-progress-label" hidden></span>
+              <span class="rc-go"><span data-i18n="rc.go">ابدأ الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
             </div>
-          </div>
-
-          <div class="tk-group">
-            <div class="tk-label-row rv">
-              <h3 class="tk-label" id="tkMore" data-i18n="tk.more">تعمّق وأدوات وأطر عمل</h3>
-              <div class="tk-rail-ctl">
-                <button type="button" class="tk-nav" data-rail="prev" aria-label="السابق" data-i18n-attr="aria-label:tk.prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-                <button type="button" class="tk-nav" data-rail="next" aria-label="التالي" data-i18n-attr="aria-label:tk.next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-              </div>
+          </section>
+          <section class="rd-stage rv" aria-labelledby="rdS3">
+            <h3 class="rd-stage-h" id="rdS3"><b>3</b><span data-i18n="st.3.s">تعمّق</span><small data-i18n="rd.s3">أدوات وتعمّق في اللغة</small></h3>
+            <div class="rd-cards rd-cards-3">
+            <a class="rc" href="advanced-javascript/advanced-javascript.html" data-course="ajs" data-course-card="ajs" style="--i:5">
+              <span class="rc-top"><span class="rc-glyph" data-ic="ajs" aria-hidden="true"></span><span class="rc-lv" data-i18n="lv.a">متقدم</span></span>
+              <span class="rc-title"><strong>Advanced JavaScript</strong></span>
+              <span class="rc-oc" data-i18n="oc.ajs">تفهم ما تحت الغطاء: النطاق والـ Closures وحلقة الأحداث والمولدات وأنماط التصميم.</span>
+              <span class="rc-meta"><span class="rc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5A2.5 2.5 0 006.5 23H20"/></svg><span class="hm-count" data-lessons-for="ajs"></span></span><span class="rc-pre" data-i18n="pr.ajs">يتطلب: JavaScript</span></span>
+              <span class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></span>
+              <span class="hm-progress-label" hidden></span>
+              <span class="rc-go"><span data-i18n="rc.go">ابدأ الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="rc" href="bootstrap-learning/bootstrap-learning.html" data-course="bs" data-course-card="bs" style="--i:6">
+              <span class="rc-top"><span class="rc-glyph" data-ic="bs" aria-hidden="true"></span><span class="rc-lv" data-i18n="lv.b">مبتدئ</span></span>
+              <span class="rc-title"><strong>Bootstrap 5</strong></span>
+              <span class="rc-oc" data-i18n="oc.bs">تبني واجهات جاهزة بسرعة بالشبكة والمكونات والأدوات المساعدة.</span>
+              <span class="rc-meta"><span class="rc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5A2.5 2.5 0 006.5 23H20"/></svg><span class="hm-count" data-lessons-for="bs"></span></span><span class="rc-pre" data-i18n="pr.bs">يتطلب: HTML وCSS</span></span>
+              <span class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></span>
+              <span class="hm-progress-label" hidden></span>
+              <span class="rc-go"><span data-i18n="rc.go">ابدأ الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="rc" href="tailwind-learning/tailwind-learning.html" data-course="tw" data-course-card="tw" style="--i:7">
+              <span class="rc-top"><span class="rc-glyph" data-ic="tw" aria-hidden="true"></span><span class="rc-lv" data-i18n="lv.i">متوسط</span></span>
+              <span class="rc-title"><strong>Tailwind CSS</strong></span>
+              <span class="rc-oc" data-i18n="oc.tw">تصمّم مباشرة في الـ HTML بفئات Utility، مع التجاوب والوضع الداكن والتخصيص.</span>
+              <span class="rc-meta"><span class="rc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5A2.5 2.5 0 006.5 23H20"/></svg><span class="hm-count" data-lessons-for="tw"></span></span><span class="rc-pre" data-i18n="pr.tw">يتطلب: CSS</span></span>
+              <span class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></span>
+              <span class="hm-progress-label" hidden></span>
+              <span class="rc-go"><span data-i18n="rc.go">ابدأ الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
             </div>
-            <div class="tk-rail" id="tkRail" tabindex="0" role="region" aria-labelledby="tkMore">
-              <a class="tk tk-card" href="advanced-javascript/advanced-javascript.html" data-course="ajs" data-course-card="ajs" style="--i:0">
-                <span class="tk-glyph" data-ic="ajs" aria-hidden="true"></span>
-                <span class="tk-body">
-                  <span class="tk-title"><strong>Advanced JavaScript</strong><span class="tk-lv" data-i18n="lv.a">متقدم</span></span>
-                  <span class="tk-oc" data-i18n="oc.ajs">تفهم ما تحت الغطاء: النطاق والـ Closures وحلقة الأحداث والمولدات وأنماط التصميم.</span>
-                  <span class="tk-meta"><span class="hm-count" data-lessons-for="ajs"></span><span data-i18n="pr.ajs">يتطلب: JavaScript</span></span>
-                  <span class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></span>
-                  <span class="hm-progress-label" hidden></span>
-                </span>
-                <span class="tk-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-              </a>
-              <a class="tk tk-card" href="bootstrap-learning/bootstrap-learning.html" data-course="bs" data-course-card="bs" style="--i:1">
-                <span class="tk-glyph" data-ic="bs" aria-hidden="true"></span>
-                <span class="tk-body">
-                  <span class="tk-title"><strong>Bootstrap 5</strong><span class="tk-lv" data-i18n="lv.b">مبتدئ</span></span>
-                  <span class="tk-oc" data-i18n="oc.bs">تبني واجهات جاهزة بسرعة بالشبكة والمكونات والأدوات المساعدة.</span>
-                  <span class="tk-meta"><span class="hm-count" data-lessons-for="bs"></span><span data-i18n="pr.bs">يتطلب: HTML وCSS</span></span>
-                  <span class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></span>
-                  <span class="hm-progress-label" hidden></span>
-                </span>
-                <span class="tk-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-              </a>
-              <a class="tk tk-card" href="tailwind-learning/tailwind-learning.html" data-course="tw" data-course-card="tw" style="--i:2">
-                <span class="tk-glyph" data-ic="tw" aria-hidden="true"></span>
-                <span class="tk-body">
-                  <span class="tk-title"><strong>Tailwind CSS</strong><span class="tk-lv" data-i18n="lv.i">متوسط</span></span>
-                  <span class="tk-oc" data-i18n="oc.tw">تصمّم مباشرة في الـ HTML بفئات Utility، مع التجاوب والوضع الداكن والتخصيص.</span>
-                  <span class="tk-meta"><span class="hm-count" data-lessons-for="tw"></span><span data-i18n="pr.tw">يتطلب: CSS</span></span>
-                  <span class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></span>
-                  <span class="hm-progress-label" hidden></span>
-                </span>
-                <span class="tk-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-              </a>
-              <a class="tk tk-card" href="angular-learning/angular-learning.html" data-course="angular" data-course-card="angular" style="--i:3">
-                <span class="tk-glyph" data-ic="angular" aria-hidden="true"></span>
-                <span class="tk-body">
-                  <span class="tk-title"><strong>Angular</strong><span class="tk-lv" data-i18n="lv.a">متقدم</span></span>
-                  <span class="tk-oc" data-i18n="oc.angular">تبني تطبيقًا منظمًا: مكونات وقوالب وخدمات وتوجيه ونماذج وRxJS.</span>
-                  <span class="tk-meta"><span class="hm-count" data-lessons-for="angular"></span><span data-i18n="pr.angular">يتطلب: JavaScript</span></span>
-                  <span class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></span>
-                  <span class="hm-progress-label" hidden></span>
-                </span>
-                <span class="tk-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-              </a>
-              <a class="tk tk-card" href="react-learning/react-learning.html" data-course="react" data-course-card="react" style="--i:4">
-                <span class="tk-glyph" data-ic="react" aria-hidden="true"></span>
-                <span class="tk-body">
-                  <span class="tk-title"><strong>React</strong><span class="tk-lv" data-i18n="lv.i">متوسط</span></span>
-                  <span class="tk-oc" data-i18n="oc.react">تبني واجهات من مكونات: JSX وProps وState وHooks والتوجيه.</span>
-                  <span class="tk-meta"><span class="hm-count" data-lessons-for="react"></span><span data-i18n="pr.react">يتطلب: JavaScript</span></span>
-                  <span class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></span>
-                  <span class="hm-progress-label" hidden></span>
-                </span>
-                <span class="tk-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-              </a>
-              <a class="tk tk-card" href="vue-learning/vue-learning.html" data-course="vue" data-course-card="vue" style="--i:5">
-                <span class="tk-glyph" data-ic="vue" aria-hidden="true"></span>
-                <span class="tk-body">
-                  <span class="tk-title"><strong>Vue</strong><span class="tk-lv" data-i18n="lv.i">متوسط</span></span>
-                  <span class="tk-oc" data-i18n="oc.vue">تبني واجهات تفاعلية بقوالب بسيطة وComposition API وVue Router.</span>
-                  <span class="tk-meta"><span class="hm-count" data-lessons-for="vue"></span><span data-i18n="pr.vue">يتطلب: JavaScript</span></span>
-                  <span class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></span>
-                  <span class="hm-progress-label" hidden></span>
-                </span>
-                <span class="tk-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-              </a>
+          </section>
+          <section class="rd-stage rv" aria-labelledby="rdS4">
+            <h3 class="rd-stage-h" id="rdS4"><b>4</b><span data-i18n="st.4.s">أطر العمل</span><small data-i18n="rd.s4">تبني تطبيقات كاملة</small></h3>
+            <div class="rd-cards rd-cards-3">
+            <a class="rc" href="angular-learning/angular-learning.html" data-course="angular" data-course-card="angular" style="--i:8">
+              <span class="rc-top"><span class="rc-glyph" data-ic="angular" aria-hidden="true"></span><span class="rc-lv" data-i18n="lv.a">متقدم</span></span>
+              <span class="rc-title"><strong>Angular</strong></span>
+              <span class="rc-oc" data-i18n="oc.angular">تبني تطبيقًا منظمًا: مكونات وقوالب وخدمات وتوجيه ونماذج وRxJS.</span>
+              <span class="rc-meta"><span class="rc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5A2.5 2.5 0 006.5 23H20"/></svg><span class="hm-count" data-lessons-for="angular"></span></span><span class="rc-pre" data-i18n="pr.angular">يتطلب: JavaScript</span></span>
+              <span class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></span>
+              <span class="hm-progress-label" hidden></span>
+              <span class="rc-go"><span data-i18n="rc.go">ابدأ الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="rc" href="react-learning/react-learning.html" data-course="react" data-course-card="react" style="--i:9">
+              <span class="rc-top"><span class="rc-glyph" data-ic="react" aria-hidden="true"></span><span class="rc-lv" data-i18n="lv.i">متوسط</span></span>
+              <span class="rc-title"><strong>React</strong></span>
+              <span class="rc-oc" data-i18n="oc.react">تبني واجهات من مكونات: JSX وProps وState وHooks والتوجيه.</span>
+              <span class="rc-meta"><span class="rc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5A2.5 2.5 0 006.5 23H20"/></svg><span class="hm-count" data-lessons-for="react"></span></span><span class="rc-pre" data-i18n="pr.react">يتطلب: JavaScript</span></span>
+              <span class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></span>
+              <span class="hm-progress-label" hidden></span>
+              <span class="rc-go"><span data-i18n="rc.go">ابدأ الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="rc" href="vue-learning/vue-learning.html" data-course="vue" data-course-card="vue" style="--i:10">
+              <span class="rc-top"><span class="rc-glyph" data-ic="vue" aria-hidden="true"></span><span class="rc-lv" data-i18n="lv.i">متوسط</span></span>
+              <span class="rc-title"><strong>Vue</strong></span>
+              <span class="rc-oc" data-i18n="oc.vue">تبني واجهات تفاعلية بقوالب بسيطة وComposition API وVue Router.</span>
+              <span class="rc-meta"><span class="rc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5A2.5 2.5 0 006.5 23H20"/></svg><span class="hm-count" data-lessons-for="vue"></span></span><span class="rc-pre" data-i18n="pr.vue">يتطلب: JavaScript</span></span>
+              <span class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></span>
+              <span class="hm-progress-label" hidden></span>
+              <span class="rc-go"><span data-i18n="rc.go">ابدأ الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
             </div>
+          </section>
           </div>
         </div>
       </section>
@@ -344,20 +319,23 @@
         </div>
       </section>
 
-      <section id="games" class="pl" aria-labelledby="gamesTitle">
-        <div class="hm-wrap">
-          <header class="pl-head rv">
+      <section id="games" class="gm-sec" aria-labelledby="gamesTitle">
+        <div class="hm-wrap gm-grid">
+          <header class="gm-head rv">
+            <p class="rd-kicker" data-i18n="gm.kicker">تعلّم باللعب</p>
             <h2 id="gamesTitle" data-i18n="g.title2">تمرّن بالكود</h2>
-            <p data-i18n="g.lead2">ألعاب وتحديات تكتب فيها كودًا حقيقيًا، ويُفحص فورًا داخل متصفحك.</p>
+            <p class="rd-sub" data-i18n="g.lead2">ألعاب وتحديات تكتب فيها كودًا حقيقيًا، ويُفحص فورًا داخل متصفحك.</p>
+            <a class="rd-btn rd-btn-ghost" href="play/index.html"><span data-i18n="g.all">مركز الألعاب ولوحة الترتيب</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </header>
-          <div class="gt-grid">
-            <a class="gt gt-arena rv" style="--i:0" href="play/index.html" data-game="arena">
-              <span class="gt-arena-copy">
-                <span class="gt-eyebrow" data-i18n="gm.arena.lv">من مبتدئ إلى خبير</span>
-                <strong class="gt-title" data-i18n="gm.arena.t">ساحات الكود</strong>
-                <span class="gt-desc" data-i18n="gm.arena.d">محرر ومعاينة حية في HTML وCSS وJavaScript، 20 تحديًا في كل ساحة.</span>
-                <span class="gt-prog" data-prog="arena"></span>
-                <span class="gt-cta"><span data-i18n="pl.cta2">افتح الساحات</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="gm-cards">
+            <a class="gc gc-arena rv" style="--i:0" href="play/index.html" data-game="arena">
+              <span class="gc-arena-copy">
+                <span class="gc-chip" data-i18n="gcn.arena">60 تحدّيًا</span>
+                <strong class="gc-title" data-i18n="gm.arena.t">ساحات الكود</strong>
+                <span class="gc-desc" data-i18n="gm.arena.d">محرر ومعاينة حية في HTML وCSS وJavaScript، 20 تحديًا في كل ساحة.</span>
+                <span class="gc-lv" data-i18n="gm.arena.lv">من مبتدئ إلى خبير</span>
+                <span class="gc-prog" data-prog="arena"></span>
+                <span class="gc-play"><span data-i18n="pl.cta2">افتح الساحات</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
               </span>
               <span class="pl-demo" id="plDemo">
                 <span class="pl-demo-lab" data-i18n="pl.lab">تحدٍّ حقيقي من ساحة CSS</span>
@@ -370,36 +348,43 @@
                 <span class="pl-checks"><span data-i18n="pl.c1">اللون #e34f26</span><span data-i18n="pl.c2">الحجم 40px</span><span data-i18n="pl.c3">المحاذاة center</span></span>
               </span>
             </a>
-            <a class="gt gt-flex rv" style="--i:1" href="play/flex-quest.html" data-game="flex">
-              <span class="gt-vis gt-vis-flex" aria-hidden="true"><i></i><i></i><i></i></span>
-              <strong class="gt-title">Flex Quest</strong>
-              <span class="gt-desc" data-i18n="gm.flex.d">اضبط خصائص Flexbox حتى يطابق التخطيط الهدف.</span>
-              <span class="gt-foot"><span class="gt-eyebrow" data-i18n="gm.flex.lv">CSS · مبتدئ إلى متوسط</span><span class="gt-prog" data-prog="flex"></span></span>
-              <span class="gt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
+            <a class="gc gc-flex rv" style="--i:1" href="play/flex-quest.html" data-game="flex">
+              <span class="gc-chip" data-i18n="gcn.flex">24 مرحلة</span>
+              <span class="gc-vis"><svg viewBox="0 0 160 110" fill="none" aria-hidden="true"><rect x="12" y="12" width="136" height="86" rx="10" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="5 5"/><rect x="26" y="34" width="26" height="42" rx="6" fill="currentColor" fill-opacity=".55"/><rect x="62" y="22" width="26" height="66" rx="6" fill="currentColor"/><rect x="98" y="44" width="26" height="30" rx="6" fill="currentColor" fill-opacity=".7"/></svg></span>
+              <strong class="gc-title">Flex Quest</strong>
+              <span class="gc-desc" data-i18n="gm.flex.d">اضبط خصائص Flexbox حتى يطابق التخطيط الهدف.</span>
+              <span class="gc-lv" data-i18n="gm.flex.lv">CSS · مبتدئ إلى متوسط</span>
+              <span class="gc-prog" data-prog="flex"></span>
+              <span class="gc-play"><span data-i18n="gc.play">العب الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
-            <a class="gt gt-sel rv" style="--i:2" href="play/selector-quest.html" data-game="sel">
-              <span class="gt-vis gt-vis-sel" aria-hidden="true"><code>.card &gt; .title</code><i></i><i class="on"></i><i></i></span>
-              <strong class="gt-title">Selector Quest</strong>
-              <span class="gt-desc" data-i18n="gm.sel.d">اكتب محدد CSS يختار العناصر المطلوبة فقط.</span>
-              <span class="gt-foot"><span class="gt-eyebrow" data-i18n="gm.sel.lv">CSS · مبتدئ إلى متوسط</span><span class="gt-prog" data-prog="sel"></span></span>
-              <span class="gt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
+            <a class="gc gc-sel rv" style="--i:2" href="play/selector-quest.html" data-game="sel">
+              <span class="gc-chip" data-i18n="gcn.sel">24 مرحلة</span>
+              <span class="gc-vis"><svg viewBox="0 0 160 110" fill="none" aria-hidden="true"><rect x="14" y="14" width="132" height="26" rx="7" stroke="currentColor" stroke-width="2"/><text x="26" y="32" fill="currentColor" font-family="monospace" font-size="12" direction="ltr" unicode-bidi="bidi-override">.card &gt; .title</text><rect x="14" y="52" width="132" height="12" rx="5" fill="currentColor" fill-opacity=".25"/><rect x="14" y="70" width="132" height="12" rx="5" fill="currentColor"/><rect x="14" y="88" width="132" height="12" rx="5" fill="currentColor" fill-opacity=".25"/></svg></span>
+              <strong class="gc-title">Selector Quest</strong>
+              <span class="gc-desc" data-i18n="gm.sel.d">اكتب محدد CSS يختار العناصر المطلوبة فقط.</span>
+              <span class="gc-lv" data-i18n="gm.sel.lv">CSS · مبتدئ إلى متوسط</span>
+              <span class="gc-prog" data-prog="sel"></span>
+              <span class="gc-play"><span data-i18n="gc.play">العب الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
-            <a class="gt gt-zombie rv" style="--i:3" href="play/zombie.html" data-game="zombie">
-              <span class="gt-vis gt-vis-zombie" aria-hidden="true"><b>HTML</b><b>CSS</b><b>JS</b></span>
-              <strong class="gt-title">Zombie Survival</strong>
-              <span class="gt-desc" data-i18n="gm.zombie.d">دافع عن الناجين بكود HTML وCSS وJavaScript حقيقي في 15 مهمة.</span>
-              <span class="gt-foot"><span class="gt-eyebrow" data-i18n="gm.zombie.lv">مشروع تطبيقي · متوسط</span><span class="gt-prog" data-prog="zombie"></span></span>
-              <span class="gt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
+            <a class="gc gc-adv rv" style="--i:3" href="play/adventure.html" data-game="adventure">
+              <span class="gc-chip" data-i18n="gcn.adv">120 مرحلة</span>
+              <span class="gc-vis"><svg viewBox="0 0 160 110" fill="none" aria-hidden="true"><path d="M14 96C44 96 40 62 70 62s34 20 54-6" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/><circle cx="14" cy="96" r="7" fill="currentColor"/><path d="M128 54V20l22 8-22 8" fill="currentColor"/><path d="M128 54V16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M62 30l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="currentColor" fill-opacity=".6"/></svg></span>
+              <strong class="gc-title" data-i18n="gm.adv.t">المغامرة الكبرى</strong>
+              <span class="gc-desc" data-i18n="gm.adv.d">برمجة بالكتل عبر 120 مرحلة: تسلسل وحلقات وشروط ودوال.</span>
+              <span class="gc-lv" data-i18n="gm.adv.lv">منطق برمجي · مبتدئ</span>
+              <span class="gc-prog" data-prog="adventure"></span>
+              <span class="gc-play"><span data-i18n="gc.play">العب الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
-            <a class="gt gt-adv rv" style="--i:4" href="play/adventure.html" data-game="adventure">
-              <span class="gt-vis gt-vis-adv" aria-hidden="true"><i></i><i></i><i></i></span>
-              <strong class="gt-title" data-i18n="gm.adv.t">المغامرة الكبرى</strong>
-              <span class="gt-desc" data-i18n="gm.adv.d">برمجة بالكتل عبر 120 مرحلة: تسلسل وحلقات وشروط ودوال.</span>
-              <span class="gt-foot"><span class="gt-eyebrow" data-i18n="gm.adv.lv">منطق برمجي · مبتدئ</span><span class="gt-prog" data-prog="adventure"></span></span>
-              <span class="gt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
+            <a class="gc gc-zombie rv" style="--i:4" href="play/zombie.html" data-game="zombie">
+              <span class="gc-chip" data-i18n="gcn.zombie">15 مهمة</span>
+              <span class="gc-vis"><svg viewBox="0 0 160 110" fill="none" aria-hidden="true"><path d="M80 10l42 14v30c0 24-18 40-42 48C56 94 38 78 38 54V24z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M70 42l-12 12 12 12M90 42l12 12-12 12" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <strong class="gc-title">Zombie Survival</strong>
+              <span class="gc-desc" data-i18n="gm.zombie.d">دافع عن الناجين بكود HTML وCSS وJavaScript حقيقي في 15 مهمة.</span>
+              <span class="gc-lv" data-i18n="gm.zombie.lv">مشروع تطبيقي · متوسط</span>
+              <span class="gc-prog" data-prog="zombie"></span>
+              <span class="gc-play"><span data-i18n="gc.play">العب الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
           </div>
-          <a class="hm-link" href="play/index.html"><span data-i18n="g.all">مركز الألعاب ولوحة الترتيب</span></a>
         </div>
       </section>
     </main>
