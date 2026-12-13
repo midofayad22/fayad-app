@@ -43,21 +43,16 @@ test("the homepage presents the real tracks, with no 18-week roadmap or timeline
   await ctx.close();
 });
 
-test("tools rail buttons scroll the rail in both directions and layouts", async () => {
-  for (const lang of ["en", "ar"]) {
-    const { ctx, page } = await open({}, lang);
-    await page.evaluate(() => document.documentElement.style.scrollBehavior = "auto");
-    await page.setViewportSize({ width: 900, height: 800 });
-    await page.locator("#tkRail").scrollIntoViewIfNeeded();
-    const start = await page.$eval("#tkRail", (r) => r.scrollLeft);
-    await page.click('[data-rail="next"]'); await page.waitForTimeout(900);
-    const moved = await page.$eval("#tkRail", (r) => r.scrollLeft);
-    assert.notEqual(moved, start, lang + ": next moved the rail");
-    await page.click('[data-rail="prev"]'); await page.waitForTimeout(900);
-    const back = await page.$eval("#tkRail", (r) => r.scrollLeft);
-    assert.ok(Math.abs(back - start) < Math.abs(moved - start), lang + ": prev moved back");
-    await ctx.close();
-  }
+test("nav dropdowns open on click, list every real track, and close with Escape", async () => {
+  const { ctx, page } = await open({}, "en");
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const btn = page.locator("#ddPaths").locator("xpath=..").locator(".nav-dd-btn");
+  await btn.click();
+  assert.equal(await btn.getAttribute("aria-expanded"), "true");
+  assert.ok(await page.locator("#ddPaths a[href]").count() >= 11, "all 11 tracks in the menu");
+  await page.keyboard.press("Escape");
+  assert.equal(await btn.getAttribute("aria-expanded"), "false");
+  await ctx.close();
 });
 
 test("games keep their links and per-game totals; no animation library is loaded", async () => {
@@ -65,7 +60,7 @@ test("games keep their links and per-game totals; no animation library is loaded
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   assert.doesNotMatch(html, /gsap|lenis/i);
   for (const g of ["arena", "flex", "sel", "zombie", "adventure"]) assert.ok(await page.locator(`[data-prog="${g}"]`).count() >= 1, g);
-  assert.equal(await page.locator(".gt").count(), 5);
+  assert.equal(await page.locator(".gc").count(), 5);
   await ctx.close();
 });
 
@@ -73,8 +68,8 @@ test("with reduced motion nothing is hidden or armed for animation", async () =>
   const ctx = await browser.newContext({ reducedMotion: "reduce" });
   const page = await ctx.newPage(); await offline(page);
   await page.goto(base + "/"); await page.waitForSelector("[data-course-card]", { state: "attached" });
-  assert.equal(await page.evaluate(() => document.documentElement.classList.contains("tk-anim")), false);
-  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector(".tk-feature")).opacity), "1");
+  assert.equal(await page.evaluate(() => document.documentElement.classList.contains("rc-anim")), false);
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector(".rc")).opacity), "1");
   await ctx.close();
 });
 
@@ -83,8 +78,8 @@ test("hero: a guest sees one visible primary action (sign up), Sign in and the t
   const vis = await page.locator(".hm-hero .hm-cta:visible").count(); assert.equal(vis, 1);
   assert.match(await page.locator(".hm-hero .hm-cta:visible").getAttribute("href"), /login\.html\?mode=signup$/);
   assert.equal(await page.locator("#heroSignin").isVisible(), true);
-  assert.equal(await page.locator("#hmPick").isVisible(), true, "picker visible for new visitors");
-  const tabs = await page.locator("#hmPick [role=tab]").count(); const tiles = await page.locator("[data-course-card]").count(); assert.ok(tabs >= 2 && tiles >= tabs, `${tabs} tabs / ${tiles} real tiles`);
+  assert.equal(await page.locator("#hmPick").count(), 0, "no duplicate track picker: the roadmap is the picker");
+  assert.ok(await page.locator("[data-course-card]").count() >= 11, "real track cards");
   await ctx.close();
   const r = await open({ "fayad-html-progress": JSON.stringify([1, 2, 3]) }, "en");
   assert.equal(await r.page.locator("html").evaluate((h) => h.classList.contains("hero-back")), true);
@@ -266,7 +261,7 @@ test("homepage sections flow continuously: never overlap, never overflow sideway
     const r = await page.evaluate(() => [...document.querySelectorAll("main > section")].map((s) => { const b = s.getBoundingClientRect(); return { id: s.id, top: b.top + scrollY, bottom: b.bottom + scrollY, h: b.height, sh: s.scrollHeight }; }));
     assert.equal(r.length, 5);
     r.forEach((s, i) => {
-            assert.ok(s.h > 150, `${lang}@${w}x${h}: #${s.id} collapsed (${s.h})`);
+            assert.ok(s.h > 80, `${lang}@${w}x${h}: #${s.id} collapsed (${s.h})`);
       if (i) assert.ok(s.top >= r[i - 1].bottom - 1, `${lang}@${w}x${h}: #${s.id} overlaps previous`);
     });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${lang}@${w}: x overflow`);
@@ -285,25 +280,15 @@ test("the homepage has no entrance animation: hero text is fully visible immedia
 test("practice list shows real per-game totals and distinct game identities", async () => {
   const { ctx, page } = await open({}, "en");
   const t = await page.$$eval("[data-prog]", (els) => els.map((e) => e.querySelector(".gm-meta").textContent));
-  assert.deepEqual(t, ["0 of 60 levels", "0 of 24 levels", "0 of 24 levels", "0 of 15 levels", "0 of 120 levels"]);
-  assert.equal(await page.locator(".gt").count(), 5);
+  assert.deepEqual(t, ["0 of 60 levels", "0 of 24 levels", "0 of 24 levels", "0 of 120 levels", "0 of 15 levels"]);
+  assert.equal(await page.locator(".gc").count(), 5);
   await ctx.close();
 });
 
-test("track picker: first activation previews in place, second glides to the real card (no navigation); the card opens the track", async () => {
+test("roadmap cards open the real track pages", async () => {
   const { ctx, page } = await open();
-  await page.waitForSelector("#pickTabs button");
-  const url0 = page.url();
-  await page.click('#pickTabs button[data-id="css"]');
-  assert.equal(await page.locator(".hm-pick-name").innerText(), "CSS");
-  assert.equal(page.url(), url0, "first click must not navigate");
-  assert.equal(await page.evaluate(() => scrollY), 0, "first click must not scroll");
-  await page.click('#pickTabs button[data-id="css"]');
-  await page.waitForFunction(() => scrollY > 300);
-  await page.waitForSelector('.tk[data-course-card="css"].is-spot');
-  assert.equal(page.url(), url0, "second click glides, it does not navigate");
-  await page.click(".hm-pick-go").catch(() => {}); // the preview button does the same glide
-  const href = await page.getAttribute('.tk[data-course-card="css"]', "href");
+  const href = await page.getAttribute('.rc[data-course-card="css"]', "href");
   assert.match(href, /css-learning/);
+  assert.equal(await page.locator(".rd-stage").count(), 4);
   await ctx.close();
 });
