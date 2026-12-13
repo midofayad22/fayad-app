@@ -32,3 +32,17 @@
     } else demo.classList.add("is-in");
   }
 })();
+
+/* Roadmap stage navigator: highlights the stage in view and glides to a stage on click (hash links keep working without JS). */
+(function () {
+  var links = [].slice.call(document.querySelectorAll(".rd-nav a[data-stage]"));
+  if (!links.length || !("IntersectionObserver" in window)) return;
+  var stages = links.map(function (a) { return document.getElementById("rdS" + a.getAttribute("data-stage")); });
+  var on = function (i) { links.forEach(function (a, k) { a.classList.toggle("is-on", k === i); if (k === i) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); };
+  var seen = {};
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
+    for (var i = 0; i < stages.length; i++) if (stages[i] && seen[stages[i].id]) { on(i); return; }
+  }, { rootMargin: "-20% 0px -55% 0px" });
+  stages.forEach(function (h) { if (h) io.observe(h); });
+})();
