@@ -127,14 +127,18 @@ function renderResults(q) {
   if (rel.length) { const sec = el("section", "sx-group"); sec.appendChild(el("h3", "", t.more)); for (const r of rel.slice(0, 6)) sec.appendChild(row(r.doc, q, n++, "is-related")); frag.appendChild(sec); }
   ui.body.replaceChildren(frag); ui.body.scrollTop = 0; ui.status.textContent = n === 1 ? t.count1 : t.count.replace("{n}", n); setActive(0, false);
 }
-let frame = 0;
+let frame = 0, debounce = 0;
 function update(q) {
   state.q = q; ui.clr.hidden = !q; cancelAnimationFrame(frame);
   if (!engine) return;
-  frame = requestAnimationFrame(() => { frame = 0; if (q.trim()) renderResults(q); else renderIdle(); });
+  /* The index is searched in memory (no network, no database), but typing still must not re-render on every keystroke:
+     a short debounce lets fast typists finish a word first; clearing the box and Enter (see flush) act immediately. */
+  clearTimeout(debounce);
+  const run = () => { frame = requestAnimationFrame(() => { frame = 0; if (q.trim()) renderResults(q); else renderIdle(); }); };
+  if (!q.trim()) run(); else { frame = -1; debounce = setTimeout(run, 110); }
 }
 /* Enter right after the last keystroke must act on the results for the FINAL text, not the previous frame's. */
-function flush() { if (!frame || !engine) return; cancelAnimationFrame(frame); frame = 0; const q = ui.input.value; state.q = q; if (q.trim()) renderResults(q); else renderIdle(); }
+function flush() { if (!frame || !engine) return; clearTimeout(debounce); cancelAnimationFrame(frame); frame = 0; const q = ui.input.value; state.q = q; if (q.trim()) renderResults(q); else renderIdle(); }
 function onKey(e) {
   if (e.key === "Escape") { e.preventDefault(); close(); return; }
   if (e.key === "ArrowDown") { e.preventDefault(); setActive(state.active + 1); }
@@ -161,7 +165,7 @@ export async function open(opts = {}) {
   update(ui.input.value);
 }
 export function close(keepFocus) {
-  if (!root) return; cancelAnimationFrame(frame); root.remove(); root = null; ui = null; document.body.classList.remove("sx-lock");
+  if (!root) return; clearTimeout(debounce); cancelAnimationFrame(frame); root.remove(); root = null; ui = null; document.body.classList.remove("sx-lock");
   if (!keepFocus && lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch { /* element gone */ }
 }
 export const isOpen = () => !!root;
