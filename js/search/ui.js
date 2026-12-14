@@ -92,7 +92,7 @@ function row(doc, q, idx, extraCls) {
   const badge = el("span", "sx-ico"); badge.dataset.type = doc.type; badge.setAttribute("aria-hidden", "true"); badge.textContent = (doc.track || doc.type).slice(0, 3).toUpperCase();
   const main = el("span", "sx-main"); const title = el("span", "sx-title"); title.appendChild(marked(pick(doc.title), q));
   const subText = [pick(doc.parent), pick(doc.desc)].filter(Boolean).join(" · "); const sub = el("span", "sx-sub"); sub.appendChild(marked(subText.length > 140 ? subText.slice(0, 137) + "…" : subText, q));
-  main.append(title, sub); const kind = el("span", "sx-kind", t.type[doc.type] || doc.type);
+  main.append(title, sub); const kind = el("span", "sx-kind", t.type[doc.type] || doc.type); kind.dataset.type = doc.type;
   li.append(badge, main, kind); li.addEventListener("mousemove", () => { const i = [...ui.body.querySelectorAll('[role="option"]')].indexOf(li); if (i !== state.active) setActive(i, false); });
   li.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(doc.url, q); });
   return li;
