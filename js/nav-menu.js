@@ -8,7 +8,10 @@
   function parts(d) { return { btn: d.querySelector(".nav-dd-btn"), menu: d.querySelector(".nav-menu") }; }
   function set(d, open) {
     var p = parts(d); if (!p.btn || !p.menu) return;
-    p.btn.setAttribute("aria-expanded", String(open)); p.menu.hidden = !open; d.classList.toggle("is-open", open);
+    p.btn.setAttribute("aria-expanded", String(open)); d.classList.toggle("is-open", open);
+    clearTimeout(p.menu._h);
+    if (open) { p.menu.hidden = false; void p.menu.offsetWidth; p.menu.classList.add("is-in"); }
+    else { p.menu.classList.remove("is-in"); p.menu._h = setTimeout(function () { if (!d.classList.contains("is-open")) p.menu.hidden = true; }, 200); }
   }
   function closeAll(except) { dds.forEach(function (d) { if (d !== except) set(d, false); }); }
   dds.forEach(function (d) {
