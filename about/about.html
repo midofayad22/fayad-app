@@ -49,19 +49,19 @@
     <link rel="stylesheet" href="/css/theme-overrides.css" />
     <link rel="stylesheet" href="/css/shell.css" />
     <link rel="stylesheet" href="/css/motion.css" />
-    <link rel="stylesheet" href="/css/home.css" />
     <link rel="stylesheet" href="/css/footer.css" />
-    <link rel="stylesheet" href="/about/about.css" />
+    <link rel="stylesheet" href="/css/about-v3.css" />
     <script src="/js/i18n.js" defer></script>
     <script src="/js/shell.js" defer></script>
     <script src="/js/catalog.js" defer></script>
     <script src="/about/about.js" defer></script>
+    <script src="/js/about-v3.js" defer></script>
     <script src="/js/motion.js" defer></script>
       <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"عن منصة FAYBIT","item":"https://faybit.vercel.app/about/about.html"}]}]}</script>
   
     <link rel="stylesheet" href="/css/editorial.css" />
   </head>
-  <body class="fayad-page ab-page">
+  <body class="fayad-page ab-page ab3-page">
     <a class="fy-skip" href="#main" data-i18n="common.skip">تخطي إلى المحتوى</a>
 
     <header class="navbar" id="navbar">
@@ -79,93 +79,127 @@
     </header>
 
     <main id="main">
-      <section class="ab-hero">
-        <div class="hm-wrap ab-hero-grid">
-          <div class="ab-hero-copy">
-            <p class="ab-kicker" data-i18n="a.kicker">عن المنصة</p>
+      <section class="ab3-hero">
+        <div class="ab3-wrap ab3-hero-grid">
+          <div class="ab3-hero-copy">
+            <p class="ab3-kicker" data-i18n="a.kicker">عن المنصة</p>
             <h1 data-i18n="a.h1">مكان هادئ لتتعلم تطوير الويب خطوة بخطوة</h1>
-            <p class="ab-lead" data-i18n="a.lead">FAYBIT منصة تعليمية مستقلة. تبدأ من أساسيات الحاسوب والبرمجة، ثم تبني مهارات HTML وCSS وJavaScript، وتنتقل إلى الأدوات والأطر، وتتمرّن بالكود الحقيقي في كل خطوة.</p>
-            <div class="ab-actions">
-              <a class="hm-cta" href="/index.html#courses"><span data-i18n="a.explore">استكشف المسارات</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-              <a class="hm-link" href="/play/index.html"><span data-i18n="a.play">جرّب الألعاب</span></a>
+            <p class="ab3-lead" data-i18n="a.lead">FAYBIT منصة تعليمية مستقلة. تبدأ من أساسيات الحاسوب والبرمجة، ثم تبني مهارات HTML وCSS وJavaScript، وتنتقل إلى الأدوات والأطر، وتتمرّن بالكود الحقيقي في كل خطوة.</p>
+            <ul class="ab3-badges">
+              <li data-i18n="ab3.b.free">مجانية</li><li data-i18n="ab3.b.bi">بالعربية والإنجليزية</li><li data-i18n="ab3.b.live">محرر كود حي</li><li data-i18n="ab3.b.theme">وضع فاتح وداكن</li>
+            </ul>
+            <div class="ab3-actions">
+              <a class="ab3-btn" href="/index.html#courses"><span data-i18n="a.explore">استكشف المسارات</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="ab3-btn ab3-btn-ghost" href="/play/index.html"><span data-i18n="a.play">جرّب الألعاب</span></a>
             </div>
           </div>
-          <div class="hm-win ab-win rv" aria-hidden="true">
-            <div class="hm-win-bar"><span class="hm-dots"><i></i><i></i><i></i></span><span class="hm-tab on"><b class="hf hf-html">H</b>index.html</span><span class="hm-tab"><b class="hf hf-css">C</b>style.css</span></div>
-            <div class="hm-win-body">
-              <pre class="hm-win-code" dir="ltr"><code><span class="l"><b>&lt;h1</b> <em>class</em>=<u>"title"</u><b>&gt;</b></span><span class="l">  Hello, FAYBIT</span><span class="l"><b>&lt;/h1&gt;</b></span><span class="l"><b>&lt;style&gt;</b></span><span class="l">  .title { <em>color</em>: <u>teal</u>; }</span><span class="l"><b>&lt;/style&gt;</b></span></code></pre>
-              <div class="hm-win-out"><span class="hm-win-tag" data-i18n="a.win">معاينة حيّة</span><strong dir="ltr">Hello, FAYBIT</strong></div>
-            </div>
-            <ol class="hm-win-steps"><li><b>1</b><span data-i18n="a.s1">اقرأ الدرس</span></li><li><b>2</b><span data-i18n="a.s2">جرّب الكود</span></li><li><b>3</b><span data-i18n="a.s3">اختبر نفسك</span></li></ol>
+          <div class="ab3-win rv" aria-hidden="true">
+            <div class="ab3-win-bar"><span class="ab3-dots"><i></i><i></i><i></i></span><span class="ab3-tab on">index.html</span><span class="ab3-tab">style.css</span></div>
+            <pre class="ab3-code" dir="ltr"><code><span class="l"><b>&lt;h1</b> <em>class</em>=<u>"title"</u><b>&gt;</b></span><span class="l">  Hello, FAYBIT</span><span class="l"><b>&lt;/h1&gt;</b></span><span class="l"><b>&lt;style&gt;</b></span><span class="l">  .title { <em>color</em>: <u>teal</u>; }</span><span class="l"><b>&lt;/style&gt;</b></span></code></pre>
+            <div class="ab3-out"><span class="ab3-out-tag" data-i18n="a.win">معاينة حيّة</span><strong dir="ltr">Hello, FAYBIT</strong></div>
+            <ol class="ab3-win-steps"><li><b>1</b><span data-i18n="a.s1">اقرأ الدرس</span></li><li><b>2</b><span data-i18n="a.s2">جرّب الكود</span></li><li><b>3</b><span data-i18n="a.s3">اختبر نفسك</span></li></ol>
           </div>
+        </div>
+        <div class="ab3-wrap">
+          <ul class="ab3-nums rv">
+            <li><b data-ab-num="tracks">11</b><span data-i18n="ab3.n.tracks">مسارًا</span></li>
+            <li><b data-ab-num="lessons">292</b><span data-i18n="ab3.n.lessons">درسًا</span></li>
+            <li><b data-ab-num="games">5</b><span data-i18n="ab3.n.games">ألعاب وتحديات</span></li>
+            <li><b data-ab-num="langs">2</b><span data-i18n="ab3.n.langs">لغتان للدروس</span></li>
+          </ul>
         </div>
       </section>
 
-      <section class="ab-sec" id="how" aria-labelledby="howTitle">
-        <div class="hm-wrap ab-split">
-          <header class="rv"><h2 id="howTitle" data-i18n="a.how.title">كيف يسير التعلّم</h2><p data-i18n="a.what.p1">مسار مرتّب: أساسيات الحاسوب والبرمجة أولًا، ثم HTML وCSS وJavaScript، ثم أدوات وأطر عمل. كل درس يتبع الإيقاع نفسه.</p></header>
-          <ol class="ab-steps rv">
-            <li><b>1</b><span data-i18n="a.how.1">في كل درس شرح للفكرة ومثال كامل.</span></li>
-            <li><b>2</b><span data-i18n="a.how.2">أمثلة قابلة للتجربة في معظم الدروس، تُنفَّذ داخل بيئة معزولة في المتصفح.</span></li>
-            <li><b>3</b><span data-i18n="a.how.3">اختبار قصير بعد كل درس، ويُحتسب الدرس منجزًا عند الإجابة الصحيحة عن أسئلته.</span></li>
-            <li><b>4</b><span data-i18n="a.how.4">ألعاب وتحديات برمجية تثبّت ما تعلمته وتقيس تقدمك.</span></li>
+      <section class="ab3-sec" id="how" aria-labelledby="howTitle">
+        <div class="ab3-wrap">
+          <header class="ab3-head rv"><h2 id="howTitle" data-i18n="ab3.what.t">أربع خطوات في كل درس</h2><p data-i18n="ab3.what.p">لا تكتفي بالقراءة: كل درس ينتهي بتجربة واختبار، وبعده ألعاب تثبّت الفكرة.</p></header>
+          <ol class="ab3-steps">
+            <li class="rv" data-tone="html"><b>1</b><h3 data-i18n="ab3.f.read">اقرأ</h3><p data-i18n="ab3.f.read.d">شرح قصير للفكرة ومعه مثال كامل في كل درس.</p></li>
+            <li class="rv" data-tone="css"><b>2</b><h3 data-i18n="ab3.f.code">جرّب</h3><p data-i18n="ab3.f.code.d">أمثلة قابلة للتجربة في معظم الدروس، تُنفَّذ داخل بيئة معزولة في المتصفح.</p></li>
+            <li class="rv" data-tone="js"><b>3</b><h3 data-i18n="ab3.f.quiz">اختبر</h3><p data-i18n="ab3.f.quiz.d">اختبار قصير بعد كل درس، ويُحتسب الدرس منجزًا عند الإجابة الصحيحة.</p></li>
+            <li class="rv" data-tone="vue"><b>4</b><h3 data-i18n="ab3.f.play">العب</h3><p data-i18n="ab3.f.play.d">ألعاب وتحديات برمجية تثبّت ما تعلمته وتقيس تقدمك.</p></li>
           </ol>
         </div>
       </section>
 
-      <section class="ab-sec ab-sec-soft" id="available" aria-labelledby="availTitle">
-        <div class="hm-wrap">
-          <header class="ab-head rv"><h2 id="availTitle" data-i18n="a.avail.title">ما المتاح الآن</h2>
-            <p data-about-count>يضم الموقع 11 مسارًا و292 درسًا.</p>
+      <section class="ab3-sec ab3-soft" id="available" aria-labelledby="availTitle">
+        <div class="ab3-wrap">
+          <header class="ab3-head rv"><h2 id="availTitle" data-i18n="a.avail.title">ما المتاح الآن</h2>
+            <p class="ab3-count" data-about-count>يضم الموقع 11 مسارًا و292 درسًا.</p>
             <p data-i18n="a.avail.p2">واجهة الموقع (القوائم والأزرار) تعمل بالعربية والإنجليزية في معظم الصفحات. ونص الدروس نفسه متوفر بالعربية والإنجليزية في كل المسارات الموضحة أدناه.</p></header>
-          <div class="ab-table-wrap rv">
-            <table class="ab-table">
+          <div class="ab3-tracks rv">
+            <table class="ab3-table">
               <caption class="sr-only" data-i18n="a.table.cap">المسارات وعدد دروسها وتوفر دروسها بالإنجليزية</caption>
-              <thead><tr><th scope="col" data-i18n="a.table.course">المسار</th><th scope="col" data-i18n="a.table.lessons">الدروس</th><th scope="col" data-i18n="a.table.en">الدروس بالإنجليزية</th></tr></thead>
+              <thead><tr><th scope="col" data-i18n="a.table.course">المسار</th><th scope="col" data-i18n="a.table.lessons">الدروس</th><th scope="col" data-i18n="a.table.en">الدروس بالإنجليزية</th><th scope="col" data-i18n="ab3.stage">المرحلة</th></tr></thead>
               <tbody>
-            <tr data-course="com"><th scope="row">Computer Fundamentals</th><td>30</td><td><span class="ab-pill ab-pill-full" data-en-flag="com" data-i18n="a.en.full">متوفرة</span></td></tr>
-            <tr data-course="prg"><th scope="row">Programming Fundamentals</th><td>31</td><td><span class="ab-pill ab-pill-full" data-en-flag="prg" data-i18n="a.en.full">متوفرة</span></td></tr>
-            <tr data-course="html"><th scope="row">HTML</th><td>30</td><td><span class="ab-pill ab-pill-full" data-en-flag="html" data-i18n="a.en.full">متوفرة</span></td></tr>
-            <tr data-course="css"><th scope="row">CSS</th><td>30</td><td><span class="ab-pill ab-pill-full" data-en-flag="css" data-i18n="a.en.full">متوفرة</span></td></tr>
-            <tr data-course="js"><th scope="row">JavaScript</th><td>25</td><td><span class="ab-pill ab-pill-full" data-en-flag="js" data-i18n="a.en.full">متوفرة</span></td></tr>
-            <tr data-course="ajs"><th scope="row">Advanced JavaScript</th><td>22</td><td><span class="ab-pill ab-pill-full" data-en-flag="ajs" data-i18n="a.en.full">متوفرة</span></td></tr>
-            <tr data-course="bs"><th scope="row">Bootstrap 5</th><td>20</td><td><span class="ab-pill ab-pill-full" data-en-flag="bs" data-i18n="a.en.full">متوفرة</span></td></tr>
-            <tr data-course="tw"><th scope="row">Tailwind CSS</th><td>20</td><td><span class="ab-pill ab-pill-full" data-en-flag="tw" data-i18n="a.en.full">متوفرة</span></td></tr>
-            <tr data-course="react"><th scope="row">React</th><td>30</td><td><span class="ab-pill ab-pill-full" data-en-flag="react" data-i18n="a.en.full">متوفرة</span></td></tr>
-            <tr data-course="vue"><th scope="row">Vue</th><td>22</td><td><span class="ab-pill ab-pill-full" data-en-flag="vue" data-i18n="a.en.full">متوفرة</span></td></tr>
-            <tr data-course="angular"><th scope="row">Angular</th><td>32</td><td><span class="ab-pill ab-pill-full" data-en-flag="angular" data-i18n="a.en.full">متوفرة</span></td></tr>
-            </tbody>
+              <tr data-course="com" data-group="fund"><th scope="row"><span class="ab3-ic" data-ic="com" aria-hidden="true"></span><a href="/fundamentals/computer-basics/com.html" dir="ltr">Computer Fundamentals</a></th><td>30</td><td><span class="ab-pill ab-pill-full" data-en-flag="com" data-i18n="a.en.full">متوفرة</span></td><td class="ab3-stage" data-i18n="ab3.g.fund">الأساسات</td></tr>
+              <tr data-course="prg" data-group="fund"><th scope="row"><span class="ab3-ic" data-ic="prg" aria-hidden="true"></span><a href="/fundamentals/programming-basics/prg.html" dir="ltr">Programming Fundamentals</a></th><td>31</td><td><span class="ab-pill ab-pill-full" data-en-flag="prg" data-i18n="a.en.full">متوفرة</span></td><td class="ab3-stage" data-i18n="ab3.g.fund">الأساسات</td></tr>
+              <tr data-course="html" data-group="web"><th scope="row"><span class="ab3-ic" data-ic="html" aria-hidden="true"></span><a href="/html-learning/html-learning.html" dir="ltr">HTML</a></th><td>30</td><td><span class="ab-pill ab-pill-full" data-en-flag="html" data-i18n="a.en.full">متوفرة</span></td><td class="ab3-stage" data-i18n="ab3.g.web">لغات الويب وأدواتها</td></tr>
+              <tr data-course="css" data-group="web"><th scope="row"><span class="ab3-ic" data-ic="css" aria-hidden="true"></span><a href="/css-learning/css-learning.html" dir="ltr">CSS</a></th><td>30</td><td><span class="ab-pill ab-pill-full" data-en-flag="css" data-i18n="a.en.full">متوفرة</span></td><td class="ab3-stage" data-i18n="ab3.g.web">لغات الويب وأدواتها</td></tr>
+              <tr data-course="js" data-group="web"><th scope="row"><span class="ab3-ic" data-ic="js" aria-hidden="true"></span><a href="/javascript-learning/javascript-learning.html" dir="ltr">JavaScript</a></th><td>25</td><td><span class="ab-pill ab-pill-full" data-en-flag="js" data-i18n="a.en.full">متوفرة</span></td><td class="ab3-stage" data-i18n="ab3.g.web">لغات الويب وأدواتها</td></tr>
+              <tr data-course="ajs" data-group="web"><th scope="row"><span class="ab3-ic" data-ic="ajs" aria-hidden="true"></span><a href="/advanced-javascript/advanced-javascript.html" dir="ltr">Advanced JavaScript</a></th><td>22</td><td><span class="ab-pill ab-pill-full" data-en-flag="ajs" data-i18n="a.en.full">متوفرة</span></td><td class="ab3-stage" data-i18n="ab3.g.web">لغات الويب وأدواتها</td></tr>
+              <tr data-course="bs" data-group="web"><th scope="row"><span class="ab3-ic" data-ic="bs" aria-hidden="true"></span><a href="/bootstrap-learning/bootstrap-learning.html" dir="ltr">Bootstrap 5</a></th><td>20</td><td><span class="ab-pill ab-pill-full" data-en-flag="bs" data-i18n="a.en.full">متوفرة</span></td><td class="ab3-stage" data-i18n="ab3.g.web">لغات الويب وأدواتها</td></tr>
+              <tr data-course="tw" data-group="web"><th scope="row"><span class="ab3-ic" data-ic="tw" aria-hidden="true"></span><a href="/tailwind-learning/tailwind-learning.html" dir="ltr">Tailwind CSS</a></th><td>20</td><td><span class="ab-pill ab-pill-full" data-en-flag="tw" data-i18n="a.en.full">متوفرة</span></td><td class="ab3-stage" data-i18n="ab3.g.web">لغات الويب وأدواتها</td></tr>
+              <tr data-course="react" data-group="fw"><th scope="row"><span class="ab3-ic" data-ic="react" aria-hidden="true"></span><a href="/react-learning/react-learning.html" dir="ltr">React</a></th><td>30</td><td><span class="ab-pill ab-pill-full" data-en-flag="react" data-i18n="a.en.full">متوفرة</span></td><td class="ab3-stage" data-i18n="ab3.g.fw">أطر العمل</td></tr>
+              <tr data-course="vue" data-group="fw"><th scope="row"><span class="ab3-ic" data-ic="vue" aria-hidden="true"></span><a href="/vue-learning/vue-learning.html" dir="ltr">Vue</a></th><td>22</td><td><span class="ab-pill ab-pill-full" data-en-flag="vue" data-i18n="a.en.full">متوفرة</span></td><td class="ab3-stage" data-i18n="ab3.g.fw">أطر العمل</td></tr>
+              <tr data-course="angular" data-group="fw"><th scope="row"><span class="ab3-ic" data-ic="angular" aria-hidden="true"></span><a href="/angular-learning/angular-learning.html" dir="ltr">Angular</a></th><td>32</td><td><span class="ab-pill ab-pill-full" data-en-flag="angular" data-i18n="a.en.full">متوفرة</span></td><td class="ab3-stage" data-i18n="ab3.g.fw">أطر العمل</td></tr>
+              </tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <section class="ab-sec" id="practice" aria-labelledby="practiceTitle">
-        <div class="hm-wrap ab-split">
-          <header class="rv"><h2 id="practiceTitle" data-i18n="a.pr.title">تمرّن بالكود</h2><p data-i18n="a.pr.p">ألعاب وتحديات تكتب فيها كودًا حقيقيًا ويُفحص فورًا داخل متصفحك، مع تقدم محفوظ ولوحة ترتيب.</p></header>
-          <ul class="ab-games rv">
-            <li><a href="/play/index.html"><b data-i18n="gm.arena.t">ساحات الكود</b><span data-i18n="a.pr.1">تحديات HTML وCSS وJavaScript بمحرر ومعاينة حية.</span></a></li>
-            <li><a href="/play/flex-quest.html"><b>Flex Quest</b><span data-i18n="a.pr.2">اضبط Flexbox حتى يطابق التخطيط الهدف.</span></a></li>
-            <li><a href="/play/selector-quest.html"><b>Selector Quest</b><span data-i18n="a.pr.3">اكتب محددات CSS تختار العناصر المطلوبة فقط.</span></a></li>
-            <li><a href="/play/zombie.html"><b>Zombie Survival</b><span data-i18n="a.pr.4">دافع عن الناجين بكود حقيقي في 15 مهمة.</span></a></li>
-            <li><a href="/play/adventure.html"><b data-i18n="gm.adv.t">المغامرة الكبرى</b><span data-i18n="a.pr.5">برمجة بالكتل عبر 120 مرحلة.</span></a></li>
-          </ul>
-        </div>
-      </section>
-      <section class="ab-sec ab-sec-soft" id="maker" aria-labelledby="makerTitle">
-        <div class="hm-wrap ab-split">
-          <header class="rv"><h2 id="makerTitle" data-i18n="a.mk.title">من يقف وراء FAYBIT</h2><p data-i18n="a.mk.p">FAYBIT مشروع مستقل يطوّره عبد الحميد فياض. أعماله ومشاريعه الأخرى متاحة على الروابط التالية.</p></header>
-          <ul class="ab-links rv">
-            <li><a href="https://github.com/midofayad22" target="_blank" rel="noopener noreferrer"><b>GitHub</b><span data-i18n="a.mk.gh">الشيفرة والمشاريع</span></a></li>
-            <li><a href="https://www.linkedin.com/in/abdullhamid-f-800bb5379" target="_blank" rel="noopener noreferrer"><b>LinkedIn</b><span data-i18n="a.mk.in">الخبرة والتواصل المهني</span></a></li>
+      <section class="ab3-sec" id="practice" aria-labelledby="practiceTitle">
+        <div class="ab3-wrap">
+          <header class="ab3-head rv"><h2 id="practiceTitle" data-i18n="a.pr.title">تمرّن بالكود</h2><p data-i18n="a.pr.p">ألعاب وتحديات تكتب فيها كودًا حقيقيًا ويُفحص فورًا داخل متصفحك، مع تقدم محفوظ ولوحة ترتيب.</p></header>
+          <ul class="ab3-games" data-ab-games>
+            <li class="rv" data-tone="css"><a href="/play/index.html"><span class="ab3-mark" dir="ltr" aria-hidden="true">&lt;/&gt;</span><b data-i18n="gm.arena.t">ساحات الكود</b><span class="ab3-d" data-i18n="a.pr.1">تحديات HTML وCSS وJavaScript بمحرر ومعاينة حية.</span></a></li>
+            <li class="rv" data-tone="vue"><a href="/play/flex-quest.html"><span class="ab3-mark" dir="ltr" aria-hidden="true">{ }</span><b>Flex Quest</b><span class="ab3-d" data-i18n="a.pr.2">اضبط Flexbox حتى يطابق التخطيط الهدف.</span></a></li>
+            <li class="rv" data-tone="js"><a href="/play/selector-quest.html"><span class="ab3-mark" dir="ltr" aria-hidden="true">.#</span><b>Selector Quest</b><span class="ab3-d" data-i18n="a.pr.3">اكتب محددات CSS تختار العناصر المطلوبة فقط.</span></a></li>
+            <li class="rv" data-tone="angular"><a href="/play/zombie.html"><span class="ab3-mark" dir="ltr" aria-hidden="true">15</span><b>Zombie Survival</b><span class="ab3-d" data-i18n="a.pr.4">دافع عن الناجين بكود حقيقي في 15 مهمة.</span></a></li>
+            <li class="rv" data-tone="html"><a href="/play/adventure.html"><span class="ab3-mark" dir="ltr" aria-hidden="true">120</span><b data-i18n="gm.adv.t">المغامرة الكبرى</b><span class="ab3-d" data-i18n="a.pr.5">برمجة بالكتل عبر 120 مرحلة.</span></a></li>
           </ul>
         </div>
       </section>
 
-      <section class="ab-cta" aria-labelledby="ctaTitle">
-        <div class="hm-wrap ab-cta-in rv">
-          <h2 id="ctaTitle" data-i18n="a.cta.t">ابدأ من حيث تناسبك</h2>
-          <a class="hm-cta" href="/index.html#courses"><span data-i18n="a.explore">استكشف المسارات</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <section class="ab3-sec ab3-soft" id="why" aria-labelledby="whyTitle">
+        <div class="ab3-wrap">
+          <header class="ab3-head rv"><h2 id="whyTitle" data-i18n="a.why.title">ماذا ستجد هنا</h2></header>
+          <ul class="ab3-why">
+            <li class="rv"><h3 data-i18n="a.why.1.t">تتعلم بالتطبيق</h3><p data-i18n="a.why.1.d">شرح قصير، مثال، تجربة في المحرر، ثم اختبار.</p></li>
+            <li class="rv"><h3 data-i18n="a.why.2.t">بلغتك</h3><p data-i18n="a.why.2.d">الواجهة والدروس بالعربية والإنجليزية.</p></li>
+            <li class="rv"><h3 data-i18n="a.why.3.t">تقدمك محفوظ</h3><p data-i18n="a.why.3.d">يُحفظ على جهازك، ومع حسابك يلحق بك أينما سجلت دخولك.</p></li>
+            <li class="rv"><h3 data-i18n="a.why.4.t">يعمل دون اتصال</h3><p data-i18n="a.why.4.d">ثبّته كتطبيق وتابع الصفحات التي زرتها دون إنترنت.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="ab3-sec" id="maker" aria-labelledby="makerTitle">
+        <div class="ab3-wrap">
+          <div class="ab3-maker rv">
+            <div class="ab3-me">
+              <span class="ab3-avatar" dir="ltr" aria-hidden="true">AF</span>
+              <p class="ab3-role" data-i18n="ab3.me.role">مطوّر FAYBIT</p>
+              <h2 id="makerTitle" data-i18n="ab3.me.name">عبد الحميد فياض</h2>
+              <p class="ab3-me-p" data-i18n="a.mk.p">FAYBIT مشروع مستقل يطوّره عبد الحميد فياض. أعماله ومشاريعه الأخرى متاحة على الروابط التالية.</p>
+            </div>
+            <div class="ab3-me-side">
+              <h3 data-i18n="ab3.work.k">كيف بُنيت المنصة</h3>
+              <p data-i18n="ab3.work.d">المنصة التي تتصفحها الآن مبنية بـ HTML وCSS وJavaScript عادية بلا إطار ثقيل، وتُقدَّم من Vercel.</p>
+              <ul class="ab3-stack" dir="ltr"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Vercel</li></ul>
+              <ul class="ab3-links">
+                <li><a href="https://github.com/midofayad22" target="_blank" rel="noopener noreferrer"><b>GitHub</b><span data-i18n="a.mk.gh">الشيفرة والمشاريع</span></a></li>
+                <li><a href="https://www.linkedin.com/in/abdullhamid-f-800bb5379" target="_blank" rel="noopener noreferrer"><b>LinkedIn</b><span data-i18n="a.mk.in">الخبرة والتواصل المهني</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ab3-cta" aria-labelledby="ctaTitle">
+        <div class="ab3-wrap ab3-cta-in rv">
+          <div><h2 id="ctaTitle" data-i18n="a.cta.t">ابدأ من حيث تناسبك</h2><p data-i18n="ab3.cta.p">اختر مسارًا، أو ابدأ بلعبة. تقدمك محفوظ على جهازك.</p></div>
+          <a class="ab3-btn ab3-btn-light" href="/index.html#courses"><span data-i18n="a.explore">استكشف المسارات</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </section>
     </main>
