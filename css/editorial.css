@@ -102,3 +102,19 @@ html[dir="ltr"] .nm-card:hover, html[dir="ltr"] .nm-card:focus-visible { transfo
 .nm-game[data-g="hub"] { --c: #0f766e; } .nm-game[data-g="flex"] { --c: #0e7490; } .nm-game[data-g="sel"] { --c: #6d28d9; } .nm-game[data-g="adventure"] { --c: #166534; } .nm-game[data-g="zombie"] { --c: #be123c; }
 @media (max-width: 1100px) { .nav-menu-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(560px, 92vw); } }
 @media (prefers-reduced-motion: reduce) { .nav-menu, .nm-card, .nm-ic { transition: none; } }
+
+/* live editor card: tabs/run are real buttons; preview state follows the open file */
+.hm-win-bar button { font: inherit; color: inherit; cursor: pointer; }
+.hm-tab { border: 0; background: transparent; }
+.hm-tab:hover:not(.on) { background: rgba(255,255,255,.06); }
+.hm-tab:focus-visible, .hm-run:focus-visible, .hm-demo-btn:focus-visible { outline: 2px solid #5eead4; outline-offset: -2px; }
+.hm-run { border: 0; background: transparent; transition: transform .15s; } .hm-run:active { transform: scale(.94); }
+.hm-demo-btn { display: none; margin-top: 6px; min-width: 64px; min-height: 34px; padding: 0 16px; border: 1px solid #b9c7c7; border-radius: 6px; background: #fff; color: #10303a; font: 700 .9rem var(--fy-font-en, sans-serif); cursor: pointer; transition: transform .15s; }
+.hm-demo-btn:active { transform: scale(.94); }
+.hm-win[data-state] .hm-demo-btn { display: inline-block; }
+.hm-win[data-state="html"] .hm-win-out strong { color: #10303a; font-size: 1rem; }
+.hm-win[data-state="css"] .hm-win-out strong, .hm-win[data-state="js"] .hm-win-out strong { color: #0f766e; font-size: 1.5rem; transition: font-size .3s, color .3s; }
+.hm-win[data-state="css"] .hm-demo-btn, .hm-win[data-state="js"] .hm-demo-btn { border-radius: 99px; border-color: #0f766e; background: #0f766e; color: #fff; }
+.hm-win[data-state="js"] .hm-demo-btn { cursor: pointer; box-shadow: 0 0 0 3px rgba(15,118,110,.25); }
+.hm-win.is-ran .hm-win-out { animation: hm-ran .5s ease; }
+@keyframes hm-ran { 0% { opacity: .35; transform: scale(.985); } 100% { opacity: 1; transform: none; } }
