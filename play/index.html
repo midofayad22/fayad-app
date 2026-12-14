@@ -36,6 +36,7 @@
     <link rel="stylesheet" href="/css/account.css" />
     <link rel="stylesheet" href="/css/game.css" />
     <link rel="stylesheet" href="/css/game-ds.css" />
+    <link rel="stylesheet" href="/css/games-v3.css" />
     <script src="/js/i18n.js" defer></script>
     <script src="/js/shell.js" defer></script>
     <script src="/vendor/supabase-js-2.119.2/supabase.js" defer></script>
@@ -55,11 +56,22 @@
       </div>
     </header>
     <main id="main" class="ac-wrap fq">
-      <section class="ac-hero">
-        <h1 data-i18n="gh.title">مركز الألعاب</h1>
-        <p data-i18n="gh.sub">تعلّم باللعب: ألغاز قصيرة بمراحل متدرجة، والتحقق منها فوري. نقاطك تُحفظ على هذا الجهاز.</p>
+      <section class="gh-hero" aria-labelledby="ghT">
+        <div class="gh-hero-txt">
+          <p class="gh-eyebrow" data-i18n="gh.eyebrow">تعلّم باللعب</p>
+          <h1 id="ghT" data-i18n="gh.title">مركز الألعاب</h1>
+          <p class="gh-sub" data-i18n="gh.sub">تعلّم باللعب: ألغاز قصيرة بمراحل متدرجة، والتحقق منها فوري. نقاطك تُحفظ على هذا الجهاز.</p>
+          <div class="gh-stats">
+            <span class="fq-chip"><span data-i18n="fq.points">نقاط اللعبة</span>: <b id="ghPoints">0</b></span>
+            <span class="fq-chip"><span data-i18n="gh.done">مراحل محلولة</span>: <b id="ghDone">0</b></span>
+          </div>
+        </div>
+        <ol class="gh-steps" aria-label="How it works">
+          <li><b>1</b><span data-i18n="gh.s1">اختر لعبة</span></li>
+          <li><b>2</b><span data-i18n="gh.s2">اقرأ الهدف واكتب الكود</span></li>
+          <li><b>3</b><span data-i18n="gh.s3">اضغط تشغيل واجمع النقاط</span></li>
+        </ol>
       </section>
-      <div class="fq-bar"><span class="fq-chip"><span data-i18n="fq.points">نقاط اللعبة</span>: <b id="ghPoints">0</b></span></div>
       <ul class="gh-grid" id="ghGrid"></ul>
       <section class="gh-lb" aria-labelledby="lbT">
         <h2 id="lbT" data-i18n="lb.title">لوحة الترتيب</h2>

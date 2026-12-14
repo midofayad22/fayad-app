@@ -1,44 +1,56 @@
-/* ===== FAYBIT game design system (shared by hub, arenas, Flex Quest, Selector Quest, Zombie) =====
-   One palette: teal brand + deep navy surfaces + a single warm gold accent (current/attention). */
-:root { --gd-gold: #f5b942; --gd-ok: #2dd4bf; --gd-radius: 16px; }
+/* ===== FAYBIT game design system (shared by hub, arenas, Flex Quest, Selector Quest, Adventure, Zombie) =====
+   Structure is shared (header band, how-to, progress, play area, sidebar); IDENTITY is per game through the --gx tokens below.
+   --gx = accent fill (white/--gx-on text on it passes 4.5:1), --gx-ink = accent as text on the page surface, --gx-soft = tint. */
+:root { --gd-gold: #946200; --gd-ok: #15803d; --gd-bad: #b42318; --gd-radius: 16px; --gx: var(--fy-brand); --gx-ink: var(--fy-brand); --gx-on: #fff; --gx2: #946200; }
+html[data-theme="dark"] { --gd-gold: #f5c542; --gd-ok: #4ade80; --gd-bad: #fb7185; }
+/* light = warm paper, dark = deep teal; accents re-tuned per theme so text stays >= 4.5:1 */
+:is([data-game="html"], body[data-track="html"]) { --gx: #b8400b; --gx-ink: #a83a09; --gx-on: #fff; --gx2: #8a5a00; }
+:is([data-game="css"], body[data-track="css"]) { --gx: #1d4ed8; --gx-ink: #1d4ed8; --gx-on: #fff; --gx2: #0e7490; }
+:is([data-game="js"], body[data-track="js"]) { --gx: #946200; --gx-ink: #7c5200; --gx-on: #fff; --gx2: #a83a09; }
+:is([data-game="flex"], .fqg) { --gx: #0e7490; --gx-ink: #0e6a82; --gx-on: #fff; --gx2: #a15c00; }
+:is([data-game="sel"], .sqg) { --gx: #6d28d9; --gx-ink: #6d28d9; --gx-on: #fff; --gx2: #a15c00; }
+:is([data-game="adventure"], .adv-body) { --gx: #166534; --gx-ink: #166534; --gx-on: #fff; --gx2: #a15c00; }
+:is([data-game="zombie"], .zg-body) { --gx: #be123c; --gx-ink: #be123c; --gx-on: #fff; --gx2: #5c6b0d; }
+html[data-theme="dark"] :is([data-game="html"], body[data-track="html"]) { --gx: #fb923c; --gx-ink: #fdba74; --gx-on: #1c0a02; --gx2: #fcd34d; }
+html[data-theme="dark"] :is([data-game="css"], body[data-track="css"]) { --gx: #60a5fa; --gx-ink: #93c5fd; --gx-on: #04142e; --gx2: #67e8f9; }
+html[data-theme="dark"] :is([data-game="js"], body[data-track="js"]) { --gx: #facc15; --gx-ink: #fde047; --gx-on: #1f1700; --gx2: #fb923c; }
+html[data-theme="dark"] :is([data-game="flex"], .fqg) { --gx: #22d3ee; --gx-ink: #67e8f9; --gx-on: #031a22; --gx2: #fbbf24; }
+html[data-theme="dark"] :is([data-game="sel"], .sqg) { --gx: #a78bfa; --gx-ink: #c4b5fd; --gx-on: #150a33; --gx2: #fbbf24; }
+html[data-theme="dark"] :is([data-game="adventure"], .adv-body) { --gx: #4ade80; --gx-ink: #86efac; --gx-on: #04170b; --gx2: #fbbf24; }
+html[data-theme="dark"] :is([data-game="zombie"], .zg-body) { --gx: #fb7185; --gx-ink: #fda4af; --gx-on: #2a0310; --gx2: #bef264; }
 
-/* how-to-play strip */
-.gd-howto { margin: 0 0 16px; padding: 14px 16px; border: 1px solid var(--fy-border-strong, rgba(127,127,127,.3)); border-radius: var(--gd-radius); background: color-mix(in srgb, var(--fy-brand, #14b8a6) 9%, var(--fy-surface, #0f1c2e)); }
-.gd-howto.is-closed { padding: 0; border: 0; background: none; margin-bottom: 8px; }
-.gd-howto-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-.gd-howto-t { margin: 0; font-size: 1.05rem; font-weight: 800; }
-.gd-howto-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.gd-howto-steps li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--fy-text, #fff) 5%, transparent); font-size: .98rem; line-height: 1.6; }
-.gd-howto-steps b { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--gd-gold); color: #1a1202; font: 800 .9rem var(--fy-font-en, system-ui); }
-.gd-howto-x, .gd-howto-open { min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--fy-border-strong, rgba(127,127,127,.4)); background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
-.gd-howto-x:hover, .gd-howto-open:hover { border-color: var(--fy-brand, #14b8a6); }
-.gd-howto-x:focus-visible, .gd-howto-open:focus-visible { outline: 2px solid var(--fy-brand, #14b8a6); outline-offset: 2px; }
-@media (max-width: 720px) { .gd-howto-steps { grid-template-columns: 1fr; } }
+/* shared chips and buttons */
+.gd-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 2px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--gx) 45%, var(--fy-border-strong)); background: color-mix(in srgb, var(--gx) 11%, var(--fy-surface)); color: var(--gx-ink); font: 700 .8rem/1.2 var(--fy-font); white-space: nowrap; }
+.gd-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--fy-border-strong); background: var(--fy-surface); color: var(--fy-text); font: 700 .95rem var(--fy-font); cursor: pointer; transition: transform .18s var(--fy-ease), background-color .2s, border-color .2s, box-shadow .2s; }
+.gd-btn:hover { border-color: var(--gx); }
+.gd-btn:active { transform: scale(.97); }
+.gd-btn:focus-visible { outline: none; box-shadow: var(--fy-focus); }
+.gd-btn[disabled] { opacity: .5; cursor: not-allowed; }
+.gd-btn-primary { background: var(--gx); border-color: var(--gx); color: var(--gx-on); }
+.gd-btn-primary:hover { filter: brightness(1.08); }
 
-/* arenas: one identity (brand teal + gold current level) instead of three unrelated skins */
-body[data-track] { --ar-accent: var(--fy-brand, #14b8a6); }
-body[data-track] .ar-head { background: linear-gradient(135deg, color-mix(in srgb, var(--fy-brand, #14b8a6) 14%, var(--fy-surface, #0f1c2e)), var(--fy-surface, #0f1c2e)); }
-body[data-track] .ar-head::before { background: none !important; }
-body[data-track="js"] .ar-h1::before, body[data-track="css"] .ar-h1::before, body[data-track="html"] .ar-h1::before { background: var(--fy-brand, #14b8a6); color: #04201c; border: 0; }
-body[data-track] .ar-brief { border-image: none; border-radius: var(--gd-radius); border: 1px solid var(--fy-border-strong, rgba(127,127,127,.3)); border-inline-start: 5px solid var(--fy-brand, #14b8a6); box-shadow: none; }
-body[data-track] .ar-lv, body[data-track="js"] .ar-lv, body[data-track="html"] .ar-lv { border-radius: 12px; border-style: solid; font-family: var(--fy-font-en, system-ui); background: var(--fy-surface, #0f1c2e); color: var(--fy-text, #fff); border-color: var(--fy-border-strong, rgba(127,127,127,.35)); }
-body[data-track] .ar-lv.is-done, body[data-track="js"] .ar-lv.is-done { background: var(--fy-brand, #14b8a6); color: #04201c; border-color: transparent; }
-body[data-track] .ar-lv.is-cur { box-shadow: 0 0 0 3px color-mix(in srgb, var(--gd-gold) 55%, transparent); border-color: var(--gd-gold); }
-body[data-track="js"] .ar-console { background: #050b10; color: #e6edf3; border: 1px solid var(--fy-border-strong, rgba(127,127,127,.3)); }
-body[data-track] .ar-checks li::before { content: "○"; } body[data-track] .ar-checks li.ok::before { content: "●"; color: var(--gd-ok); }
-body[data-track="js"] .ar-checks li::before { font-family: inherit; }
-body[data-track] .ar-preview.is-live, body[data-track] .ar-preview { background-image: none; }
+/* "How to play" panel: three numbered steps, dismissible, remembered per game, always reopenable */
+.gd-howto { margin: 0 0 18px; padding: 18px; border: 1px solid color-mix(in srgb, var(--gx) 40%, var(--fy-border-strong)); border-radius: var(--gd-radius); background: color-mix(in srgb, var(--gx) 7%, var(--fy-surface)); }
+.gd-howto.is-closed { padding: 0; border: 0; background: none; margin-bottom: 12px; }
+.gd-howto-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.gd-howto-t { margin: 0; font-size: 1.1rem; font-weight: 800; color: var(--fy-text); }
+.gd-howto-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: hs; }
+.gd-howto-steps li { position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 14px; border-radius: 14px; border: 1px solid var(--fy-border); background: var(--fy-surface); font-size: .98rem; line-height: 1.65; color: var(--fy-text); }
+.gd-howto-steps b { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--gx); color: var(--gx-on); font: 800 1rem var(--fy-font-en); }
+.gd-howto-steps strong { display: block; color: var(--gx-ink); font-size: 1rem; margin-bottom: 2px; }
+.gd-howto-x, .gd-howto-open { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--fy-border-strong); background: var(--fy-surface); color: var(--fy-text); font: 700 .92rem var(--fy-font); cursor: pointer; transition: border-color .2s, transform .18s var(--fy-ease); }
+.gd-howto-open { display: inline-flex; align-items: center; gap: 8px; color: var(--gx-ink); border-color: color-mix(in srgb, var(--gx) 50%, var(--fy-border-strong)); }
+.gd-howto-open::before { content: "?"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--gx); color: var(--gx-on); font: 800 .8rem var(--fy-font-en); }
+.gd-howto-x:hover, .gd-howto-open:hover { border-color: var(--gx); }
+.gd-howto-x:active, .gd-howto-open:active { transform: scale(.97); }
+.gd-howto-x:focus-visible, .gd-howto-open:focus-visible { outline: none; box-shadow: var(--fy-focus); }
 @media (max-width: 720px) {
-  /* level map becomes a one-row scroller so the task is on the first screen */
-  body[data-track] .ar-levels { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; padding-block: 10px; scrollbar-width: thin; }
-  body[data-track] .ar-lv { flex: none; scroll-snap-align: center; }
+  .gd-howto { padding: 14px; }
+  .gd-howto-steps { grid-template-columns: 1fr; gap: 8px; }
+  .gd-howto-steps li { padding: 10px 12px; font-size: .94rem; line-height: 1.55; }
+  .gd-howto-steps b { width: 28px; height: 28px; font-size: .9rem; }
 }
-@media (max-width: 720px) {
-  .gd-howto { padding: 12px; }
-  .gd-howto-steps { gap: 6px; }
-  .gd-howto-steps li { padding: 8px 10px; font-size: .92rem; line-height: 1.5; }
-  .gd-howto-steps b { width: 24px; height: 24px; font-size: .8rem; }
-}
+@media (prefers-reduced-motion: reduce) { .gd-btn, .gd-howto-x, .gd-howto-open { transition: none; } .gd-btn:active { transform: none; } }
 
 /* phones: put the thing you type into right after the goal, not below every board */
 @media (max-width: 860px) {
@@ -65,10 +77,3 @@ html body .zg-right .cm-editor, html body .zg-right .ar-ta { min-height: 150px; 
 html body .zg-right .gk-apply .gk-apply-btn { background: var(--fy-brand, #14b8a6); color: #04201c; border: 0; font-weight: 800; opacity: 1; }
 html body .zg-right .gk-apply .gk-apply-btn span { color: inherit; }
 @media (max-width: 480px) { html body .zg-right .cm-editor, html body .ar-editors .cm-editor { font-size: 15px; } }
-
-/* games hub: one palette for every card (teal + gold) and no orphan card on the last row */
-html body .gh-card[data-game] { --g: var(--fy-brand, #14b8a6); --g2: var(--gd-gold); }
-html body .gh-card[data-game] .gh-go { color: var(--fy-brand, #14b8a6); }
-@media (min-width: 900px) { html body .gh-grid > li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; } html body .gh-grid > li:last-child:nth-child(3n + 1) .gh-card { grid-template-columns: 1fr 1.4fr; align-items: center; } html body .gh-grid > li:last-child:nth-child(3n + 1) .gh-vis { grid-row: 1 / span 6; height: 100%; min-height: 220px; } }
-@media (min-width: 900px) { html body .gh-grid > li:last-child:nth-child(3n + 1) .gh-card { padding-block: 22px; } html body .gh-grid > li:last-child:nth-child(3n + 1) .gh-card > :not(.gh-vis) { margin-inline: 24px; } html body .gh-grid > li:last-child:nth-child(3n + 1) .gh-vis { margin: 0 24px 0 0; border-radius: 16px; } }
-@media (max-width: 640px) { html body .gh-vis { height: 64px; min-height: 0; } html body .gh-card { gap: 8px; padding-bottom: 16px; } html body .gh-lb [role="tablist"], html body .gh-tabs { overflow-x: auto; max-width: 100%; scrollbar-width: none; } }
