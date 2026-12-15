@@ -4,6 +4,7 @@ import { extend, T, el, mount, card, segmented, status, storageNote, F } from "/
 import { renderAccount } from "/js/settings/profile.js";
 import { renderSecurity } from "/js/settings/security.js";
 import * as N from "/js/notifications.js";
+import { card as pushCard } from "/js/notif-push.js";
 
 extend({
   ar: {
@@ -35,7 +36,9 @@ extend({
 });
 
 const P = F.prefs;
-const sec = (id, title, ...kids) => el("section", { class: "st-sec", id, "aria-labelledby": id + "-h" }, el("h2", { class: "st-sec-h", id: id + "-h" }, title), ...kids);
+const ICONS = { account: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>', look: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>', learn: '<path d="M3 8l9-4 9 4-9 4zM7 10.5V15c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/>', notif: '<path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/>', sec: '<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/>' };
+const icon = (id) => { const i = el("i", { class: "st-ico", "aria-hidden": "true" }); i.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + ICONS[id] + "</svg>"; return i; };
+const sec = (id, title, ...kids) => el("section", { class: "st-sec", id, "data-sec": id, "aria-labelledby": id + "-h" }, el("h2", { class: "st-sec-h", id: id + "-h" }, icon(id), title), ...kids);
 
 async function renderNotifPrefs(body, { user }) {
   const st = status(); let prefs = {}; try { prefs = (await N.getPrefs()) || {}; } catch { /* offline */ }
@@ -46,7 +49,7 @@ async function renderNotifPrefs(body, { user }) {
     cb.addEventListener("change", async () => { cb.disabled = true; const ok = await N.setPref(c, cb.checked); if (!ok) { cb.checked = !cb.checked; st.err(); } else st.ok(); cb.disabled = false; });
     list.append(el("label", { class: "st-toggle", for: id }, el("span", { class: "st-toggle-t" }, el("strong", {}, T("nc." + c)), el("small", {}, T("nd." + c))), cb));
   }
-  body.append(card(T("sx.nt"), T("sx.ntD"), list, st.node),
+  body.append(pushCard(), card(T("sx.nt"), T("sx.ntD"), list, st.node),
     el("a", { class: "st-btn st-btn-ghost st-inbox", href: "/settings/notifications.html" }, T("sx.inbox"), unread ? el("b", { class: "st-pill" }, `${unread} ${T("sx.unread")}`) : null));
 }
 
@@ -55,7 +58,7 @@ mount("index", async (body, account) => {
   const A = el("div", { class: "st-stack" }), L = el("div", { class: "st-stack" }), E = el("div", { class: "st-stack" }), NN = el("div", { class: "st-stack" }), S = el("div", { class: "st-stack" });
   const chips = (user ? [["account", "sx.account"]] : []).concat([["look", "sx.look"], ["learn", "sx.learn"]], user ? [["notif", "sx.notif"], ["sec", "sx.sec"]] : []);
   if (!user) body.append(card(T("sx.guestA"), T("sx.guestAD"), el("p", {}, el("a", { class: "st-btn", href: "/login.html" }, T("st.signin")))));
-  body.append(el("nav", { class: "st-chips", "aria-label": T("sx.jump") }, chips.map(([id, k]) => el("a", { href: "#" + id }, T(k)))),
+  body.append(el("nav", { class: "st-chips", "aria-label": T("sx.jump") }, chips.map(([id, k]) => el("a", { href: "#" + id, "data-sec": id }, icon(id), el("span", {}, T(k))))),
     ...(user ? [sec("account", T("sx.account"), A)] : []), sec("look", T("sx.look"), L), sec("learn", T("sx.learn"), E), ...(user ? [sec("notif", T("sx.notif"), NN), sec("sec", T("sx.sec"), S)] : []));
   if (user) await Promise.all([renderAccount(A, account), renderNotifPrefs(NN, account), renderSecurity(S, account)]);
 
@@ -71,4 +74,10 @@ mount("index", async (body, account) => {
 
   body.append(el("div", { class: "st-foot" }, el("p", { class: "st-note" }, user ? T("st.syncNote") : T("st.guest")), el("button", { type: "button", class: "st-btn st-btn-ghost", onclick: () => { P.set({ themeMode: P.defaults.themeMode, explainLang: P.defaults.explainLang, editorTheme: P.defaults.editorTheme }, { touch: true }); location.reload(); } }, T("sx.reset"))));
   if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+  /* the side menu highlights the section being read */
+  const links = [...body.querySelectorAll(".st-chips a")];
+  if ("IntersectionObserver" in window && links.length) {
+    const spy = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) links.forEach((a) => a.toggleAttribute("aria-current", a.dataset.sec === e.target.id)); }, { rootMargin: "-20% 0px -65% 0px" });
+    body.querySelectorAll(".st-sec").forEach((x) => spy.observe(x));
+  }
 });
