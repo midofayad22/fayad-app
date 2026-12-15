@@ -1,0 +1,29 @@
+/* Grand Adventure — dark theme. Every world keeps its identity but trades bright daylight for a night version:
+   deeper skies, dark parchment surfaces, light ink. Tokens only; no layout or logic is touched. */
+html[data-theme="dark"] .adv-app[data-world="1"] {
+  --sky-a: #06121c; --sky-b: #0b2a2c; --sky-c: #16402f; --hero-ink: #ecfff3; --hero-soft: #a9d8bd;
+  --surface: #12241b; --surface-2: #1a3326; --ink: #e6f6ea; --ink-soft: #9cc4ad; --border: #2c5a40;
+  --fl1: #2c6b45; --fl2: #245a3a; --wl1: #1f6a46; --wl2: #134430; --glow: #ffe98a; }
+html[data-theme="dark"] .adv-app[data-world="2"] {
+  --sky-a: #1b0d14; --sky-b: #4a2118; --sky-c: #8a4a22; --hero-ink: #fff3de; --hero-soft: #f1c994;
+  --surface: #2a1a10; --surface-2: #382416; --ink: #ffeccc; --ink-soft: #d3a878; --border: #6b4426;
+  --fl1: #8a6130; --fl2: #75522a; --wl1: #8f5226; --wl2: #5c3318; }
+html[data-theme="dark"] .adv-app[data-world="3"] {
+  --sky-a: #080d2a; --sky-b: #123560; --sky-c: #33739e; --hero-ink: #f2fbff; --hero-soft: #b9ddf2;
+  --surface: #0f2233; --surface-2: #153048; --ink: #e3f5ff; --ink-soft: #8fc2de; --border: #2b5a7a;
+  --fl1: #3a7aa0; --fl2: #2f6a8f; --wl1: #2f7fae; --wl2: #1d4f78; }
+html[data-theme="dark"] .adv-app[data-world="4"] {
+  --surface: #172230; --surface-2: #1e2c3d; --ink: #e6eef8; --ink-soft: #94a9c0; --border: #33465c; }
+html[data-theme="dark"] .adv-app[data-world="5"] {
+  --surface: #1b1438; --surface-2: #251b4a; --ink: #efe8ff; --ink-soft: #b3a2e6; --border: #4a3a8c; }
+html[data-theme="dark"] .adv-app[data-world="6"] {
+  --surface: #1f1a0a; --surface-2: #2b2410; --ink: #fff1c4; --ink-soft: #d6bb6a; --border: #6b5a1e; }
+html[data-theme="dark"] .adv-app { --star-off: rgba(255,255,255,.18); }
+html[data-theme="dark"] .adv-app .pt.leaf { background: #3f9a63; }
+html[data-theme="dark"] .adv-app .adv-nav { box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+html[data-theme="dark"] .adv-btn:not(.adv-btn-primary) { color: var(--ink); }
+html[data-theme="dark"] .adv-bh select { background: #e8eef5; }
+html[data-theme="dark"] .adv-scene svg.back { filter: brightness(.42) saturate(.85); }
+html[data-theme="dark"] .adv-scene .sun, html[data-theme="dark"] .adv-scene [class*="sun"] { opacity: .8; }
+/* the bar is crowded between 1020 and 1180px: drop the breadcrumb earlier instead of letting items collide */
+@media (max-width: 1180px) { .adv-nav .gnav-crumbs { display: none; } }

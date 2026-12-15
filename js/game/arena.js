@@ -29,6 +29,12 @@ const lang = () => (F?.i18n?.lang === "en" ? "en" : "ar");
 const T = (k, p = {}) => String(DICT[lang()][k] ?? k).replace(/\{(\w+)\}/g, (_, x) => p[x] ?? "");
 const L = (o) => (o && (o[lang()] ?? o.ar)) || "";
 
+/* The static "what you will practise" block (kept in the HTML for search engines) is Arabic first; in English each node swaps to its data-en text. */
+function paintIntro() {
+  document.querySelectorAll(".ar-intro [data-en]").forEach((n) => { if (n.dataset.ar == null) n.dataset.ar = n.textContent; n.textContent = lang() === "en" ? n.dataset.en : n.dataset.ar; });
+}
+paintIntro(); window.addEventListener("fayad:langchange", paintIntro);
+
 const q = new URLSearchParams(location.search);
 const track = TRACKS.find((t) => t.id === (q.get("track") || document.body.dataset.arenaTrack)) || TRACKS[0];
 let list = [], idx = 0, ch = null, hints = 0, runner = null, runToken = 0, solved = false;
