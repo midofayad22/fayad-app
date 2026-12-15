@@ -3,9 +3,10 @@
    Reads/writes only through js/notifications.js (same tables and RPCs as the notifications page). Sound is a short WebAudio tone
    (no audio file) and can be switched off with the speaker button; the choice is a per-device convenience in localStorage. */
 import { list, markRead, markAllRead, render } from "/js/notifications.js";
+import { show as showSystem, state as pushState, enable as pushEnable } from "/js/notif-push.js";
 const lang = () => (document.documentElement.lang === "en" ? "en" : "ar");
-const T = { ar: { bell: "الإشعارات", title: "الإشعارات", none: "لا إشعارات جديدة", all: "عرض كل الإشعارات", mark: "تعليم الكل كمقروء", soundOn: "الصوت يعمل", soundOff: "الصوت متوقف", now: "الآن", fail: "تعذّر تحميل الإشعارات", n: "إشعارات غير مقروءة" },
-  en: { bell: "Notifications", title: "Notifications", none: "You're all caught up", all: "View all notifications", mark: "Mark all as read", soundOn: "Sound on", soundOff: "Sound off", now: "Just now", fail: "Couldn't load notifications", n: "unread notifications" } };
+const T = { ar: { bell: "الإشعارات", title: "الإشعارات", none: "لا إشعارات جديدة", all: "عرض كل الإشعارات", mark: "تعليم الكل كمقروء", soundOn: "الصوت يعمل", soundOff: "الصوت متوقف", now: "الآن", push: "تفعيل إشعارات المتصفح", fail: "تعذّر تحميل الإشعارات", n: "إشعارات غير مقروءة" },
+  en: { bell: "Notifications", title: "Notifications", none: "You're all caught up", all: "View all notifications", mark: "Mark all as read", soundOn: "Sound on", soundOff: "Sound off", now: "Just now", push: "Enable browser notifications", fail: "Couldn't load notifications", n: "unread notifications" } };
 const SVG = { bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>', on: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>', off: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg>' };
 const KEY = "fayad-notif-sound", LAST = "fayad-notif-seen";
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
@@ -51,10 +52,11 @@ async function open() {
     window.addEventListener("resize", place);
   }
   panel.setAttribute("aria-label", t.title);
-  panel.innerHTML = `<div class="bp-head"><strong>${t.title}</strong><span class="bp-tools"><button type="button" class="bp-snd" aria-label="${soundOn() ? t.soundOn : t.soundOff}" title="${soundOn() ? t.soundOn : t.soundOff}">${soundOn() ? SVG.on : SVG.off}</button><button type="button" class="bp-mark">${t.mark}</button></span></div><ul class="bp-list" aria-live="polite"><li class="bp-skel"></li><li class="bp-skel"></li><li class="bp-skel"></li></ul><a class="bp-all" href="/settings/notifications.html">${t.all}</a>`;
+  panel.innerHTML = `<div class="bp-head"><strong>${t.title}</strong><span class="bp-tools"><button type="button" class="bp-snd" aria-label="${soundOn() ? t.soundOn : t.soundOff}" title="${soundOn() ? t.soundOn : t.soundOff}">${soundOn() ? SVG.on : SVG.off}</button><button type="button" class="bp-mark">${t.mark}</button></span></div><ul class="bp-list" aria-live="polite"><li class="bp-skel"></li><li class="bp-skel"></li><li class="bp-skel"></li></ul>${["default"].includes(pushState()) ? `<button type="button" class="bp-push">${t.push}</button>` : ""}<a class="bp-all" href="/settings/notifications.html">${t.all}</a>`;
   panel.hidden = false; place(); requestAnimationFrame(() => panel.classList.add("is-in")); bell.setAttribute("aria-expanded", "true");
   panel.querySelector(".bp-snd").addEventListener("click", (e) => { const b = e.currentTarget; const on = !soundOn(); store.set(KEY, on ? "on" : "off"); b.innerHTML = on ? SVG.on : SVG.off; b.title = b.ariaLabel = on ? t.soundOn : t.soundOff; if (on) chime(); });
   panel.querySelector(".bp-mark").addEventListener("click", async () => { if (await markAllRead()) { count = 0; label(); window.dispatchEvent(new CustomEvent("fayad:notifchange")); fill(); } });
+  const pb = panel.querySelector(".bp-push"); if (pb) pb.addEventListener("click", async () => { pb.disabled = true; await pushEnable(); pb.remove(); });
   fill();
 }
 async function fill() {
@@ -80,12 +82,17 @@ function place() {
 }
 function close() { if (!panel) return; panel.classList.remove("is-in"); panel.hidden = true; bell && bell.setAttribute("aria-expanded", "false"); }
 
+/** A new notification appeared: when the person enabled browser notifications and is not looking at the page, show the newest one. */
+async function systemNotify() {
+  if (pushState() !== "on" || !document.hidden) return;
+  try { const [n] = (await list({ limit: 1 })) || []; if (!n || n.read_at) return; const r = render(n, lang(), n.ann); showSystem({ title: r.title, body: r.body, id: n.id, url: r.href && r.href !== "/" ? r.href : undefined }); } catch { /* never break the bell */ }
+}
 /** Called by notif-badge.js with the server's unread count. A higher count than last time (same device) = a new notification. */
 export function setCount(n) {
   if (!ensure()) return; count = n;
   const seen = Number(store.get(LAST)); const prev = known != null ? known : (Number.isFinite(seen) && store.get(LAST) != null ? seen : null);
   label();
-  if (prev != null && n > prev) { ring(); chime(); if (panel && !panel.hidden) fill(); }
+  if (prev != null && n > prev) { ring(); chime(); if (panel && !panel.hidden) fill(); systemNotify(); }
   else if (prev == null && n > 0) ring();
   known = n; store.set(LAST, String(n));
 }

@@ -32,7 +32,7 @@ export async function refresh() {
     const d = await hudStats(); if (!d || !d.hearts) return;
     state = { hearts: d.hearts.hearts, next: d.hearts.next_in_seconds, xp: d.me?.xp_total ?? 0, streak: d.me?.streak_days ?? 0, level: d.me?.level ?? 1 };
     paint();
-  } finally { busy = false; }
+  } finally { busy = false; if (window.FY_READY) window.FY_READY.done("account-stats"); }
 }
 function animateLoss(newCount) {
   const b = ensure(); if (!b) return;

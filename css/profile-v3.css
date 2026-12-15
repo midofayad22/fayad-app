@@ -1,0 +1,52 @@
+/* Profile page — balanced multi-colour layout. Each stat/section owns an accent so no single colour dominates:
+   amber (points), teal (lessons), violet (courses), rose (accuracy). Courses keep their own course colour. */
+[data-page="profile"] { --pa: #d99a1c; --pb: #0d9488; --pc: #7c5cd6; --pd: #e0526b; }
+html[data-theme="dark"] [data-page="profile"] { --pa: #f2b84b; --pb: #2dd4bf; --pc: #a78bfa; --pd: #fb7185; }
+[data-page="profile"] .pf-head { padding-block: clamp(16px, 3vw, 32px) 0; }
+[data-page="profile"] .pf-id { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: end; gap: clamp(14px, 3vw, 28px); padding: clamp(84px, 14vw, 112px) clamp(18px, 3.4vw, 32px) clamp(18px, 3vw, 26px); border-radius: 26px; border: 1px solid var(--fy-border); background: var(--fy-surface); overflow: hidden; }
+[data-page="profile"] .pf-id::before { content: ""; position: absolute; inset: 0 0 auto 0; height: clamp(92px, 16vw, 124px); background: linear-gradient(115deg, color-mix(in srgb, var(--pb) 70%, transparent), color-mix(in srgb, var(--pc) 62%, transparent) 55%, color-mix(in srgb, var(--pa) 70%, transparent)); }
+[data-page="profile"] .pf-id::after { content: ""; position: absolute; inset: 0 0 auto 0; height: clamp(92px, 16vw, 124px); background: radial-gradient(circle at 20% 120%, rgba(255,255,255,.28), transparent 50%), repeating-linear-gradient(135deg, rgba(255,255,255,.08) 0 2px, transparent 2px 14px); }
+[data-page="profile"] .pf-av-wrap, [data-page="profile"] .pf-id > .pf-avatar { position: relative; z-index: 1; margin-block-start: calc(-1 * clamp(44px, 8vw, 62px)); text-decoration: none; display: block; }
+[data-page="profile"] .pf-avatar-lg { width: clamp(88px, 15vw, 124px); height: clamp(88px, 15vw, 124px); border: 4px solid var(--fy-surface); box-shadow: 0 0 0 3px var(--pb), 0 16px 34px -16px rgba(0,0,0,.5); font-size: clamp(2rem, 5vw, 2.8rem); background: linear-gradient(135deg, var(--pb), var(--pc)); color: #fff; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+[data-page="profile"] .pf-av-wrap:hover .pf-avatar-lg { transform: scale(1.04); }
+[data-page="profile"] .pf-av-pen { position: absolute; inset-inline-end: -2px; inset-block-end: 4px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--pa); color: #1a1204; border: 3px solid var(--fy-surface); box-shadow: 0 6px 14px -6px rgba(0,0,0,.5); }
+[data-page="profile"] .pf-av-pen svg { width: 15px; height: 15px; }
+[data-page="profile"] .pf-id-text { z-index: 1; gap: 6px; min-width: 0; }
+[data-page="profile"] .pf-id-text h1 { font-size: clamp(1.4rem, 3.4vw, 2rem); }
+[data-page="profile"] .pf-note { display: none; }
+[data-page="profile"] .pf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 4px; }
+[data-page="profile"] .pf-chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 12px; border-radius: 999px; background: color-mix(in srgb, var(--c) 14%, var(--fy-surface)); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); animation: pf-chip .5s cubic-bezier(.2,.9,.3,1.2) backwards; }
+[data-page="profile"] .pf-chip b { color: var(--c); font-size: 1rem; font-variant-numeric: tabular-nums; } [data-page="profile"] .pf-chip small { color: var(--fy-text-soft); font-size: .78rem; }
+[data-page="profile"] .pf-chip.is-lv { --c: var(--pc); } [data-page="profile"] .pf-chip.is-xp { --c: var(--pa); animation-delay: .06s; } [data-page="profile"] .pf-chip.is-st { --c: #ea6a2a; animation-delay: .12s; } [data-page="profile"] .pf-chip.is-ht { --c: var(--pd); animation-delay: .18s; }
+@keyframes pf-chip { from { opacity: 0; transform: translateY(8px) scale(.94); } }
+[data-page="profile"] .pf-actions .ac-btn-primary { background: var(--pb); border-color: var(--pb); color: #04110f; }
+@media (max-width: 560px) { [data-page="profile"] .pf-id { grid-template-columns: 1fr; justify-items: center; text-align: center; } [data-page="profile"] .pf-chips, [data-page="profile"] .pf-actions { justify-content: center; } }
+
+[data-page="profile"] .pf-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-block: 14px; gap: 12px; }
+[data-page="profile"] .pf-fig { --c: var(--pa); position: relative; padding: 16px 16px 14px; border-radius: 20px; gap: 2px; overflow: hidden; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, var(--fy-surface)), var(--fy-surface) 70%); border-color: color-mix(in srgb, var(--c) 30%, var(--fy-border)); }
+[data-page="profile"] .pf-fig.is-b { --c: var(--pb); } [data-page="profile"] .pf-fig.is-c { --c: var(--pc); } [data-page="profile"] .pf-fig.is-d { --c: var(--pd); }
+[data-page="profile"] .pf-fig i { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: color-mix(in srgb, var(--c) 20%, transparent); color: var(--c); margin-block-end: 8px; } [data-page="profile"] .pf-fig i svg { width: 20px; height: 20px; }
+[data-page="profile"] .pf-fig b { color: var(--fy-text); font-size: clamp(1.35rem, 2.8vw, 1.8rem); }
+@media (max-width: 760px) { [data-page="profile"] .pf-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } [data-page="profile"] .pf-fig:nth-child(3) { border-inline-start: 1px solid color-mix(in srgb, var(--c) 30%, var(--fy-border)); } [data-page="profile"] .pf-fig:nth-child(n+3) { border-block-start: 1px solid color-mix(in srgb, var(--c) 30%, var(--fy-border)); } }
+
+[data-page="profile"] .pf-cols { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; }
+@media (max-width: 860px) { [data-page="profile"] .pf-cols { grid-template-columns: minmax(0, 1fr); } }
+[data-page="profile"] .pf-card { padding: 18px; border-radius: 22px; background: var(--fy-surface); border: 1px solid var(--fy-border); }
+[data-page="profile"] .pf-sec-head h2 { font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+[data-page="profile"] .pf-sec-head h2::before { content: ""; width: 8px; height: 22px; border-radius: 4px; background: var(--pc); }
+[data-page="profile"] #pfAchT::before { background: var(--pa); }
+[data-page="profile"] .pf-courses { display: grid; gap: 10px; margin-block-start: 10px; }
+[data-page="profile"] .pf-course { border: 0; }
+[data-page="profile"] .pf-course-link { padding: 12px 14px; margin: 0; border-radius: 16px; border: 1px solid var(--fy-border); background: color-mix(in srgb, var(--fy-course, var(--pc)) 7%, var(--fy-surface)); box-shadow: inset 4px 0 0 var(--fy-course, var(--pc)); transition: transform .2s ease, border-color .2s ease; }
+[dir="rtl"] [data-page="profile"] .pf-course-link { box-shadow: inset -4px 0 0 var(--fy-course, var(--pc)); }
+[data-page="profile"] .pf-course-link:hover { transform: translateY(-2px); border-color: var(--fy-course, var(--pc)); }
+[data-page="profile"] .pf-course .ac-bar > span { background: var(--fy-course, var(--pc)); }
+[data-page="profile"] .pf-ach { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 10px; }
+[data-page="profile"] .pf-badge { position: relative; padding: 12px 12px 12px 46px; border-radius: 16px; background: var(--fy-surface-2, transparent); border-style: dashed; opacity: .78; }
+[dir="rtl"] [data-page="profile"] .pf-badge { padding: 12px 46px 12px 12px; }
+[data-page="profile"] .pf-badge::before { content: ""; position: absolute; inset-block-start: 12px; inset-inline-start: 12px; width: 24px; height: 24px; border-radius: 8px; background: var(--fy-border); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4h10v4a5 5 0 0 1-10 0zM5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3M12 13v4M8 20h8' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4h10v4a5 5 0 0 1-10 0zM5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3M12 13v4M8 20h8' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+[data-page="profile"] .pf-badge.is-earned { opacity: 1; border-style: solid; border-color: var(--pa); background: linear-gradient(150deg, color-mix(in srgb, var(--pa) 18%, var(--fy-surface)), var(--fy-surface)); }
+[data-page="profile"] .pf-badge.is-earned::before { background: var(--pa); }
+[data-page="profile"] .pf-data { margin-block: 14px 40px; border: 1px dashed var(--fy-border); border-radius: 18px; padding: 4px 16px; background: transparent; }
+[data-page="profile"] .pf-data > summary { cursor: pointer; padding: 12px 0; font-weight: 700; color: var(--fy-text-soft); }
+@media (prefers-reduced-motion: reduce) { [data-page="profile"] .pf-chip, [data-page="profile"] .pf-avatar-lg, [data-page="profile"] .pf-course-link { animation: none; transition: none; } }

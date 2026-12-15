@@ -339,6 +339,7 @@
     return null;
   }
 
+  if (window.FY_READY) window.FY_READY.need("navigation");
   function mount() {
     var group = build();
     var navActions = findSlot();
@@ -355,6 +356,7 @@
     }
     i18n.apply(group);
     refresh();
+    if (window.FY_READY) window.FY_READY.done("navigation");
   }
 
   function showUpdatePrompt(worker) {
@@ -424,6 +426,7 @@
   try {
     if (localStorage.getItem("fayad-supabase-auth") || localStorage.getItem("sb-vsrysitexadvmmikcmfs-auth-token"))
       {
+        if (window.FY_READY) { window.FY_READY.need("account-stats", 3500); window.FY_READY.need("notifications", 3500); }   // the loader waits for the signed-in numbers (hearts, XP, unread) to be real
         import("/js/prefs-sync.js").then(function (m) { m.start(); }).catch(function () {});
         import("/js/notif-badge.js").then(function (m) { m.start(); }).catch(function () {});
         import("/js/hud.js").then(function (m) { m.start(); }).catch(function () {});

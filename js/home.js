@@ -4,6 +4,7 @@
   Course/track names and code terms are kept in Latin script in both languages on purpose.
 */
 (function () {
+  if (window.FY_READY) window.FY_READY.need("page");
   var F = window.FAYAD;
   if (!F || !F.i18n || !F.catalog) return;
 
@@ -632,4 +633,5 @@
   window.addEventListener("pageshow", render);
   F.i18n.apply();
   render();
+  if (window.FY_READY) window.FY_READY.done("page");
 })();

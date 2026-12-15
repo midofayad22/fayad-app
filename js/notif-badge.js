@@ -12,7 +12,7 @@ export async function update(withRefresh) {
     document.querySelectorAll(".fy-btn-menu").forEach((b) => { if (n > 0) b.dataset.unread = n > 9 ? "9+" : String(n); else delete b.dataset.unread; });
     setCount(n);
     window.dispatchEvent(new CustomEvent("fayad:unread", { detail: { count: n } }));
-  } finally { busy = false; }
+  } finally { busy = false; if (window.FY_READY) window.FY_READY.done("notifications"); }
 }
 export function start() {
   update(true);

@@ -131,3 +131,6 @@ html[dir="rtl"] .st-notif.unread { box-shadow: inset -3px 0 0 var(--fy-brand); }
 @keyframes st-pop { 0% { transform: scale(.82); } 60% { transform: scale(1.08); } 100% { transform: none; } }
 @keyframes st-ring { 0% { opacity: .9; transform: scale(.9); } 100% { opacity: 0; transform: scale(1.45); } }
 @media (prefers-reduced-motion: reduce) { .crop-ov, .crop-dlg { transition: none; } .st-avatar.is-uploading::after, .st-avatar.is-new, .st-avatar.is-new::before { animation: none; } }
+.st-push-badge { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; font-weight: 700; font-size: .84rem; background: var(--fy-surface-2); color: var(--fy-text-muted); }
+.st-push-badge.is-on { background: color-mix(in srgb, #16a34a 16%, transparent); color: #15803d; }
+html[data-theme="dark"] .st-push-badge.is-on { color: #4ade80; }
