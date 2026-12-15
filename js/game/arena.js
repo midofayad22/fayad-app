@@ -9,6 +9,7 @@ import { read, award } from "/js/game/store.js";
 import { mountHowTo } from "/js/game/howto.js";
 import { TRACKS, loadChallenges } from "/js/game/tracks.js";
 import { BASE_POINTS, filesFor, parseChecks } from "/js/game/challenge-lib.js";
+import { META as JS_META, KINDS, DIFF } from "/js/game/interview-meta.js";
 
 const F = window.FAYAD;
 const $ = (id) => document.getElementById(id);
@@ -56,7 +57,8 @@ function paintLevels() {
   list.forEach((c, i) => {
     const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "listitem");
     b.className = `ar-lv ar-lv-${c.level}` + (i === idx ? " is-cur" : "") + (done[i + 1] ? " is-done" : "");
-    b.textContent = i + 1; b.title = `${T(c.level)} — ${L(c.title)}` + (done[i + 1] ? ` (${T("solved")})` : "");
+    const jm = track.id === "js" ? JS_META[c.id] : null; if (jm) b.dataset.df = jm.diff;
+    b.textContent = i + 1; b.title = `${jm ? L(DIFF[jm.diff]) : T(c.level)} — ${L(c.title)}` + (done[i + 1] ? ` (${T("solved")})` : "");
     b.setAttribute("aria-label", b.title); b.addEventListener("click", () => open(i)); box.appendChild(b);
   });
 }
@@ -65,10 +67,22 @@ function open(i) {
   history.replaceState(null, "", `?track=${track.id}&c=${i + 1}`);
   $("arGrid").hidden = false; $("arWin").hidden = true;
   $("arBadge").textContent = T(ch.level); $("arBadge").className = `ar-badge ar-lv-${ch.level}`;
+  paintInterview();
   $("arTitle").textContent = L(ch.title); $("arGoal").textContent = L(ch.goal); $("arBrief").textContent = L(ch.brief);
   paintChecks(null); $("arHints").textContent = ""; $("arStatus").textContent = ""; $("arConsole").textContent = "";
   buildEditors(); paintLevels(); stopRunner(); $("arPreview").classList.remove("is-live"); $("arEmpty").hidden = false;
   $("arHint").disabled = !(ch.hints || []).length;
+}
+/* JavaScript arena only: interview framing (kind, easy/medium/hard, a work-style ticket). Display only; scoring still uses ch.level. */
+function paintInterview() {
+  const m = track.id === "js" ? JS_META[ch.id] : null, host = $("arBrief"); host.parentNode.querySelector(".ar-ticket")?.remove(); host.parentNode.querySelector(".ar-chips")?.remove();
+  if (!m) return;
+  $("arBadge").textContent = L(DIFF[m.diff]); $("arBadge").className = `ar-badge ar-df-${m.diff}`;
+  const chips = document.createElement("div"); chips.className = "ar-chips";
+  const k = document.createElement("span"); k.className = `ar-kind ar-k-${m.kind}`; k.textContent = L(KINDS[m.kind]); chips.appendChild(k);
+  const n = document.createElement("span"); n.className = "ar-kind ar-k-num"; n.textContent = `\u2066#${list.indexOf(ch) + 1} / ${list.length}\u2069`; chips.appendChild(n);
+  const tk = document.createElement("aside"); tk.className = "ar-ticket"; const h = document.createElement("b"); h.textContent = lang() === "en" ? "The ticket" : "التذكرة"; const p = document.createElement("p"); p.textContent = L(m.ticket); tk.append(h, p);
+  host.before(chips); host.before(tk);
 }
 function paintChecks(res) {
   const ul = $("arChecks"); ul.textContent = "";
