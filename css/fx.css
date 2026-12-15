@@ -10,8 +10,8 @@ html[dir="rtl"] .fx-pre:not(.fx-in) { opacity: 0; transform: translateY(22px); }
 .fx-top.on { opacity: 1; transform: none; pointer-events: auto; }
 .fx-top:focus-visible { outline: none; box-shadow: var(--fy-focus); }
 .fx-top svg { width: 20px; height: 20px; }
-@view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+/* Cross-page view transitions are off: they keep the PREVIOUS page frozen on screen until the next one is ready, which reads as a wrong UI for seconds on slow networks. */
+@view-transition { navigation: none; }
 @media (prefers-reduced-motion: reduce) {
   .fx-top { display: none; }
   .fx-pre { opacity: 1; transform: none; }

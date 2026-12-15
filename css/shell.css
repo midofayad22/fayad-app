@@ -304,7 +304,7 @@ b, strong { font-weight: var(--fy-fw-strong); }
 @media (prefers-reduced-motion: reduce) { .fy-menu, .fy-toast, .fy-menu-item { transition: none; } .fy-menu-item:hover { transform: none; } }
 
 /* Smooth same-origin page-to-page transitions (progressive enhancement; off for reduced motion). */
-@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; } }
+@view-transition { navigation: none; } /* no cross-page snapshot of the previous page (see fx.css) */
 
 /* ================= V3 navigation system ================= */
 .navbar { background: color-mix(in srgb, var(--fy-bg) 74%, transparent); -webkit-backdrop-filter: saturate(1.5) blur(18px); backdrop-filter: saturate(1.5) blur(18px); border-block-end: 1px solid transparent; }

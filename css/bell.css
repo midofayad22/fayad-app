@@ -1,0 +1,30 @@
+/* Navbar notification bell + panel */
+.fy-btn-bell { position: relative; }
+.fy-btn-bell[data-n]::after { content: attr(data-n); position: absolute; inset-block-start: -5px; inset-inline-end: -5px; min-width: 18px; height: 18px; padding: 0 4px; box-sizing: border-box; border-radius: 9px; background: #d6334f; color: #fff; font: 800 .68rem/18px var(--fy-font-en, system-ui); text-align: center; box-shadow: 0 0 0 2px var(--fy-surface, #fff); }
+.fy-btn-bell.is-ring svg { transform-origin: 50% 8%; animation: bell-ring 1.1s ease; }
+@keyframes bell-ring { 0%, 100% { transform: rotate(0); } 12% { transform: rotate(16deg); } 28% { transform: rotate(-14deg); } 44% { transform: rotate(10deg); } 60% { transform: rotate(-7deg); } 76% { transform: rotate(3deg); } }
+.fy-bellp { position: fixed; z-index: 2147483000; max-height: min(520px, calc(100dvh - 90px)); display: flex; flex-direction: column; border: 1px solid var(--fy-border, #d9e1e7); border-radius: 18px; background: var(--fy-surface, #fff); color: var(--fy-text, #14232e); box-shadow: 0 26px 60px -22px rgba(6,18,28,.45); opacity: 0; transform: translateY(-6px) scale(.98); transform-origin: top; transition: opacity .18s ease, transform .22s cubic-bezier(.2,.8,.2,1); overflow: hidden; }
+.fy-bellp[hidden] { display: none; }
+.fy-bellp.is-in { opacity: 1; transform: none; }
+.bp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--fy-border, #d9e1e7); }
+.bp-head strong { font-size: 1rem; }
+.bp-tools { display: inline-flex; align-items: center; gap: 6px; }
+.bp-tools button { font: 700 .8rem var(--fy-font, system-ui); color: var(--fy-brand, #0d9488); background: transparent; border: 0; border-radius: 8px; padding: 6px 8px; cursor: pointer; min-height: 32px; }
+.bp-tools button:hover:not(:disabled) { background: color-mix(in srgb, var(--fy-brand, #0d9488) 12%, transparent); }
+.bp-tools button:disabled { opacity: .45; cursor: default; }
+.bp-snd { width: 32px; padding: 0 !important; display: inline-grid; place-items: center; } .bp-snd svg { width: 18px; height: 18px; }
+.bp-list { list-style: none; margin: 0; padding: 6px; overflow-y: auto; overscroll-behavior: contain; }
+.bp-i a { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-radius: 12px; color: inherit; text-decoration: none; }
+.bp-i a:hover, .bp-i a:focus-visible { background: color-mix(in srgb, var(--fy-brand, #0d9488) 9%, transparent); outline: none; }
+.bp-dot { flex: none; width: 9px; height: 9px; margin-top: 6px; border-radius: 50%; background: transparent; }
+.bp-i.is-unread .bp-dot { background: #d6334f; box-shadow: 0 0 0 3px color-mix(in srgb, #d6334f 22%, transparent); }
+.bp-b { display: grid; gap: 2px; min-width: 0; } .bp-b b { font-size: .92rem; line-height: 1.35; } .bp-b em { font-style: normal; font-size: .84rem; color: var(--fy-text-muted, #5b6b78); line-height: 1.45; } .bp-b small { font-size: .74rem; color: var(--fy-text-muted, #5b6b78); }
+.bp-i:not(.is-unread) .bp-b b { font-weight: 600; }
+.bp-empty { padding: 26px 12px; text-align: center; color: var(--fy-text-muted, #5b6b78); }
+.bp-skel { height: 58px; margin: 6px; border-radius: 12px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--fy-text, #000) 9%, transparent), transparent) , color-mix(in srgb, var(--fy-text, #000) 5%, transparent); background-size: 200% 100%, auto; animation: bp-sh 1.1s linear infinite; }
+@keyframes bp-sh { from { background-position: 200% 0, 0 0; } to { background-position: -200% 0, 0 0; } }
+.bp-all { display: block; text-align: center; padding: 12px; font-weight: 700; font-size: .88rem; color: var(--fy-brand, #0d9488); border-top: 1px solid var(--fy-border, #d9e1e7); text-decoration: none; }
+.bp-all:hover { background: color-mix(in srgb, var(--fy-brand, #0d9488) 9%, transparent); }
+@media (prefers-reduced-motion: reduce) { .fy-btn-bell.is-ring svg, .bp-skel { animation: none; } .fy-bellp { transition: none; } }
+/* the bell carries the count, so the menu button does not repeat it */
+.fy-btn-bell ~ .fy-btn-menu[data-unread]::after, .fy-controls:has(.fy-btn-bell) .fy-btn-menu[data-unread]::after { display: none; }
