@@ -358,3 +358,29 @@
     requestAnimationFrame(tick);
   } catch (e) { var n = document.getElementById("fy-boot"); if (n && n.parentNode) n.parentNode.removeChild(n); document.documentElement.classList.remove("fy-booting"); }
 })();
+
+/* ===== Course pages: never show a half-built page =====
+   A lesson page paints its chrome (nav, sidebar) first and fills the lesson from JS a moment later. On a slow connection that
+   looked like "a different page, then a refresh". Now the page stays hidden (for at most 2.5s) until the lesson body really
+   exists, then fades in once. The first page of a visit is covered by the boot loader, which waits for the same signal. */
+(function () {
+  try {
+    var d = document, root = d.documentElement, p = location.pathname;
+    if (!/^\/(?:(?:html|css|javascript|react|vue|angular|bootstrap|tailwind)-learning|advanced-javascript|fundamentals)\//.test(p) || !window.FY_READY) return;
+    window.FY_READY.need("lesson", 2500);
+    var booting = root.classList.contains("fy-booting");
+    if (!booting) {
+      var st = d.createElement("style"); st.textContent = "html.fy-veil body{opacity:0}html.fy-veil-in body{animation:fy-veil-in .2s ease-out}@keyframes fy-veil-in{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){html.fy-veil-in body{animation:none}}";
+      (d.head || root).appendChild(st); root.classList.add("fy-veil");
+    }
+    var finished = false;
+    function release() {
+      if (finished) return; finished = true; mo.disconnect();
+      if (root.classList.contains("fy-veil")) { root.classList.remove("fy-veil"); root.classList.add("fy-veil-in"); setTimeout(function () { root.classList.remove("fy-veil-in"); }, 260); }
+      window.FY_READY.done("lesson");
+    }
+    function check() { var b = d.getElementById("lessonBody"), t = d.getElementById("lessonTitle"); if (b && b.children.length && t && t.textContent.trim()) release(); }
+    var mo = new MutationObserver(check); mo.observe(root, { childList: true, subtree: true, characterData: true });
+    setTimeout(release, 2500); check();
+  } catch (e) { document.documentElement.classList.remove("fy-veil"); }
+})();
