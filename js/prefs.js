@@ -384,3 +384,31 @@
     setTimeout(release, 2500); check();
   } catch (e) { document.documentElement.classList.remove("fy-veil"); }
 })();
+
+/* ===== Game pages: same rule, generic signal =====
+   Arenas, the hub and the adventures are built by JS modules. Hide the page until every script has loaded (window "load")
+   and the DOM has been quiet for a moment, so the visitor sees the finished game once instead of its static fallback first. Max 2.5s. */
+(function () {
+  try {
+    var d = document, root = d.documentElement;
+    if (!/^\/play\//.test(location.pathname) || !window.FY_READY) return;
+    window.FY_READY.need("game", 2600);
+    var booting = root.classList.contains("fy-booting");
+    if (!booting) {
+      if (!d.getElementById("fy-veil-css")) { var st = d.createElement("style"); st.id = "fy-veil-css"; st.textContent = "html.fy-veil body{opacity:0}html.fy-veil-in body{animation:fy-veil-in .2s ease-out}@keyframes fy-veil-in{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){html.fy-veil-in body{animation:none}}"; (d.head || root).appendChild(st); }
+      root.classList.add("fy-veil");
+    }
+    var done = false, quiet = null;
+    function release() {
+      if (done) return; done = true; try { mo.disconnect(); } catch (e) {}
+      if (root.classList.contains("fy-veil")) { root.classList.remove("fy-veil"); root.classList.add("fy-veil-in"); setTimeout(function () { root.classList.remove("fy-veil-in"); }, 260); }
+      window.FY_READY.done("game");
+    }
+    var loaded = d.readyState === "complete";
+    function arm() { if (!loaded) return; clearTimeout(quiet); quiet = setTimeout(function () { requestAnimationFrame(function () { requestAnimationFrame(release); }); }, 90); }
+    var mo = new MutationObserver(arm); mo.observe(root, { childList: true, subtree: true });
+    window.addEventListener("load", function () { loaded = true; arm(); });
+    if (loaded) arm();
+    setTimeout(release, 2500);
+  } catch (e) { document.documentElement.classList.remove("fy-veil"); }
+})();
