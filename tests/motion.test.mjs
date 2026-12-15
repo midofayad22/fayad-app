@@ -12,7 +12,7 @@ for (const lang of ["ar", "en"]) test(`hero headline never flashes while loading
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }); const page = await ctx.newPage();
   await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
   await page.addInitScript((l) => { try { localStorage.setItem("fayad-prefs-v1", JSON.stringify({ v: 1, lang: l })); localStorage.setItem("fayad-language", l); } catch {}
-    window.__s = []; const tick = () => { const h = document.querySelector(".hm-t1"); if (h) { const r = h.getBoundingClientRect(); window.__s.push({ o: +getComputedStyle(h).opacity, y: Math.round(r.top), h: Math.round(r.height), w: h.querySelectorAll("span").length }); } if (window.__s.length < 400) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }, lang);
+    window.__s = []; const tick = () => { const h = document.querySelector(".hm-t1"); if (h) { const r = h.getBoundingClientRect(); window.__s.push({ o: +getComputedStyle(h).opacity * +getComputedStyle(document.body).opacity, /* what the visitor sees: the page stays hidden (body opacity 0) until the language is applied */ y: Math.round(r.top), h: Math.round(r.height), w: h.querySelectorAll("span").length }); } if (window.__s.length < 400) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }, lang);
   await page.goto(`${base}/index.html`); await page.waitForTimeout(2200);
   const s = await page.evaluate(() => window.__s);
   assert.ok(s.length > 20, "sampler ran");

@@ -83,3 +83,15 @@ self.addEventListener("fetch", (event) => {
       }),
   );
 });
+
+
+// Tapping a system notification opens (or focuses) the page it points to.
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || "/settings/notifications.html";
+  event.waitUntil((async () => {
+    const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const c of all) { if (new URL(c.url).origin === self.location.origin) { await c.focus(); if ("navigate" in c) { try { await c.navigate(url); } catch (e) { /* cross-state navigate refused */ } } return; } }
+    await self.clients.openWindow(url);
+  })());
+});

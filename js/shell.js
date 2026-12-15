@@ -130,8 +130,23 @@
     if (u.avatar) { var im = new Image(); im.alt = ""; im.referrerPolicy = "no-referrer"; im.onload = function () { av.textContent = ""; av.appendChild(im); }; im.src = u.avatar; }
     var who = document.createElement("span"); who.className = "fy-menu-who"; var b = document.createElement("b"); b.textContent = label; var em = document.createElement("small"); em.textContent = u.email; em.dir = "ltr"; who.append(b, em);
     head.append(av, who); m.appendChild(head);
-    function item(href, text, onclick) { var a = document.createElement(href ? "a" : "button"); a.className = "fy-menu-item"; a.setAttribute("role", "menuitem"); a.textContent = text; if (href) a.href = href; else { a.type = "button"; a.addEventListener("click", onclick); } return a; }
-    m.append(item("/dashboard.html", ar ? "لوحة التعلم" : "Learning dashboard"), item("/profile.html", ar ? "الملف الشخصي" : "Profile"), item("/settings/index.html", ar ? "الإعدادات" : "Settings"));
+    var IC = { dash: '<path d="M4 13h6V4H4zM14 20h6V11h-6zM4 20h6v-3H4zM14 8h6V4h-6z"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>', bell: '<path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/>', cog: '<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>', out: '<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>' };
+    function item(href, text, onclick, ic, tone) {
+      var a = document.createElement(href ? "a" : "button"); a.className = "fy-menu-item" + (tone ? " is-" + tone : ""); a.setAttribute("role", "menuitem");
+      if (ic) { var i = document.createElement("i"); i.className = "fy-mi"; i.setAttribute("aria-hidden", "true"); i.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + IC[ic] + "</svg>"; a.appendChild(i); }
+      var t = document.createElement("span"); t.className = "fy-mt"; t.textContent = text; a.appendChild(t);
+      if (href) a.href = href; else { a.type = "button"; a.addEventListener("click", onclick); } return a;
+    }
+    // learning numbers (same source as the navbar HUD); the row simply stays out when they are not available yet
+    var hs = window.FAYAD && window.FAYAD.hud;
+    if (hs) {
+      var nf = new Intl.NumberFormat(ar ? "ar-EG-u-nu-latn" : "en"), st = document.createElement("div"); st.className = "fy-menu-stats";
+      [["is-xp", nf.format(hs.xp), "XP"], ["is-st", nf.format(hs.streak), ar ? "يوم" : "day"], ["is-ht", nf.format(hs.hearts) + "/5", ar ? "قلوب" : "hearts"]].forEach(function (x) { var c = document.createElement("span"); c.className = "fy-ms " + x[0]; var bb = document.createElement("b"); bb.textContent = x[1]; var sm = document.createElement("small"); sm.textContent = x[2]; c.append(bb, sm); st.appendChild(c); });
+      m.appendChild(st);
+    }
+    var un = window.FAYAD && window.FAYAD.unread, notif = item("/settings/notifications.html", ar ? "الإشعارات" : "Notifications", null, "bell");
+    if (un) { var bd = document.createElement("em"); bd.className = "fy-mbadge"; bd.textContent = un > 9 ? "9+" : String(un); notif.appendChild(bd); }
+    m.append(item("/dashboard.html", ar ? "لوحة التعلم" : "Learning dashboard", null, "dash"), item("/profile.html", ar ? "الملف الشخصي" : "Profile", null, "user"), notif, item("/settings/index.html", ar ? "الإعدادات" : "Settings", null, "cog"));
     var sep = document.createElement("hr"); m.appendChild(sep);
     var out = item(null, ar ? "تسجيل الخروج" : "Sign out", function () {
       out.disabled = true; var cl = window.FAYAD_AUTH && window.FAYAD_AUTH.client;
@@ -140,7 +155,7 @@
         closeMenu(false); window.dispatchEvent(new CustomEvent("fayad-auth-changed", { detail: { event: "SIGNED_OUT", loggedIn: false, user: null, session: null } })); paintAccount();
         toast(ar ? "تم تسجيل الخروج." : "You have been signed out.");
       });
-    });
+    }, "out", "danger");
     out.classList.add("fy-menu-out"); m.appendChild(out); document.body.appendChild(m);
     var r = accountBtn.getBoundingClientRect(), w = m.offsetWidth; m.style.top = Math.round(r.bottom + 8) + "px";
     var left = ar ? r.left : r.right - w; m.style.left = Math.max(8, Math.min(innerWidth - w - 8, left)) + "px";
@@ -339,6 +354,7 @@
     return null;
   }
 
+  if (window.FY_READY) window.FY_READY.need("navigation");
   function mount() {
     var group = build();
     var navActions = findSlot();
@@ -355,6 +371,7 @@
     }
     i18n.apply(group);
     refresh();
+    if (window.FY_READY) window.FY_READY.done("navigation");
   }
 
   function showUpdatePrompt(worker) {
@@ -424,8 +441,10 @@
   try {
     if (localStorage.getItem("fayad-supabase-auth") || localStorage.getItem("sb-vsrysitexadvmmikcmfs-auth-token"))
       {
+        if (window.FY_READY) { window.FY_READY.need("account-stats", 3500); window.FY_READY.need("notifications", 3500); }   // the loader waits for the signed-in numbers (hearts, XP, unread) to be real
         import("/js/prefs-sync.js").then(function (m) { m.start(); }).catch(function () {});
         import("/js/notif-badge.js").then(function (m) { m.start(); }).catch(function () {});
+        import("/js/hud.js").then(function (m) { m.start(); }).catch(function () {});
       }
   } catch (e) {}
 })();

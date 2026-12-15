@@ -19,7 +19,7 @@ const NAMES = { com: "Computer Fundamentals", prg: "Programming Fundamentals", h
 
 i18n?.extend({
   ar: {
-    "ac.nav": "حسابي", "ac.home": "الرئيسية", "ac.dashboard": "لوحة التقدم", "ac.profile": "الملف الشخصي",
+    "ac.nav": "حسابي", "st.title": "الإعدادات", "pf.level": "المستوى", "pf.hearts": "القلوب", "pf.edit.avatar": "تغيير الصورة", "pf.ach.none": "لا إنجازات بعد", "pf.data.t": "بياناتك على هذا الجهاز", "ac.home": "الرئيسية", "ac.dashboard": "لوحة التقدم", "ac.profile": "الملف الشخصي",
     "dv.recent": "آخر نشاط", "dv.continue": "تابع من حيث توقفت", "dv.resume": "متابعة", "dv.lesson": "الدرس {n}", "dv.norec": "سيظهر هنا نشاطك بعد أول درس.", "dv.rest": "المتبقي: {n} درسًا",
     "g.title": "مستواك ونقاط الخبرة", "g.level": "المستوى {n}", "g.xp": "{a} / {b} نقطة خبرة للمستوى التالي", "g.streak": "سلسلة الأيام", "g.days": "{n} يوم", "g.hearts": "القلوب", "g.week": "هذا الأسبوع", "g.board": "ترتيب هذا الأسبوع", "g.you": "أنت", "g.guest": "سجّل الدخول لتكسب نقاط خبرة تُحسب على الخادم، وتحافظ على سلسلة أيامك، وتظهر في ترتيب الأسبوع.", "g.noboard": "لا توجد نقاط هذا الأسبوع بعد. أكمل درسًا لتبدأ الترتيب.", "g.note": "تُحسب النقاط على الخادم من دروسك واختباراتك وألعابك المسجّلة، ولا يمكن تعديلها من المتصفح.", "g.next": "قلب جديد خلال {m} دقيقة",
     "d.title": "لوحة التقدم", "d.sub": "كل الأرقام هنا محسوبة من نشاطك الفعلي على هذا الجهاز.",
@@ -42,7 +42,7 @@ i18n?.extend({
     "p.acc.name": "الاسم", "p.acc.email": "البريد الإلكتروني", "p.acc.signout": "تسجيل الخروج", "p.acc.sync": "مزامنة التقدم مع حسابك غير مفعّلة بعد؛ تقدمك محفوظ على هذا الجهاز فقط.", "p.acc.unavail": "تعذّر الاتصال بخدمة الحساب الآن.",
   },
   en: {
-    "ac.nav": "My account", "ac.home": "Home", "ac.dashboard": "Progress", "ac.profile": "Profile",
+    "ac.nav": "My account", "st.title": "Settings", "pf.level": "Level", "pf.hearts": "Hearts", "pf.edit.avatar": "Change picture", "pf.ach.none": "No achievements yet", "pf.data.t": "Your data on this device", "ac.home": "Home", "ac.dashboard": "Progress", "ac.profile": "Profile",
     "dv.recent": "Recent activity", "dv.continue": "Continue where you left off", "dv.resume": "Resume", "dv.lesson": "Lesson {n}", "dv.norec": "Your activity appears here after your first lesson.", "dv.rest": "{n} lessons remaining",
     "g.title": "Your level and XP", "g.level": "Level {n}", "g.xp": "{a} / {b} XP to the next level", "g.streak": "Day streak", "g.days": "{n} days", "g.hearts": "Hearts", "g.week": "This week", "g.board": "This week's ranking", "g.you": "You", "g.guest": "Sign in to earn server-verified XP, keep a day streak and appear in the weekly ranking.", "g.noboard": "No XP this week yet. Complete a lesson to start the ranking.", "g.note": "XP is calculated on the server from your recorded lessons, assessments and games; it cannot be edited from the browser.", "g.next": "Next heart in {m} min",
     "d.title": "Progress dashboard", "d.sub": "Every number here is computed from your real activity on this device.",
@@ -165,7 +165,7 @@ function renderDashboard() {
   const ach = $("dAch"); ach.textContent = "";
   for (const a of s.achievements) {
     const li = el("li", "ac-ach-item" + (a.earned ? " is-earned" : "")); li.dataset.id = a.id;
-    li.append(el("strong", "", T("a." + a.id)), el("small", "", a.earned ? T("a.earned") : `${n.format(a.progress)} / ${n.format(a.target)} — ${T("a.locked")}`));
+    li.append(el("strong", "", T("a." + a.id)), el("small", "", a.earned ? T("a.earned") : `\u2066${n.format(a.progress)} / ${n.format(a.target)}\u2069 — ${T("a.locked")}`));
     ach.append(li);
   }
   $("dPoints").textContent = T("d.points.note", { l: POINTS.lesson, c: POINTS.correctAnswer, t: POINTS.trackComplete, a: POINTS.assessmentPassed });
@@ -185,6 +185,16 @@ function addLast() {
   dt.dataset.last = "1"; dd.dataset.last = "1"; dl.append(dt, dd);
 }
 
+/** Level / XP / streak / hearts from the server (same read the navbar HUD uses); silently absent when offline or signed out. */
+async function paintChips(text) {
+  const d = await gamification(); if (!d || !d.me || !text.isConnected) return;
+  const n = nf(), m = d.me, row = el("div", "pf-chips"); text.querySelector(".pf-chips")?.remove();
+  const chip = (cls, v, l) => { const c = el("span", "pf-chip " + cls); c.append(el("b", "", v), el("small", "", l)); return c; };
+  row.append(chip("is-lv", n.format(m.level), T("pf.level")), chip("is-xp", n.format(m.xp_total), "XP"), chip("is-st", n.format(m.streak_days), T("g.streak")));
+  if (d.hearts) row.append(chip("is-ht", `${n.format(d.hearts.hearts)}/5`, T("pf.hearts")));
+  text.querySelector(".pf-actions")?.before(row);
+}
+
 async function renderAccount() {
   const box = $("pAccount"), det = $("pDetails") || document.createElement("dl"); box.textContent = "";
   const A = window.FAYAD_AUTH;
@@ -200,7 +210,7 @@ async function renderAccount() {
     text.append(el("h1", "", name || email), name ? el("p", "pf-email", email) : el("span"));
     text.append(el("p", "pf-note", unavailable ? T("p.acc.unavail") : T("pf.signedIn")));
     const row = el("div", "pf-actions");
-    const edit = el("a", "ac-btn ac-btn-primary", T("pf.edit")); edit.href = "/settings/index.html#account";
+    const edit = el("a", "ac-btn ac-btn-primary", T("pf.edit")); edit.href = "/settings/profile.html";
     const out = el("button", "ac-btn", T("p.acc.signout")); out.type = "button";
     out.addEventListener("click", async () => { try { await A?.signOut(); } catch { /* handled by auth module */ } renderAccount(); });
     row.append(edit, out); text.append(row);
@@ -210,14 +220,19 @@ async function renderAccount() {
     const row = el("div", "pf-actions"); const a = el("a", "ac-btn ac-btn-primary", T("p.acc.signin")); a.href = "/login.html"; row.append(a); text.append(row);
     det.append(el("dt", "", T("pf.mode")), el("dd", "", T("pf.modeGuest")));
   }
-  box.append(avatarEl(signedIn ? (cached || { name, email }) : null, true), text); addLast();
+  const av = avatarEl(signedIn ? (cached || { name, email }) : null, true);
+  let lead = av;
+  if (signedIn) { lead = el("a", "pf-av-wrap"); lead.href = "/settings/profile.html"; lead.setAttribute("aria-label", T("pf.edit")); lead.title = T("pf.edit"); lead.append(av); const pen = el("i", "pf-av-pen"); pen.setAttribute("aria-hidden", "true"); pen.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>'; lead.append(pen); }
+  box.append(lead, text); addLast();
+  if (signedIn && !unavailable) paintChips(text);
 }
 
 function renderProfile() {
   const s = stats(); const n = nf(); const g = s.totals; const en = document.documentElement.lang === "en";
   const box = $("pSummary"); box.textContent = "";
-  const fig = (v, l) => { const d = el("div", "pf-fig"); d.append(el("b", "", v), el("span", "", l)); return d; };
-  box.append(fig(n.format(s.points), T("s.points")), fig(n.format(g.completed), T("s.completed")), fig(`\u2066${n.format(g.tracksDone)} / ${n.format(g.tracks)}\u2069`, T("s.tracks")));
+  const ICO = { a: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>', b: '<path d="M4 5h16v11H4zM8 20h8M12 16v4"/>', c: '<path d="M7 4h10v4a5 5 0 0 1-10 0zM5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3M12 13v4M8 20h8"/>', d: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/>' };
+  const fig = (k, v, l) => { const d = el("div", "pf-fig is-" + k); const i = el("i"); i.setAttribute("aria-hidden", "true"); i.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + ICO[k] + "</svg>"; d.append(i, el("b", "", v), el("span", "", l)); return d; };
+  box.append(fig("a", n.format(s.points), T("s.points")), fig("b", n.format(g.completed), T("s.completed")), fig("c", `\u2066${n.format(g.tracksDone)} / ${n.format(g.tracks)}\u2069`, T("s.tracks")), fig("d", g.accuracy === null ? "—" : `${n.format(g.accuracy)}%`, T("s.accuracy")));
   const list = $("pCourses"); list.textContent = "";
   const order = [...s.perTrack].filter((x) => x.started).sort((a, b) => b.percent - a.percent);   // never list courses the learner has not opened
   const unopened = s.perTrack.length - order.length;
@@ -233,7 +248,7 @@ function renderProfile() {
   }
   if (order.length && unopened) { const li = el("li", "pf-empty"); const a = el("a", "pf-more", T("pf.more", { n: n.format(unopened) })); a.href = "/index.html#courses"; li.append(a); list.append(li); }
   const ach = $("pAch"); ach.textContent = "";
-  for (const x of s.achievements) { const li = el("li", "pf-badge" + (x.earned ? " is-earned" : "")); li.dataset.id = x.id; li.append(el("strong", "", T("a." + x.id)), el("small", "", x.earned ? T("a.earned") : `${n.format(x.progress)} / ${n.format(x.target)}`)); ach.append(li); }
+  for (const x of s.achievements) { const li = el("li", "pf-badge" + (x.earned ? " is-earned" : "")); li.dataset.id = x.id; li.append(el("strong", "", T("a." + x.id)), el("small", "", x.earned ? T("a.earned") : `\u2066${n.format(x.progress)} / ${n.format(x.target)}\u2069`)); ach.append(li); }
   addLast();
 }
 
@@ -252,6 +267,7 @@ function wireProfile() {
 }
 
 function render() { progress.reload(); if (page === "dashboard") renderDashboard(); else renderProfile(); }
+if (window.FY_READY) window.FY_READY.need("page");
 i18n?.apply();
 document.addEventListener("fayad:xp", () => { if (page === "dashboard") renderGame(); });
 // signed-in learners: merge with the account record once (also asks the server to credit XP), then repaint with the merged numbers
@@ -259,6 +275,7 @@ if (page === "dashboard") setTimeout(() => { if (F.user && F.user()) syncProgres
 if (page === "profile") wireProfile();
 render();
 if (page === "profile") renderAccount();
+if (window.FY_READY) window.FY_READY.done("page");
 window.addEventListener("fayad:langchange", render);
 window.addEventListener("storage", render);
 window.addEventListener("pageshow", render);

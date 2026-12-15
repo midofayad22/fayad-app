@@ -255,6 +255,23 @@
   });
 })();
 
+/* ===== Readiness registry (real loading, not a timer) =====
+   Parts of the site that matter for a correct first screen register themselves with need(name[, maxMs]) as soon as their script
+   runs and call done(name) when they really finished (language applied, nav mounted, session checked, page rendered, signed-in
+   stats fetched). The boot loader's percentage is computed from these, and it only opens when all are done. A part that never
+   answers is released after maxMs (default 4s) so a slow service can never trap the visitor. */
+(function () {
+  if (window.FY_READY) return;
+  var need = {}, done = {}, subs = [];
+  function emit() { for (var i = 0; i < subs.length; i++) try { subs[i](); } catch (e) { /* subscriber failed */ } }
+  window.FY_READY = {
+    need: function (n, ms) { if (done[n] || need[n]) return; need[n] = true; setTimeout(function () { window.FY_READY.done(n); }, ms || 4000); emit(); },
+    done: function (n) { if (done[n]) return; done[n] = true; emit(); },
+    stats: function () { var t = 0, c = 0; for (var k in need) { t++; if (done[k]) c++; } return { total: t, done: c }; },
+    onChange: function (f) { subs.push(f); }
+  };
+})();
+
 /* ===== FAYBIT boot loader =====
    First page of a visit only (sessionStorage). Cinematic but honest: the ring + percentage follow REAL readiness
    (DOM parsed -> fonts -> window load -> two painted frames); it can never block forever (hard cap 5s, any error removes it).
@@ -310,18 +327,19 @@
     var t0 = Date.now(), target = 8, shown = 0, finished = false;
     var stages = { dom: false, fonts: false, load: false, paint: false };
     /* ---- readiness ---- */
-    function bump() { target = 8 + (stages.dom ? 30 : 0) + (stages.fonts ? 24 : 0) + (stages.load ? 30 : 0) + (stages.paint ? 8 : 0); }
-    function ready() { return stages.dom && stages.fonts && stages.load && stages.paint; }
+    function app() { return window.FY_READY ? window.FY_READY.stats() : { total: 0, done: 0 }; }
+    function bump() { var a = app(), part = a.total ? a.done / a.total : 1; target = 6 + (stages.dom ? 20 : 0) + (stages.fonts ? 14 : 0) + (stages.load ? 24 : 0) + Math.round(part * 28) + (stages.paint ? 8 : 0); }
+    function ready() { var a = app(); return stages.dom && stages.fonts && stages.load && stages.paint && a.done >= a.total; }
+    if (window.FY_READY) window.FY_READY.onChange(bump);
     function tick() {
       var t = Date.now() - t0;
-      var timeCap = Math.min(86, t / 16);
-      var goal = ready() ? 100 : Math.min(target, Math.max(timeCap, 8));
+      var goal = ready() ? 100 : Math.min(target, 96);   // follows what has REALLY finished; never creeps on a timer
       shown += (goal - shown) * (calm ? 1 : 0.07);
       if (Math.abs(goal - shown) < 0.25) shown = goal;
       prog.style.transform = "scaleX(" + (shown / 100).toFixed(3) + ")";
       pct.textContent = Math.round(shown) + "%";
       el.setAttribute("aria-valuenow", String(Math.round(shown)));
-      if (!finished && ready() && shown >= 99.5 && t > (calm ? 250 : 1700)) return finish();
+      if (!finished && ready() && shown >= 99.5 && t > (calm ? 250 : 900)) return finish();
       if (!finished) requestAnimationFrame(tick);
     }
     function finish() {
@@ -333,10 +351,64 @@
     function mark(kx) { stages[kx] = true; bump(); }
     if (d.readyState !== "loading") mark("dom"); else d.addEventListener("DOMContentLoaded", function () { mark("dom"); });
     (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(function () { mark("fonts"); }, function () { mark("fonts"); });
-    function onLoad() { mark("load"); requestAnimationFrame(function () { requestAnimationFrame(function () { mark("paint"); }); }); }
+    function onLoad() { bump(); mark("load"); requestAnimationFrame(function () { requestAnimationFrame(function () { mark("paint"); }); }); }
     if (d.readyState === "complete") onLoad(); else window.addEventListener("load", onLoad);
     setTimeout(function () { stages.dom = stages.fonts = stages.load = stages.paint = true; bump(); }, 5500); // an external resource is stuck: open anyway
     window.addEventListener("pageshow", function (e) { if (e.persisted) finish(); });
     requestAnimationFrame(tick);
   } catch (e) { var n = document.getElementById("fy-boot"); if (n && n.parentNode) n.parentNode.removeChild(n); document.documentElement.classList.remove("fy-booting"); }
+})();
+
+/* ===== Course pages: never show a half-built page =====
+   A lesson page paints its chrome (nav, sidebar) first and fills the lesson from JS a moment later. On a slow connection that
+   looked like "a different page, then a refresh". Now the page stays hidden (for at most 2.5s) until the lesson body really
+   exists, then fades in once. The first page of a visit is covered by the boot loader, which waits for the same signal. */
+(function () {
+  try {
+    var d = document, root = d.documentElement, p = location.pathname;
+    if (!/^\/(?:(?:html|css|javascript|react|vue|angular|bootstrap|tailwind)-learning|advanced-javascript|fundamentals)\//.test(p) || !window.FY_READY) return;
+    window.FY_READY.need("lesson", 2500);
+    var booting = root.classList.contains("fy-booting");
+    if (!booting) {
+      var st = d.createElement("style"); st.textContent = "html.fy-veil body{opacity:0}html.fy-veil-in body{animation:fy-veil-in .2s ease-out}@keyframes fy-veil-in{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){html.fy-veil-in body{animation:none}}";
+      (d.head || root).appendChild(st); root.classList.add("fy-veil");
+    }
+    var finished = false;
+    function release() {
+      if (finished) return; finished = true; mo.disconnect();
+      if (root.classList.contains("fy-veil")) { root.classList.remove("fy-veil"); root.classList.add("fy-veil-in"); setTimeout(function () { root.classList.remove("fy-veil-in"); }, 260); }
+      window.FY_READY.done("lesson");
+    }
+    function check() { var b = d.getElementById("lessonBody"), t = d.getElementById("lessonTitle"); if (b && b.children.length && t && t.textContent.trim()) release(); }
+    var mo = new MutationObserver(check); mo.observe(root, { childList: true, subtree: true, characterData: true });
+    setTimeout(release, 2500); check();
+  } catch (e) { document.documentElement.classList.remove("fy-veil"); }
+})();
+
+/* ===== Game pages: same rule, generic signal =====
+   Arenas, the hub and the adventures are built by JS modules. Hide the page until every script has loaded (window "load")
+   and the DOM has been quiet for a moment, so the visitor sees the finished game once instead of its static fallback first. Max 2.5s. */
+(function () {
+  try {
+    var d = document, root = d.documentElement;
+    if (!/^\/play\//.test(location.pathname) || !window.FY_READY) return;
+    window.FY_READY.need("game", 2600);
+    var booting = root.classList.contains("fy-booting");
+    if (!booting) {
+      if (!d.getElementById("fy-veil-css")) { var st = d.createElement("style"); st.id = "fy-veil-css"; st.textContent = "html.fy-veil body{opacity:0}html.fy-veil-in body{animation:fy-veil-in .2s ease-out}@keyframes fy-veil-in{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){html.fy-veil-in body{animation:none}}"; (d.head || root).appendChild(st); }
+      root.classList.add("fy-veil");
+    }
+    var done = false, quiet = null;
+    function release() {
+      if (done) return; done = true; try { mo.disconnect(); } catch (e) {}
+      if (root.classList.contains("fy-veil")) { root.classList.remove("fy-veil"); root.classList.add("fy-veil-in"); setTimeout(function () { root.classList.remove("fy-veil-in"); }, 260); }
+      window.FY_READY.done("game");
+    }
+    var loaded = d.readyState === "complete";
+    function arm() { if (!loaded) return; clearTimeout(quiet); quiet = setTimeout(function () { requestAnimationFrame(function () { requestAnimationFrame(release); }); }, 90); }
+    var mo = new MutationObserver(arm); mo.observe(root, { childList: true, subtree: true });
+    window.addEventListener("load", function () { loaded = true; arm(); });
+    if (loaded) arm();
+    setTimeout(release, 2500);
+  } catch (e) { document.documentElement.classList.remove("fy-veil"); }
 })();

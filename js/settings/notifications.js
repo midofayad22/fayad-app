@@ -1,17 +1,18 @@
 import { extend, T, el, mount, card, status, F } from "/js/settings/ui.js";
 import * as N from "/js/notifications.js";
+import { card as pushCard } from "/js/notif-push.js";
 extend({
   ar: { "nt.prefsLink": "اختيار أنواع الإشعارات",
     "nt.prefs": "أنواع الإشعارات", "nt.prefsD": "اختر ما تريد استلامه. الإيقاف يمنع إنشاء هذا النوع من الإشعارات مستقبلًا.", "nt.center": "مركز الإشعارات", "nt.unread": "غير مقروء", "nt.empty": "لا توجد إشعارات بعد. ستظهر هنا عند حدوث نشاط حقيقي مثل إنهاء درس أو كورس أو الوصول إلى نقاط جديدة.",
     "nt.markAll": "تعليم الكل كمقروء", "nt.clear": "مسح السجل", "nt.confirmClear": "سيتم حذف كل الإشعارات نهائيًا. متابعة؟", "nt.del": "حذف", "nt.read": "تعليم كمقروء", "nt.more": "عرض المزيد", "nt.open": "فتح",
-    "nt.note": "الإشعارات تظهر داخل المنصة عندما تفتحها. لا يوجد إرسال إشعارات للهاتف أو البريد.", "nt.guestH": "سجّل الدخول لتصلك الإشعارات", "nt.now": "الآن",
+    "nt.note": "الإشعارات تظهر داخل المنصة، ويمكنك تفعيل إشعارات المتصفح أو التطبيق المثبّت من الأعلى. لا يوجد إرسال بالبريد.", "nt.guestH": "سجّل الدخول لتصلك الإشعارات", "nt.now": "الآن",
     "nc.reminder": "تذكير بالتعلّم", "nc.incomplete": "تقدّم غير مكتمل", "nc.points": "النقاط", "nc.achievement": "الإنجازات", "nc.completion": "إنهاء الكورسات", "nc.milestone": "محطات التعلّم", "nc.announcement": "إعلانات المنصة",
     "nd.reminder": "عند الانقطاع عن التعلّم 3 أيام أو أكثر (مرة أسبوعيًا كحد أقصى)", "nd.incomplete": "كورس بدأته ولم تتابعه منذ أسبوع (مرة شهريًا لكل كورس)", "nd.points": "عند الوصول إلى 100 و250 و500 و1000 نقطة وما بعدها", "nd.achievement": "أول درس وأول تحدٍّ تحلّه",
     "nd.completion": "عند إكمال كل دروس كورس", "nd.milestone": "عند إكمال 10 و25 و50 و100 درس", "nd.announcement": "أخبار مهمة من المنصة" },
   en: { "nt.prefsLink": "Choose notification types",
     "nt.prefs": "Notification types", "nt.prefsD": "Choose what you want to receive. Turning a type off stops new notifications of that type from being created.", "nt.center": "Notification center", "nt.unread": "unread", "nt.empty": "No notifications yet. They appear here when something real happens, such as finishing a lesson or course or reaching new points.",
     "nt.markAll": "Mark all as read", "nt.clear": "Clear history", "nt.confirmClear": "All notifications will be permanently deleted. Continue?", "nt.del": "Delete", "nt.read": "Mark as read", "nt.more": "Show more", "nt.open": "Open",
-    "nt.note": "Notifications appear inside the platform when you open it. There are no phone push or email notifications.", "nt.guestH": "Sign in to receive notifications", "nt.now": "Just now",
+    "nt.note": "Notifications appear inside the platform, and you can turn on browser or installed-app notifications above. There is no email.", "nt.guestH": "Sign in to receive notifications", "nt.now": "Just now",
     "nc.reminder": "Learning reminders", "nc.incomplete": "Unfinished progress", "nc.points": "Points", "nc.achievement": "Achievements", "nc.completion": "Course completion", "nc.milestone": "Learning milestones", "nc.announcement": "Platform announcements",
     "nd.reminder": "When you have been away for 3 days or more (at most once a week)", "nd.incomplete": "A course you started but haven't touched for a week (once a month per course)", "nd.points": "When you reach 100, 250, 500, 1000 points and beyond", "nd.achievement": "Your first lesson and first solved challenge",
     "nd.completion": "When you finish every lesson of a course", "nd.milestone": "When you complete 10, 25, 50 and 100 lessons", "nd.announcement": "Important news from the platform" },
@@ -63,6 +64,6 @@ mount("notifications", async (body, { client, user }) => {
   more.addEventListener("click", () => load(true));
 
   const back = el("a", { class: "st-btn st-btn-ghost", href: "/settings/index.html#notif" }, T("nt.prefsLink"));
-  body.append(card(null, null, el("div", { class: "st-actions st-actions-tight" }, count, markAll, clear)), listEl, more, st.node, el("div", { class: "st-actions" }, back));
+  body.append(pushCard(), card(null, null, el("div", { class: "st-actions st-actions-tight" }, count, markAll, clear)), listEl, more, st.node, el("div", { class: "st-actions" }, back));
   await load(false);
 });

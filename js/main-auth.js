@@ -323,8 +323,10 @@
   ========================================================= */
 
   function listenToAuthChanges() {
+    if (window.FY_READY) window.FY_READY.need("session", 3500);
     supabaseClient.auth.onAuthStateChange(function (event, session) {
       console.log("[FAYAD AUTH]", event);
+      if (event === "INITIAL_SESSION" && window.FY_READY) window.FY_READY.done("session");   // the stored session has really been checked
 
       if (session?.user) {
         renderLoggedInUser(session.user);

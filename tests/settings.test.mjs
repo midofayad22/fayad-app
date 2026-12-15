@@ -131,6 +131,9 @@ test("avatar: rejects bad type/size, previews, uploads a WebP into <uid>/, updat
   assert.match(await st.innerText(), /larger than 5 MB/);
   assert.equal(await page.evaluate(() => __db.uploads.length), 0);
   await page.setInputFiles("#avatarFile", { name: "ok.png", mimeType: "image/png", buffer: PNG });
+  await page.waitForSelector(".crop-dlg");                       // the cropper opens first: drag/zoom, then apply
+  assert.equal(await page.evaluate(() => __db.uploads.length), 0);
+  await page.getByRole("button", { name: "Use this crop" }).click(); await page.waitForSelector(".crop-ov", { state: "detached" });
   assert.equal(await page.locator(".st-avatar img").count(), 1);
   assert.equal(await page.evaluate(() => __db.uploads.length), 0);
   await page.getByRole("button", { name: "Save picture" }).click(); await page.waitForFunction(() => __db.uploads.length === 1);
