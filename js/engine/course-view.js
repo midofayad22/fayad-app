@@ -205,7 +205,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     const r = state.answer(i);
     if (r.ignored) return;
     if (!r.correct) {
-      button.classList.add("wrong", "wrong-answer"); button.disabled = true;
+      button.classList.add("wrong", "wrong-answer"); button.disabled = true; document.dispatchEvent(new CustomEvent("fayad:wrong-answer"));
       el.answerFeedback.textContent = S("quiz.wrong"); el.answerFeedback.className = "answer-feedback check-feedback wrong wrong-answer";
       return;
     }

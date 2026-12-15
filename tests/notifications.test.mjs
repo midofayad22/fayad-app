@@ -33,7 +33,7 @@ const STUB = (seed) => {
     };
     return api;
   };
-  window.FAYAD_AUTH = { client: { auth: { getUser: async () => ({ data: { user: { id: "u1", email: "a@b.co" } } }) }, rpc: async () => { db.rpc++; return { data: 0, error: null }; },
+  window.FAYAD_AUTH = { client: { auth: { getUser: async () => ({ data: { user: { id: "u1", email: "a@b.co" } } }) }, rpc: async (n) => { if (n === "refresh_notifications") db.rpc++; return { data: 0, error: null }; },
     from: (t) => ({ select: (c, o) => q(t, "select").select(c, o), update: (p) => q(t, "update", p), delete: () => q(t, "delete"), upsert: (p) => q(t, "upsert", p) }) } };
 };
 async function open(seed, { lang = "en", path = "/settings/notifications.html", w = 1100, seedPrefs = null } = {}) {

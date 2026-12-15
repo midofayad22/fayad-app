@@ -53,6 +53,22 @@ export async function gamification() {
   } catch { return null; }
 }
 
+/** Compact read for the navbar HUD: XP/level/streak + hearts (server-authoritative; null when signed out or offline). */
+export async function hudStats() {
+  const c = await ensureClient(); if (!c) return null;
+  const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { return "UTC"; } })();
+  try {
+    const [me, hearts] = await Promise.all([c.rpc("get_my_gamification", { p_tz: tz }), c.rpc("get_hearts")]);
+    if (me.error || hearts.error) return null;
+    return { me: me.data?.[0] || null, hearts: hearts.data?.[0] || null };
+  } catch { return null; }
+}
+/** A wrong quiz answer costs one heart (the server decides the new count, regenerates 1 per 30 min, caps at 5, never below 0). */
+export async function loseHeart() {
+  const c = await ensureClient(); if (!c) return null;
+  try { const { data, error } = await c.rpc("lose_heart"); return error ? null : (typeof data === "number" ? data : null); } catch { return null; }
+}
+
 export async function syncGames() {
   const c = await ensureClient(); if (!c) return { ok: false, reason: "no-client" };
   if (await isolate(c)) return { ok: false, reason: "account-switched" };

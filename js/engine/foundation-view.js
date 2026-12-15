@@ -231,7 +231,7 @@ export function mountFoundation({ doc = document, track, lessons, progress, lang
           el["quiz-options"].querySelectorAll(".quiz-btn").forEach((x) => { if (lite) x.disabled = true; });
           if (ok) { b.classList.add("correct"); el["quiz-result"].textContent = lite ? L.correct : UI.correct; el["quiz-result"].classList.add("success"); }
           else {
-            b.classList.add("wrong"); el["quiz-result"].textContent = lite ? L.wrong(t(q.options[q.correct], lang)) : UI.wrong; el["quiz-result"].classList.add("error");
+            document.dispatchEvent(new CustomEvent("fayad:wrong-answer")); b.classList.add("wrong"); el["quiz-result"].textContent = lite ? L.wrong(t(q.options[q.correct], lang)) : UI.wrong; el["quiz-result"].classList.add("error");
             el["quiz-options"].children[q.correct]?.classList.add("correct");
           }
           if (q.explain) { const e = doc.createElement("p"); e.className = "fd-explain"; e.setAttribute("role", "note"); const st = doc.createElement("strong"); st.textContent = FX[lang].why + " "; e.append(st, t(q.explain, lang)); el["quiz-result"].after(e); }

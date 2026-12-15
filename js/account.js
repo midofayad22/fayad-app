@@ -19,7 +19,7 @@ const NAMES = { com: "Computer Fundamentals", prg: "Programming Fundamentals", h
 
 i18n?.extend({
   ar: {
-    "ac.nav": "حسابي", "ac.home": "الرئيسية", "ac.dashboard": "لوحة التقدم", "ac.profile": "الملف الشخصي",
+    "ac.nav": "حسابي", "st.title": "الإعدادات", "ac.home": "الرئيسية", "ac.dashboard": "لوحة التقدم", "ac.profile": "الملف الشخصي",
     "dv.recent": "آخر نشاط", "dv.continue": "تابع من حيث توقفت", "dv.resume": "متابعة", "dv.lesson": "الدرس {n}", "dv.norec": "سيظهر هنا نشاطك بعد أول درس.", "dv.rest": "المتبقي: {n} درسًا",
     "g.title": "مستواك ونقاط الخبرة", "g.level": "المستوى {n}", "g.xp": "{a} / {b} نقطة خبرة للمستوى التالي", "g.streak": "سلسلة الأيام", "g.days": "{n} يوم", "g.hearts": "القلوب", "g.week": "هذا الأسبوع", "g.board": "ترتيب هذا الأسبوع", "g.you": "أنت", "g.guest": "سجّل الدخول لتكسب نقاط خبرة تُحسب على الخادم، وتحافظ على سلسلة أيامك، وتظهر في ترتيب الأسبوع.", "g.noboard": "لا توجد نقاط هذا الأسبوع بعد. أكمل درسًا لتبدأ الترتيب.", "g.note": "تُحسب النقاط على الخادم من دروسك واختباراتك وألعابك المسجّلة، ولا يمكن تعديلها من المتصفح.", "g.next": "قلب جديد خلال {m} دقيقة",
     "d.title": "لوحة التقدم", "d.sub": "كل الأرقام هنا محسوبة من نشاطك الفعلي على هذا الجهاز.",
@@ -42,7 +42,7 @@ i18n?.extend({
     "p.acc.name": "الاسم", "p.acc.email": "البريد الإلكتروني", "p.acc.signout": "تسجيل الخروج", "p.acc.sync": "مزامنة التقدم مع حسابك غير مفعّلة بعد؛ تقدمك محفوظ على هذا الجهاز فقط.", "p.acc.unavail": "تعذّر الاتصال بخدمة الحساب الآن.",
   },
   en: {
-    "ac.nav": "My account", "ac.home": "Home", "ac.dashboard": "Progress", "ac.profile": "Profile",
+    "ac.nav": "My account", "st.title": "Settings", "ac.home": "Home", "ac.dashboard": "Progress", "ac.profile": "Profile",
     "dv.recent": "Recent activity", "dv.continue": "Continue where you left off", "dv.resume": "Resume", "dv.lesson": "Lesson {n}", "dv.norec": "Your activity appears here after your first lesson.", "dv.rest": "{n} lessons remaining",
     "g.title": "Your level and XP", "g.level": "Level {n}", "g.xp": "{a} / {b} XP to the next level", "g.streak": "Day streak", "g.days": "{n} days", "g.hearts": "Hearts", "g.week": "This week", "g.board": "This week's ranking", "g.you": "You", "g.guest": "Sign in to earn server-verified XP, keep a day streak and appear in the weekly ranking.", "g.noboard": "No XP this week yet. Complete a lesson to start the ranking.", "g.note": "XP is calculated on the server from your recorded lessons, assessments and games; it cannot be edited from the browser.", "g.next": "Next heart in {m} min",
     "d.title": "Progress dashboard", "d.sub": "Every number here is computed from your real activity on this device.",
