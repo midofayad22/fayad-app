@@ -6,7 +6,7 @@ export const KINDS = {
   bug: { ar: "أصلح الخطأ", en: "Fix the bug" }, build: { ar: "اكتب الحل", en: "Build it" }, output: { ar: "توقّع ثم أصلح", en: "Predict, then fix" },
   interview: { ar: "سؤال مقابلة", en: "Interview question" }, api: { ar: "التعامل مع API", en: "API handling" }, dom: { ar: "واجهة وDOM", en: "UI & DOM" },
 };
-export const DIFF = { easy: { ar: "سهل", en: "Easy" }, medium: { ar: "متوسط", en: "Medium" }, hard: { ar: "صعب", en: "Hard" } };
+export const DIFF = { easy: { ar: "سهل", en: "Easy" }, medium: { ar: "متوسط", en: "Medium" }, hard: { ar: "صعب", en: "Hard" }, master: { ar: "محترف", en: "Master" } };
 const t = (ar, en) => ({ ar, en });
 export const META = {
   "js-1": { kind: "bug", diff: "easy", ticket: t("تذكرة دعم #1042: رسالة الترحيب في بريد التسجيل تظهر حرفيًا «Hello name». أصلحها قبل إرسال الدفعة التالية.", "Support ticket #1042: the welcome email prints “Hello name” literally. Fix it before the next batch goes out.") },
@@ -30,3 +30,42 @@ export const META = {
   "js-19": { kind: "build", diff: "hard", ticket: t("جدول المنتجات يُرتَّب بمفتاحين دون تعديل القائمة الأصلية التي تعرضها الواجهة.", "Sort the product table by two keys without mutating the list the UI is rendering.") },
   "js-20": { kind: "api", diff: "hard", ticket: t("حادثة إنتاج: طلب واحد فاشل أسقط لوحة التحكم كلها. اجلب بالتوازي واجعل الفشل الجزئي لا يكسر الباقي.", "Production incident: one failed request took down the whole dashboard. Fetch in parallel and make partial failure harmless.") },
 };
+
+/* levels 21–57 (appended: ids and order of 1–20 are unchanged) */
+META["js-21"] = { kind: "build", diff: "hard", ticket: t("طلب من فريق الواجهة: عرض 5000 عنصر على صفحات من n عناصر. اقسم القائمة دون المساس بالأصل.", "Frontend request: show 5,000 items in pages of n. Split the list without touching the original.") };
+META["js-22"] = { kind: "interview", diff: "hard", ticket: t("سؤال مقابلة: سطّح مصفوفة متداخلة بأي عمق دون flat().", "Interview: flatten an array nested to any depth without flat().") };
+META["js-23"] = { kind: "build", diff: "hard", ticket: t("تقرير المبيعات يحتاج تجميع الطلبات حسب الحالة. اكتب groupBy قابلة لإعادة الاستعمال.", "The sales report needs orders grouped by status. Write a reusable groupBy.") };
+META["js-24"] = { kind: "interview", diff: "hard", ticket: t("مقابلة شائعة: هل الكلمتان من الحروف نفسها؟ انتبه للحالة والمسافات.", "A common interview question: do two words use the same letters? Mind case and spaces.") };
+META["js-25"] = { kind: "interview", diff: "hard", ticket: t("دالة ثقيلة تُستدعى بالمُدخل نفسه آلاف المرات. أضف ذاكرة مؤقتة (memoize).", "An expensive function is called with the same input thousands of times. Add memoization.") };
+META["js-26"] = { kind: "interview", diff: "hard", ticket: t("مقابلة وظيفية: حوّل دالة ثلاثية المعاملات إلى سلسلة دوال (currying).", "Functional interview: turn a three-argument function into a chain (currying).") };
+META["js-27"] = { kind: "bug", diff: "hard", ticket: t("خطأ شبحي: تعديل نسخة من الإعدادات غيّر الإعدادات الأصلية. اكتب نسخًا عميقًا حقيقيًا.", "A ghost bug: editing a copy of the settings changed the original. Write a real deep copy.") };
+META["js-28"] = { kind: "interview", diff: "hard", ticket: t("مراجعة كود: اجمع تحويلات البيانات في دالة واحدة بترتيب من اليمين إلى اليسار.", "Code review: merge the data transforms into one function running right to left.") };
+META["js-29"] = { kind: "build", diff: "hard", ticket: t("قائمة العملاء فيها تكرار بنفس المعرّف. أبقِ أول ظهور فقط وحافظ على الترتيب.", "The customer list has duplicate ids. Keep the first occurrence only and preserve the order.") };
+META["js-30"] = { kind: "interview", diff: "hard", ticket: t("سؤال Google الشهير: رقمان مجموعهما الهدف، بمرور واحد.", "The famous interview classic: two numbers adding up to a target, in one pass.") };
+META["js-31"] = { kind: "interview", diff: "hard", ticket: t("مقابلة: تحقق أن الأقواس في الكود المُدخل متوازنة (مثل محرر الأكواد).", "Interview: check the brackets in the input code are balanced (like a code editor does).") };
+META["js-32"] = { kind: "interview", diff: "hard", ticket: t("مقابلة: ابحث في مليون عنصر مرتب بنحو عشرين خطوة فقط.", "Interview: search a million sorted items in about twenty steps.") };
+META["js-33"] = { kind: "build", diff: "hard", ticket: t("عرض دوّار للصور يحتاج تدوير القائمة k خطوات دون تعديل الأصل.", "A photo carousel needs the list rotated k steps without mutating the original.") };
+META["js-34"] = { kind: "build", diff: "hard", ticket: t("ربط الواجهة بالـAPI: حوّل مفاتيح camelCase إلى snake_case.", "Wiring the UI to the API: convert camelCase keys to snake_case.") };
+META["js-35"] = { kind: "build", diff: "hard", ticket: t("تحليل نصوص: عدّ تكرار الكلمات لبناء سحابة كلمات.", "Text analytics: count word frequency to build a word cloud.") };
+META["js-36"] = { kind: "interview", diff: "hard", ticket: t("خطوة merge sort: ادمج قائمتين مرتبتين بمرور واحد.", "The merge step of merge sort: join two sorted lists in a single pass.") };
+META["js-37"] = { kind: "interview", diff: "hard", ticket: t("اختبار الوحدة يقارن كائنين متطابقين لكنه يفشل لأن === يقارن المراجع. اكتب مقارنة عميقة.", "A unit test compares two identical objects but fails because === compares references. Write a deep comparison.") };
+META["js-38"] = { kind: "api", diff: "hard", ticket: t("واجهة الـAPI يجب ألا ترسل إلا الحقول المسموحة. اكتب pick.", "The API must only send allowed fields. Write pick.") };
+META["js-39"] = { kind: "build", diff: "hard", ticket: t("فصل الطلبات الناجحة عن الفاشلة بمرور واحد.", "Separate successful orders from failed ones in a single pass.") };
+META["js-40"] = { kind: "interview", diff: "hard", ticket: t("مولّد كسول: تسلسل ضخم بلا استهلاك ذاكرة.", "A lazy generator: a huge sequence with no memory cost.") };
+META["js-41"] = { kind: "interview", diff: "master", ticket: t("مقابلة OOP: عدّاد لا يمكن تغيير قيمته من الخارج (حقل خاص).", "OOP interview: a counter whose value cannot be changed from outside (private field).") };
+META["js-42"] = { kind: "interview", diff: "master", ticket: t("مقابلة تصميم: اكتب مرسل أحداث (publish/subscribe) صغيرًا.", "Design interview: write a small event emitter (publish/subscribe).") };
+META["js-43"] = { kind: "api", diff: "master", ticket: t("الشبكة غير مستقرة: أعد محاولة الطلب حتى n مرات قبل الاستسلام.", "The network is flaky: retry the request up to n times before giving up.") };
+META["js-44"] = { kind: "api", diff: "master", ticket: t("طلب علّق الصفحة: ضع مهلة للوعد وارفض بـ timeout.", "A request froze the page: put a timeout on the promise and reject with timeout.") };
+META["js-45"] = { kind: "api", diff: "master", ticket: t("الخادم لا يتحمل الطلبات المتوازية في هذا الإجراء: نفّذها بالتسلسل.", "The server cannot take parallel calls for this operation: run them in sequence.") };
+META["js-46"] = { kind: "api", diff: "master", ticket: t("رفع 500 صورة: لا تتجاوز 3 رفعات في آن واحد.", "Uploading 500 images: never more than 3 uploads at once.") };
+META["js-47"] = { kind: "dom", diff: "master", ticket: t("البحث الفوري يرسل طلبًا مع كل حرف. أخّر الطلب حتى يتوقف المستخدم عن الكتابة.", "Instant search fires a request on every keystroke. Delay it until the user stops typing.") };
+META["js-48"] = { kind: "dom", diff: "master", ticket: t("حدث scroll يُطلق مئات المرات في الثانية. حدّد معدّله.", "The scroll event fires hundreds of times a second. Rate-limit it.") };
+META["js-49"] = { kind: "interview", diff: "master", ticket: t("سؤال تصميم: ذاكرة LRU صغيرة تحذف الأقدم استعمالًا.", "A design question: a small LRU cache evicting the least recently used key.") };
+META["js-50"] = { kind: "build", diff: "master", ticket: t("ملفات الترجمة المتداخلة تحتاج مفاتيح مسطحة مثل a.b.c.", "Nested translation files need flat keys like a.b.c.") };
+META["js-51"] = { kind: "build", diff: "master", ticket: t("اقرأ معاملات الرابط بنفسك: فك الترميز وتعامل مع المفاتيح بلا قيمة.", "Read the URL parameters yourself: decode them and handle keys without a value.") };
+META["js-52"] = { kind: "interview", diff: "master", ticket: t("مقابلة: حوّل الأرقام إلى رومانية بجدول بدل شروط معقدة.", "Interview: convert numbers to Roman numerals with a table instead of tangled conditions.") };
+META["js-53"] = { kind: "interview", diff: "master", ticket: t("مقابلة: أطول مقطع متزايد في مرور واحد.", "Interview: the longest increasing stretch in one pass.") };
+META["js-54"] = { kind: "bug", diff: "master", ticket: t("نموذج التسجيل يقبل بريدًا بمسافة. اكتب فحص شكل البريد.", "The sign-up form accepts an email with a space in it. Write a shape check for emails.") };
+META["js-55"] = { kind: "interview", diff: "master", ticket: t("سؤال إغلاقات: add(1)(2)(3).value() يعطي 6.", "A closures question: add(1)(2)(3).value() gives 6.") };
+META["js-56"] = { kind: "api", diff: "master", ticket: t("استجابة API قد تكون ناقصة: اقرأ مسارًا عميقًا بلا انهيار.", "An API response may be incomplete: read a deep path without crashing.") };
+META["js-57"] = { kind: "api", diff: "master", ticket: t("سلسلة معالجة غير متزامنة (middleware) تمرّر النتيجة من خطوة إلى أخرى.", "An async processing chain (middleware) passing the result from step to step.") };

@@ -1,0 +1,57 @@
+/* Arena identities v2 — presentation only. Each track gets its own layout, window chrome and symbols (no logic, ids or content change). */
+/* ---------- HTML: blueprint workshop (brief | editor | browser window) ---------- */
+body[data-track="html"] { --ar-accent: #f97316; }
+body[data-track="html"] .ar-head { background: linear-gradient(135deg, color-mix(in srgb, #f97316 14%, var(--fy-surface)), var(--fy-surface)); }
+body[data-track="html"] .ar-head::after { content: "<html>\A  <body>\A  </body>\A</html>"; white-space: pre; position: absolute; inset-inline-start: 36%; inset-block: 10px; direction: ltr; text-align: left; font: 600 .78rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: color-mix(in srgb, #f97316 55%, transparent); opacity: .55; pointer-events: none; }
+body[data-track="html"] .ar-levels { border: 1px solid color-mix(in srgb, #f97316 40%, var(--fy-border-strong)); border-style: solid; background: repeating-linear-gradient(90deg, transparent 0 47px, color-mix(in srgb, #f97316 8%, transparent) 47px 48px), var(--fy-surface-2); }
+body[data-track="html"] .ar-lv.is-done { background: #f97316; color: #1b0a00; border-color: #f97316; }
+body[data-track="html"] .ar-brief { position: relative; background: linear-gradient(var(--fy-surface), var(--fy-surface)) padding-box; border-radius: 6px 20px 20px 20px; }
+body[data-track="html"] .ar-brief::before { content: ""; position: absolute; inset-block-start: 0; inset-inline-end: 0; width: 28px; height: 28px; background: linear-gradient(225deg, var(--fy-bg) 50%, color-mix(in srgb, #f97316 35%, var(--fy-surface-2)) 50%); border-bottom-left-radius: 8px; }
+body[data-track="html"] .ar-work { border-radius: 10px; border-color: color-mix(in srgb, #f97316 45%, var(--fy-border-strong)); }
+body[data-track="html"] .ar-tab.is-on { box-shadow: inset 0 3px 0 #f97316; }
+body[data-track="html"] .ar-out { border-radius: 10px; padding-top: 0; overflow: hidden; }
+body[data-track="html"] .ar-out-bar { display: flex; align-items: center; gap: 6px; margin: 0 -18px 12px; padding: 10px 14px; background: var(--fy-surface-3, var(--fy-surface-2)); border-bottom: 1px solid var(--fy-border); direction: ltr; }
+body[data-track="html"] .ar-out-bar::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #ef4444; box-shadow: 16px 0 0 #f59e0b, 32px 0 0 #22c55e; margin-inline-end: 38px; flex: none; }
+body[data-track="html"] .ar-out-bar::after { content: "index.html"; margin-inline-start: auto; padding: 2px 12px; border-radius: 999px; background: var(--fy-surface); border: 1px solid var(--fy-border); font: 600 .72rem ui-monospace, Menlo, monospace; color: var(--fy-text-muted); }
+body[data-track="html"] #arRun { background: #f97316; border-color: #f97316; color: #1b0a00; }
+
+/* ---------- CSS: paint studio (live canvas on top, editor beneath, brief as a palette card) ---------- */
+body[data-track="css"] { --ar-accent: #8b5cf6; }
+body[data-track="css"] .ar-head { background: linear-gradient(120deg, color-mix(in srgb, #8b5cf6 18%, var(--fy-surface)), color-mix(in srgb, #ec4899 14%, var(--fy-surface))); }
+body[data-track="css"] .ar-head::after { content: ""; position: absolute; inset-inline-start: 38%; inset-block: 14px; width: 96px; background: radial-gradient(circle at 25% 50%, #8b5cf6 0 22%, transparent 23%), radial-gradient(circle at 50% 28%, #ec4899 0 20%, transparent 21%), radial-gradient(circle at 75% 55%, #fbbf24 0 22%, transparent 23%), radial-gradient(circle at 48% 78%, #22d3ee 0 18%, transparent 19%); opacity: .85; pointer-events: none; }
+body[data-track="css"] .ar-levels { border-style: solid; border-radius: 999px; padding: 10px 18px; background: linear-gradient(90deg, color-mix(in srgb, #8b5cf6 12%, var(--fy-surface-2)), color-mix(in srgb, #ec4899 10%, var(--fy-surface-2))); }
+body[data-track="css"] .ar-lv.is-done { background: linear-gradient(135deg, #8b5cf6, #ec4899); color: #fff; border-color: transparent; }
+body[data-track="css"] .ar-brief, body[data-track="css"] .ar-work, body[data-track="css"] .ar-out { border-radius: 26px; }
+body[data-track="css"] .ar-checks li::before { color: #ec4899; }
+body[data-track="css"] .ar-work { border-image: none; border-color: color-mix(in srgb, #8b5cf6 40%, var(--fy-border-strong)); box-shadow: 0 24px 40px -34px #8b5cf6; }
+body[data-track="css"] .ar-out { border-color: color-mix(in srgb, #ec4899 40%, var(--fy-border-strong)); }
+body[data-track="css"] .ar-out-bar::before { content: "◐ "; color: #ec4899; }
+body[data-track="css"] #arRun { background: linear-gradient(135deg, #8b5cf6, #ec4899); border-color: transparent; color: #fff; }
+@media (min-width: 1101px) {
+  body[data-track="css"] .ar-grid { grid-template-columns: minmax(260px, 330px) minmax(0, 1fr); grid-template-areas: "brief out" "brief work"; }
+  body[data-track="css"] .ar-brief { grid-area: brief; } body[data-track="css"] .ar-out { grid-area: out; } body[data-track="css"] .ar-work { grid-area: work; }
+  body[data-track="css"] .ar-preview { min-height: 300px; } body[data-track="css"] .ar-preview iframe { height: 340px; }
+}
+
+/* ---------- JavaScript: control-room terminal (brief | editor, console strip underneath) ---------- */
+body[data-track="js"] .ar-head { background: #07121a; color: #d1fae5; border-color: #14532d; }
+body[data-track="js"] .ar-head .ar-sub { color: #86efac; }
+body[data-track="js"] .ar-head::after { content: "$ node challenge.js"; position: absolute; inset-inline-start: 36%; inset-block-start: 50%; transform: translateY(-50%); direction: ltr; font: 600 .85rem ui-monospace, Menlo, monospace; color: #22c55e; opacity: .75; pointer-events: none; }
+body[data-track="js"] .ar-brief { background: #0a1a14; color: #d1fae5; border-color: #14532d; }
+body[data-track="js"] .ar-brief .ar-goal, body[data-track="js"] .ar-brief p { color: #bbf7d0; }
+body[data-track="js"] .ar-out { background: #050b10; border-color: #14532d; }
+body[data-track="js"] .ar-out-bar { color: #22c55e; font: 700 .8rem ui-monospace, Menlo, monospace; direction: ltr; text-align: left; }
+body[data-track="js"] .ar-out-bar::before { content: "● ● ● "; color: #14532d; letter-spacing: 2px; }
+body[data-track="js"] .ar-preview { background: #050b10; border-color: #14532d; }
+body[data-track="js"] .ar-empty { color: #4ade80; font-family: ui-monospace, Menlo, monospace; } body[data-track="js"] .ar-empty::before { content: "> "; }
+body[data-track="js"] #arRun { background: #22c55e; border-color: #22c55e; color: #04130a; }
+@media (min-width: 1101px) {
+  body[data-track="js"] .ar-grid { grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); grid-template-areas: "brief work" "out out"; }
+  body[data-track="js"] .ar-brief { grid-area: brief; } body[data-track="js"] .ar-work { grid-area: work; } body[data-track="js"] .ar-out { grid-area: out; }
+  body[data-track="js"] .ar-console { max-height: 220px; font-size: .92rem; }
+}
+@media (max-width: 480px) { body[data-track="html"] .ar-head::after, body[data-track="js"] .ar-head::after { display: none; } body[data-track="css"] .ar-head::after { width: 56px; } }
+
+body[data-track="js"] .ar-lv { width: 38px; height: 38px; font-size: .82rem; }
+@media (max-width: 720px) { body[data-track="html"] .ar-head::after, body[data-track="js"] .ar-head::after, body[data-track="css"] .ar-head::after { display: none; } }
+@media (max-width: 720px) { body[data-track="css"] .ar-levels { border-radius: 24px; padding: 12px; } }

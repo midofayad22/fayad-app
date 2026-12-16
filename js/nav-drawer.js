@@ -8,10 +8,10 @@ import { TOTALS } from "/js/engine/totals.js";
 import { icon } from "/js/ui/icons.js";
 
 const L = {
-  ar: { menu: "القائمة الرئيسية", close: "إغلاق القائمة", main: "التنقل الرئيسي", acct: "حسابي", platform: "المنصة", home: "الرئيسية", courses: "المسارات التعليمية", all: "كل المسارات", games: "مركز الألعاب", dash: "لوحة التقدم",
+  ar: { lb: "الترتيب العام", menu: "القائمة الرئيسية", close: "إغلاق القائمة", main: "التنقل الرئيسي", acct: "حسابي", platform: "المنصة", home: "الرئيسية", courses: "المسارات التعليمية", all: "كل المسارات", games: "مركز الألعاب", dash: "لوحة التقدم",
     profile: "الملف الشخصي", ach: "الإنجازات", settings: "الإعدادات", notif: "الإشعارات", about: "عن FAYBIT", signin: "تسجيل الدخول", signout: "تسجيل الخروج", signup: "إنشاء حساب", guest: "زائر", guestNote: "احفظ تقدمك", newHere: "مستخدم جديد؟",
     cur: "الكورس الحالي", cont: "تابع من حيث توقفت", start: "ابدأ الكورس", done: "اكتمل", g1: "الأساسيات", g2: "أساسيات الويب", g3: "الأطر والمكتبات", search: "بحث", lesson: "الدرس" },
-  en: { menu: "Main menu", close: "Close menu", main: "Main navigation", acct: "My account", platform: "Platform", home: "Home", courses: "Learning paths", all: "All paths", games: "Games Center", dash: "Dashboard",
+  en: { lb: "Leaderboard", menu: "Main menu", close: "Close menu", main: "Main navigation", acct: "My account", platform: "Platform", home: "Home", courses: "Learning paths", all: "All paths", games: "Games Center", dash: "Dashboard",
     profile: "Profile", ach: "Achievements", settings: "Settings", notif: "Notifications", about: "About FAYBIT", signin: "Sign in", signout: "Sign out", signup: "Create account", guest: "Guest", guestNote: "Save your progress", newHere: "New here?",
     cur: "Current course", cont: "Continue where you left off", start: "Start the course", done: "complete", g1: "Foundations", g2: "Web basics", g3: "Frameworks & libraries", search: "Search", lesson: "Lesson" },
 };
@@ -73,7 +73,7 @@ function build() {
     }
   }
   cg.append(toggle, list); main.append(cg);
-  main.append(item("/play/index.html", "gamepad-2", T("games")), item("/dashboard.html", "layout-dashboard", T("dash")));
+  main.append(item("/play/index.html", "gamepad-2", T("games")), item("/leaderboard.html", "trophy", T("lb")), item("/dashboard.html", "layout-dashboard", T("dash")));
   body.append(main);
 
   if (user) {

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <script src="/js/prefs.js"></script>
+    <title>الترتيب العام — Leaderboard — FAYBIT</title>
+    <meta name="description" content="الترتيب العام لمنصة FAYBIT: تصدّر لوحة المتعلمين بنقاط الدروس والتقييمات والمسارات والألعاب البرمجية. Global learning leaderboard." />
+    <link rel="canonical" href="https://faybit.vercel.app/leaderboard.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="الترتيب العام — Leaderboard — FAYBIT" />
+    <meta property="og:description" content="تصدّر لوحة المتعلمين في FAYBIT: نقاط الدروس والتقييمات والمسارات والألعاب." />
+    <meta property="og:url" content="https://faybit.vercel.app/leaderboard.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/theme.css" />
+    <link rel="stylesheet" href="/css/theme-overrides.css" />
+    <link rel="stylesheet" href="/css/shell.css" />
+    <link rel="stylesheet" href="/css/account.css" />
+    <link rel="stylesheet" href="/css/leaderboard.css" />
+    <script src="/js/sw-register.js" defer></script>
+    <script src="/js/i18n.js" defer></script>
+    <script src="/js/shell.js" defer></script>
+    <script src="/vendor/supabase-js-2.119.2/supabase.js" defer></script>
+    <script src="/js/main-auth.js" defer></script>
+    <script type="module" src="/js/leaderboard-page.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/index.html"},{"@type":"ListItem","position":2,"name":"Leaderboard","item":"https://faybit.vercel.app/leaderboard.html"}]}]}</script>
+  </head>
+  <body class="ac-body" data-page="leaderboard">
+    <a class="fy-skip" href="#main" data-i18n="common.skip">تخطي إلى المحتوى</a>
+    <header class="ac-top">
+      <div class="ac-wrap ac-top-in">
+        <a class="ac-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="32" height="32" /><span>FAYBIT</span></a>
+        <nav class="ac-nav" aria-label="FAYBIT">
+          <a href="/index.html" data-i18n="fq.home">الرئيسية</a>
+          <a href="/dashboard.html" data-i18n="fq.dash">لوحة التقدم</a>
+          <a href="/play/index.html" data-i18n="fq.hub">الألعاب</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="ac-wrap lbp">
+      <section class="lbp-hero" aria-labelledby="lbT">
+        <p class="lbp-eyebrow" data-i18n="lbp.eyebrow">كل المنصة في ترتيب واحد</p>
+        <h1 id="lbT" data-i18n="lbp.title">الترتيب العام</h1>
+        <p class="lbp-sub" data-i18n="lbp.sub">نقاط الدروس والتقييمات النهائية والمسارات المكتملة والألعاب، مجموعة في لوحة واحدة.</p>
+      </section>
+
+      <div class="lbp-bar">
+        <div class="lbp-tabs" role="tablist" aria-label="Leaderboard scope">
+          <button type="button" role="tab" aria-selected="true" data-scope="all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8M10 17h4"/></svg><span data-i18n="lb.t.all">الترتيب الشامل</span></button>
+          <button type="button" role="tab" aria-selected="false" data-scope="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5zM7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/></svg><span data-i18n="lb.t.learn">المسارات والمستويات</span></button>
+          <button type="button" role="tab" aria-selected="false" data-scope="games"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M15.5 11h.01M18 14h.01"/></svg><span data-i18n="lb.t.games">الألعاب</span></button>
+        </div>
+        <p class="lbp-me" id="lbMe" hidden></p>
+      </div>
+
+      <p class="ac-note" id="lbMsg" role="status"></p>
+      <ol class="lbp-podium" id="lbPodium" aria-label="Top 3" hidden></ol>
+      <div class="lbp-head" aria-hidden="true"><span>#</span><span data-i18n="lb.c.player">اللاعب</span><span data-i18n="lb.c.learn">المسارات</span><span data-i18n="lb.c.games">الألعاب</span><span data-i18n="lb.c.total">المجموع</span></div>
+      <ol id="lbList" class="lbp-list"></ol>
+      <p class="ac-note" data-i18n="lb.note">النقاط تُحسب على الخادم من قواعد ثابتة وبحدّ للمعدّل، لكن الخادم لا يستطيع إعادة تشغيل كودك للتحقق من الحل، لذلك الترتيب ودّي وليس مسابقة مضمونة ضد الغش.</p>
+    </main>
+  </body>
+</html>

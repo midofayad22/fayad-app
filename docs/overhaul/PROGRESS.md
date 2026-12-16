@@ -218,3 +218,9 @@ Checklist: [x] Adventure mechanics v2  [x] Zombie web-lab (supersedes the JS-onl
 - Tokens: light = warm paper (#f6f1e8 family), dark = deep teal (#061a1e family); contrast test green.
 - `css/editorial.css` is the shared layer (loaded last on home/about/settings/dashboard/profile/login/track landing pages): flat nav with underline (no pill indicator), small radii (buttons 10 / cards 12 / chips 6), always-dark editor window with file tabs, feature strip, heading-column + edge-barred track cards, per-game tinted cards.
 - Home test updated: 5 sections (feature strip added).
+
+## Update (2026-12-16)
+- Standalone site-wide leaderboard: `/leaderboard.html` (podium, Overall / Tracks & levels / Games scopes, share-of-leader bars, own rank). Uses the existing `get_leaderboard_v4` RPC wrapper only; linked from the drawer, account menu, games hub (replaces the in-hub table) and sitemap.
+- JavaScript arena: 57 challenges (js-1..20 untouched; js-21..57 appended, all `expert` level in the data, shown as hard / master in the UI). Checks avoid real timers (the sandbox worker stops after the first macrotask): fake `setTimeout`/`Date.now` or microtask delays.
+- Arena identities v2 (`css/arena-skins-v2.css`): HTML = blueprint + browser window, CSS = paint studio with canvas on top, JS = terminal with console strip. Presentation only.
+- JS interview landing page: nav no longer shows raw i18n keys; raw-key scan of 17 pages x ar/en is clean.

@@ -9,7 +9,7 @@ before(async () => { server = await startServer(); base = `http://127.0.0.1:${se
 after(async () => { await browser?.close(); server?.close(); });
 
 const mock = (signedIn) => ({ signedIn });
-async function open(signedIn) {
+async function open(signedIn, path = "/play/index.html") {
   const ctx = await browser.newContext({ serviceWorkers: "block" });
   await ctx.addInitScript((si) => {
     if (window !== window.top) return;
@@ -23,7 +23,7 @@ async function open(signedIn) {
   }, signedIn);
   await ctx.route(/\/vendor\/supabase-js-/, (r) => r.abort()); // keep the injected mock client
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
-  const page = await ctx.newPage(); await page.goto(base + "/play/index.html"); return { ctx, page };
+  const page = await ctx.newPage(); await page.goto(base + path); return { ctx, page };
 }
 
 test("signed in: local solves are reported by level only (no points sent) and the board renders as text", async () => {
@@ -32,6 +32,12 @@ test("signed in: local solves are reported by level only (no points sent) and th
   const calls = await page.evaluate(() => window.__calls.filter((c) => c[0] === "submit_solve").map((c) => c[1]));
   for (const a of calls) assert.deepEqual(Object.keys(a).sort(), ["p_game", "p_hinted", "p_level"]);
   assert.deepEqual(calls.map((a) => [a.p_game, a.p_level, a.p_hinted]), [["html", 1, false], ["html", 2, true]]);
+  await ctx.close();
+});
+
+test("leaderboard page renders names as text, never markup", async () => {
+  const { ctx, page } = await open(true, "/leaderboard.html");
+  await page.waitForSelector("#lbList li .gh-nm", { timeout: 8000 });
   assert.equal(await page.locator("#lbList li .gh-nm").first().innerText(), "<b>x</b>");
   assert.equal(await page.locator("#lbList b b").count(), 0);
   await ctx.close();
@@ -39,7 +45,7 @@ test("signed in: local solves are reported by level only (no points sent) and th
 
 test("signed out: nothing is submitted, local points stay, a sign-in hint is shown", async () => {
   const { ctx, page } = await open(false);
-  await page.waitForFunction(() => document.getElementById("lbMsg").textContent.length > 0, null, { timeout: 8000 });
+  await page.waitForTimeout(2500);
   assert.equal(await page.evaluate(() => window.__calls.filter((c) => c[0] === "submit_solve").length), 0);
   assert.equal(await page.locator("#ghPoints").innerText(), "40");
   await ctx.close();

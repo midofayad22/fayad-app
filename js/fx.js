@@ -10,7 +10,7 @@
   // elements that get a reveal / lift. Lesson-engine internals are excluded (they re-render constantly).
   var REVEAL = ".ab-section, .ab-hero, .ab-two > *, .ab-steps > *, .ac-hero, .ac-stats > *, .ac-card, .ac-ach, .ac-tracks > *, .auth-feature, .welcome-back";
   var LIFT = ".ac-card, .ac-tracks > *, .ab-two > *, .ac-stats > *";
-  var BTN = ".ab-btn, .ac-btn, .ac-btn-primary, .hm-cta, .hm-next-go, .btn, .auth-submit, button[type=submit]";
+  var BTN = ".ab-btn, .ac-btn, .ac-btn-primary, .hm-cta, .ab3-btn, .hm-next-go, .btn, .auth-submit, button[type=submit]";
 
   function reveal() {
     if (!("IntersectionObserver" in window)) return;
