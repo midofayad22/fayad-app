@@ -32,7 +32,7 @@ test("reduced motion: no fx elements and no hidden content", async () => {
 });
 test("buttons produce a ripple that cleans itself up", async () => {
   const { ctx, page } = await open("/about/about.html");
-  await page.locator(".hm-cta").first().dispatchEvent("pointerdown", { clientX: 5, clientY: 5 });
+  await page.locator(".ab3-btn").first().dispatchEvent("pointerdown", { clientX: 5, clientY: 5 });
   assert.equal(await page.locator(".fx-ripple").count(), 1);
   await page.waitForTimeout(900);
   assert.equal(await page.locator(".fx-ripple").count(), 0);
