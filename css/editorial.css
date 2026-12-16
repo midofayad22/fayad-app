@@ -80,7 +80,7 @@ html[data-theme] .hm-win-code b { color: #6fdccf; font-weight: 500; } html[data-
 @media (max-width: 440px) { .hm-tab:last-child { display: none; } }
 
 /* ===== nav dropdown cards: icon tile + name + detail, eased in/out instead of popping ===== */
-.nav-menu { opacity: 0; translate: -50% 8px; scale: .98; transform-origin: top center; pointer-events: none; transition: opacity .18s ease, translate .22s cubic-bezier(.2,.8,.2,1), scale .22s cubic-bezier(.2,.8,.2,1); border-radius: 18px; padding: 12px; box-shadow: 0 30px 60px -28px rgba(6,30,30,.7); }
+.nav-menu { opacity: 0; translate: -50% 8px; scale: .98; transform-origin: top center; pointer-events: none; transition: opacity .34s ease, translate .38s cubic-bezier(.16,.9,.24,1), scale .38s cubic-bezier(.16,.9,.24,1); border-radius: 18px; padding: 12px; box-shadow: 0 30px 60px -28px rgba(6,30,30,.7); }
 html[dir="rtl"] .nav-menu { translate: 50% 8px; }
 .nav-menu.is-in { opacity: 1; translate: -50% 0; scale: 1; pointer-events: auto; }
 html[dir="rtl"] .nav-menu.is-in { translate: 50% 0; }
@@ -118,3 +118,12 @@ html[dir="ltr"] .nm-card:hover, html[dir="ltr"] .nm-card:focus-visible { transfo
 .hm-win[data-state="js"] .hm-demo-btn { cursor: pointer; box-shadow: 0 0 0 3px rgba(15,118,110,.25); }
 .hm-win.is-ran .hm-win-out { animation: hm-ran .5s ease; }
 @keyframes hm-ran { 0% { opacity: .35; transform: scale(.985); } 100% { opacity: 1; transform: none; } }
+
+/* softer, slower dropdown: panel eases in (~0.35s) and the cards follow one after another */
+.nav-menu .nm-card { opacity: 0; translate: 0 6px; transition: opacity .3s ease, translate .34s cubic-bezier(.16,.9,.24,1), background .18s, border-color .18s, transform .18s; }
+.nav-menu.is-in .nm-card { opacity: 1; translate: 0 0; }
+.nav-menu.is-in .nm-card:nth-child(1) { transition-delay: .05s, .05s, 0s, 0s, 0s; } .nav-menu.is-in .nm-card:nth-child(2) { transition-delay: .09s, .09s, 0s, 0s, 0s; }
+.nav-menu.is-in .nm-card:nth-child(3) { transition-delay: .13s, .13s, 0s, 0s, 0s; } .nav-menu.is-in .nm-card:nth-child(4) { transition-delay: .17s, .17s, 0s, 0s, 0s; }
+.nav-menu.is-in .nm-card:nth-child(n+5) { transition-delay: .21s, .21s, 0s, 0s, 0s; }
+.nav-menu-col .nm-card { transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .nav-menu .nm-card { opacity: 1; translate: none; transition: none; } }
