@@ -16,7 +16,7 @@ const $ = (id) => document.getElementById(id);
 const DICT = {
   ar: { "fq.home": "الرئيسية", "fq.hub": "الألعاب", "fq.dash": "لوحة التقدم", "fq.points": "نقاط اللعبة", "fq.hint": "تلميح", "fq.reset": "إعادة الضبط", "fq.next": "المرحلة التالية",
     "ar.goal": "الهدف التعليمي:", "ar.checks": "المتطلبات", "ar.run": "تشغيل", "ar.preview": "المعاينة", "ar.empty": "شغّل الكود لترى النتيجة هنا", "ar.replay": "أعد المحاولة",
-    sub: "{n} تحديات من المبتدئ إلى الخبير", solved: "محلول", running: "جارٍ التشغيل…", pass: "نجحت كل المتطلبات", fail: "لم تتحقق كل المتطلبات بعد", err: "خطأ: {m}", timeout: "توقف التنفيذ: حلقة لا تنتهي؟",
+    sub: "{n} تحديًا من المبتدئ إلى الخبير", solved: "محلول", running: "جارٍ التشغيل…", pass: "نجحت كل المتطلبات", fail: "لم تتحقق كل المتطلبات بعد", err: "خطأ: {m}", timeout: "توقف التنفيذ: حلقة لا تنتهي؟",
     win: "أحسنت! حللت التحدي", pts: "+{p} نقطة", again: "سبق أن حللته، لا نقاط إضافية", noHint: "(+5 لأنك لم تستخدم تلميحًا)", hintLeft: "تلميح {i} من {n}", noMore: "لا مزيد من التلميحات",
     beginner: "مبتدئ", intermediate: "متوسط", advanced: "متقدم", expert: "خبير", missing: "التحدي غير موجود", ctrl: "Ctrl+Enter للتشغيل" },
   en: { "fq.home": "Home", "fq.hub": "Games", "fq.dash": "Progress dashboard", "fq.points": "Game points", "fq.hint": "Hint", "fq.reset": "Reset", "fq.next": "Next level",
