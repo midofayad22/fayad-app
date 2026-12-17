@@ -25,7 +25,7 @@ test("games hub lists both games with progress from the shared store", async () 
   await page.goto(base + "/play/index.html"); await page.waitForSelector(".gh-card");
   assert.equal(await page.locator(".gh-card").count(), 4);
   assert.equal(await page.textContent("#ghPoints"), "30");
-  assert.match(await page.locator(".gh-card").filter({ hasText: "Flex Quest" }).textContent(), /2/);
+  assert.match(await page.locator(".gh-card").filter({ hasText: "Layout Harbor" }).textContent(), /2/);
   await ctx.close();
 });
 

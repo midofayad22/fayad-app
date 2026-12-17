@@ -43,7 +43,9 @@ export async function upgradeEditor(textarea, { language = "js", onRun, labelOf 
   const theme = cm.EditorView.theme({
     "&": { color: "var(--fy-code-text)", backgroundColor: "var(--fy-code-bg)", fontSize: "var(--fy-editor-size, 14px)", maxHeight: "520px" },
     ".cm-scroller": { fontFamily: "var(--fy-font-code, ui-monospace, Menlo, Consolas, monospace)", lineHeight: "1.75", minHeight: "220px" },
-    ".cm-content": { caretColor: "var(--fy-course, #7fdce8)", padding: "10px 0" },
+    ".cm-content": { caretColor: "var(--fy-course, #7fdce8)", padding: "14px 0" },
+    ".cm-line": { padding: "0 16px 0 10px" },
+    ".cm-gutterElement": { padding: "0 10px 0 14px", minWidth: "34px" },
     ".cm-cursor": { borderLeftColor: "var(--fy-course, #7fdce8)", borderLeftWidth: "2px" },
     ".cm-gutters": { backgroundColor: "var(--fy-code-surface)", color: "var(--fy-code-muted, #6f8793)", border: "none", borderRight: "1px solid var(--fy-code-border)" },
     ".cm-activeLine": { backgroundColor: "var(--fy-code-line, rgba(255,255,255,.045))" },
@@ -72,7 +74,7 @@ export async function upgradeEditor(textarea, { language = "js", onRun, labelOf 
     extensions: [
       cm.lineNumbers(), cm.highlightActiveLineGutter(), cm.foldGutter(), cm.history(), cm.drawSelection(), cm.dropCursor(),
       cm.indentOnInput(), cm.bracketMatching(), cm.closeBrackets(), cm.autocompletion({ activateOnTyping: true }), cm.highlightActiveLine(),
-      cm.indentUnit.of("  "), cm.EditorState.tabSize.of(2),
+      cm.EditorView.lineWrapping, cm.indentUnit.of("  "), cm.EditorState.tabSize.of(2),
       cm.keymap.of([runKey, leaveKey, ...cm.closeBracketsKeymap, ...cm.defaultKeymap, ...cm.historyKeymap, ...cm.foldKeymap, ...cm.completionKeymap, cm.indentWithTab]),
       lang, cm.syntaxHighlighting(highlight), theme,
       cm.EditorView.contentAttributes.of({ "aria-label": labelOf ? labelOf() : (textarea.getAttribute("aria-label") || "Code editor"), spellcheck: "false", autocorrect: "off", autocapitalize: "off" }),

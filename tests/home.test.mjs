@@ -280,7 +280,7 @@ test("the homepage has no entrance animation: hero text is fully visible immedia
 test("practice list shows real per-game totals and distinct game identities", async () => {
   const { ctx, page } = await open({}, "en");
   const t = await page.$$eval("[data-prog]", (els) => els.map((e) => e.querySelector(".gm-meta").textContent));
-  assert.deepEqual(t, ["0 of 150 levels", "0 of 24 levels", "0 of 120 levels", "0 of 15 levels"]);
+  assert.deepEqual(t, ["0 of 150 levels", "0 of 58 levels", "0 of 120 levels", "0 of 15 levels"]);
   assert.equal(await page.locator(".gc").count(), 4);
   await ctx.close();
 });

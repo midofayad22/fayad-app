@@ -1,4 +1,4 @@
-// Flex Quest: (1) all 24 levels validated in a real browser — reference + alternative solutions win, starters do not;
+// Flex Quest: (1) all levels validated in a real browser — reference + alternative solutions win, starters do not;
 // (2) real gameplay: typing CSS into the editor, crates move, win panel, points, persistence, hints, locks, mobile layout.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
@@ -18,7 +18,7 @@ async function open(hash = "", { vp = { width: 1280, height: 900 }, solved = 0, 
 }
 const type = async (page, css) => { await page.locator("#fqCss").evaluate((t, v) => { t.value = v; t.dispatchEvent(new Event("input", { bubbles: true })); }, css); await page.click(".gk-apply-btn"); };
 
-test("all 24 levels: reference and alternative solutions match, starters do not", { timeout: 120000 }, async () => {
+test("all levels: reference and alternative solutions match, starters do not", { timeout: 120000 }, async () => {
   const { page, ctx } = await open(""); await page.waitForFunction(() => window.__fq);
   const out = await page.evaluate(async (levels) => {
     const { makeBoard, compare } = window.__fq, { LEVELS } = window.__fq; const host = document.createElement("div"); document.body.appendChild(host); const res = [];
@@ -33,7 +33,7 @@ test("all 24 levels: reference and alternative solutions match, starters do not"
     }
     return res;
   }, LEVELS.length);
-  assert.equal(out.length, 24);
+  assert.equal(out.length, 58);
   assert.deepEqual(out.filter((r) => r.startWins || !r.solWins || r.alts.some((a) => !a)), []);
   assert.ok(out.filter((r) => r.alts.length).length >= 12, "multiple valid solutions on many levels");
   await ctx.close();
@@ -41,8 +41,8 @@ test("all 24 levels: reference and alternative solutions match, starters do not"
 
 test("real play: type CSS, crates move, win, points + stars persist, next level unlocks", { timeout: 60000 }, async () => {
   const { page, ctx, errors } = await open("");
-  assert.equal(await page.locator(".fqg-node").count(), 24);
-  assert.equal(await page.locator(".fqg-node:not(.is-locked)").count(), 1);
+  assert.equal(await page.locator(".fqg-node").count(), 58);
+  assert.equal(await page.locator(".fqg-node:not(.is-locked)").count(), 2, "the Flexbox part and the Grid part each start open");
   await page.click(".fqg-node >> nth=0");
   await page.waitForFunction(() => /0 \/ 3/.test(document.getElementById("fqCount").textContent));
   assert.equal(await page.isHidden("#fqWin"), true);
@@ -92,4 +92,22 @@ test("layout and touch at 360/390/430/820/1366: no overflow, big targets; touch 
   const m = await open("", { vp: { width: 390, height: 800 }, touch: true, solved: 5 }); await m.page.waitForSelector(".fqg-node");
   await m.page.screenshot({ path: "/tmp/x/shots/fq-map-390.png", fullPage: true }); await m.ctx.close();
   const d = await open("", { solved: 8 }); await d.page.waitForSelector(".fqg-node"); await d.page.screenshot({ path: "/tmp/x/shots/fq-map-1366.png", fullPage: true }); await d.ctx.close();
+});
+
+test("Layout Harbor: two parts on the map, and the simulator writes copyable code (Flex + Grid)", { timeout: 60000 }, async () => {
+  const { page, ctx, errors } = await open("");
+  assert.equal(await page.locator(".fqg-part").count(), 2);
+  assert.match(await page.locator("h1").textContent(), /Layout Harbor/);
+  await page.click("#fqTabLab");
+  await page.selectOption("#lf-jc", "space-between"); await page.selectOption("#lf-dir", "column");
+  let code = await page.locator(".lab-pane:not([hidden]) .lab-code").first().textContent();
+  assert.match(code, /display: flex;/); assert.match(code, /flex-direction: column;/); assert.match(code, /justify-content: space-between;/);
+  await page.click('.lab-tab[data-k="grid"]');
+  await page.click('.lab-chip[data-p="grail"]');
+  code = await page.locator(".lab-pane:not([hidden]) .lab-code").first().textContent();
+  assert.match(code, /display: grid;/); assert.match(code, /grid-template-areas:/); assert.match(code, /"head head head"/); assert.match(code, /"nav main side"/); assert.match(code, /grid-area: foot;/);
+  await page.click('.lab-chip[data-p="sidebar"]');
+  assert.match(await page.locator(".lab-pane:not([hidden]) .lab-code").first().textContent(), /grid-template-columns: 90px 1fr;/);
+  for (const w of [320, 390, 768, 1280]) { await page.setViewportSize({ width: w, height: 800 }); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "no horizontal overflow at " + w); }
+  assert.deepEqual(errors, []); await ctx.close();
 });

@@ -8,7 +8,7 @@
 import { create as createRunner } from "/js/playground/playground.js";
 import { upgradeEditor } from "/js/engine/editor.js";
 import { read, award } from "/js/game/store.js";
-import { filesFor, parseChecks } from "/js/game/challenge-lib.js";
+import { filesFor, parseChecks, nearMiss } from "/js/game/challenge-lib.js";
 import { CHALLENGES } from "/js/game/challenges/js.js";
 import { META as CODE_META, DIFF } from "/js/game/interview-meta.js";
 import { WORLDS, LEVELS as CONTENT, RANKS } from "/js/game/quest/worlds.js";
@@ -110,7 +110,7 @@ function openStage(n, push = true) {
   /* body: ticket + work area */
   const body = h("div", "qs-body" + (lv.type === "code" ? " is-code" : "")); const side = h("aside", "qs-side"), main = h("section", "qs-main"); main.id = "qMain2";
   side.appendChild(ticket(lv)); body.append(side, main);
-  st.append(top, tr, body); const fb = h("div", "qs-fb"); fb.id = "qFb"; fb.hidden = true; fb.setAttribute("role", "status"); main.after(fb);
+  st.append(top, tr, body); const fb = h("div", "qs-fb"); fb.id = "qFb"; fb.hidden = true; fb.setAttribute("role", "status"); body.append(fb);
   ({ code: renderCode, quiz: renderChoice, predict: renderChoice, decide: renderChoice, bug: renderBug, order: renderOrder, fill: renderFill, review: renderReview })[lv.type](lv, main, side);
   if (lv.hint && lv.type !== "code") hintBtn(side, lv.hint);
   st.scrollIntoView({ block: "start" }); try { st.querySelector("h2").focus?.(); } catch { /* ignore */ }
@@ -160,6 +160,7 @@ function solveNow(extra) {
   const w = WORLDS.find((x) => x.id === curW), list = w.levels.filter((x) => BY.has(x)), pos = list.indexOf(cur.n);
   feedback(true, r.earned ? T("earned", { p: r.earned }) : T("again"), L(extra?.why ?? cur.why ?? cur.ch?.explain), L(extra?.real ?? cur.real));
   const fb = $("qFb"), row = h("div", "qs-fb-act");
+  if (extra?.near) { const nt = h("p", "qs-near"); nt.append(h("b", "", "ℹ︎ "), T("near")); fb.appendChild(nt); }
   if (pos < list.length - 1) { const nx = h("button", "qs-btn qs-btn-p", T("nextLevel") + " ›"); nx.type = "button"; nx.addEventListener("click", () => openStage(list[pos + 1])); row.appendChild(nx); }
   else { const done = h("button", "qs-btn qs-btn-p", T("worldDone")); done.type = "button"; done.addEventListener("click", () => closeStage()); row.appendChild(done); }
   const bk = h("button", "qs-btn", T("backToMap")); bk.type = "button"; bk.addEventListener("click", () => closeStage()); row.appendChild(bk); fb.appendChild(row);
@@ -170,7 +171,7 @@ function miss(text, extra) { wrongs++; feedback(false, text, extra && L(extra));
 /* ---------- choice types: quiz / predict / decide ---------- */
 function renderChoice(lv, main) {
   main.appendChild(h("h3", "qs-q", L(lv.q)));
-  if (lv.code) main.appendChild(codeBlock(lv.code, { label: lv.type === "predict" ? T("lbl.predict") : "JavaScript" }));
+  if (lv.code) main.appendChild(codeBlock(lv.code, { label: "JavaScript" }));
   const grid = h("div", "qopts"); grid.setAttribute("role", "radiogroup");
   const order = seeded(lv.options.map((_, i) => i), lv.n * 31 + 5);
   order.forEach(([i], k) => {
@@ -317,7 +318,7 @@ function finishRun(lines, err) {
   const ch = cur.ch, res = parseChecks(lines, ch.checks.length); paintChecks(res); $("qConsole").textContent = lines.filter((l) => !l.startsWith("@@FY ")).join("\n");
   const ok = err === null && res.every((r) => r === true);
   $("qStatus").textContent = err !== null ? T("err", { m: err }) : ok ? T("pass") : T("fail"); $("qStatus").className = "qe-status " + (ok ? "ok" : "bad");
-  if (ok) solveNow({ why: ch.explain }); else if (err === null) wrongs += 0;
+  if (ok) solveNow({ why: ch.explain, near: nearMiss(lines) }); else if (err === null) wrongs += 0;
 }
 
 /* ---------- boot ---------- */

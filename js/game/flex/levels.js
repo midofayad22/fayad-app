@@ -13,7 +13,9 @@ const oldLevel = (id, sol, ar, en, hints, teach) => ({
   solution: dock(Object.entries(sol).map(([k, v]) => `${k}: ${v}`)), alts: [], brief: b(ar, en), hints, teach,
 });
 
-export const CHAPTERS = [
+import { EXTRA_CHAPTERS, EXTRA_LEVELS } from "./levels-extra.js";
+
+const CORE_CHAPTERS = [
   { id: 1, name: b("الرصيف: المحور الرئيسي", "The Quay: main axis"), blurb: b("وزّع الصناديق على طول الرصيف.", "Spread the crates along the quay.") },
   { id: 2, name: b("الاتجاه والمحاذاة", "Direction & alignment"), blurb: b("اقلب الاتجاه وحاذِ الصناديق على المحور الآخر.", "Flip the direction and align on the other axis.") },
   { id: 3, name: b("الأسطر والفراغات والترتيب", "Rows, gaps & order"), blurb: b("لفّ الصناديق، اترك فراغات، وغيّر ترتيبها.", "Wrap the crates, add gaps, change their order.") },
@@ -122,19 +124,27 @@ export const LEVELS = [
     brief: b("التحدي الأخير: رصيف مزدحم. لفّ الصناديق، وسّطها أفقيًا وعموديًا، اترك 12px بينها، وقدّم E ليكون أولًا.", "Final challenge: a crowded quay. Wrap the crates, center them both ways, leave 12px between them, and bring E to the front."),
     hints: H("خمس خصائص: wrap، justify-content، align-content، gap، order.", "Five properties: wrap, justify-content, align-content, gap, order.", "السطر الأخير يتوسط أيضًا بفضل justify-content.", "The last row is centered too thanks to justify-content.", ".dock { flex-wrap: wrap; justify-content: center; align-content: center; gap: 12px; } .c5 { order: -1; }", ".dock { flex-wrap: wrap; justify-content: center; align-content: center; gap: 12px; } .c5 { order: -1; }"),
     teach: b("أنت الآن تستعمل كل أدوات Flexbox الأساسية معًا.", "You are now using all the core Flexbox tools together.") },
-].sort((a, c) => a.id - c.id).map((l) => ({ ...l, chapter: l.id <= 5 ? 1 : l.id <= 10 ? 2 : l.id <= 16 ? 3 : 4 }));
+].sort((a, c) => a.id - c.id).map((l) => ({ mode: "flex", ...l, chapter: l.id <= 5 ? 1 : l.id <= 10 ? 2 : l.id <= 16 ? 3 : 4 })).concat(EXTRA_LEVELS);
+
+/** Two parts: Flexbox (the quay) and Grid (the container yard). */
+export const PARTS = [
+  { id: "flex", name: b("الرصيف · Flexbox", "The Quay · Flexbox"), blurb: b("رتّب العناصر في اتجاه واحد: صف أو عمود.", "Lay items out in one direction: a row or a column."), first: 1 },
+  { id: "grid", name: b("ساحة الحاويات · Grid", "The Container Yard · Grid"), blurb: b("ابنِ شبكات كاملة بأعمدة وصفوف ومناطق مسماة.", "Build whole grids with columns, rows and named areas."), first: 31 },
+];
+
+export const CHAPTERS = [...CORE_CHAPTERS.map((c) => ({ ...c, part: "flex" })), ...EXTRA_CHAPTERS];
 
 export const BASE_POINTS = (id) => (id <= 10 ? 10 : 12);
 
 /** HTML + trusted base CSS of a level's board (learner CSS is added after it). */
 export function boardHtml(level) {
-  const L = "ABCDEF";
+  const L = "ABCDEFGHI";
   return `<div class="dock">${Array.from({ length: level.items }, (_, i) => `<div class="crate c${i + 1}">${L[i]}</div>`).join("")}</div>`;
 }
 export function baseCss(level) {
-  const colors = ["#22d3ee", "#f4c95d", "#f472b6", "#a3e635", "#fb923c", "#c4b5fd"];
+  const colors = ["#22d3ee", "#f4c95d", "#f472b6", "#a3e635", "#fb923c", "#c4b5fd", "#5eead4", "#fda4af", "#93c5fd"];
   return `*{box-sizing:border-box}html,body{margin:0}body{padding:10px;background:#0b1a2a}
 .dock{width:300px;height:180px;border:2px dashed #3d6c92;border-radius:10px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 20px,transparent 20px 40px)}
 .crate{display:grid;place-items:center;font:800 15px system-ui,sans-serif;color:#0b1a2a;border-radius:6px;box-shadow:inset 0 -5px rgba(0,0,0,.25),inset 0 2px rgba(255,255,255,.35)}
-${level.sizes.map(([w, h], i) => `.c${i + 1}{width:${w}px;height:${h}px;background:${colors[i]}}`).join("")}`;
+${Array.from({ length: level.items }, (_, i) => { const [w, h] = (level.sizes && level.sizes[i]) || [null, null]; return `.c${i + 1}{${w != null ? `width:${w}px;` : ""}${h != null ? `height:${h}px;` : ""}background:${colors[i]}}`; }).join("")}`;
 }

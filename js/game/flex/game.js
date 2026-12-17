@@ -1,19 +1,20 @@
-/* Flex Quest — game screen. Real CSS in a sandboxed board; win = every crate matches the hidden reference layout. Progress: game id "flex", levels 1–24. */
+/* Flex Quest — game screen. Real CSS in a sandboxed board; win = every crate matches the hidden reference layout. Progress: game id "flex", levels 1–58. */
 const F = window.FAYAD;
 import { read, award } from "/js/game/store.js";
 import { upgradeEditor } from "/js/engine/editor.js";
 import { deferredApply } from "/js/game/kit.js";
 import { mountHowTo } from "/js/game/howto.js";
-import { LEVELS, CHAPTERS, BASE_POINTS } from "./levels.js";
+import { LEVELS, CHAPTERS, PARTS, BASE_POINTS } from "./levels.js";
 import { makeBoard, compare } from "./board.js";
+import { mountLab } from "./lab.js";
 
 const DICT = {
-  ar: { "fq.home": "الرئيسية", "fq.hub": "الألعاب", "fq.dash": "لوحة التقدم", "fq.sub": "أنت مشرف رصيف: اكتب CSS حقيقيًا وشاهد الصناديق تتحرك حتى تطابق الخطة.", "fq.points": "نقاط اللعبة",
+  ar: { "fq.home": "الرئيسية", "fq.hub": "الألعاب", "fq.dash": "لوحة التقدم", "fq.name": "ميناء التخطيط · Layout Harbor", "fq.sub": "أنت مشرف الميناء: اكتب CSS حقيقيًا ورتّب الصناديق على الرصيف بـ Flexbox ثم في ساحة الحاويات بـ Grid.", "fq.tabLevels": "المراحل", "fq.tabLab": "المحاكي (يكتب الكود)", "fq.partDone": "{a} من {b} مرحلة", "fq.open": "ابدأ", "fq.again": "أكمل", "fq.points": "نقاط اللعبة",
     "fq.note": "نقاط اللعبة تُحفظ على هذا الجهاز وتُحسب منفصلة عن نقاط الدروس: 10 نقاط لكل مرحلة تُحلّ لأول مرة (12 للمراحل المتقدمة)، و5 إضافية إن حللتها دون تلميح.",
     "fq.map": "← الخريطة", "fq.target": "الخطة (الهدف)", "fq.yours": "لوحتك", "fq.hint": "تلميح", "fq.sol": "أرني الحل", "fq.reset": "إعادة الضبط", "fq.learn": "تعلّم", "fq.won": "وصلت الشحنة! 🚢", "fq.alts": "طرق أخرى صحيحة", "fq.next": "المرحلة التالية",
     level: "المرحلة {n}", placed: "{a} / {b} في مكانها", locked: "أنهِ المرحلة السابقة أولًا", noHint: "لا مزيد من التلميحات. جرّب «أرني الحل» إن علقت.", solShown: "هذا هو الحل المرجعي. اقرأه ثم اكتبه بنفسك لتفهمه.", pts: "+{p} نقطة", again: "حُلّت من قبل", allDone: "أنهيت كل المراحل! أنت مشرف الرصيف الأول 🏆",
     mapHint: "المرحلة {n} · {s}", done: "محلولة", stars: "{n} من 3 نجوم", starWhy: "نجمة لحلّ المرحلة، نجمة لحلّها دون تلميح أو كشف الحل، ونجمة لحلّ مختصر." },
-  en: { "fq.home": "Home", "fq.hub": "Games", "fq.dash": "Progress dashboard", "fq.sub": "You run the harbor: write real CSS and watch the crates move until they match the plan.", "fq.points": "Game points",
+  en: { "fq.home": "Home", "fq.hub": "Games", "fq.dash": "Progress dashboard", "fq.name": "Layout Harbor", "fq.sub": "You run the harbor: write real CSS to line crates up on the dock with Flexbox, then in the container yard with Grid.", "fq.tabLevels": "Levels", "fq.tabLab": "Simulator (writes the code)", "fq.partDone": "{a} of {b} levels", "fq.open": "Start", "fq.again": "Continue", "fq.points": "Game points",
     "fq.note": "Game points are saved on this device and counted separately from lesson points: 10 per level solved for the first time (12 for the advanced ones), plus 5 if solved without a hint.",
     "fq.map": "← Map", "fq.target": "The plan (target)", "fq.yours": "Your board", "fq.hint": "Hint", "fq.sol": "Show solution", "fq.reset": "Reset", "fq.learn": "Learn", "fq.won": "Cargo delivered! 🚢", "fq.alts": "Other valid ways", "fq.next": "Next level",
     level: "Level {n}", placed: "{a} / {b} in place", locked: "Finish the previous level first", noHint: "No more hints. Try 'Show solution' if you are stuck.", solShown: "This is the reference solution. Read it, then type it yourself to understand it.", pts: "+{p} points", again: "Already solved", allDone: "You finished every level! Harbor master 🏆",
@@ -29,7 +30,7 @@ const STAR_KEY = "fayad-fq-stars";
 const readStars = () => { try { return JSON.parse(localStorage.getItem(STAR_KEY)) || {}; } catch { return {}; } };
 const saveStars = (id, n) => { const d = readStars(); if ((d[id] || 0) < n) { d[id] = n; try { localStorage.setItem(STAR_KEY, JSON.stringify(d)); } catch { /* blocked */ } } };
 const solvedMap = () => read().games.flex?.solved || {};
-const unlocked = (n) => n === 1 || !!solvedMap()[n - 1] || !!solvedMap()[n];
+const unlocked = (n) => PARTS.some((p) => p.first === n) || !!solvedMap()[n - 1] || !!solvedMap()[n];
 const starSvg = (on) => `<svg viewBox="0 0 24 24" class="${on ? "on" : ""}" aria-hidden="true"><path d="M12 2.8l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.7l-5.9 3.1 1.2-6.5L2.5 9.7l6.6-.9z"/></svg>`;
 const paintStars = (el, n) => { el.innerHTML = [0, 1, 2].map((i) => starSvg(i < n)).join(""); el.setAttribute("aria-label", T("stars", { n })); };
 const decls = (css) => (String(css).replace(/\/\*[\s\S]*?\*\//g, "").match(/[\w-]+\s*:\s*[^;{}]+/g) || []).length;
@@ -40,20 +41,35 @@ const lvl = () => LEVELS[idx];
 function renderMap() {
   const d = read(), done = d.games.flex?.solved || {}, stars = readStars();
   $("fqPoints").textContent = d.points;
+  const parts = $("fqParts"); parts.textContent = "";
+  PARTS.forEach((p) => {
+    const mine = LEVELS.filter((l) => (CHAPTERS.find((c) => c.id === l.chapter) || {}).part === p.id), n = mine.filter((l) => done[l.id]).length;
+    const next = mine.find((l) => !done[l.id]) || mine[0];
+    const a = document.createElement("a"); a.className = "fqg-part fqg-part-" + p.id; a.href = "#" + next.id;
+    a.innerHTML = `<span class="fqg-part-k"></span><strong></strong><p></p><span class="fqg-part-bar"><i></i></span><small></small><em></em>`;
+    a.querySelector(".fqg-part-k").textContent = p.id === "flex" ? "Flexbox" : "Grid";
+    a.querySelector("strong").textContent = p.name[lang()]; a.querySelector("p").textContent = p.blurb[lang()];
+    a.querySelector("i").style.width = Math.round((n / mine.length) * 100) + "%";
+    a.querySelector("small").textContent = T("fq.partDone", { a: n, b: mine.length }); a.querySelector("em").textContent = n ? T("fq.again") : T("fq.open");
+    parts.appendChild(a);
+  });
   const box = $("fqChapters"); box.textContent = "";
-  CHAPTERS.forEach((c) => {
-    const sec = document.createElement("section"); sec.className = "fqg-chap";
-    sec.innerHTML = `<header><h2></h2><p></p></header><div class="fqg-lv"></div>`;
-    sec.querySelector("h2").textContent = c.name[lang()]; sec.querySelector("p").textContent = c.blurb[lang()];
-    const row = sec.querySelector(".fqg-lv");
-    LEVELS.filter((l) => l.chapter === c.id).forEach((l) => {
-      const b = document.createElement("a"); b.className = "fqg-node" + (done[l.id] ? " is-done" : "") + (unlocked(l.id) ? "" : " is-locked");
-      b.href = "#" + l.id; b.setAttribute("aria-label", T("level", { n: l.id }) + (done[l.id] ? " · " + T("done") : unlocked(l.id) ? "" : " · " + T("locked")));
-      if (!unlocked(l.id)) { b.setAttribute("aria-disabled", "true"); b.tabIndex = -1; b.addEventListener("click", (e) => e.preventDefault()); }
-      b.innerHTML = `<b>${l.id}</b><span class="fqg-st">${[0, 1, 2].map((i) => starSvg(i < (stars[l.id] || (done[l.id] ? 1 : 0)))).join("")}</span>`;
-      row.appendChild(b);
+  PARTS.forEach((p) => {
+    const head = document.createElement("h2"); head.className = "fqg-parthead fqg-parthead-" + p.id; head.id = "part-" + p.id; head.textContent = p.name[lang()]; box.appendChild(head);
+    CHAPTERS.filter((c) => c.part === p.id).forEach((c) => {
+      const sec = document.createElement("section"); sec.className = "fqg-chap";
+      sec.innerHTML = `<header><h3></h3><p></p></header><div class="fqg-lv"></div>`;
+      sec.querySelector("h3").textContent = c.name[lang()]; sec.querySelector("p").textContent = c.blurb[lang()];
+      const row = sec.querySelector(".fqg-lv");
+      LEVELS.filter((l) => l.chapter === c.id).forEach((l) => {
+        const b = document.createElement("a"); b.className = "fqg-node" + (done[l.id] ? " is-done" : "") + (unlocked(l.id) ? "" : " is-locked");
+        b.href = "#" + l.id; b.setAttribute("aria-label", T("level", { n: l.id }) + (done[l.id] ? " · " + T("done") : unlocked(l.id) ? "" : " · " + T("locked")));
+        if (!unlocked(l.id)) { b.setAttribute("aria-disabled", "true"); b.tabIndex = -1; b.addEventListener("click", (e) => e.preventDefault()); }
+        b.innerHTML = `<b>${l.id}</b><span class="fqg-st">${[0, 1, 2].map((i) => starSvg(i < (stars[l.id] || (done[l.id] ? 1 : 0)))).join("")}</span>`;
+        row.appendChild(b);
+      });
+      box.appendChild(sec);
     });
-    box.appendChild(sec);
   });
 }
 
@@ -63,7 +79,7 @@ async function openLevel(n) {
   const i = LEVELS.findIndex((l) => l.id === n); if (i < 0 || !unlocked(n)) { location.hash = ""; return; }
   idx = i; const l = lvl(); hintN = 0; hinted = false; solShown = false; solved = false;
   clearTimeout(timer); target?.destroy(); mine?.destroy();
-  $("fqChap").textContent = CHAPTERS[l.chapter - 1].name[lang()]; $("fqTitle").textContent = T("level", { n: l.id });
+  $("fqChap").textContent = (CHAPTERS.find((c) => c.id === l.chapter) || CHAPTERS[0]).name[lang()]; $("fqTitle").textContent = T("level", { n: l.id });
   $("fqBrief").textContent = l.brief[lang()]; $("fqTeach").textContent = l.teach[lang()];
   $("fqHintBox").hidden = true; $("fqHints").textContent = ""; $("fqWin").hidden = true; $("fqMsg").textContent = ""; $("fqCount").textContent = ""; $("fqChips").textContent = "";
   paintStars($("fqStarsNow"), readStars()[l.id] || (solvedMap()[l.id] ? 1 : 0));
@@ -115,6 +131,14 @@ $("fqBack").addEventListener("click", toMap); $("fqToMap").addEventListener("cli
 function route() { const n = Number(location.hash.slice(1)); if (n) openLevel(n); else { renderMap(); show("map"); } }
 window.addEventListener("hashchange", route);
 document.addEventListener("fayad:langchange", () => { if (!$("fqPlay").hidden) { const keep = $("fqCss").value; openLevel(lvl().id).then(() => { setCode(keep); refresh(false); }); } else renderMap(); });
+let lab = null;
+function tab(k) {
+  const isLab = k === "lab"; $("fqTabLevels").setAttribute("aria-selected", String(!isLab)); $("fqTabLab").setAttribute("aria-selected", String(isLab));
+  $("fqLevelsPane").hidden = isLab; $("fqLabPane").hidden = !isLab;
+  if (isLab && !lab) lab = mountLab($("fqLabPane"));
+}
+$("fqTabLevels").addEventListener("click", () => tab("levels")); $("fqTabLab").addEventListener("click", () => tab("lab"));
+document.addEventListener("fayad:langchange", () => lab?.repaint());
 window.__fq = { LEVELS, makeBoard, compare };
 route();
 
