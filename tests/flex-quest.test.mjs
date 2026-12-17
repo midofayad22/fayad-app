@@ -1,4 +1,4 @@
-// Flex Quest: (1) all 24 levels validated in a real browser — reference + alternative solutions win, starters do not;
+// Flex Quest: (1) all levels validated in a real browser — reference + alternative solutions win, starters do not;
 // (2) real gameplay: typing CSS into the editor, crates move, win panel, points, persistence, hints, locks, mobile layout.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
@@ -18,7 +18,7 @@ async function open(hash = "", { vp = { width: 1280, height: 900 }, solved = 0, 
 }
 const type = async (page, css) => { await page.locator("#fqCss").evaluate((t, v) => { t.value = v; t.dispatchEvent(new Event("input", { bubbles: true })); }, css); await page.click(".gk-apply-btn"); };
 
-test("all 24 levels: reference and alternative solutions match, starters do not", { timeout: 120000 }, async () => {
+test("all levels: reference and alternative solutions match, starters do not", { timeout: 120000 }, async () => {
   const { page, ctx } = await open(""); await page.waitForFunction(() => window.__fq);
   const out = await page.evaluate(async (levels) => {
     const { makeBoard, compare } = window.__fq, { LEVELS } = window.__fq; const host = document.createElement("div"); document.body.appendChild(host); const res = [];
@@ -33,7 +33,7 @@ test("all 24 levels: reference and alternative solutions match, starters do not"
     }
     return res;
   }, LEVELS.length);
-  assert.equal(out.length, 24);
+  assert.equal(out.length, 58);
   assert.deepEqual(out.filter((r) => r.startWins || !r.solWins || r.alts.some((a) => !a)), []);
   assert.ok(out.filter((r) => r.alts.length).length >= 12, "multiple valid solutions on many levels");
   await ctx.close();
@@ -41,8 +41,8 @@ test("all 24 levels: reference and alternative solutions match, starters do not"
 
 test("real play: type CSS, crates move, win, points + stars persist, next level unlocks", { timeout: 60000 }, async () => {
   const { page, ctx, errors } = await open("");
-  assert.equal(await page.locator(".fqg-node").count(), 24);
-  assert.equal(await page.locator(".fqg-node:not(.is-locked)").count(), 1);
+  assert.equal(await page.locator(".fqg-node").count(), 58);
+  assert.equal(await page.locator(".fqg-node:not(.is-locked)").count(), 2, "the Flexbox part and the Grid part each start open");
   await page.click(".fqg-node >> nth=0");
   await page.waitForFunction(() => /0 \/ 3/.test(document.getElementById("fqCount").textContent));
   assert.equal(await page.isHidden("#fqWin"), true);

@@ -50,7 +50,7 @@ test("old domain permanently redirects to the new one, path preserved", () => {
   assert.ok(x && x.permanent === true && x.destination === ORIGIN + "/$1");
 });
 test("arena pages have distinct crawlable intro text and the hub links to them", () => {
-  for (const k of ["js"]) { const s = read(`play/${k}-arena.html`); assert.ok(s.includes('class="ar-intro"') && s.includes(`data-arena-track="${k}"`)); }
+  for (const k of ["js"]) { const s = read(`play/${k}-arena.html`); assert.ok(/class="ar-intro[ "]/.test(s) && s.includes(`data-arena-track="${k}"`)); }
   const meta = read("js/game/games-meta.js"); for (const k of ["js"]) assert.ok(meta.includes(`/play/${k}-arena.html`));
 });
 
