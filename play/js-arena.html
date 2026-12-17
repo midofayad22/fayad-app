@@ -14,8 +14,8 @@
     <meta name="keywords" content="تحديات JavaScript, لعبة جافاسكريبت, javascript challenges, coding game" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FAYBIT" />
-    <meta property="og:title" content="ساحة JavaScript — ألعاب وتحديات برمجة بتحقق فوري — FAYBIT" />
-    <meta property="og:description" content="57 لعبة وتحديًا لتعلم JavaScript: الدوال والإغلاقات والمصفوفات والـ DOM والوعود وasync/await مع تحقق فوري. JavaScript coding challenge arena." />
+    <meta property="og:title" content="مسار JavaScript المهني — 150 مرحلة: مقابلات وحوادث إنتاج ومراجعات كود — FAYBIT" />
+    <meta property="og:description" content="150 مرحلة وتحديًا لتعلم JavaScript: الدوال والإغلاقات والمصفوفات والـ DOM والوعود وasync/await مع تحقق فوري. JavaScript coding challenge arena." />
     <meta property="og:url" content="https://faybit.vercel.app/play/js-arena.html" />
     <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -27,25 +27,22 @@
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#0D9488" />
-    <meta name="description" content="57 لعبة وتحديًا لتعلم JavaScript: الدوال والإغلاقات والمصفوفات والـ DOM والوعود وasync/await مع تحقق فوري. JavaScript coding challenge arena." />
-    <title>ساحة JavaScript — ألعاب وتحديات برمجة بتحقق فوري — FAYBIT</title>
+    <meta name="description" content="150 مرحلة وتحديًا لتعلم JavaScript: الدوال والإغلاقات والمصفوفات والـ DOM والوعود وasync/await مع تحقق فوري. JavaScript coding challenge arena." />
+    <title>مسار JavaScript المهني — 150 مرحلة: مقابلات وحوادث إنتاج ومراجعات كود — FAYBIT</title>
     <link rel="stylesheet" href="/css/tokens.css" />
     <link rel="stylesheet" href="/css/theme.css" />
     <link rel="stylesheet" href="/css/theme-overrides.css" />
     <link rel="stylesheet" href="/css/shell.css" />
     <link rel="stylesheet" href="/css/account.css" />
-    <link rel="stylesheet" href="/css/game.css" />
-    <link rel="stylesheet" href="/css/arena-skins.css" />
-    <link rel="stylesheet" href="/css/arena-skins-v2.css" />
-    <link rel="stylesheet" href="/css/game-ds.css" />
+    <link rel="stylesheet" href="/css/quest.css" />
     <script src="/js/i18n.js" defer></script>
     <script src="/js/shell.js" defer></script>
     <script src="/vendor/supabase-js-2.119.2/supabase.js" defer></script>
     <script src="/js/main-auth.js" defer></script>
-    <script type="module" src="/js/game/arena.js"></script>
+    <script type="module" src="/js/game/quest/engine.js"></script>
       <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"الألعاب","item":"https://faybit.vercel.app/play/index.html"},{"@type":"ListItem","position":3,"name":"ساحة JavaScript","item":"https://faybit.vercel.app/play/js-arena.html"}]},{"@type":"VideoGame","name":"JavaScript Arena","description":"57 JavaScript challenges: functions, closures, arrays, the DOM, promises and async/await, with instant checks.","url":"https://faybit.vercel.app/play/js-arena.html","inLanguage":["ar","en"],"genre":["Educational","Puzzle"],"gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","isAccessibleForFree":true,"educationalUse":"practice","audience":{"@type":"EducationalAudience","educationalRole":"student"},"publisher":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}]}</script>
   </head>
-  <body class="ac-body" data-page="arena" data-arena-track="js">
+  <body class="ac-body qx" data-page="arena" data-arena-track="js">
     <a class="fy-skip" href="#main" data-i18n="common.skip">تخطي إلى المحتوى</a>
     <header class="ac-top">
       <div class="ac-wrap ac-top-in">
@@ -57,50 +54,38 @@
         </nav>
       </div>
     </header>
-    <main id="main" class="ar-main">
-      <div class="ar-head">
-        <div><h1 id="arTrack" class="ar-h1"></h1><p class="ar-sub" id="arSub"></p></div>
-        <span class="fq-chip"><span data-i18n="fq.points">نقاط اللعبة</span>: <b id="arPoints">0</b></span>
-      </div>
-      <div class="ar-levels" id="arLevels" role="list"></div>
-      <div class="ar-grid" id="arGrid" hidden>
-        <section class="ar-brief" aria-labelledby="arTitle">
-          <span class="ar-badge" id="arBadge"></span>
-          <h2 id="arTitle"></h2>
-          <p class="ar-goal"><b data-i18n="ar.goal">الهدف التعليمي:</b> <span id="arGoal"></span></p>
-          <p id="arBrief"></p>
-          <h3 class="ar-h3" data-i18n="ar.checks">المتطلبات</h3>
-          <ul class="ar-checks" id="arChecks"></ul>
-          <div class="ar-hints" id="arHints"></div>
-        </section>
-        <section class="ar-work" aria-label="Editor">
-          <div class="ar-tabs" id="arTabs" role="tablist"></div>
-          <div class="ar-editors" id="arEditors"></div>
-          <div class="ar-actions">
-            <button class="ac-btn ac-btn-primary" type="button" id="arRun">▶ <span data-i18n="ar.run">تشغيل</span></button>
-            <button class="ac-btn" type="button" id="arHint" data-i18n="fq.hint">تلميح</button>
-            <button class="ac-btn" type="button" id="arReset" data-i18n="fq.reset">إعادة الضبط</button>
-            <span class="ar-status" id="arStatus" role="status"></span>
-          </div>
-        </section>
-        <section class="ar-out" aria-label="Preview">
-          <div class="ar-out-bar"><span data-i18n="ar.preview">المعاينة</span></div>
-          <div class="ar-preview" id="arPreview"><p class="ar-empty" id="arEmpty" data-i18n="ar.empty">شغّل الكود لترى النتيجة هنا</p></div>
-          <div class="ar-console" id="arConsole" aria-live="polite"></div>
-        </section>
-      </div>
-      <div class="ar-win" id="arWin" role="dialog" aria-modal="true" aria-labelledby="arWinT" hidden>
-        <div class="ar-win-card">
-          <div class="ar-confetti" aria-hidden="true"></div>
-          <h2 id="arWinT"></h2>
-          <p id="arWinPts"></p>
-          <p id="arWinExplain"></p>
-          <div class="ar-win-actions"><button class="ac-btn" type="button" id="arWinStay" data-i18n="ar.replay">أعد المحاولة</button><button class="ac-btn ac-btn-primary" type="button" id="arWinNext" data-i18n="fq.next">المرحلة التالية</button></div>
+    <main id="main" class="qm">
+      <section class="qh" aria-labelledby="qhT">
+        <div class="qh-main">
+          <p class="qh-k" data-i18n="hero.k">لعبة FAYBIT الأهم</p>
+          <h1 id="qhT" data-i18n="hero.t">مسار JavaScript المهني</h1>
+          <p class="qh-s" data-i18n="hero.s">ليست أكواد وناتج فقط: مقابلات، حوادث إنتاج، مراجعات كود، مشاكل فريلانس وأخطاء حقيقية.</p>
+          <button type="button" class="qs-btn qs-btn-p qh-cta" id="qCont" hidden></button>
         </div>
+        <div class="qh-card" aria-live="polite">
+          <div class="qh-rank"><span class="qh-rl" data-i18n="rank">رتبتك</span><strong id="qRank">—</strong></div>
+          <div class="qh-bar" id="qBar" role="presentation"><i></i></div>
+          <p class="qh-next" id="qNext"></p>
+          <dl class="qh-stats">
+            <div><dt data-i18n="solved">مراحل محلولة</dt><dd id="qSolved">0</dd></div>
+            <div><dt data-i18n="points">نقاط اللعبة</dt><dd id="qPts">0</dd></div>
+            <div id="qStreakBox" class="qh-streak"><dt data-i18n="streak">أيام متتالية</dt><dd><span aria-hidden="true">🔥</span> <b id="qStreak">0</b></dd></div>
+          </dl>
+        </div>
+      </section>
+      <div id="qBrowse">
+        <h2 class="qx-h" data-i18n="worlds.t">عوالم المسار</h2>
+        <div class="qworlds" id="qWorlds" role="group" aria-label="Worlds"></div>
+        <section class="qworld" id="qWorld"></section>
       </div>
+      <section class="qstage" id="qStage" hidden aria-live="polite"></section>
+      <section class="qhow" aria-labelledby="qhowT">
+        <h2 id="qhowT" data-i18n="how.t">كيف تلعب؟</h2>
+        <ol><li data-i18n="how.1"></li><li data-i18n="how.2"></li><li data-i18n="how.3"></li><li data-i18n="how.4"></li></ol>
+      </section>
       <section class="ar-intro" aria-labelledby="arIntroT">
         <h2 id="arIntroT" data-en="JavaScript arena: what you will practise">ساحة JavaScript: ماذا ستتدرب عليه</h2>
-        <p data-en="57 challenges to learn JavaScript: functions, closures, destructuring, arrays, the DOM, event delegation, promises, async/await and algorithms.">57 تحديًا لتعلم JavaScript: الدوال والإغلاقات وdestructuring والمصفوفات والـ DOM وتفويض الأحداث والوعود وasync/await والخوارزميات.</p>
+        <p data-en="150 levels to learn JavaScript: functions, closures, destructuring, arrays, the DOM, event delegation, promises, async/await and algorithms.">150 مرحلة لتعلم JavaScript: الدوال والإغلاقات وdestructuring والمصفوفات والـ DOM وتفويض الأحداث والوعود وasync/await والخوارزميات.</p>
         <ul><li data-en="Functions, closures and scope">الدوال والإغلاقات والنطاق</li><li data-en="Destructuring, arrays, Set and Map">destructuring والمصفوفات وSet وMap</li><li data-en="DOM events and event delegation">أحداث DOM وتفويض الأحداث</li><li data-en="Error handling with try/catch">معالجة الأخطاء بـ try/catch</li><li data-en="Promises, async/await and parallel fetching">الوعود وasync/await والجلب المتوازي</li></ul>
           <p><a href="/play/js-interview-game.html" data-en="About the JavaScript interview game">عن لعبة أسئلة مقابلات JavaScript</a></p>
         </section>
