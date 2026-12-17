@@ -21,7 +21,7 @@ const lang = () => (F?.i18n?.lang === "en" ? "en" : "ar");
 const T = (k, p = {}) => String(DICT[lang()][k] ?? k).replace(/\{(\w+)\}/g, (_, x) => p[x] ?? "");
 const L = (o) => (o == null ? "" : typeof o === "string" ? o : o[lang()] ?? o.ar ?? "");
 const $ = (id) => document.getElementById(id);
-const NF = () => new Intl.NumberFormat(lang() === "en" ? "en" : "ar-EG");
+const NF = () => new Intl.NumberFormat(lang() === "en" ? "en" : "ar-EG-u-nu-latn");
 const BASE = { easy: 10, medium: 15, hard: 20, master: 25 };
 
 /* ---------- level registry ---------- */
@@ -41,7 +41,7 @@ function paintHero() {
   const d = read(), solved = Object.keys(doneMap()).filter((n) => BY.has(Number(n))).length, total = BY.size;
   let rk = RANKS[0]; for (const r of RANKS) if (solved >= r.min) rk = r;
   const nx = RANKS.find((r) => r.min > solved);
-  $("qRank").textContent = L(rk.t); $("qSolved").textContent = `${NF().format(solved)} / ${NF().format(total)}`;
+  $("qRank").textContent = L(rk.t); $("qSolved").textContent = NF().format(solved); $("qTotal").textContent = "/ " + NF().format(total);
   const from = rk.min, to = nx ? nx.min : total, pct = nx ? Math.round(((solved - from) / (to - from)) * 100) : 100;
   $("qBar").style.setProperty("--p", pct + "%"); $("qNext").textContent = nx ? T("toNext", { n: NF().format(nx.min - solved), r: L(nx.t) }) : T("topRank");
   $("qPts").textContent = NF().format(d.points);

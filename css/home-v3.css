@@ -105,11 +105,13 @@ html.rc-anim .rc.is-in:hover { transform: translateY(-3px); transition-delay: 0s
 
 /* ---------- games: illustrated cards on a tinted band ---------- */
 .gm-sec { padding-block: clamp(48px, 6vw, 88px); background: var(--fy-bg-soft); border-block: 1px solid var(--fy-border); }
-.gm-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+.gm-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; grid-auto-rows: 1fr; }
 .gc { --gc: #4fe0d0; --gc-a: #0e4d52; --gc-b: #08262e; position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 260px; padding: 18px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--gc) 38%, transparent); border-radius: 14px; background: linear-gradient(155deg, var(--gc-a), var(--gc-b)); color: #eef6f5; text-decoration: none; transition: transform .2s var(--fy-ease), border-color .2s; }
 .gc:hover { transform: translateY(-3px); border-color: var(--gc); }
 .gc:focus-visible { outline: none; box-shadow: var(--fy-focus); }
 .gc-flex { --gc: #4fe0d0; --gc-a: #0e4d52; --gc-b: #08262e; }
+.gc-arena { --gc: #4fe0d0; --gc-a: #0c3a40; --gc-b: #07202a; }
 .gc-sel { --gc: #aab4ff; --gc-a: #2b3070; --gc-b: #161a40; }
 .gc-adv { --gc: #f4b95a; --gc-a: #6b4712; --gc-b: #35210a; }
 .gc-zombie { --gc: #6fe39a; --gc-a: #1f5a34; --gc-b: #0d2e1b; }
@@ -123,10 +125,6 @@ html.rc-anim .rc.is-in:hover { transform: translateY(-3px); transition-delay: 0s
 .gc-prog .gm-bar i { display: block; height: 100%; border-radius: inherit; background: var(--gc); transition: width var(--fy-dur-slow) var(--fy-ease); }
 .gc-prog .gm-meta { display: block; margin-block-start: 6px; color: rgba(238,246,245,.7); font-size: var(--fy-text-xs); }
 .gc-play { display: inline-flex; align-items: center; gap: 8px; margin-block-start: 4px; color: var(--gc); font-size: var(--fy-text-sm); font-weight: 700; }
-.gc-arena { --gc: #4fe0d0; --gc-a: #0c3a40; --gc-b: #07202a; grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; align-items: stretch; min-height: 0; padding: 22px; }
-.gc-arena-copy { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.gc-arena .gc-title { margin-block-start: 6px; padding-block-start: 0; font-size: var(--fy-text-2xl); }
-.gc-arena .gc-play { margin-block-start: auto; padding-block-start: 12px; }
 .pl-demo { display: grid; align-content: start; gap: 8px; padding: 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; background: rgba(0,0,0,.28); }
 .pl-demo-lab { color: #4fe0d0; font-size: var(--fy-text-xs); font-weight: 700; }
 .pl-demo-brief { color: rgba(238,246,245,.82); font-size: var(--fy-text-sm); line-height: 1.7; }
@@ -136,7 +134,7 @@ html.rc-anim .rc.is-in:hover { transform: translateY(-3px); transition-delay: 0s
 .pl-checks span::before { content: "✓"; flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #2fd37a; color: #05241a; font-size: .7rem; font-weight: 800; transition: transform .35s var(--fy-ease), opacity .35s; }
 html.pl-anim .pl-demo:not(.is-in) .pl-checks span::before { opacity: .25; transform: scale(.6); }
 .pl-demo.is-in .pl-checks span:nth-child(2)::before { transition-delay: .25s; } .pl-demo.is-in .pl-checks span:nth-child(3)::before { transition-delay: .5s; }
-@media (max-width: 760px) { .gm-cards { grid-template-columns: minmax(0, 1fr); } .gc-arena { grid-template-columns: minmax(0, 1fr); } .gc { min-height: 230px; } }
+@media (max-width: 760px) { .gm-cards { grid-template-columns: minmax(0, 1fr); } .gc { min-height: 230px; } }
 @media (prefers-reduced-motion: reduce) { .rc, .gc, .rd-btn { transition: none; } .rc:hover, .gc:hover { transform: none; } html.rc-anim .rc { opacity: 1; transform: none; } }
 
 /* hero columns: copy and editor window share the width like the mockups (signed-in layout keeps its own grid) */
@@ -224,3 +222,13 @@ html[data-theme="dark"] .hm-q[data-q="games"] { --c: #a78bfa; } html[data-theme=
   html.hero-back .hm-next, html.hero-back .hm-quick { grid-column: 1; }
 }
 @media (max-width: 420px) { .hm-q { min-height: 108px; padding: 12px; } html.hero-back .hm-welcome { padding: 14px; } }
+
+/* games band: header on top, four equal cards below (one size for every game) */
+@media (min-width: 1100px) {
+  .gm-grid { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+  .gm-head { position: static; max-width: 64ch; }
+  .gm-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+}
+.gc-title { margin-block-start: 0; padding-block-start: 70px; }
+.gc-desc { flex: 1 1 auto; }
+.gc-play { margin-block-start: auto; }
