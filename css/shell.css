@@ -461,3 +461,18 @@ html.fy-lang-in main, html.fy-lang-in footer, html.fy-lang-in .bn, html.fy-lang-
 .fy-mbadge { font-style: normal; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: #d6334f; color: #fff; font-size: .72rem; font-weight: 800; line-height: 20px; text-align: center; }
 .fy-menu .fy-menu-item:hover { transform: none; }
 @media (prefers-reduced-motion: reduce) { .fy-menu { transition: none; } }
+
+/* Brand mark hover on every page that is not the home hero (leaderboard, games, settings, profile…): lift, tilt, glow, label slides */
+.fy-bar-brand, .ac-brand, .fy-brand-link { position: relative; transition: transform .35s cubic-bezier(.16,.9,.24,1), filter .35s; }
+.fy-bar-brand img, .ac-brand img { transition: transform .4s cubic-bezier(.16,.9,.24,1), filter .4s; transform-origin: 50% 60%; }
+.fy-bar-brand span, .ac-brand span { transition: letter-spacing .35s ease, color .25s ease; }
+.fy-bar-brand::after, .ac-brand::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 6px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--fy-brand), #eab308); transform: scaleX(0); transform-origin: left center; transition: transform .4s cubic-bezier(.16,.9,.24,1); }
+html[dir="rtl"] .fy-bar-brand::after, html[dir="rtl"] .ac-brand::after { transform-origin: right center; }
+@media (hover: hover) {
+  .fy-bar-brand:hover img, .ac-brand:hover img { transform: translateY(-2px) rotate(-8deg) scale(1.12); filter: drop-shadow(0 8px 14px color-mix(in srgb, var(--fy-brand) 55%, transparent)); }
+  .fy-bar-brand:hover span, .ac-brand:hover span { letter-spacing: .06em; color: var(--fy-brand); }
+  .fy-bar-brand:hover::after, .ac-brand:hover::after { transform: scaleX(1); }
+}
+.fy-bar-brand:active img, .ac-brand:active img { transform: scale(.94); }
+.fy-bar-brand:focus-visible, .ac-brand:focus-visible { outline: 2px solid var(--fy-brand); outline-offset: 4px; border-radius: 10px; }
+@media (prefers-reduced-motion: reduce) { .fy-bar-brand, .ac-brand, .fy-bar-brand img, .ac-brand img, .fy-bar-brand::after, .ac-brand::after { transition: none; } }

@@ -8,7 +8,7 @@ let server, browser, base;
 before(async () => { server = await startServer(); base = `http://127.0.0.1:${server.address().port}`; browser = await chromium.launch(); });
 after(async () => { await browser?.close(); server?.close(); });
 
-const PAGES = ["/index.html", "/about/about.html", "/login.html", "/dashboard.html", "/profile.html", "/offline.html", "/play/index.html", "/play/arena.html?track=html", "/play/arena.html?track=css", "/play/arena.html?track=js", "/play/flex-quest.html", "/play/selector-quest.html",
+const PAGES = ["/index.html", "/about/about.html", "/login.html", "/dashboard.html", "/profile.html", "/offline.html", "/play/index.html", "/play/js-arena.html", "/play/flex-quest.html",
   "/fundamentals/computer-basics/com.html", "/fundamentals/programming-basics/prg.html", "/html-learning/html-learning.html", "/css-learning/css-learning.html", "/javascript-learning/javascript-learning.html", "/advanced-javascript/advanced-javascript.html",
   "/bootstrap-learning/bootstrap-learning.html", "/tailwind-learning/tailwind-learning.html", "/react-learning/react-learning.html", "/vue-learning/vue-learning.html", "/angular-learning/angular-learning.html"];
 const AR = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/;

@@ -97,9 +97,12 @@ export async function buildIndex() {
     });
   }
   for (const g of GAMES_META) docs.push({ id: g.id, type: "game", track: g.track, url: g.href, title: g.title, desc: g.desc });
-  for (const tr of ["html", "css", "js"]) {
-    const { CHALLENGES } = await import(pathToFileURL(path.join(ROOT, `js/game/challenges/${tr}.js`)).href);
-    for (const c of CHALLENGES) docs.push({ id: `game-${tr}-${c.id}`, type: "game", track: tr, url: `/play/arena.html?track=${tr}`, title: T(c.title), parent: { ar: `ساحة ${tr.toUpperCase()}`, en: `${tr.toUpperCase()} Arena` }, desc: { ar: clip(plain(T(c.brief).ar || ""), 160), en: clip(plain(T(c.brief).en || ""), 160) } });
+  {
+    const { CHALLENGES } = await import(pathToFileURL(path.join(ROOT, "js/game/challenges/js.js")).href);
+    const parent = { ar: "مسار JavaScript المهني", en: "JavaScript Career Quest" };
+    CHALLENGES.forEach((c, i) => docs.push({ id: `game-js-${c.id}`, type: "game", track: "js", url: `/play/js-arena.html?l=${i + 1}`, title: T(c.title), parent, desc: { ar: clip(plain(T(c.brief).ar || ""), 160), en: clip(plain(T(c.brief).en || ""), 160) } }));
+    const { LEVELS } = await import(pathToFileURL(path.join(ROOT, "js/game/quest/worlds.js")).href);
+    for (const l of LEVELS) docs.push({ id: `game-js-q${l.n}`, type: "game", track: "js", url: `/play/js-arena.html?l=${l.n}`, title: l.title, parent, desc: { ar: clip(plain(l.story?.ar || ""), 160), en: clip(plain(l.story?.en || ""), 160) } });
   }
   for (const p of PAGES) docs.push({ id: p.id, type: "page", url: p.href, title: p.title, desc: p.desc });
   const clean = (o) => JSON.parse(JSON.stringify(o, (k, v) => (v === "" || v === undefined ? undefined : v)));

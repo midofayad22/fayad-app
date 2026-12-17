@@ -11,7 +11,7 @@
     p.btn.setAttribute("aria-expanded", String(open)); d.classList.toggle("is-open", open);
     clearTimeout(p.menu._h);
     if (open) { p.menu.hidden = false; void p.menu.offsetWidth; p.menu.classList.add("is-in"); }
-    else { p.menu.classList.remove("is-in"); p.menu._h = setTimeout(function () { if (!d.classList.contains("is-open")) p.menu.hidden = true; }, 200); }
+    else { p.menu.classList.remove("is-in"); p.menu._h = setTimeout(function () { if (!d.classList.contains("is-open")) p.menu.hidden = true; }, 400); }
   }
   function closeAll(except) { dds.forEach(function (d) { if (d !== except) set(d, false); }); }
   dds.forEach(function (d) {
@@ -23,8 +23,8 @@
     d.addEventListener("keydown", function (e) { if (e.key === "Escape" && p.btn.getAttribute("aria-expanded") === "true") { set(d, false); p.btn.focus(); } });
     d.addEventListener("focusout", function (e) { if (!d.contains(e.relatedTarget)) set(d, false); });
     if (canHover) {
-      d.addEventListener("mouseenter", function () { clearTimeout(t); closeAll(d); d._hov = true; set(d, true); });
-      d.addEventListener("mouseleave", function () { d._hov = false; t = setTimeout(function () { set(d, false); }, 140); });
+      d.addEventListener("mouseenter", function () { clearTimeout(t); closeAll(d); d._hov = true; t = setTimeout(function () { if (d._hov) set(d, true); }, 70); });
+      d.addEventListener("mouseleave", function () { d._hov = false; clearTimeout(t); t = setTimeout(function () { set(d, false); }, 200); });
     }
   });
   document.addEventListener("click", function (e) { if (!e.target.closest(".nav-dd")) closeAll(); });

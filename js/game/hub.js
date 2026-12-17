@@ -2,13 +2,10 @@ import { read, solvedOf } from "/js/game/store.js";
 import { leaderboard, syncGames, syncProgress } from "/js/engine/cloud.js";
 const F = window.FAYAD;
 const ARENA = [
-  { id: "html", name: "HTML", ar: "ابنِ صفحات سليمة الدلالة وسهلة الوصول وأصلح أخطاءها.", en: "Build semantic, accessible pages and fix their bugs." },
-  { id: "css", name: "CSS", ar: "تخطيطات Flexbox وGrid وتصميم متجاوب وحركة بقياسات حقيقية.", en: "Flexbox and Grid layouts, responsive design and motion, graded by real measurements." },
-  { id: "js", name: "JavaScript", ar: "منطق وتصحيح أخطاء وإغلاقات وDOM ووعود وخوارزميات سريعة.", en: "Logic, debugging, closures, the DOM, promises and fast algorithms." },
-].map((t) => ({ ...t, arena: true, href: `/play/${t.id}-arena.html`, total: t.id === "js" ? 57 : 20, tag: (t.id === "js" ? "57" : "20") + " · " }));
+  { id: "js", name: "JavaScript Career Quest", ar: "اللعبة الأهم: 150 مرحلة في 10 عوالم — مقابلات، حوادث إنتاج، مراجعات كود، فريلانس وJavaScript الحديثة.", en: "The flagship: 150 levels in 10 worlds — interviews, production incidents, code reviews, freelance and modern JavaScript." },
+].map((t) => ({ ...t, arena: true, href: "/play/js-arena.html", total: 150, tag: "150 · " }));
 const GAMES = [
   { id: "flex", href: "/play/flex-quest.html", name: "Flex Quest", total: 24, tag: "CSS", ar: "اكتب CSS Flexbox حقيقيًا في 24 مرحلة وشاهد الصناديق تتحرك.", en: "Write real Flexbox CSS across 24 levels and watch the crates move." },
-  { id: "sel", href: "/play/selector-quest.html", name: "Selector Quest", total: 24, tag: "CSS", ar: "اكتب محددات CSS حقيقية على DOM فعلي وراقب الرادار يضيء ما أصبته.", en: "Write real CSS selectors on a live DOM and watch the radar light up what you hit." },
   { id: "adventure", href: "/play/adventure.html", name: "FAYAD Grand Adventure", total: 120, tag: "JavaScript", ar: "قُد البطل بالكتل عبر 120 مستوى: تسلسل وحلقات وشروط ودوال.", en: "Guide the hero with blocks through 120 levels: sequences, loops, conditions and functions." },
   { id: "zombie", href: "/play/zombie.html", name: "Zombie Survival", total: 15, tag: "HTML · CSS · JS", ar: "دافع عن الناجين بكود حقيقي: Flexbox وGrid وposition وtransition، ونماذج HTML الدلالية، وأحداث JavaScript — 15 مهمة.", en: "Defend the survivors with real code: Flexbox, Grid, position, transitions, semantic HTML forms and JavaScript events — 15 missions." },
 ];

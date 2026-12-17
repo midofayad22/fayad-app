@@ -59,3 +59,8 @@
 }
 @media (max-width: 360px) { .lbp-tabs button svg { display: none; } .lbp-hero { padding: 18px; } }
 @media (prefers-reduced-motion: reduce) { .lbp-pd, .lbp-list > li, .lbp-sk { animation: none; } }
+/* single-scope boards show one score column */
+.lbp-head[data-scope="games"], .lbp-head[data-scope="learn"], .lbp-list[data-scope="games"] > li, .lbp-list[data-scope="learn"] > li { grid-template-columns: 2.6rem minmax(0, 1fr) 7rem; }
+.lbp-head[data-scope="games"] span:nth-child(3), .lbp-head[data-scope="games"] span:nth-child(4), .lbp-head[data-scope="learn"] span:nth-child(3), .lbp-head[data-scope="learn"] span:nth-child(4),
+.lbp-list[data-scope="games"] .lbp-c-k, .lbp-list[data-scope="games"] .lbp-c-g, .lbp-list[data-scope="learn"] .lbp-c-k, .lbp-list[data-scope="learn"] .lbp-c-g { display: none; }
+@media (max-width: 640px) { .lbp-head[data-scope="games"], .lbp-head[data-scope="learn"], .lbp-list[data-scope="games"] > li, .lbp-list[data-scope="learn"] > li { grid-template-columns: 1.8rem minmax(0, 1fr) 4.6rem; } }

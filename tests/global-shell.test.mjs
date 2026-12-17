@@ -9,7 +9,7 @@ before(async () => { server = await startServer(); base = `http://127.0.0.1:${se
 after(async () => { await browser?.close(); server?.close(); });
 
 const PAGES = ["index.html", "html-learning/html-learning.html", "css-learning/css-learning.html", "javascript-learning/javascript-learning.html", "react-learning/react-learning.html",
-  "fundamentals/programming-basics/prg.html", "fundamentals/computer-basics/com.html", "dashboard.html", "profile.html", "settings/index.html", "settings/appearance.html", "play/index.html", "play/arena.html", "about/about.html"];
+  "fundamentals/programming-basics/prg.html", "fundamentals/computer-basics/com.html", "dashboard.html", "profile.html", "settings/index.html", "settings/appearance.html", "play/index.html", "play/js-arena.html", "about/about.html"];
 
 for (const w of [1280, 390, 320]) {
   test(`controls live inside the page header, no floating dock, no horizontal overflow @${w}px`, async () => {

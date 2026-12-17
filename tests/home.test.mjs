@@ -59,8 +59,8 @@ test("games keep their links and per-game totals; no animation library is loaded
   const { ctx, page } = await open({}, "en");
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   assert.doesNotMatch(html, /gsap|lenis/i);
-  for (const g of ["arena", "flex", "sel", "zombie", "adventure"]) assert.ok(await page.locator(`[data-prog="${g}"]`).count() >= 1, g);
-  assert.equal(await page.locator(".gc").count(), 5);
+  for (const g of ["arena", "flex", "zombie", "adventure"]) assert.ok(await page.locator(`[data-prog="${g}"]`).count() >= 1, g);
+  assert.equal(await page.locator(".gc").count(), 4);
   await ctx.close();
 });
 
@@ -280,8 +280,8 @@ test("the homepage has no entrance animation: hero text is fully visible immedia
 test("practice list shows real per-game totals and distinct game identities", async () => {
   const { ctx, page } = await open({}, "en");
   const t = await page.$$eval("[data-prog]", (els) => els.map((e) => e.querySelector(".gm-meta").textContent));
-  assert.deepEqual(t, ["0 of 60 levels", "0 of 24 levels", "0 of 24 levels", "0 of 120 levels", "0 of 15 levels"]);
-  assert.equal(await page.locator(".gc").count(), 5);
+  assert.deepEqual(t, ["0 of 150 levels", "0 of 24 levels", "0 of 120 levels", "0 of 15 levels"]);
+  assert.equal(await page.locator(".gc").count(), 4);
   await ctx.close();
 });
 

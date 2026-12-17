@@ -14,9 +14,9 @@ export const PAGES = [
   "/javascript-learning/javascript-learning.html", "/react-learning/react-learning.html", "/vue-learning/vue-learning.html",
   "/angular-learning/angular-learning.html", "/fundamentals/computer-basics/com.html", "/fundamentals/programming-basics/prg.html",
   "/advanced-javascript/advanced-javascript.html", "/bootstrap-learning/bootstrap-learning.html", "/tailwind-learning/tailwind-learning.html",
-  "/dashboard.html", "/profile.html", "/play/flex-quest.html", "/play/index.html", "/play/selector-quest.html", "/play/adventure.html", "/play/zombie.html", "/play/arena.html", "/play/html-arena.html", "/play/css-arena.html", "/play/js-arena.html",
+  "/dashboard.html", "/profile.html", "/play/flex-quest.html", "/play/index.html", "/play/adventure.html", "/play/zombie.html", "/play/js-arena.html",
 ];
-const NOINDEX = ["/play/arena.html", "/login.html", "/dashboard.html", "/profile.html"];
+const NOINDEX = ["/login.html", "/dashboard.html", "/profile.html"];
 
 let server, browser, base;
 before(async () => { server = await startServer(); base = `http://127.0.0.1:${server.address().port}`; browser = await chromium.launch(); });
