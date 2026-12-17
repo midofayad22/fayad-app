@@ -93,3 +93,21 @@ test("layout and touch at 360/390/430/820/1366: no overflow, big targets; touch 
   await m.page.screenshot({ path: "/tmp/x/shots/fq-map-390.png", fullPage: true }); await m.ctx.close();
   const d = await open("", { solved: 8 }); await d.page.waitForSelector(".fqg-node"); await d.page.screenshot({ path: "/tmp/x/shots/fq-map-1366.png", fullPage: true }); await d.ctx.close();
 });
+
+test("Layout Harbor: two parts on the map, and the simulator writes copyable code (Flex + Grid)", { timeout: 60000 }, async () => {
+  const { page, ctx, errors } = await open("");
+  assert.equal(await page.locator(".fqg-part").count(), 2);
+  assert.match(await page.locator("h1").textContent(), /Layout Harbor/);
+  await page.click("#fqTabLab");
+  await page.selectOption("#lf-jc", "space-between"); await page.selectOption("#lf-dir", "column");
+  let code = await page.locator(".lab-pane:not([hidden]) .lab-code").first().textContent();
+  assert.match(code, /display: flex;/); assert.match(code, /flex-direction: column;/); assert.match(code, /justify-content: space-between;/);
+  await page.click('.lab-tab[data-k="grid"]');
+  await page.click('.lab-chip[data-p="grail"]');
+  code = await page.locator(".lab-pane:not([hidden]) .lab-code").first().textContent();
+  assert.match(code, /display: grid;/); assert.match(code, /grid-template-areas:/); assert.match(code, /"head head head"/); assert.match(code, /"nav main side"/); assert.match(code, /grid-area: foot;/);
+  await page.click('.lab-chip[data-p="sidebar"]');
+  assert.match(await page.locator(".lab-pane:not([hidden]) .lab-code").first().textContent(), /grid-template-columns: 90px 1fr;/);
+  for (const w of [320, 390, 768, 1280]) { await page.setViewportSize({ width: w, height: 800 }); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "no horizontal overflow at " + w); }
+  assert.deepEqual(errors, []); await ctx.close();
+});

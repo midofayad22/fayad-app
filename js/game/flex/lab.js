@@ -45,7 +45,20 @@ function codeView(title) {
     btn.textContent = T("lab.copied"); setTimeout(() => (btn.textContent = T("lab.copy")), 1400);
   });
   const root = el("div", { class: "lab-codebox" }, el("div", { class: "lab-codebar" }, el("b", {}, title), btn), pre);
-  const set = (lines) => { pre.textContent = ""; lines.forEach((l, i) => { const s = el("span", { class: l.trim().startsWith("/*") ? "lc-c" : /^\s*[\w-]+\s*:/.test(l) ? "lc-p" : "lc-s" }); s.textContent = l; pre.append(s, i < lines.length - 1 ? "\n" : ""); }); };
+  const span = (cls, txt) => { const n = el("span", { class: cls }); n.textContent = txt; return n; };
+  const set = (lines) => {
+    pre.textContent = "";
+    lines.forEach((l, i) => {
+      const m = /^(\s*)([\w-]+)(:\s*)(.*?)(;)(\s*\/\*.*\*\/)?$/.exec(l);
+      if (m) pre.append(m[1], span("lc-p", m[2]), m[3], span("lc-v", m[4]), m[5], m[6] ? span("lc-c", m[6]) : "");
+      else if (l.trim().startsWith("/*") || /^\s*<!--/.test(l)) pre.append(span("lc-c", l));
+      else if (/^\s*grid-template-areas:/.test(l)) { const [a, ...r] = l.split("/*"); pre.append(span("lc-p", a.trimEnd()), r.length ? span("lc-c", "  /*" + r.join("/*")) : ""); }
+      else if (/^\s*"/.test(l)) pre.append(span("lc-v", l));
+      else if (/^\s*<\/?\w/.test(l)) pre.append(l.replace(/^(\s*)(<\/?)(\w+)(.*?)(>)(.*)$/, "$1$2$3$4$5$6") === l ? span("lc-t", l) : span("lc-t", l));
+      else pre.append(span("lc-s", l));
+      if (i < lines.length - 1) pre.append("\n");
+    });
+  };
   return { root, set, btn };
 }
 const decl = (prop, val, note) => `  ${prop}: ${val};${note ? `  /* ${note} */` : ""}`;

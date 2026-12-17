@@ -90,7 +90,16 @@
 .lab-codebox { border-radius: 16px; background: #081521; border: 1px solid var(--fq-line); overflow: hidden; min-width: 0; }
 .lab-codebar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 8px 6px 14px; border-block-end: 1px solid var(--fq-line); color: var(--fq-dim); direction: ltr; } .lab-codebar .fqg-btn { min-height: 38px; padding: 6px 12px; font-size: .85rem; }
 .lab-code { margin: 0; padding: 12px 14px; overflow-x: auto; font: 600 .92rem/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #e8f4f0; text-align: left; tab-size: 2; }
-.lc-p { color: #8be9fd; } .lc-c { color: #7f9bb5; } .lc-s { color: #f4c95d; }
+.lc-p { color: #8be9fd; } .lc-v { color: #f4c95d; } .lc-c { color: #7f9bb5; font-style: italic; } .lc-s { color: #c4b5fd; } .lc-t { color: #8be9fd; }
 @media (max-width: 860px) { .lab-pane { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) { .fqg-parts { grid-template-columns: minmax(0, 1fr); } .fqg-tabs { width: 100%; } .fqg-tab { flex: 1; padding-inline: 8px; } .lab-flexstage, .lab-gridstage { height: 220px; } .lab-track { grid-template-columns: 18px minmax(0, 1fr) minmax(0, 1.4fr) 44px; } }
 @media (prefers-reduced-motion: reduce) { .lab-box, .fqg-part { transition: none; } }
+/* page-level text sits on the page background (light or dark); only the blueprint panels are always dark */
+.fqg-parthead { color: var(--fy-text); }
+.fqg-lab { color: var(--fy-text); } .lab-sub { color: var(--fy-text-soft); }
+.lab-hint { color: var(--fy-brand); }
+html[data-theme="light"] .lab-tab { background: var(--fq-bg); }
+html .fqg .lab-tab[aria-selected="true"] { background: var(--fq-amber); color: #0b1a2a; border-color: var(--fq-amber); }
+html .fqg .lab-tab[aria-selected="false"] { background: var(--fq-panel); color: var(--fq-ink); }
+html .fqg .fqg-tab[aria-selected="true"] { background: var(--fq-cyan); color: #0b1a2a; }
+html .fqg .fqg-tab[aria-selected="false"] { background: transparent; color: var(--fq-dim); }

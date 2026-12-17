@@ -224,3 +224,7 @@ Checklist: [x] Adventure mechanics v2  [x] Zombie web-lab (supersedes the JS-onl
 - JavaScript arena: 57 challenges (js-1..20 untouched; js-21..57 appended, all `expert` level in the data, shown as hard / master in the UI). Checks avoid real timers (the sandbox worker stops after the first macrotask): fake `setTimeout`/`Date.now` or microtask delays.
 - Arena identities v2 (`css/arena-skins-v2.css`): HTML = blueprint + browser window, CSS = paint studio with canvas on top, JS = terminal with console strip. Presentation only.
 - JS interview landing page: nav no longer shows raw i18n keys; raw-key scan of 17 pages x ar/en is clean.
+
+## Layout Harbor (ex Flex Quest) + Quest polish
+- Layout Harbor: two parts (Flexbox quay: levels 1–30, Grid container yard: 31–58), `js/game/flex/levels-extra.js`, simulator `js/game/flex/lab.js` (Flex + Grid builders, template-areas painter, copyable CSS/HTML). Game id `flex` and URL unchanged; server `game_levels` flex 1–80 (migration 0015).
+- JS quest: stage layout without sticky overlap, wrapped code blocks (no horizontal scrollbars), unified hint hover, editor line-wrapping; free-text checks tolerate stray spaces/commas (`__sl` in challenge-lib, `tests/soft-checks.test.mjs`).
