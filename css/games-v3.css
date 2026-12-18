@@ -84,3 +84,12 @@ body.gh-leaving .gh-card:not(.is-opening) { opacity: .55; pointer-events: none; 
 .gh-lbcta-ic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .gh-lbcta-tx { display: grid; gap: 2px; flex: 1; min-width: 0; } .gh-lbcta-tx strong { font-size: 1.1rem; } .gh-lbcta-tx small { color: var(--fy-text-soft); line-height: 1.6; }
 .gh-lbcta-go { font-size: 1.4rem; font-weight: 800; } html[dir="ltr"] .gh-lbcta-go { transform: scaleX(-1); }
+
+/* v4: hub — a calm header, how-it-works as one row, four cards as an even 2×2 */
+.gh-hero { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-block-end: 22px; }
+.gh-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.gh-steps li { padding: 12px 16px; font-size: .95rem; background: transparent; border-style: dashed; }
+.gh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.gh-grid > li, .gh-grid > li > a { height: 100%; }
+.gh-grid > li > a { display: flex; flex-direction: column; }
+@media (max-width: 760px) { .gh-steps, .gh-grid { grid-template-columns: minmax(0, 1fr); } }

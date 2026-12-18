@@ -103,3 +103,64 @@ html .fqg .lab-tab[aria-selected="true"] { background: var(--fq-amber); color: #
 html .fqg .lab-tab[aria-selected="false"] { background: var(--fq-panel); color: var(--fq-ink); }
 html .fqg .fqg-tab[aria-selected="true"] { background: var(--fq-cyan); color: #0b1a2a; }
 html .fqg .fqg-tab[aria-selected="false"] { background: transparent; color: var(--fq-dim); }
+
+/* ---- v4 play screen: a proper game console (mission → stage → editor with toolbar) ---- */
+.fqg-play { gap: 16px; }
+.fqg-bar { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 14px; padding: 10px 14px; }
+.fqg-back { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; font-weight: 700; }
+.fqg-title { min-width: 0; } .fqg-title small { display: block; font-size: .78rem; } .fqg-title h2 { font-size: 1.1rem; }
+.fqg-pager { display: inline-flex; gap: 6px; }
+.fqg-iconbtn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--fq-line); background: rgba(255, 255, 255, .05); color: var(--fq-ink); font: 700 1.3rem/1 inherit; cursor: pointer; }
+[dir="rtl"] .fqg-iconbtn { transform: scaleX(-1); }
+.fqg-iconbtn:hover { border-color: var(--fq-cyan); } .fqg-iconbtn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.fqg-mission { display: flex; align-items: flex-start; gap: 14px; padding: 14px 18px; border-radius: 16px; background: linear-gradient(90deg, rgba(34, 211, 238, .12), rgba(34, 211, 238, .03)); border: 1px solid var(--fq-line); border-inline-start: 4px solid var(--fq-cyan); }
+.fqg-mission-k { flex: none; padding: 3px 12px; border-radius: 99px; background: var(--fq-cyan); color: #04202a; font-weight: 800; font-size: .8rem; margin-block-start: 3px; }
+.fqg-mission p { margin: 0; font-size: 1.06rem; line-height: 1.75; color: #fff; }
+.fqg-brief { display: none; }
+.fqg-stage { display: grid; grid-template-columns: 1fr 1fr; border-radius: 20px; background: var(--fq-bg); border: 1px solid var(--fq-line); overflow: hidden; }
+.fqg-stage .fqg-fig { border: 0; border-radius: 0; background: none; padding: 14px; }
+.fqg-stage .fqg-fig + .fqg-fig { border-inline-start: 1px solid var(--fq-line); background: rgba(34, 211, 238, .035); }
+.fqg-tag { padding: 3px 12px; border-radius: 8px; font-weight: 800; font-size: .82rem; background: rgba(255, 255, 255, .08); color: var(--fq-ink); }
+.is-mine .fqg-tag { background: rgba(34, 211, 238, .16); color: var(--fq-cyan); }
+.fqg-fig figcaption { width: 100%; justify-content: space-between; }
+.fqg-slot { max-width: 380px; margin-inline: auto; }
+.fqg-chips { justify-content: center; }
+.fqg-editor { padding: 0; overflow: hidden; gap: 0; }
+.fqg-edbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 6px 8px 6px 14px; background: #0c2033; border-block-end: 1px solid var(--fq-line); }
+[dir="rtl"] .fqg-edbar { padding: 6px 14px 6px 8px; }
+.fqg-file { display: inline-flex; align-items: center; gap: 8px; font: 700 .82rem ui-monospace, Menlo, Consolas, monospace; color: var(--fq-ink); direction: ltr; }
+.fqg-file i { width: 10px; height: 10px; border-radius: 50%; background: var(--fq-cyan); }
+.fqg-tools { display: flex; gap: 4px; flex-wrap: wrap; }
+.fqg-tool { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--fq-dim); font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer; }
+.fqg-tool svg { width: 18px; height: 18px; flex: none; }
+.fqg-tool:hover:not(:disabled) { background: rgba(255, 255, 255, .08); color: var(--fq-ink); } .fqg-tool:disabled { opacity: .45; cursor: not-allowed; }
+#fqHint:hover:not(:disabled) { color: var(--fq-amber); }
+.fqg-tool:focus-visible { outline: 3px solid #fff; outline-offset: -2px; }
+.fqg-editor textarea, .fqg-editor .fy-cm { border: 0; border-radius: 0; min-height: 190px; }
+.fqg-editor .gk-apply { margin: 0; padding: 10px 14px; background: #0c2033; border-block-start: 1px solid var(--fq-line); }
+.fqg-editor .fy-cm-status { border-block-start: 1px solid var(--fq-line); }
+.fqg-editor .gk-apply-btn { min-width: 170px; }
+.fqg-editor .gk-apply-auto { color: var(--fq-dim); }
+.fqg-card { border-radius: 16px; } .fqg-card.is-hint { border-color: color-mix(in srgb, var(--fq-amber) 55%, var(--fq-line)); background: rgba(244, 201, 93, .07); }
+.fqg-card.is-hint ol { counter-reset: h; list-style: none; padding: 0; } .fqg-card.is-hint li { counter-increment: h; position: relative; padding-inline-start: 30px; }
+.fqg-card.is-hint li::before { content: counter(h); position: absolute; inset-inline-start: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%; background: var(--fq-amber); color: #1c1400; font: 800 .78rem/22px var(--fy-font-en, sans-serif); text-align: center; }
+.fqg-win { grid-template-columns: 1fr; padding: 18px 20px; }
+.fqg-win-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; }
+.fqg-win-ship { font-size: 2rem; } .fqg-win-head b { display: block; font-size: 1.3rem; } #fqWinPts { display: block; font-size: .95rem; }
+.fqg-win .fqg-stars svg { width: 30px; height: 30px; }
+.fqg-win-act .fqg-btn.primary { min-width: 190px; }
+@media (max-width: 860px) { .fqg-bar { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 10px; } .fqg-title { grid-column: 1 / -1; grid-row: 2; } .fqg-stars { justify-self: center; } .fqg-back { grid-column: auto; } }
+@media (max-width: 640px) {
+  .fqg-stage { grid-template-columns: minmax(0, 1fr); } .fqg-stage .fqg-fig + .fqg-fig { border-inline-start: 0; border-block-start: 1px solid var(--fq-line); } .fqg-stage .fqg-fig { padding: 10px 12px; } .fqg-fig figcaption { flex-wrap: wrap; gap: 4px; } .fqg-tag { font-size: .74rem; padding: 2px 8px; }
+  .fqg-mission { flex-direction: column; gap: 8px; } .fqg-tool span { display: none; } .fqg-tool { width: 44px; justify-content: center; padding: 0; } #fqHint span#fqHintLbl { display: inline; } #fqHint { width: auto; padding: 0 10px; }
+  .fqg-editor .gk-apply-btn { flex: 1 1 100%; }
+}
+
+@media (max-width: 860px) {
+  html body .fqg-play > .fqg-bar { order: 0; } html body .fqg-play > .fqg-mission { order: 1; } html body .fqg-play > .fqg-stage { order: 2; }
+  html body .fqg-play > .fqg-work { order: 3; } html body .fqg-play > .fqg-win { order: 4; }
+}
+
+.fqg-slot { position: relative; overflow: hidden; border-radius: 12px; max-width: 400px; }
+.fqg-slot .fq-frame { position: absolute; top: 0; left: 0; width: 324px; height: 204px; transform-origin: 0 0; }
+@media (max-width: 640px) { .fqg-slot { max-width: 100%; } }

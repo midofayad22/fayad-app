@@ -9,14 +9,14 @@ import { makeBoard, compare } from "./board.js";
 import { mountLab } from "./lab.js";
 
 const DICT = {
-  ar: { "fq.home": "الرئيسية", "fq.hub": "الألعاب", "fq.dash": "لوحة التقدم", "fq.name": "ميناء التخطيط · Layout Harbor", "fq.sub": "أنت مشرف الميناء: اكتب CSS حقيقيًا ورتّب الصناديق على الرصيف بـ Flexbox ثم في ساحة الحاويات بـ Grid.", "fq.tabLevels": "المراحل", "fq.tabLab": "المحاكي (يكتب الكود)", "fq.partDone": "{a} من {b} مرحلة", "fq.open": "ابدأ", "fq.again": "أكمل", "fq.points": "نقاط اللعبة",
+  ar: { "fq.home": "الرئيسية", "fq.hub": "الألعاب", "fq.dash": "لوحة التقدم", "fq.name": "ميناء التخطيط · Layout Harbor", "fq.mission": "مهمتك", "fq.mapShort": "الخريطة", "fq.prev": "المرحلة السابقة", "fq.hintN": "تلميح ({a}/{b})", "fq.sub": "أنت مشرف الميناء: اكتب CSS حقيقيًا ورتّب الصناديق على الرصيف بـ Flexbox ثم في ساحة الحاويات بـ Grid.", "fq.tabLevels": "المراحل", "fq.tabLab": "المحاكي (يكتب الكود)", "fq.partDone": "{a} من {b} مرحلة", "fq.open": "ابدأ", "fq.again": "أكمل", "fq.points": "نقاط اللعبة",
     "fq.note": "نقاط اللعبة تُحفظ على هذا الجهاز وتُحسب منفصلة عن نقاط الدروس: 10 نقاط لكل مرحلة تُحلّ لأول مرة (12 للمراحل المتقدمة)، و5 إضافية إن حللتها دون تلميح.",
-    "fq.map": "← الخريطة", "fq.target": "الخطة (الهدف)", "fq.yours": "لوحتك", "fq.hint": "تلميح", "fq.sol": "أرني الحل", "fq.reset": "إعادة الضبط", "fq.learn": "تعلّم", "fq.won": "وصلت الشحنة! 🚢", "fq.alts": "طرق أخرى صحيحة", "fq.next": "المرحلة التالية",
+    "fq.map": "← الخريطة", "fq.target": "الخطة (الهدف)", "fq.yours": "لوحتك", "fq.hint": "تلميح", "fq.sol": "أرني الحل", "fq.reset": "إعادة الضبط", "fq.learn": "تعلّم", "fq.won": "وصلت الشحنة!", "fq.alts": "طرق أخرى صحيحة", "fq.next": "المرحلة التالية",
     level: "المرحلة {n}", placed: "{a} / {b} في مكانها", locked: "أنهِ المرحلة السابقة أولًا", noHint: "لا مزيد من التلميحات. جرّب «أرني الحل» إن علقت.", solShown: "هذا هو الحل المرجعي. اقرأه ثم اكتبه بنفسك لتفهمه.", pts: "+{p} نقطة", again: "حُلّت من قبل", allDone: "أنهيت كل المراحل! أنت مشرف الرصيف الأول 🏆",
     mapHint: "المرحلة {n} · {s}", done: "محلولة", stars: "{n} من 3 نجوم", starWhy: "نجمة لحلّ المرحلة، نجمة لحلّها دون تلميح أو كشف الحل، ونجمة لحلّ مختصر." },
-  en: { "fq.home": "Home", "fq.hub": "Games", "fq.dash": "Progress dashboard", "fq.name": "Layout Harbor", "fq.sub": "You run the harbor: write real CSS to line crates up on the dock with Flexbox, then in the container yard with Grid.", "fq.tabLevels": "Levels", "fq.tabLab": "Simulator (writes the code)", "fq.partDone": "{a} of {b} levels", "fq.open": "Start", "fq.again": "Continue", "fq.points": "Game points",
+  en: { "fq.home": "Home", "fq.hub": "Games", "fq.dash": "Progress dashboard", "fq.name": "Layout Harbor", "fq.mission": "Your mission", "fq.mapShort": "Map", "fq.prev": "Previous level", "fq.hintN": "Hint ({a}/{b})", "fq.sub": "You run the harbor: write real CSS to line crates up on the dock with Flexbox, then in the container yard with Grid.", "fq.tabLevels": "Levels", "fq.tabLab": "Simulator (writes the code)", "fq.partDone": "{a} of {b} levels", "fq.open": "Start", "fq.again": "Continue", "fq.points": "Game points",
     "fq.note": "Game points are saved on this device and counted separately from lesson points: 10 per level solved for the first time (12 for the advanced ones), plus 5 if solved without a hint.",
-    "fq.map": "← Map", "fq.target": "The plan (target)", "fq.yours": "Your board", "fq.hint": "Hint", "fq.sol": "Show solution", "fq.reset": "Reset", "fq.learn": "Learn", "fq.won": "Cargo delivered! 🚢", "fq.alts": "Other valid ways", "fq.next": "Next level",
+    "fq.map": "← Map", "fq.target": "The plan (target)", "fq.yours": "Your board", "fq.hint": "Hint", "fq.sol": "Show solution", "fq.reset": "Reset", "fq.learn": "Learn", "fq.won": "Cargo delivered!", "fq.alts": "Other valid ways", "fq.next": "Next level",
     level: "Level {n}", placed: "{a} / {b} in place", locked: "Finish the previous level first", noHint: "No more hints. Try 'Show solution' if you are stuck.", solShown: "This is the reference solution. Read it, then type it yourself to understand it.", pts: "+{p} points", again: "Already solved", allDone: "You finished every level! Harbor master 🏆",
     mapHint: "Level {n} · {s}", done: "solved", stars: "{n} of 3 stars", starWhy: "One star for solving, one for solving without a hint or the solution, one for a concise solution." },
 };
@@ -73,6 +73,10 @@ function renderMap() {
   });
 }
 
+/* The board is a 324×204 sandboxed page; it scales to the slot so it never clips on narrow phones or wastes space on wide screens. */
+function fitBoards() { document.querySelectorAll(".fqg-slot").forEach((slot) => { const f = slot.querySelector("iframe"); if (!f || !slot.clientWidth) return; f.style.transform = "scale(" + (slot.clientWidth / 324).toFixed(4) + ")"; }); }
+if (window.ResizeObserver) { const ro = new ResizeObserver(fitBoards); document.querySelectorAll(".fqg-slot").forEach((n) => ro.observe(n)); }
+window.addEventListener("resize", fitBoards);
 function show(screen) { $("fqMap").hidden = screen !== "map"; $("fqPlay").hidden = screen !== "play"; window.scrollTo(0, 0); }
 
 async function openLevel(n) {
@@ -81,14 +85,15 @@ async function openLevel(n) {
   clearTimeout(timer); target?.destroy(); mine?.destroy();
   $("fqChap").textContent = (CHAPTERS.find((c) => c.id === l.chapter) || CHAPTERS[0]).name[lang()]; $("fqTitle").textContent = T("level", { n: l.id });
   $("fqBrief").textContent = l.brief[lang()]; $("fqTeach").textContent = l.teach[lang()];
-  $("fqHintBox").hidden = true; $("fqHints").textContent = ""; $("fqWin").hidden = true; $("fqMsg").textContent = ""; $("fqCount").textContent = ""; $("fqChips").textContent = "";
+  $("fqHintBox").hidden = true; $("fqHints").textContent = ""; hintLabel(); $("fqWin").hidden = true; $("fqMsg").textContent = ""; $("fqCount").textContent = ""; $("fqChips").textContent = "";
   paintStars($("fqStarsNow"), readStars()[l.id] || (solvedMap()[l.id] ? 1 : 0));
   show("play");
   target = makeBoard($("fqTarget"), l, { label: T("fq.target") }); mine = makeBoard($("fqMine"), l, { label: T("fq.yours") });
-  targetRects = await target.setCss(l.solution, false);
+  fitBoards(); targetRects = await target.setCss(l.solution, false);
   setCode(l.start); await refresh(false);
 }
 
+function hintLabel() { const l = lvl(); $("fqHintLbl").textContent = hintN ? T("fq.hintN", { a: hintN, b: l.hints.length }) : T("fq.hint"); }
 function setCode(css) {
   const ta = $("fqCss"); ta.value = css;
   if (!editorUp) { editorUp = true; upgradeEditor(ta, { language: "css", onRun: () => da.run() }); }
@@ -117,13 +122,15 @@ function win() {
   document.dispatchEvent(new CustomEvent("fayad:gamepoints", { detail: { points: r.data.points } }));
 }
 
-const da = deferredApply({ ta: $("fqCss"), host: $("fqCss").parentElement, apply: () => refresh(true), key: "fy-auto-preview", btnClass: "fqg-btn primary" });
+const da = deferredApply({ ta: $("fqCss"), host: $("fqCss").parentElement, apply: () => refresh(true), key: "fy-auto-preview", btnClass: "fqg-btn primary", label: lang() === "en" ? "Run" : "تشغيل" });
 $("fqHint").addEventListener("click", () => {
   const l = lvl(); if (hintN >= l.hints.length) { $("fqMsg").textContent = T("noHint"); return; }
-  hinted = true; $("fqHintBox").hidden = false; const li = document.createElement("li"); li.textContent = l.hints[hintN++][lang()]; if (/[;{]/.test(li.textContent)) li.dir = "ltr"; $("fqHints").appendChild(li);
+  hinted = true; $("fqHintBox").hidden = false; const li = document.createElement("li"); li.textContent = l.hints[hintN++][lang()]; if (/[;{]/.test(li.textContent)) li.dir = "ltr"; $("fqHints").appendChild(li); hintLabel();
 });
 $("fqSol").addEventListener("click", () => { solShown = true; $("fqMsg").textContent = T("solShown"); setCode(lvl().solution); refresh(true); });
 $("fqReset").addEventListener("click", () => { setCode(lvl().start); $("fqMsg").textContent = ""; refresh(true); });
+const step = (d) => { const j = idx + d; if (LEVELS[j]) location.hash = "#" + LEVELS[j].id; };
+$("fqPrev").addEventListener("click", () => step(-1)); $("fqNextTop").addEventListener("click", () => step(1));
 $("fqNext").addEventListener("click", () => { location.hash = "#" + LEVELS[Math.min(idx + 1, LEVELS.length - 1)].id; });
 const toMap = () => { location.hash = ""; };
 $("fqBack").addEventListener("click", toMap); $("fqToMap").addEventListener("click", toMap);

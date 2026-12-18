@@ -79,38 +79,41 @@
       <!-- Level -->
       <section id="fqPlay" class="fqg-play" hidden>
         <div class="fqg-bar">
-          <button type="button" class="fqg-back" id="fqBack" data-i18n="fq.map">← الخريطة</button>
+          <button type="button" class="fqg-back" id="fqBack"><span aria-hidden="true">←</span> <span data-i18n="fq.mapShort">الخريطة</span></button>
           <div class="fqg-title"><small id="fqChap"></small><h2 id="fqTitle"></h2></div>
           <span class="fqg-stars" id="fqStarsNow" aria-label="stars"></span>
+          <div class="fqg-pager"><button type="button" class="fqg-iconbtn" id="fqPrev" data-i18n-attr="aria-label:fq.prev" aria-label="المرحلة السابقة">‹</button><button type="button" class="fqg-iconbtn" id="fqNextTop" data-i18n-attr="aria-label:fq.next" aria-label="المرحلة التالية">›</button></div>
         </div>
-        <p class="fqg-brief" id="fqBrief"></p>
-        <div class="fqg-boards">
-          <figure class="fqg-fig"><figcaption data-i18n="fq.target">الخطة (الهدف)</figcaption><div class="fqg-slot" id="fqTarget"></div></figure>
-          <figure class="fqg-fig"><figcaption><span data-i18n="fq.yours">لوحتك</span> <span class="fqg-count" id="fqCount" role="status"></span></figcaption><div class="fqg-slot" id="fqMine"></div>
+        <div class="fqg-mission"><span class="fqg-mission-k" data-i18n="fq.mission">مهمتك</span><p id="fqBrief"></p></div>
+        <div class="fqg-stage">
+          <figure class="fqg-fig is-target"><figcaption><span class="fqg-tag" data-i18n="fq.target">الخطة (الهدف)</span></figcaption><div class="fqg-slot" id="fqTarget"></div></figure>
+          <figure class="fqg-fig is-mine"><figcaption><span class="fqg-tag" data-i18n="fq.yours">لوحتك</span> <span class="fqg-count" id="fqCount" role="status"></span></figcaption><div class="fqg-slot" id="fqMine"></div>
             <div class="fqg-chips" id="fqChips" aria-hidden="true"></div></figure>
         </div>
         <div class="fqg-work">
           <div class="fqg-editor">
-            <label for="fqCss" class="fqg-lbl">CSS</label>
-            <textarea id="fqCss" dir="ltr" spellcheck="false" autocomplete="off" aria-label="CSS"></textarea>
-            <div class="fqg-actions">
-              <button type="button" class="fqg-btn" id="fqHint" data-i18n="fq.hint">تلميح</button>
-              <button type="button" class="fqg-btn" id="fqSol" data-i18n="fq.sol">أرني الحل</button>
-              <button type="button" class="fqg-btn ghost" id="fqReset" data-i18n="fq.reset">إعادة الضبط</button>
+            <div class="fqg-edbar">
+              <span class="fqg-file"><i aria-hidden="true"></i>style.css</span>
+              <div class="fqg-tools">
+                <button type="button" class="fqg-tool" id="fqHint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="fqHintLbl" data-i18n="fq.hint">تلميح</span></button>
+                <button type="button" class="fqg-tool" id="fqSol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-i18n="fq.sol">أرني الحل</span></button>
+                <button type="button" class="fqg-tool" id="fqReset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 108-8H8M8 4L5 7l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="fq.reset">إعادة الضبط</span></button>
+              </div>
             </div>
+            <textarea id="fqCss" dir="ltr" spellcheck="false" autocomplete="off" aria-label="CSS"></textarea>
           </div>
           <aside class="fqg-side">
             <div class="fqg-card"><h3 data-i18n="fq.learn">تعلّم</h3><p id="fqTeach"></p></div>
-            <div class="fqg-card" id="fqHintBox" hidden><h3 data-i18n="fq.hint">تلميح</h3><ol id="fqHints"></ol></div>
+            <div class="fqg-card is-hint" id="fqHintBox" hidden><h3 data-i18n="fq.hint">تلميح</h3><ol id="fqHints"></ol></div>
+            <p class="fqg-msg" id="fqMsg" role="status"></p>
           </aside>
         </div>
         <div class="fqg-win" id="fqWin" hidden role="status" aria-live="polite">
-          <div class="fqg-win-head"><b data-i18n="fq.won">وصلت الشحنة! 🚢</b><span class="fqg-stars" id="fqWinStars"></span><span id="fqWinPts"></span></div>
+          <div class="fqg-win-head"><span class="fqg-win-ship" aria-hidden="true">🚢</span><div><b data-i18n="fq.won">وصلت الشحنة!</b><span id="fqWinPts"></span></div><span class="fqg-stars" id="fqWinStars"></span></div>
           <p id="fqWinWhy"></p>
           <details id="fqAlts" class="fqg-alts"><summary data-i18n="fq.alts">طرق أخرى صحيحة</summary><div id="fqAltList" dir="ltr"></div></details>
           <div class="fqg-win-act"><button type="button" class="fqg-btn primary" id="fqNext" data-i18n="fq.next">المرحلة التالية</button><button type="button" class="fqg-btn ghost" id="fqToMap" data-i18n="fq.map">← الخريطة</button></div>
         </div>
-        <p class="fqg-msg" id="fqMsg" role="status"></p>
       </section>
     </main>
   </body>
