@@ -5,7 +5,7 @@ const ARENA = [
   { id: "js", name: "JavaScript Career Quest", ar: "اللعبة الأهم: 150 مرحلة في 10 عوالم — مقابلات، حوادث إنتاج، مراجعات كود، فريلانس وJavaScript الحديثة.", en: "The flagship: 150 levels in 10 worlds — interviews, production incidents, code reviews, freelance and modern JavaScript." },
 ].map((t) => ({ ...t, arena: true, href: "/play/js-arena.html", total: 150, tag: "150 · " }));
 const GAMES = [
-  { id: "flex", href: "/play/flex-quest.html", name: "Layout Harbor", total: 58, tag: "CSS", ar: "ميناء التخطيط: 58 مرحلة CSS حقيقية بـ Flexbox ثم Grid، ومحاكي يكتب لك الكود.", en: "Layout Harbor: 58 real CSS levels with Flexbox then Grid, plus a simulator that writes the code for you." },
+  { id: "flex", href: "/play/flex-quest.html", name: "Layout Harbor", total: 58, tag: "Flexbox · Grid", ar: "ميناء التخطيط: 58 مرحلة CSS حقيقية بـ Flexbox ثم Grid، ومحاكي يكتب لك الكود.", en: "Layout Harbor: 58 real CSS levels with Flexbox then Grid, plus a simulator that writes the code for you." },
   { id: "adventure", href: "/play/adventure.html", name: "FAYAD Grand Adventure", total: 120, tag: "JavaScript", ar: "قُد البطل بالكتل عبر 120 مستوى: تسلسل وحلقات وشروط ودوال.", en: "Guide the hero with blocks through 120 levels: sequences, loops, conditions and functions." },
   { id: "zombie", href: "/play/zombie.html", name: "Zombie Survival", total: 15, tag: "HTML · CSS · JS", ar: "دافع عن الناجين بكود حقيقي: Flexbox وGrid وposition وtransition، ونماذج HTML الدلالية، وأحداث JavaScript — 15 مهمة.", en: "Defend the survivors with real code: Flexbox, Grid, position, transitions, semantic HTML forms and JavaScript events — 15 missions." },
 ];
