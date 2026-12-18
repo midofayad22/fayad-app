@@ -1,6 +1,6 @@
 /* FAYBIT motion layer (shared). Plain JS, no libraries.
    - reveal: elements with .rv fade/rise once as they enter the viewport
-   - navbar: .is-scrolled state + thin progress line
+   - navbar: .is-scrolled state (no scroll-progress bar: it read as a template gimmick)
    - scroll spy: the active nav link follows the section in view, with a sliding indicator
    - bottom navigation (mobile): same spy
    Content is visible without JS; nothing here changes scroll behaviour. */
@@ -21,18 +21,16 @@
     setTimeout(function () { rv.forEach(function (n) { n.classList.add("is-in"); }); }, 5000); /* never leave content hidden */
   }
 
-  /* navbar state + progress line */
+  /* navbar state */
   var nav = document.getElementById("navbar") || document.querySelector(".navbar");
-  var sp = document.createElement("div"); sp.className = "sp"; sp.setAttribute("aria-hidden", "true"); document.body.appendChild(sp);
   var ticking = false;
   function onScroll() {
     if (ticking) return; ticking = true;
     requestAnimationFrame(function () {
-      var y = window.scrollY || 0, h = document.documentElement.scrollHeight - innerHeight;
+      var y = window.scrollY || 0;
       var s = y > 8;
       if (nav) nav.classList.toggle("is-scrolled", s);
       root.classList.toggle("is-scrolled", s);
-      sp.style.setProperty("--p", h > 0 ? Math.min(1, y / h).toFixed(4) : 0); /* on the bar itself: a root custom property forces a whole-document style recalc every frame */
       ticking = false;
     });
   }

@@ -7,7 +7,7 @@ const STR = {
     errTitle: "تعذّر تحميل فهرس البحث", errBody: "تحقق من اتصالك ثم حاول مرة أخرى.", retry: "إعادة المحاولة",
     recent: "عمليات البحث الأخيرة", clearRecent: "مسح السجل", popular: "ابدأ من هنا", none: "لا توجد نتائج لـ «{q}»", noneHint: "جرّب كلمة أخرى، أو اكتب بالعربية أو الإنجليزية، أو تصفّح المسارات.",
     didYou: "هل تقصد:", browse: "تصفّح كل المسارات", count: "{n} نتيجة", count1: "نتيجة واحدة", all: "الكل", more: "نتائج مقاربة",
-    hint: "↑↓ للتنقل · Enter للفتح · Esc للإغلاق", open: "بحث", openTitle: "بحث (Ctrl+K)",
+    hint: "↑↓ للتنقل · Enter للفتح · Esc للإغلاق", kNav: "تنقّل", kOpen: "افتح", kClose: "أغلق", open: "بحث", openTitle: "بحث (Ctrl+K)",
     type: { course: "مسار", module: "وحدة", lesson: "درس", topic: "موضوع", exercise: "تمرين", game: "لعبة", page: "صفحة" },
     groups: { course: "المسارات", module: "الوحدات", lesson: "الدروس", topic: "المواضيع", exercise: "التمارين", game: "الألعاب", page: "الصفحات" },
   },
@@ -16,7 +16,7 @@ const STR = {
     errTitle: "Could not load the search index", errBody: "Check your connection and try again.", retry: "Try again",
     recent: "Recent searches", clearRecent: "Clear history", popular: "Start here", none: "No results for “{q}”", noneHint: "Try another word, search in Arabic or English, or browse the courses.",
     didYou: "Did you mean:", browse: "Browse all courses", count: "{n} results", count1: "1 result", all: "All", more: "Related results",
-    hint: "↑↓ to move · Enter to open · Esc to close", open: "Search", openTitle: "Search (Ctrl+K)",
+    hint: "↑↓ to move · Enter to open · Esc to close", kNav: "Navigate", kOpen: "Open", kClose: "Close", open: "Search", openTitle: "Search (Ctrl+K)",
     type: { course: "Course", module: "Module", lesson: "Lesson", topic: "Topic", exercise: "Exercise", game: "Game", page: "Page" },
     groups: { course: "Courses", module: "Modules", lesson: "Lessons", topic: "Topics", exercise: "Exercises", game: "Games", page: "Pages" },
   },
@@ -69,7 +69,9 @@ function build() {
   for (const [id] of FILTERS) { const b = el("button", "sx-chip", id === "all" ? t.all : t.groups[id === "course" ? "course" : id === "lesson" ? "lesson" : id === "exercise" ? "exercise" : id === "game" ? "game" : "page"]); b.type = "button"; b.dataset.filter = id; b.setAttribute("aria-pressed", String(id === "all")); b.addEventListener("click", () => { state.filter = id; chips.querySelectorAll(".sx-chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.filter === id))); update(input.value); input.focus(); }); chips.appendChild(b); }
   const status = el("div", "sx-status"); status.id = "sx-status"; status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
   const body = el("div", "sx-body"); body.id = "sx-list"; body.setAttribute("role", "listbox"); body.setAttribute("aria-label", t.label);
-  const foot = el("div", "sx-foot", t.hint);
+  const foot = el("div", "sx-foot");
+  for (const [k, txt] of [["↑↓", t.kNav], ["↵", t.kOpen], ["Esc", t.kClose]]) { const g = el("span", "sx-keyhint"); g.append(el("kbd", "", k), document.createTextNode(txt)); foot.appendChild(g); }
+  foot.setAttribute("aria-label", t.hint);
   panel.append(bar, chips, status, body, foot); root.append(back, panel);
   input.addEventListener("input", () => update(input.value));
   root.addEventListener("keydown", onKey);

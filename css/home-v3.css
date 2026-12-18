@@ -232,3 +232,40 @@ html[data-theme="dark"] .hm-q[data-q="games"] { --c: #a78bfa; } html[data-theme=
 .gc-title { margin-block-start: 0; padding-block-start: 70px; }
 .gc-desc { flex: 1 1 auto; }
 .gc-play { margin-block-start: auto; }
+
+/* ---------- v4: "choose your path" as a curriculum list (one bordered panel per stage, one row per course) ---------- */
+.rd-stage { padding-inline-start: 0; }
+.rd-stage:not(:last-child)::after { display: none; }
+.rd-stage-h { position: static; align-items: center; gap: 12px; min-height: 0; margin: 0 0 12px; font-size: var(--fy-text-lg); }
+.rd-stage-h b { position: static; inset: auto; width: 30px; height: 30px; flex: none; font-size: .85rem; }
+.rd-stage-h small { margin-inline-start: auto; padding: 2px 10px; border-radius: 99px; border: 1px solid var(--fy-border); background: var(--fy-surface); }
+.rd-cards, .rd-cards-2, .rd-cards-3 { display: block; border: 1px solid var(--fy-border); border-radius: 18px; background: var(--fy-surface); overflow: hidden; }
+.rc, html.rc-anim .rc.is-in { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto auto 34px; grid-template-areas: "g t lv m go" "g o lv m go" "bar bar bar bar bar"; align-items: center; gap: 2px 16px; padding: 16px 20px; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; transform: none; }
+.rc + .rc { border-block-start: 1px solid var(--fy-border); }
+.rc:hover, html.rc-anim .rc.is-in:hover { transform: none; background: color-mix(in srgb, var(--fy-course) 7%, transparent); box-shadow: inset 3px 0 0 var(--fy-course); border-color: var(--fy-border); }
+html[dir="rtl"] .rc:hover { box-shadow: inset -3px 0 0 var(--fy-course); }
+.rc:focus-visible { outline-offset: -3px; border-radius: 0; }
+.rc-top { display: contents; }
+.rc-glyph { grid-area: g; width: 48px; height: 48px; border-radius: 13px; }
+.rc-lv { grid-area: lv; justify-self: end; background: none; padding: 0; color: var(--fy-text-muted); font-weight: 600; }
+.rc-title { grid-area: t; align-self: end; } .rc-title strong { font-size: 1.05rem; }
+.rc-oc { grid-area: o; align-self: start; min-height: 0; -webkit-line-clamp: 2; font-size: .88rem; line-height: 1.65; }
+.rc-meta { grid-area: m; display: grid; justify-items: end; gap: 4px; margin: 0; padding: 0; }
+.rc-count, .rc-pre { padding: 0; border: 0; background: none; font-size: .78rem; color: var(--fy-text-muted); }
+.rc-count svg { color: var(--fy-course-ink, var(--fy-brand)); }
+.rc .hm-bar { grid-area: bar; margin-block-start: 10px; } .rc .hm-progress-label { grid-area: bar; }
+.rc-go { grid-area: go; justify-content: center; width: 34px; height: 34px; margin: 0; padding: 0; border-radius: 50%; background: color-mix(in srgb, var(--fy-course) 14%, transparent); }
+.rc-go > span { display: none; } .rc:hover .rc-go { background: var(--fy-course); color: #fff; }
+@media (max-width: 860px) {
+  .rc, html.rc-anim .rc.is-in { grid-template-columns: 44px minmax(0, 1fr) 30px; grid-template-areas: "g t go" "g o go" "g lv go" "g m go" "bar bar bar"; padding: 14px 14px; gap: 2px 12px; }
+  .rc-glyph { width: 44px; height: 44px; } .rc-lv { justify-self: start; font-size: .76rem; } .rc-meta { justify-items: start; grid-auto-flow: column; gap: 4px 14px; flex-wrap: wrap; }
+  .rc-pre { display: none; } .rc-go { width: 30px; height: 30px; }
+}
+.rc-title { justify-self: stretch; } .rc-title strong { unicode-bidi: isolate; text-align: start; }
+
+/* large screens: use the width instead of a narrow centred column */
+@media (min-width: 1500px) {
+  .hm-wrap, .hm-hero > .hm-wrap { width: min(1360px, 100% - 96px); }
+  html .hm-hero h1 { font-size: clamp(3rem, 3.2vw, 4.2rem); }
+  .hm-hero-grid { gap: clamp(48px, 5vw, 96px); }
+}
