@@ -50,3 +50,10 @@ html[data-theme="dark"] [data-page="profile"] { --pa: #f2b84b; --pb: #2dd4bf; --
 [data-page="profile"] .pf-data { margin-block: 14px 40px; border: 1px dashed var(--fy-border); border-radius: 18px; padding: 4px 16px; background: transparent; }
 [data-page="profile"] .pf-data > summary { cursor: pointer; padding: 12px 0; font-weight: 700; color: var(--fy-text-soft); }
 @media (prefers-reduced-motion: reduce) { [data-page="profile"] .pf-chip, [data-page="profile"] .pf-avatar-lg, [data-page="profile"] .pf-course-link { animation: none; transition: none; } }
+
+/* v3.1 — identity row: the name and actions sit clearly below the banner, the avatar overlaps it */
+[data-page="profile"] .pf-id { align-items: start; padding-block-start: calc(clamp(92px, 16vw, 124px) + 16px); }
+[data-page="profile"] .pf-id-text { align-self: center; }
+[data-page="profile"] .pf-cols { align-items: start; }
+[data-page="profile"] .pf-card { transition: border-color .25s, transform .25s; }
+@media (hover: hover) { [data-page="profile"] .pf-card:hover { border-color: color-mix(in srgb, var(--fy-brand) 35%, var(--fy-border)); } }
