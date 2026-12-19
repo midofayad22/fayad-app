@@ -47,6 +47,7 @@
     var last = stages[stages.length - 1];
     if (last && last.getBoundingClientRect().bottom < window.innerHeight * 0.6) cur = stages.length - 1;
     on(cur);
+    stages.forEach(function (st, k) { var sec = st && st.closest(".rd-stage"); if (sec) sec.classList.toggle("is-cur", k === cur); });
   };
   var req = function () { if (!tick) tick = requestAnimationFrame(update); };
   window.addEventListener("scroll", req, { passive: true }); window.addEventListener("resize", req); update();
