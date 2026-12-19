@@ -75,10 +75,12 @@
   var DEFAULTS = {
     themeMode: "dark", accent: "teal", fontScale: 100, contrast: "normal", motion: "system",
     reading: "comfortable", sections: "expanded", explainLang: "auto", editorSize: 16, editorTheme: "dark",
+    accentHex: "", accent2: "auto", accent2Hex: "",
   };
   var ENUMS = {
     themeMode: ["light", "dark", "system"],
-    accent: ["teal", "blue", "violet", "rose", "amber", "slate"],
+    accent: ["teal", "blue", "violet", "rose", "amber", "slate", "custom"],
+    accent2: ["auto", "gold", "blue", "violet", "rose", "teal", "slate", "custom"],
     contrast: ["normal", "high"],
     motion: ["system", "reduce", "full"],
     reading: ["comfortable", "compact"],
@@ -87,13 +89,16 @@
     editorTheme: ["dark", "light"],
   };
   var RANGES = { fontScale: [90, 130], editorSize: [11, 22] };
+  var HEXES = { accentHex: 1, accent2Hex: 1 }; // "" or #rrggbb
+  var SECOND = { gold: "#d9a21b", blue: "#3b82f6", violet: "#8b5cf6", rose: "#e11d48", teal: "#14b8a6", slate: "#64748b" };
 
   function clean(src) {
     var out = {}, k;
     src = src && typeof src === "object" ? src : {};
     for (k in DEFAULTS) {
       var v = src[k];
-      if (ENUMS[k]) out[k] = ENUMS[k].indexOf(v) !== -1 ? v : DEFAULTS[k];
+      if (HEXES[k]) out[k] = typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v) ? v.toLowerCase() : "";
+      else if (ENUMS[k]) out[k] = ENUMS[k].indexOf(v) !== -1 ? v : DEFAULTS[k];
       else {
         v = Math.round(Number(v));
         out[k] = isFinite(v) && v >= RANGES[k][0] && v <= RANGES[k][1] ? v : DEFAULTS[k];
@@ -128,10 +133,47 @@
   function reducedMotion() {
     return V().motion === "reduce" || (V().motion === "system" && !!(mqMotion && mqMotion.matches));
   }
+  /* ---- colour engine: custom primary / secondary colours derived per theme (readable on both) ---- */
+  function hsl(hex) {
+    var r = parseInt(hex.slice(1, 3), 16) / 255, g = parseInt(hex.slice(3, 5), 16) / 255, b = parseInt(hex.slice(5, 7), 16) / 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, h = 0, sat = 0, d = mx - mn;
+    if (d) { sat = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; }
+    return [h, sat, l];
+  }
+  function rgb(h, sat, l) {
+    var c = (1 - Math.abs(2 * l - 1)) * sat, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2, r = 0, g = 0, b = 0;
+    if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; } else if (h < 180) { g = c; b = x; } else if (h < 240) { g = x; b = c; } else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
+    return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+  }
+  function hex2(a) { return "#" + a.map(function (n) { return ("0" + n.toString(16)).slice(-2); }).join(""); }
+  function lum(a) { var f = a.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; }
+  function derive(hex, theme) {
+    var x = hsl(hex), dark = theme === "dark", s2 = Math.min(1, Math.max(0.35, x[1]));
+    var base = rgb(x[0], s2, dark ? Math.max(0.62, Math.min(0.74, x[2])) : Math.min(0.34, Math.max(0.24, x[2])));
+    var light = rgb(x[0], s2, dark ? 0.84 : 0.42), strong = rgb(x[0], s2, dark ? 0.55 : 0.22);
+    return { brand: hex2(base), light: hex2(light), strong: hex2(strong), soft: "rgba(" + base.join(",") + "," + (dark ? 0.14 : 0.09) + ")", on: lum(base) > 0.4 ? "#07121c" : "#ffffff" };
+  }
+  var BRAND_VARS = ["--fy-brand", "--fy-brand-light", "--fy-brand-strong", "--fy-brand-soft", "--fy-on-brand"];
+  var SEC_VARS = ["--fy-gold", "--fy-gold-light", "--fy-gold-soft", "--fy-accent", "--fy-accent-strong", "--fy-accent-soft", "--fy-on-accent", "--fy-accent-warm"];
+  function applyColours(v, theme) {
+    var st = root.style, i, c;
+    if (v.accent === "custom" && v.accentHex) {
+      c = derive(v.accentHex, theme);
+      st.setProperty("--fy-brand", c.brand); st.setProperty("--fy-brand-light", c.light); st.setProperty("--fy-brand-strong", c.strong); st.setProperty("--fy-brand-soft", c.soft); st.setProperty("--fy-on-brand", c.on);
+    } else for (i = 0; i < BRAND_VARS.length; i++) st.removeProperty(BRAND_VARS[i]);
+    var hexS = v.accent2 === "custom" ? v.accent2Hex : SECOND[v.accent2] || "";
+    if (v.accent2 !== "auto" && hexS) {
+      c = derive(hexS, theme);
+      st.setProperty("--fy-gold", c.brand); st.setProperty("--fy-gold-light", c.light); st.setProperty("--fy-gold-soft", c.soft);
+      st.setProperty("--fy-accent", c.brand); st.setProperty("--fy-accent-strong", c.strong); st.setProperty("--fy-accent-soft", c.soft); st.setProperty("--fy-on-accent", c.on); st.setProperty("--fy-accent-warm", c.brand);
+    } else for (i = 0; i < SEC_VARS.length; i++) st.removeProperty(SEC_VARS[i]);
+  }
   function applyAll() {
     var theme = resolvedTheme();
     if (root.getAttribute("data-theme") !== theme) applyTheme(theme);
     root.setAttribute("data-accent", V().accent);
+    root.setAttribute("data-accent2", V().accent2);
+    applyColours(V(), theme);
     root.setAttribute("data-contrast", V().contrast);
     root.setAttribute("data-motion", reducedMotion() ? "reduce" : "full");
     root.setAttribute("data-reading", V().reading);
@@ -159,8 +201,14 @@
     return o;
   }
   // set(patch, opts): validates, persists, applies. opts.remote = true keeps the remote timestamp (no re-upload).
+  var morphTimer = 0;
+  function morph() { // soft cross-fade of colours when a setting changes (skipped for reduced motion)
+    if (reducedMotion()) return;
+    root.classList.add("fy-morph"); clearTimeout(morphTimer); morphTimer = setTimeout(function () { root.classList.remove("fy-morph"); }, 480);
+  }
   function set(patch, opts) {
     opts = opts || {};
+    if (!opts.remote) morph();
     var next = clean(Object.assign({}, state, patch));
     var changed = [];
     for (var k in DEFAULTS) if (next[k] !== state[k]) changed.push(k);
@@ -195,6 +243,7 @@
     set: set,
     // Show a draft without saving it (live preview). preview(null) / discard() returns to the saved state.
     preview: function (patch) {
+      morph();
       var t0 = root.getAttribute("data-theme");
       view = patch ? clean(Object.assign({}, state, patch)) : null;
       applyAll();

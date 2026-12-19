@@ -46,6 +46,7 @@ test("editor size and light editor theme reach the code panels", async () => {
   const r = await page.evaluate(() => { const p = document.querySelector(".editor-panel textarea, .cm-editor") ; const panel = document.querySelector(".editor-panel"); return { fs: getComputedStyle(p).fontSize, bg: getComputedStyle(document.querySelector(".example-card")).backgroundColor }; });
   assert.equal(r.fs, "19px"); assert.match(r.bg, /246, 250, 251/);
   await page.evaluate(() => FAYAD.prefs.set({ editorTheme: "dark" }));
+  await page.waitForTimeout(600); // colours now cross-fade (~0.4s) instead of snapping
   assert.doesNotMatch(await page.evaluate(() => getComputedStyle(document.querySelector(".example-card")).backgroundColor), /246, 250, 251/);
   await ctx.close();
 });

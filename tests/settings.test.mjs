@@ -42,12 +42,12 @@ const STUB = () => {
   } };
 };
 
-test("settings is ONE page: guests see appearance/language/learning only; no accessibility/font-size controls; English has no stray Arabic", async () => {
+test("settings is ONE page: guests see appearance/language/learning only; English has no stray Arabic", async () => {
   for (const lang of ["ar", "en"]) {
     const { ctx, page } = await open("/settings/index.html", { lang });
     assert.deepEqual(page.errs, [], lang);
     assert.deepEqual(await page.locator(".st-sec").evaluateAll((n) => n.map((x) => x.id)), ["look", "learn"]);
-    assert.equal(await page.locator('input[type="range"]').count(), 0, "no sliders");
+    assert.equal(await page.locator("#look .st-sw-row").count(), 2, "primary + secondary colour rows");
     assert.equal(await page.locator("a.st-btn[href='/login.html']").count(), 1);
     assert.equal(await page.evaluate(() => document.documentElement.dir), lang === "ar" ? "rtl" : "ltr");
     if (lang === "en") { const txt = await page.evaluate(() => { const c = document.body.cloneNode(true); c.querySelectorAll("[role=radio],noscript").forEach((e) => e.remove()); return c.innerText + document.title; }); assert.doesNotMatch(txt, /[؀-ۿ]/, txt.match(/[؀-ۿ].{0,20}/)?.[0]); }
@@ -143,5 +143,31 @@ test("avatar: rejects bad type/size, previews, uploads a WebP into <uid>/, updat
   assert.match(await st.innerText(), /updated/);
   await page.getByRole("button", { name: "Remove picture" }).click(); await page.waitForTimeout(200);
   assert.deepEqual(await page.evaluate(() => [__db.profile.avatar_url, __db.removed.length]), [null, 1]);
+  await ctx.close();
+});
+
+test("appearance studio: colours, size, contrast, motion and reading write real preferences and change the real tokens; survive reload; reset restores", async () => {
+  const { ctx, page } = await open("/settings/index.html");
+  const brand = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--fy-brand").trim());
+  const before = await brand();
+  await page.locator('#look .st-sw-row').first().locator('[data-v="violet"]').click();
+  assert.equal((await prefs(page)).accent, "violet"); assert.notEqual(await brand(), before);
+  await page.locator('#look .st-sw-row').nth(1).locator('[data-v="rose"]').click();
+  assert.equal((await prefs(page)).accent2, "rose"); assert.ok(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--fy-gold").trim()));
+  await page.locator("#look .st-sw-pick").first().evaluate((e) => { e.value = "#00aa55"; e.dispatchEvent(new Event("input", { bubbles: true })); });
+  const p1 = await prefs(page); assert.deepEqual([p1.accent, p1.accentHex], ["custom", "#00aa55"]);
+  await page.locator("#fontScale").fill("120"); assert.equal((await prefs(page)).fontScale, 120);
+  assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue("--fy-scale")), "1.2");
+  await page.locator("#hiContrast").check(); assert.equal(await page.evaluate(() => document.documentElement.dataset.contrast), "high");
+  await page.locator('#learn [role="radio"][data-v="reduce"]').click(); assert.equal(await page.evaluate(() => document.documentElement.dataset.motion), "reduce");
+  await page.locator('#learn [role="radio"][data-v="compact"]').click(); assert.equal(await page.evaluate(() => document.documentElement.dataset.reading), "compact");
+  await page.locator("#editorSize").fill("19"); assert.equal((await prefs(page)).editorSize, 19);
+  await page.waitForTimeout(400);
+  assert.match(await page.locator(".st-save-t").innerText(), /device|الجهاز/);
+  await page.reload(); await page.waitForSelector("#look .st-card");
+  const p2 = await prefs(page); assert.deepEqual([p2.accent, p2.accentHex, p2.fontScale, p2.contrast], ["custom", "#00aa55", 120, "high"]);
+  await page.locator(".st-savebar .st-btn").click(); await page.waitForTimeout(500);
+  const p3 = await prefs(page); assert.deepEqual([p3.accent, p3.accent2, p3.fontScale, p3.contrast, p3.accentHex], ["teal", "auto", 100, "normal", ""]);
+  assert.equal(await brand(), before);
   await ctx.close();
 });

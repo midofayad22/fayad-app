@@ -53,7 +53,7 @@ export function field(label, desc, control, id) {
 export function segmented({ label, options, value, onChange, cls }) {
   const g = el("div", { class: "st-seg " + (cls || ""), role: "radiogroup", "aria-label": label });
   const btns = options.map((o) => el("button", { type: "button", role: "radio", "aria-checked": String(o.value === value), tabindex: o.value === value ? "0" : "-1", "data-v": o.value, title: o.hint || null },
-    o.swatch ? el("i", { class: "st-sw", style: `--c:${o.swatch}` }) : null, el("span", {}, o.label)));
+    o.swatch ? el("i", { class: "st-sw", style: `--c:${o.swatch}` }) : null, o.thumb ? el("i", { class: "st-thumb th-" + o.thumb, "aria-hidden": "true" }, el("b", {}), el("s", {}), el("s", {})) : null, el("span", {}, o.label)));
   const set = (v, focus) => { btns.forEach((b) => { const on = b.dataset.v === String(v); b.setAttribute("aria-checked", String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); }); onChange(options.find((o) => String(o.value) === String(v)).value); };
   btns.forEach((b, i) => {
     b.addEventListener("click", () => set(b.dataset.v));

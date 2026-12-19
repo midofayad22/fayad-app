@@ -1,6 +1,6 @@
 /* Settings: ONE page. Account · Appearance & language · Learning · Notifications · Security.
    Everything here is wired to something real (prefs.js, Supabase profile/auth, the notifications table). */
-import { extend, T, el, mount, card, segmented, status, storageNote, F } from "/js/settings/ui.js";
+import { extend, T, el, mount, card, segmented, range, status, storageNote, F } from "/js/settings/ui.js";
 import { renderAccount } from "/js/settings/profile.js";
 import { renderSecurity } from "/js/settings/security.js";
 import * as N from "/js/notifications.js";
@@ -15,6 +15,15 @@ extend({
     "sx.editor": "ثيم المحرر والأكواد", "sx.editorD": "يُطبَّق على محرر الشيفرة وأمثلة الكود في الدروس.",
     "sx.nt": "ما الذي تريد أن يصلك؟", "sx.ntD": "إيقاف نوع يمنع إنشاء إشعاراته مستقبلًا.", "sx.inbox": "فتح مركز الإشعارات", "sx.unread": "غير مقروء",
     "sx.guestA": "سجّل الدخول لإدارة حسابك وإشعاراتك وأمانك", "sx.guestAD": "إعدادات المظهر واللغة والتعلّم تُحفظ على هذا الجهاز دون حساب.",
+    "sx.primary": "اللون الأساسي", "sx.primaryD": "لون الأزرار والروابط والتمييز في كل المنصة.", "sx.secondary": "اللون الثانوي", "sx.secondaryD": "لون الشارات والإبراز الثانوي. «تلقائي» يستخدم ألوان FAYBIT الأصلية.",
+    "sx.auto2": "تلقائي", "sx.custom": "لون مخصص", "sx.c.teal": "تيل", "sx.c.blue": "أزرق", "sx.c.violet": "بنفسجي", "sx.c.rose": "وردي", "sx.c.amber": "كهرماني", "sx.c.slate": "رمادي", "sx.c.gold": "ذهبي",
+    "sx.size": "حجم النص", "sx.sizeD": "يكبّر نص الدروس والصفحات. يمكنك الرجوع إلى 100% في أي وقت.",
+    "sx.preview": "معاينة حيّة", "sx.previewD": "هكذا تبدو المنصة بإعداداتك الحالية.", "sx.pv.title": "درس: المتغيرات", "sx.pv.chip": "قيد التعلّم", "sx.pv.text": "المتغير صندوق يحمل قيمة، ويمكنك تغييرها لاحقًا.", "sx.pv.btn": "ابدأ الدرس", "sx.pv.btn2": "حفظ",
+    "sx.reading": "كثافة القراءة", "sx.readingD": "المسافات بين أسطر وبطاقات الدروس.", "sx.comfy": "مريحة", "sx.compact": "مضغوطة",
+    "sx.edSize": "حجم خط المحرر", "sx.edSizeD": "حجم الكود في المحرر وأمثلة الدروس.",
+    "sx.motion": "الحركة", "sx.motionD": "قلّل الحركة إن كانت تزعجك. «حسب النظام» يتبع جهازك.", "sx.reduce": "أقل", "sx.full": "كاملة",
+    "sx.contrast": "تباين عالٍ", "sx.contrastD": "ألوان أوضح وحدود أقوى للنصوص والأزرار.",
+    "sx.saving": "جارٍ الحفظ…", "sx.savedDevice": "تم الحفظ على هذا الجهاز", "sx.savedLocal": "تم الحفظ، وتتم المزامنة مع حسابك", "sx.synced": "تمت المزامنة مع حسابك ✓", "sx.pending": "محفوظ هنا، وسيُزامَن عند عودة الاتصال", "sx.local": "تُحفظ تغييراتك فورًا على هذا الجهاز", "sx.resetDone": "أُعيدت الإعدادات الافتراضية",
     "sx.reset": "إعادة الضبط الافتراضي", "sx.saved": "تُحفظ التغييرات تلقائيًا",
     "nc.reminder": "تذكير بالتعلّم", "nc.incomplete": "تقدّم غير مكتمل", "nc.points": "النقاط", "nc.achievement": "الإنجازات", "nc.completion": "إنهاء الكورسات", "nc.milestone": "محطات التعلّم", "nc.announcement": "إعلانات المنصة",
     "nd.reminder": "عند الانقطاع 3 أيام أو أكثر (مرة أسبوعيًا كحد أقصى)", "nd.incomplete": "كورس بدأته ولم تتابعه منذ أسبوع", "nd.points": "عند بلوغ 100 و250 و500 و1000 نقطة", "nd.achievement": "أول درس وأول تحدٍّ تحلّه",
@@ -28,6 +37,15 @@ extend({
     "sx.editor": "Editor and code theme", "sx.editorD": "Applies to the code editor and code examples in lessons.",
     "sx.nt": "What do you want to receive?", "sx.ntD": "Turning a type off stops new notifications of that type.", "sx.inbox": "Open notification center", "sx.unread": "unread",
     "sx.guestA": "Sign in to manage your account, notifications and security", "sx.guestAD": "Appearance, language and learning settings are saved on this device without an account.",
+    "sx.primary": "Primary colour", "sx.primaryD": "Buttons, links and highlights across the platform.", "sx.secondary": "Secondary colour", "sx.secondaryD": "Badges and secondary emphasis. “Auto” keeps the original FAYBIT colours.",
+    "sx.auto2": "Auto", "sx.custom": "Custom colour", "sx.c.teal": "Teal", "sx.c.blue": "Blue", "sx.c.violet": "Violet", "sx.c.rose": "Rose", "sx.c.amber": "Amber", "sx.c.slate": "Slate", "sx.c.gold": "Gold",
+    "sx.size": "Text size", "sx.sizeD": "Scales lesson and page text. You can return to 100% any time.",
+    "sx.preview": "Live preview", "sx.previewD": "This is how the platform looks with your settings.", "sx.pv.title": "Lesson: Variables", "sx.pv.chip": "In progress", "sx.pv.text": "A variable is a box that holds a value you can change later.", "sx.pv.btn": "Start lesson", "sx.pv.btn2": "Save",
+    "sx.reading": "Reading density", "sx.readingD": "Spacing between lines and cards in lessons.", "sx.comfy": "Comfortable", "sx.compact": "Compact",
+    "sx.edSize": "Editor font size", "sx.edSizeD": "Code size in the editor and lesson examples.",
+    "sx.motion": "Motion", "sx.motionD": "Reduce motion if it bothers you. “System” follows your device.", "sx.reduce": "Reduced", "sx.full": "Full",
+    "sx.contrast": "High contrast", "sx.contrastD": "Clearer colours and stronger borders for text and buttons.",
+    "sx.saving": "Saving…", "sx.savedDevice": "Saved on this device", "sx.savedLocal": "Saved, syncing to your account", "sx.synced": "Synced to your account ✓", "sx.pending": "Saved here, will sync when you are back online", "sx.local": "Your changes are saved instantly on this device", "sx.resetDone": "Defaults restored",
     "sx.reset": "Reset to defaults", "sx.saved": "Changes save automatically",
     "nc.reminder": "Learning reminders", "nc.incomplete": "Unfinished progress", "nc.points": "Points", "nc.achievement": "Achievements", "nc.completion": "Course completion", "nc.milestone": "Learning milestones", "nc.announcement": "Platform announcements",
     "nd.reminder": "After 3+ days away (at most weekly)", "nd.incomplete": "A course you started but left for a week", "nd.points": "At 100, 250, 500, 1000 points", "nd.achievement": "Your first lesson and first solved challenge",
@@ -62,17 +80,78 @@ mount("index", async (body, account) => {
     ...(user ? [sec("account", T("sx.account"), A)] : []), sec("look", T("sx.look"), L), sec("learn", T("sx.learn"), E), ...(user ? [sec("notif", T("sx.notif"), NN), sec("sec", T("sx.sec"), S)] : []));
   if (user) await Promise.all([renderAccount(A, account), renderNotifPrefs(NN, account), renderSecurity(S, account)]);
 
-  /* Appearance + language: apply instantly, nothing to confirm */
-  const theme = segmented({ label: T("sx.theme"), value: P.all.themeMode, onChange: (v) => P.set({ themeMode: v }), options: [{ value: "light", label: T("sx.light") }, { value: "dark", label: T("sx.dark") }, { value: "system", label: T("sx.system") }] });
+  /* ---------- Appearance studio: every control writes the real preference (prefs.js), applies instantly and syncs to the account ---------- */
+  const THEMES = [["light", "sx.light"], ["dark", "sx.dark"], ["system", "sx.system"]];
+  const theme = segmented({ label: T("sx.theme"), value: P.all.themeMode, onChange: (v) => P.set({ themeMode: v }), cls: "st-seg-cards",
+    options: THEMES.map(([v, k]) => ({ value: v, label: T(k), thumb: v })) });
   const lang = segmented({ label: T("sx.lang"), value: P.lang, onChange: (v) => P.setLang(v), options: [{ value: "ar", label: T("sx.ar") }, { value: "en", label: T("sx.en") }] });
-  L.append(card(T("sx.theme"), T("sx.themeD"), theme), card(T("sx.lang"), T("sx.langD"), lang));
 
-  /* Learning: only the two preferences that change what you read and write in lessons */
+  const PRESETS = { teal: "#14b8a6", blue: "#3b82f6", violet: "#8b5cf6", rose: "#f43f5e", amber: "#f59e0b", slate: "#64748b" };
+  const SECONDARY = { gold: "#d9a21b", blue: "#3b82f6", violet: "#8b5cf6", rose: "#e11d48", teal: "#14b8a6", slate: "#64748b" };
+  /* one swatch row: presets + (optional) "automatic" + a custom colour picker */
+  function swatches({ key, hexKey, presets, auto, label }) {
+    const g = el("div", { class: "st-sw-row", role: "radiogroup", "aria-label": label });
+    const btns = [];
+    const mark = () => { const cur = P.all[key]; btns.forEach((b) => b.setAttribute("aria-checked", String(b.dataset.v === cur))); };
+    const add = (v, bg, name) => { const b = el("button", { type: "button", role: "radio", class: "st-sw-b", "data-v": v, "aria-label": name, title: name, style: `--sw:${bg}` }, el("i", { "aria-hidden": "true" })); b.addEventListener("click", () => { P.set({ [key]: v }); mark(); }); btns.push(b); g.append(b); };
+    if (auto) { const b = el("button", { type: "button", role: "radio", class: "st-sw-b st-sw-auto", "data-v": "auto", "aria-label": T("sx.auto2"), title: T("sx.auto2") }, el("i", { "aria-hidden": "true" })); b.addEventListener("click", () => { P.set({ [key]: "auto" }); mark(); }); btns.push(b); g.append(b); }
+    for (const [v, bg] of Object.entries(presets)) add(v, bg, T("sx.c." + v));
+    const cur = P.all[hexKey] || "#14b8a6";
+    const pick = el("input", { type: "color", class: "st-sw-pick", value: cur, "aria-label": T("sx.custom") });
+    const cb = el("label", { class: "st-sw-b st-sw-custom", "data-v": "custom", role: "radio", title: T("sx.custom"), style: `--sw:${cur}` }, el("i", { "aria-hidden": "true" }), pick);
+    pick.addEventListener("input", () => { cb.style.setProperty("--sw", pick.value); P.set({ [key]: "custom", [hexKey]: pick.value }); mark(); });
+    btns.push(cb); g.append(cb); mark();
+    return g;
+  }
+  const primary = swatches({ key: "accent", hexKey: "accentHex", presets: PRESETS, label: T("sx.primary") });
+  const secondary = swatches({ key: "accent2", hexKey: "accent2Hex", presets: SECONDARY, auto: true, label: T("sx.secondary") });
+
+  const size = range({ id: "fontScale", label: T("sx.size"), min: 90, max: 130, step: 5, value: P.all.fontScale, fmt: (v) => v + "%", onInput: (v) => P.set({ fontScale: v }) });
+  const sizeCard = card(T("sx.size"), T("sx.sizeD"), el("div", { class: "st-size" }, el("span", { class: "st-size-a", "aria-hidden": "true" }, "A"), size, el("span", { class: "st-size-A", "aria-hidden": "true" }, "A")));
+
+  /* live preview: a miniature lesson that uses the very same tokens as the site, so it always shows the truth */
+  const prev = el("div", { class: "st-prev", "aria-hidden": "true" },
+    el("div", { class: "st-prev-top" }, el("b", {}, T("sx.pv.title")), el("span", { class: "st-prev-chip" }, T("sx.pv.chip"))),
+    el("p", {}, T("sx.pv.text")),
+    el("div", { class: "st-prev-bar" }, el("i", {})),
+    el("pre", { class: "st-prev-code", dir: "ltr" }, el("b", {}, "const"), " level ", el("em", {}, "="), " ", el("u", {}, "3"), ";"),
+    el("div", { class: "st-prev-row" }, el("span", { class: "st-prev-btn" }, T("sx.pv.btn")), el("span", { class: "st-prev-btn2" }, T("sx.pv.btn2"))));
+
+  L.className = "st-stack st-bento st-bento-look";
+  L.append(
+    card(T("sx.theme"), T("sx.themeD"), theme),
+    card(T("sx.primary"), T("sx.primaryD"), primary),
+    card(T("sx.secondary"), T("sx.secondaryD"), secondary),
+    sizeCard,
+    card(T("sx.lang"), T("sx.langD"), lang),
+    card(T("sx.preview"), T("sx.previewD"), prev));
+
+  /* learning + accessibility */
   const explain = segmented({ label: T("sx.explain"), value: P.all.explainLang, onChange: (v) => P.set({ explainLang: v }), options: [{ value: "auto", label: T("sx.auto") }, { value: "ar", label: T("sx.ar") }, { value: "en", label: T("sx.en") }] });
   const ed = segmented({ label: T("sx.editor"), value: P.all.editorTheme, onChange: (v) => P.set({ editorTheme: v }), options: [{ value: "dark", label: T("sx.dark") }, { value: "light", label: T("sx.light") }] });
-  E.append(card(T("sx.explain"), T("sx.explainD"), explain), card(T("sx.editor"), T("sx.editorD"), ed));
+  const edSize = range({ id: "editorSize", label: T("sx.edSize"), min: 11, max: 22, step: 1, value: P.all.editorSize, fmt: (v) => v + "px", onInput: (v) => P.set({ editorSize: v }) });
+  const reading = segmented({ label: T("sx.reading"), value: P.all.reading, onChange: (v) => P.set({ reading: v }), options: [{ value: "comfortable", label: T("sx.comfy") }, { value: "compact", label: T("sx.compact") }] });
+  const motion = segmented({ label: T("sx.motion"), value: P.all.motion, onChange: (v) => P.set({ motion: v }), options: [{ value: "system", label: T("sx.system") }, { value: "reduce", label: T("sx.reduce") }, { value: "full", label: T("sx.full") }] });
+  const hc = el("input", { type: "checkbox", id: "hiContrast", role: "switch", checked: P.all.contrast === "high" });
+  hc.addEventListener("change", () => P.set({ contrast: hc.checked ? "high" : "normal" }));
+  E.className = "st-stack st-bento"; 
+  E.append(card(T("sx.explain"), T("sx.explainD"), explain), card(T("sx.reading"), T("sx.readingD"), reading),
+    card(T("sx.editor"), T("sx.editorD"), ed), card(T("sx.edSize"), T("sx.edSizeD"), edSize),
+    card(T("sx.motion"), T("sx.motionD"), motion),
+    el("section", { class: "st-card st-card-row" }, el("label", { class: "st-toggle", for: "hiContrast" }, el("span", { class: "st-toggle-t" }, el("strong", {}, T("sx.contrast")), el("small", {}, T("sx.contrastD"))), hc)));
 
-  body.append(el("div", { class: "st-foot" }, el("p", { class: "st-note" }, user ? T("st.syncNote") : T("st.guest")), el("button", { type: "button", class: "st-btn st-btn-ghost", onclick: () => { P.set({ themeMode: P.defaults.themeMode, explainLang: P.defaults.explainLang, editorTheme: P.defaults.editorTheme }, { touch: true }); location.reload(); } }, T("sx.reset"))));
+  /* save bar: preferences are saved the moment they change (this device always, the account when signed in) */
+  const note = el("span", { class: "st-save-t", role: "status", "aria-live": "polite" });
+  const dot = el("i", { class: "st-save-dot", "aria-hidden": "true" });
+  const setSave = (kind, msg) => { bar.dataset.kind = kind; note.textContent = msg; };
+  const bar = el("div", { class: "st-savebar", "data-kind": "idle" }, dot, note,
+    el("button", { type: "button", class: "st-btn st-btn-ghost", onclick: () => { P.reset(); setSave("ok", T("sx.resetDone")); window.dispatchEvent(new Event("fayad:langchange")); } }, T("sx.reset")));
+  setSave("idle", user ? T("st.syncNote") : T("sx.local"));
+  const onChange = () => { setSave("busy", T("sx.saving")); setTimeout(() => setSave("ok", user ? T("sx.savedLocal") : T("sx.savedDevice")), 250); };
+  const onPushed = (e) => { if (!user) return; setSave(e.detail?.ok ? "ok" : "warn", e.detail?.ok ? T("sx.synced") : T("sx.pending")); };
+  window.addEventListener("fayad:prefschange", onChange); window.addEventListener("fayad:prefspushed", onPushed);
+  document.addEventListener("fayad:langchange", () => { window.removeEventListener("fayad:prefschange", onChange); window.removeEventListener("fayad:prefspushed", onPushed); }, { once: true });
+  body.append(bar);
   if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
   /* the side menu highlights the section being read */
   const links = [...body.querySelectorAll(".st-chips a")];
