@@ -36,13 +36,19 @@
 /* Roadmap stage navigator: highlights the stage in view and glides to a stage on click (hash links keep working without JS). */
 (function () {
   var links = [].slice.call(document.querySelectorAll(".rd-nav a[data-stage]"));
-  if (!links.length || !("IntersectionObserver" in window)) return;
+  if (!links.length) return;
   var stages = links.map(function (a) { return document.getElementById("rdS" + a.getAttribute("data-stage")); });
   var on = function (i) { links.forEach(function (a, k) { a.classList.toggle("is-on", k === i); if (k === i) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); };
-  var seen = {};
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
-    for (var i = 0; i < stages.length; i++) if (stages[i] && seen[stages[i].id]) { on(i); return; }
-  }, { rootMargin: "-20% 0px -55% 0px" });
-  stages.forEach(function (h) { if (h) io.observe(h); });
+  /* active stage = the last one whose top has passed ~40% of the viewport (the old observer kept the tall previous stage active) */
+  var tick = 0;
+  var update = function () {
+    tick = 0; var line = window.innerHeight * 0.4, cur = 0;
+    for (var i = 0; i < stages.length; i++) if (stages[i] && stages[i].getBoundingClientRect().top <= line) cur = i;
+    var last = stages[stages.length - 1];
+    if (last && last.getBoundingClientRect().bottom < window.innerHeight * 0.6) cur = stages.length - 1;
+    on(cur);
+    stages.forEach(function (st, k) { var sec = st && st.closest(".rd-stage"); if (sec) sec.classList.toggle("is-cur", k === cur); });
+  };
+  var req = function () { if (!tick) tick = requestAnimationFrame(update); };
+  window.addEventListener("scroll", req, { passive: true }); window.addEventListener("resize", req); update();
 })();

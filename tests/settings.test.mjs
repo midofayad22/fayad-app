@@ -42,12 +42,12 @@ const STUB = () => {
   } };
 };
 
-test("settings is ONE page: guests see appearance/language/learning only; no accessibility/font-size controls; English has no stray Arabic", async () => {
+test("settings is ONE page: guests see appearance/language/learning only; English has no stray Arabic", async () => {
   for (const lang of ["ar", "en"]) {
     const { ctx, page } = await open("/settings/index.html", { lang });
     assert.deepEqual(page.errs, [], lang);
-    assert.deepEqual(await page.locator(".st-sec").evaluateAll((n) => n.map((x) => x.id)), ["look", "learn"]);
-    assert.equal(await page.locator('input[type="range"]').count(), 0, "no sliders");
+    assert.deepEqual(await page.locator(".st-sec").evaluateAll((n) => n.map((x) => x.id)), ["look"]);
+    assert.equal(await page.locator("#look .st-sw-row").count(), 2, "primary + secondary colour rows");
     assert.equal(await page.locator("a.st-btn[href='/login.html']").count(), 1);
     assert.equal(await page.evaluate(() => document.documentElement.dir), lang === "ar" ? "rtl" : "ltr");
     if (lang === "en") { const txt = await page.evaluate(() => { const c = document.body.cloneNode(true); c.querySelectorAll("[role=radio],noscript").forEach((e) => e.remove()); return c.innerText + document.title; }); assert.doesNotMatch(txt, /[؀-ۿ]/, txt.match(/[؀-ۿ].{0,20}/)?.[0]); }
@@ -56,7 +56,7 @@ test("settings is ONE page: guests see appearance/language/learning only; no acc
 });
 
 test("old settings URLs forward to the right section of the single page", async () => {
-  const map = { profile: "account", security: "sec", appearance: "look", language: "look", learning: "learn", accessibility: "look" };
+  const map = { profile: "account", security: "sec", appearance: "look", language: "look", learning: "look", accessibility: "look" };
   const ctx = await browser.newContext({ serviceWorkers: "block" }); const page = await ctx.newPage();
   for (const [p, anchor] of Object.entries(map)) { await page.goto(base + `/settings/${p}.html`); await page.waitForURL(new RegExp(`/settings/index\\.html#${anchor}$`)); }
   await ctx.close();
@@ -76,7 +76,7 @@ test("theme applies instantly and persists on other pages; language switches int
   await page.goto(base + "/about/about.html"); await page.waitForTimeout(300);
   assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), "light");
   await page.goto(base + "/settings/index.html"); await page.waitForSelector("#look");
-  await page.locator('#look [role="radio"][data-v="en"]').last().click(); await page.waitForTimeout(400);
+  await page.locator('#look .st-lang [data-v="en"]').click(); await page.waitForTimeout(400);
   assert.deepEqual(await page.evaluate(() => [document.documentElement.lang, document.documentElement.dir]), ["en", "ltr"]);
   assert.match(await page.locator("h1").innerText(), /Settings/);
   await ctx.close();
@@ -89,11 +89,10 @@ test("theme: arrow keys move within the radio group", async () => {
   await ctx.close();
 });
 
-test("learning: lesson language and editor theme write the real preferences", async () => {
+test("language: lesson language writes the real preference", async () => {
   const { ctx, page } = await open("/settings/index.html", { lang: "en" });
-  await page.locator('#learn [role="radio"][data-v="en"]').click(); await page.locator('#learn [role="radio"][data-v="light"]').click();
-  const a = await prefs(page); assert.deepEqual([a.explainLang, a.editorTheme], ["en", "light"]);
-  assert.equal(await page.evaluate(() => document.documentElement.dataset.editorTheme), "light");
+  await page.locator('#look .st-sub [role="radio"][data-v="en"]').click();
+  assert.equal((await prefs(page)).explainLang, "en");
   await ctx.close();
 });
 
@@ -101,7 +100,7 @@ const sec = (p, id) => p.locator("#" + id);
 test("signed in: all five sections appear; display name saves to profiles + auth metadata and validates", async () => {
   const { ctx, page } = await open("/settings/index.html", { lang: "en", stub: STUB });
   await page.waitForSelector("#dispName");
-  assert.deepEqual(await page.locator(".st-sec").evaluateAll((n) => n.map((x) => x.id)), ["account", "look", "learn", "notif", "sec"]);
+  assert.deepEqual(await page.locator(".st-sec").evaluateAll((n) => n.map((x) => x.id)), ["look", "account", "notif", "sec"]);
   assert.equal(await page.locator("#dispName").inputValue(), "Old Name");
   assert.match(await sec(page, "account").locator(".st-facts").innerText(), /a@b\.co/);
   await page.fill("#dispName", "   "); await page.getByRole("button", { name: "Save name" }).click();
@@ -143,5 +142,25 @@ test("avatar: rejects bad type/size, previews, uploads a WebP into <uid>/, updat
   assert.match(await st.innerText(), /updated/);
   await page.getByRole("button", { name: "Remove picture" }).click(); await page.waitForTimeout(200);
   assert.deepEqual(await page.evaluate(() => [__db.profile.avatar_url, __db.removed.length]), [null, 1]);
+  await ctx.close();
+});
+
+test("appearance studio: colours, size, contrast, motion and reading write real preferences and change the real tokens; survive reload; reset restores", async () => {
+  const { ctx, page } = await open("/settings/index.html");
+  const brand = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--fy-brand").trim());
+  const before = await brand();
+  await page.locator('#look .st-sw-row').first().locator('[data-v="violet"]').click();
+  assert.equal((await prefs(page)).accent, "violet"); assert.notEqual(await brand(), before);
+  await page.locator('#look .st-sw-row').nth(1).locator('[data-v="rose"]').click();
+  assert.equal((await prefs(page)).accent2, "rose"); assert.ok(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--fy-gold").trim()));
+  await page.locator("#look .st-sw-pick").first().evaluate((e) => { e.value = "#00aa55"; e.dispatchEvent(new Event("input", { bubbles: true })); });
+  const p1 = await prefs(page); assert.deepEqual([p1.accent, p1.accentHex], ["custom", "#00aa55"]);
+  await page.waitForTimeout(400);
+  assert.match(await page.locator(".st-save-t").innerText(), /device|الجهاز/);
+  await page.reload(); await page.waitForSelector("#look .st-card");
+  const p2 = await prefs(page); assert.deepEqual([p2.accent, p2.accentHex, p2.fontScale, p2.contrast], ["custom", "#00aa55", 100, "normal"]);
+  await page.locator(".st-savebar .st-btn").click(); await page.waitForTimeout(500);
+  const p3 = await prefs(page); assert.deepEqual([p3.accent, p3.accent2, p3.fontScale, p3.contrast, p3.accentHex], ["teal", "auto", 100, "normal", ""]);
+  assert.equal(await brand(), before);
   await ctx.close();
 });

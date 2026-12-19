@@ -52,7 +52,10 @@ export function syncPrefs() {
   return running;
 }
 
-function schedule() { clearTimeout(timer); flag(true); timer = setTimeout(syncPrefs, 900); }
+function schedule() {
+  clearTimeout(timer); flag(true);
+  timer = setTimeout(async () => { const r = await syncPrefs(); window.dispatchEvent(new CustomEvent("fayad:prefspushed", { detail: r })); }, 900);
+}
 
 export function start() {
   window.addEventListener("fayad:prefschange", (e) => { if (!e.detail.changed.includes("sync")) schedule(); });

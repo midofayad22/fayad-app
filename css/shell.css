@@ -483,3 +483,19 @@ html[dir="rtl"] .fy-bar-brand::after, html[dir="rtl"] .ac-brand::after { transfo
 .fy-cm .cm-activeLineGutter { color: #c6c6c6; } .fy-cm .cm-selectionBackground, .fy-cm.cm-focused .cm-selectionBackground { background: #264f78 !important; }
 .fy-cm .cm-cursor { border-left-color: #aeafad; }
 .fy-cm-status { background: #007acc; color: #fff; border-block-start: 0; font-weight: 500; }
+
+/* ===== V10: no-jolt loading — JS-filled areas reserve their space and ease in instead of popping, and each page's content fades in once ===== */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes fy-fill { from { opacity: 0; transform: translateY(6px); } }
+  @keyframes fy-page-in { from { opacity: 0; } }
+  @keyframes fy-shimmer { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+  main { animation: fy-page-in .3s ease backwards; }
+  .nav-actions > *, #dStats > *, #dTracks > *, #dGame > *, #dRecent > *, #dAch > *, #dPoints > *, #dContinue > *,
+  #pSummary > *, #pCourses > *, #pAch > *, #stRoot > :not(.st-skel), #lbBody > *, #hmTracks > * { animation: fy-fill .38s cubic-bezier(.2,.7,.2,1) backwards; }
+  /* while still empty: a quiet shimmer block instead of a hole that collapses and then jumps */
+  #dStats:empty, #dTracks:empty, #dGame:empty, #dRecent:empty, #dAch:empty, #pSummary:empty, #pCourses:empty, #pAch:empty {
+    border-radius: 16px; background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--fy-brand) 9%, transparent) 50%, transparent 70%) 0 0 / 240% 100%, var(--fy-surface-2, color-mix(in srgb, var(--fy-text) 4%, transparent)); animation: fy-shimmer 1.4s linear infinite; }
+}
+.nav-actions { min-height: 40px; }
+#dStats:empty { min-height: 96px; } #dTracks:empty { min-height: 260px; } #dGame:empty { min-height: 190px; } #dRecent:empty { min-height: 120px; } #dAch:empty { min-height: 160px; }
+#pSummary:empty { min-height: 96px; } #pCourses:empty { min-height: 220px; } #pAch:empty { min-height: 160px; }

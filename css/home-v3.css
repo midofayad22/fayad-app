@@ -265,7 +265,8 @@ html[dir="rtl"] .rc:hover { box-shadow: inset -3px 0 0 var(--fy-course); }
 
 /* large screens: use the width instead of a narrow centred column */
 @media (min-width: 1500px) {
-  .hm-wrap, .hm-hero > .hm-wrap { width: min(1360px, 100% - 96px); }
+  html:has(.hm-hero) { --container: 1360px; }   /* the navbar and the page share ONE width */
+  .hm-wrap, .hm-hero > .hm-wrap { width: min(1360px, 100% - 48px); }
   html .hm-hero h1 { font-size: clamp(3rem, 3.2vw, 4.2rem); }
   .hm-hero-grid { gap: clamp(48px, 5vw, 96px); }
 }
@@ -351,3 +352,44 @@ html[dir="rtl"] .rc:hover { box-shadow: inset -3px 0 0 var(--fy-course); }
   .rd-cards > .rc + .rc, html.rc-anim .rd-cards > .rc.is-in + .rc.is-in { border-block-start: 1px solid color-mix(in srgb, var(--fy-text) 14%, transparent) !important; border-radius: 0 !important; }
   .rd-cards > .rc:hover { border-radius: 14px !important; }
 }
+
+/* v7 — one hover language for every course row (primary colour, not per-course), consistent count chip and stage navigator */
+.rc, html.rc-anim .rc.is-in { --fy-hover-bar: var(--fy-brand); }
+.rc:hover, html.rc-anim .rc.is-in:hover, html[dir="rtl"] .rc:hover { box-shadow: none; background: color-mix(in srgb, var(--fy-brand) 8%, transparent); }
+.rc::before { content: ""; position: absolute; inset-block: 12px; inset-inline-start: 0; width: 3px; border-radius: 3px; background: var(--fy-brand); transform: scaleY(0); transform-origin: center; transition: transform .28s cubic-bezier(.2,.8,.2,1); }
+.rc:hover::before, .rc:focus-visible::before { transform: scaleY(1); }
+.rc:focus-visible { outline: none; background: color-mix(in srgb, var(--fy-brand) 8%, transparent); }
+.rc-go { background: color-mix(in srgb, var(--fy-brand) 14%, transparent); color: var(--fy-brand); transition: background .2s, color .2s, transform .2s; }
+.rc:hover .rc-go, .rc:focus-visible .rc-go { background: var(--fy-brand); color: var(--fy-on-brand, #04110f); }
+.rc-count { background: var(--fy-brand-soft); color: var(--fy-text); border-color: color-mix(in srgb, var(--fy-brand) 28%, transparent); }
+.rc-count svg { color: var(--fy-brand); }
+@media (min-width: 1100px) {
+  .rd-nav { position: relative; gap: 6px; padding-inline-start: 0; }
+  .rd-nav a { border-radius: 14px; border-color: transparent; background: transparent; min-height: 44px; transition: background .2s, color .2s, border-color .2s; }
+  .rd-nav a:hover { background: color-mix(in srgb, var(--fy-brand) 9%, transparent); border-color: transparent; }
+  .rd-nav a.is-on { background: color-mix(in srgb, var(--fy-brand) 16%, transparent); color: var(--fy-text); border-color: color-mix(in srgb, var(--fy-brand) 45%, transparent); }
+  .rd-nav a.is-on b { background: var(--fy-brand); color: var(--fy-on-brand, #04110f); }
+}
+
+/* navbar and home sections share one content width at every size (the navbar content is --container wide, never narrower than the page) */
+@media (min-width: 720px) and (max-width: 1499px) { .hm-wrap, .hm-hero > .hm-wrap { width: min(1200px, 100% - 48px); } }
+
+/* v8 — the stage you are in is marked on the roadmap itself (filled numbered stop, glow, brand title), and one calmer, richer row hover */
+.rd-stage-h b, .rd-stage-h > span { transition: background-color .3s, color .3s, box-shadow .3s, transform .3s; }
+.rd-stage.is-cur .rd-stage-h > span { color: var(--fy-brand); }
+@media (min-width: 981px) {
+  .rd-stage.is-cur .rd-stage-h b { background: var(--fy-brand); color: var(--fy-on-brand, #04110f); box-shadow: 0 0 0 6px color-mix(in srgb, var(--fy-brand) 20%, transparent); transform: scale(1.06); }
+  .rd-stage:not(.is-cur) .rd-stage-h > span { opacity: .78; }
+  .rd-stage.is-cur::before { background: linear-gradient(to bottom, var(--fy-brand), color-mix(in srgb, var(--fy-brand) 14%, transparent)); }
+}
+@media (max-width: 980px) { .rd-stage.is-cur .rd-stage-h b { background: var(--fy-brand); color: var(--fy-on-brand, #04110f); } }
+@media (hover: hover) {
+  .rc, html.rc-anim .rc.is-in { position: relative; transition: background-color .25s, transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
+  .rc:hover, html.rc-anim .rc.is-in:hover, html[dir="rtl"] .rc:hover {
+    background: linear-gradient(to var(--fy-end, left), color-mix(in srgb, var(--fy-brand) 13%, transparent), transparent 75%), color-mix(in srgb, var(--fy-brand) 4%, transparent);
+    box-shadow: 0 10px 28px -18px color-mix(in srgb, var(--fy-brand) 70%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--fy-brand) 22%, transparent); }
+  html:not([dir="rtl"]) .rc { --fy-end: right; }
+  .rc:hover .rc-title strong, .rc:focus-visible .rc-title strong { color: var(--fy-brand); }
+  .rc:hover .rc-go { transform: translateX(-3px); } html:not([dir="rtl"]) .rc:hover .rc-go { transform: translateX(3px); }
+}
+@media (prefers-reduced-motion: reduce) { .rc:hover, html.rc-anim .rc.is-in:hover { transform: none !important; } }

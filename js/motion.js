@@ -13,6 +13,8 @@
   /* reveal */
   var rv = $$(".rv");
   if (rv.length && "IntersectionObserver" in window && !reduce) {
+    /* anything already on screen is shown as-is: arming the hidden state must never blink existing content */
+    rv.forEach(function (n) { var r = n.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) n.classList.add("is-in"); });
     root.classList.add("rv-on");
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { var t = e.target; t.classList.add("is-in"); io.unobserve(t); /* hand control back to the component's own hover transitions once revealed */ setTimeout(function () { t.classList.remove("rv"); }, 900 + (parseFloat(getComputedStyle(t).getPropertyValue("--i")) || 0) * 80); } });

@@ -347,3 +347,9 @@ a.logo:focus-visible, a.learning-logo:focus-visible, .nav-links a:focus-visible 
 
 /* Touch: no browser default grey tap rectangle (it ignores border-radius); our own :active states give the feedback instead. */
 a, button, summary, label, [role="tab"], [role="button"] { -webkit-tap-highlight-color: transparent; }
+
+/* settings changes cross-fade instead of snapping (class is set by prefs.js for ~0.5s; off when motion is reduced) */
+html.fy-morph, html.fy-morph body, html.fy-morph body *, html.fy-morph body *::before, html.fy-morph body *::after {
+  transition: background-color .4s ease, color .4s ease, border-color .4s ease, fill .4s ease, stroke .4s ease, box-shadow .4s ease, outline-color .4s ease !important;
+}
+html[data-motion="reduce"].fy-morph, html[data-motion="reduce"].fy-morph * { transition: none !important; }
