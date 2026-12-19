@@ -180,3 +180,22 @@ html[data-theme="dark"] .ab3-maker { background-color: #0f3038; }
 @media (prefers-reduced-motion: reduce) { .ab3-page * { transition: none !important; } .ab3-btn:hover, .ab3-games a:hover, .ab3-table tr:hover, .ab3-links a:hover { transform: none; } }
 
 .ab3-links .ab3-links-wide { grid-column: 1 / -1; }
+
+/* owner v2 — identity on the start side, a quiet panel with stack + links on the end side */
+.ab3-maker { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: stretch; gap: clamp(20px, 3.4vw, 48px); }
+.ab3-me-side { display: grid; gap: 12px; align-content: start; padding: clamp(18px, 2.4vw, 28px); border-radius: 20px; background: rgba(234,242,247,.05); border: 1px solid rgba(234,242,247,.14); }
+.ab3-me-side h3 { font-size: var(--fy-text-md, 1rem); letter-spacing: 0; }
+.ab3-me-side > p { margin: 0; font-size: var(--fy-text-sm); line-height: 1.8; }
+.ab3-stack { margin: 0 0 6px; }
+.ab3-links { grid-template-columns: 1fr 1fr; gap: 10px; }
+.ab3-links a { display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-height: 64px; }
+.ab3-lk-ic { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; background: rgba(31,209,191,.14); color: #8ff0e4; }
+.ab3-lk-ic svg { width: 20px; height: 20px; }
+.ab3-lk-tx { display: grid; gap: 1px; min-width: 0; flex: 1; }
+.ab3-lk-tx b { font-size: var(--fy-text-base); } .ab3-lk-tx span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .8rem; }
+.ab3-lk-go { flex: none; width: 16px; height: 16px; color: #8ff0e4; opacity: .6; transition: transform .2s, opacity .2s; }
+html[dir="rtl"] .ab3-lk-go { transform: scaleX(-1); }
+.ab3-links a:hover .ab3-lk-go { opacity: 1; transform: translate(2px, -2px); } html[dir="rtl"] .ab3-links a:hover .ab3-lk-go { transform: scaleX(-1) translate(2px, -2px); }
+.ab3-links .ab3-links-wide a { background: linear-gradient(135deg, rgba(31,209,191,.2), rgba(31,209,191,.06)); border-color: rgba(31,209,191,.5); }
+@media (max-width: 900px) { .ab3-maker { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .ab3-links { grid-template-columns: minmax(0, 1fr); } .ab3-me-side { padding: 16px; } .ab3-stack { margin-bottom: 2px; } }

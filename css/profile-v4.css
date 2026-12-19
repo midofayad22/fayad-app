@@ -1,0 +1,42 @@
+/* Profile v4 — same card language as the dashboard: one primary colour (the user's), no banner, identity row + KPI strip + courses/achievements. Mobile first. */
+[data-page="profile"] { --pa: var(--fy-brand); --pb: var(--fy-brand); --pc: var(--fy-brand); --pd: var(--fy-brand); }
+[data-page="profile"] .pf-head { padding: 18px 0 0; }
+[data-page="profile"] .pf-id { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; padding: 18px; border: 1px solid var(--fy-border); border-radius: 20px; background: var(--fy-surface); text-align: start; }
+[data-page="profile"] .pf-id::before, [data-page="profile"] .pf-id::after { display: none !important; }
+[data-page="profile"] .pf-av-wrap, [data-page="profile"] .pf-id > .pf-avatar { margin: 0; }
+[data-page="profile"] .pf-avatar-lg { width: 84px; height: 84px; border: 0; box-shadow: 0 0 0 3px color-mix(in srgb, var(--fy-brand) 55%, transparent); font-size: 2rem; }
+[data-page="profile"] .pf-av-pen { background: var(--fy-brand); color: var(--fy-on-brand, #04110f); width: 28px; height: 28px; inset-block-end: -2px; }
+[data-page="profile"] .pf-id-text { flex: 1 1 260px; display: grid; gap: 4px; align-content: center; }
+[data-page="profile"] .pf-id-text h1 { font-size: clamp(1.35rem, 3.6vw, 1.8rem); margin: 0; }
+[data-page="profile"] .pf-chips { margin-block: 6px 0; }
+[data-page="profile"] .pf-chip { background: var(--fy-bg); border-color: var(--fy-border); } [data-page="profile"] .pf-chip b { color: var(--fy-brand); }
+[data-page="profile"] .pf-actions { margin-block-start: 8px; } [data-page="profile"] .pf-actions .ac-btn-primary { background: var(--fy-brand); border-color: var(--fy-brand); color: var(--fy-on-brand, #04110f); }
+[data-page="profile"] .pf-actions .ac-btn { border-radius: 99px; min-height: 42px; }
+
+[data-page="profile"] .pf-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-block: 14px; border: 0; }
+[data-page="profile"] .pf-fig, [data-page="profile"] .pf-fig + .pf-fig { position: relative; padding: 14px; border: 1px solid var(--fy-border); border-radius: 18px; background: var(--fy-surface); gap: 2px; }
+[data-page="profile"] .pf-fig i { position: absolute; inset-block-start: 12px; inset-inline-end: 12px; margin: 0; width: 30px; height: 30px; border-radius: 10px; background: var(--fy-brand-soft); color: var(--fy-brand); }
+[data-page="profile"] .pf-fig b { font-size: 1.6rem; } [data-page="profile"] .pf-fig span { font-size: .86rem; }
+
+[data-page="profile"] .pf-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+[data-page="profile"] .pf-card { padding: 18px; border-radius: 20px; }
+[data-page="profile"] .pf-sec-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+[data-page="profile"] .pf-sec-head h2 { font-size: 1.05rem; } [data-page="profile"] .pf-sec-head h2::before { display: none; }
+[data-page="profile"] .pf-more { font-weight: 700; font-size: .88rem; color: var(--fy-brand); }
+[data-page="profile"] .pf-courses { gap: 8px; }
+[data-page="profile"] .pf-course-link { background: var(--fy-bg); border-color: var(--fy-border); box-shadow: none !important; border-radius: 16px; }
+[dir="rtl"] [data-page="profile"] .pf-course-link { box-shadow: none; }
+[data-page="profile"] .pf-course-link:hover { transform: none; border-color: color-mix(in srgb, var(--fy-brand) 55%, var(--fy-border)); background: color-mix(in srgb, var(--fy-brand) 7%, var(--fy-bg)); }
+[data-page="profile"] .pf-course .ac-bar > span { background: var(--fy-brand); }
+[data-page="profile"] .pf-empty { color: var(--fy-text-soft); }
+[data-page="profile"] .pf-ach { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+[data-page="profile"] .pf-badge { padding: 7px 46px 7px 12px; border-radius: 14px; background: var(--fy-bg); border: 1px solid var(--fy-border); opacity: .8; }
+[dir="ltr"] [data-page="profile"] .pf-badge { padding: 7px 12px 7px 46px; }
+[data-page="profile"] .pf-badge::before { inset-block-start: 50%; translate: 0 -50%; width: 26px; height: 26px; border-radius: 50%; }
+[data-page="profile"] .pf-badge.is-earned { opacity: 1; border-color: color-mix(in srgb, var(--fy-brand) 45%, var(--fy-border)); background: color-mix(in srgb, var(--fy-brand) 8%, var(--fy-bg)); }
+[data-page="profile"] .pf-badge.is-earned::before { background: var(--fy-brand); }
+[data-page="profile"] .pf-data { margin-block: 14px 40px; border-style: solid; border-radius: 16px; }
+
+@media (min-width: 760px) { [data-page="profile"] .pf-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { [data-page="profile"] .pf-cols { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; } [data-page="profile"] .pf-card { padding: 22px; } }
+@media (max-width: 560px) { [data-page="profile"] .pf-id { text-align: center; justify-content: center; } [data-page="profile"] .pf-id-text { justify-items: center; flex-basis: 100%; } [data-page="profile"] .pf-chips, [data-page="profile"] .pf-actions { justify-content: center; } }

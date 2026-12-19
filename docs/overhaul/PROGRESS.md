@@ -228,3 +228,9 @@ Checklist: [x] Adventure mechanics v2  [x] Zombie web-lab (supersedes the JS-onl
 ## Layout Harbor (ex Flex Quest) + Quest polish
 - Layout Harbor: two parts (Flexbox quay: levels 1–30, Grid container yard: 31–58), `js/game/flex/levels-extra.js`, simulator `js/game/flex/lab.js` (Flex + Grid builders, template-areas painter, copyable CSS/HTML). Game id `flex` and URL unchanged; server `game_levels` flex 1–80 (migration 0015).
 - JS quest: stage layout without sticky overlap, wrapped code blocks (no horizontal scrollbars), unified hint hover, editor line-wrapping; free-text checks tolerate stray spaces/commas (`__sl` in challenge-lib, `tests/soft-checks.test.mjs`).
+
+## Footer, About owner section, smooth loading, profile (Dec 19)
+- Footer: container width/margins restored on pages without home CSS (`.ft > .hm-wrap`), start-aligned grid, floating back-to-top hidden when the footer has its own.
+- About "maker" section redesigned: identity card + stack + icon link cards (portfolio featured).
+- No-jolt loading: shell.css V10 (page fade-in, JS-filled areas reserve space + shimmer + fade), motion.js no longer blinks already-visible `.rv` content. Cross-page view transitions stay off (they would snapshot an empty navbar).
+- Profile page restyled to match the dashboard (css/profile-v4.css).
