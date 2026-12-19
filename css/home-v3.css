@@ -265,7 +265,8 @@ html[dir="rtl"] .rc:hover { box-shadow: inset -3px 0 0 var(--fy-course); }
 
 /* large screens: use the width instead of a narrow centred column */
 @media (min-width: 1500px) {
-  .hm-wrap, .hm-hero > .hm-wrap { width: min(1360px, 100% - 96px); }
+  html:has(.hm-hero) { --container: 1360px; }   /* the navbar and the page share ONE width */
+  .hm-wrap, .hm-hero > .hm-wrap { width: min(1360px, 100% - 48px); }
   html .hm-hero h1 { font-size: clamp(3rem, 3.2vw, 4.2rem); }
   .hm-hero-grid { gap: clamp(48px, 5vw, 96px); }
 }
@@ -369,3 +370,6 @@ html[dir="rtl"] .rc:hover { box-shadow: inset -3px 0 0 var(--fy-course); }
   .rd-nav a.is-on { background: color-mix(in srgb, var(--fy-brand) 16%, transparent); color: var(--fy-text); border-color: color-mix(in srgb, var(--fy-brand) 45%, transparent); }
   .rd-nav a.is-on b { background: var(--fy-brand); color: var(--fy-on-brand, #04110f); }
 }
+
+/* navbar and home sections share one content width at every size (the navbar content is --container wide, never narrower than the page) */
+@media (min-width: 720px) and (max-width: 1499px) { .hm-wrap, .hm-hero > .hm-wrap { width: min(1200px, 100% - 48px); } }

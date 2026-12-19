@@ -1,6 +1,6 @@
 /* Settings: ONE page. Account · Appearance & language · Learning · Notifications · Security.
    Everything here is wired to something real (prefs.js, Supabase profile/auth, the notifications table). */
-import { extend, T, el, mount, card, segmented, range, status, storageNote, F } from "/js/settings/ui.js";
+import { extend, T, el, mount, card, segmented, status, storageNote, F } from "/js/settings/ui.js";
 import { renderAccount } from "/js/settings/profile.js";
 import { renderSecurity } from "/js/settings/security.js";
 import * as N from "/js/notifications.js";
@@ -73,18 +73,16 @@ async function renderNotifPrefs(body, { user }) {
 
 mount("index", async (body, account) => {
   const { user } = account;
-  const A = el("div", { class: "st-stack" }), L = el("div", { class: "st-stack" }), E = el("div", { class: "st-stack" }), NN = el("div", { class: "st-stack" }), S = el("div", { class: "st-stack" });
-  const chips = (user ? [["account", "sx.account"]] : []).concat([["look", "sx.look"], ["learn", "sx.learn"]], user ? [["notif", "sx.notif"], ["sec", "sx.sec"]] : []);
+  const A = el("div", { class: "st-stack" }), L = el("div", { class: "st-stack" }), NN = el("div", { class: "st-stack" }), S = el("div", { class: "st-stack" });
   if (!user) body.append(card(T("sx.guestA"), T("sx.guestAD"), el("p", {}, el("a", { class: "st-btn", href: "/login.html" }, T("st.signin")))));
-  body.append(el("nav", { class: "st-chips", "aria-label": T("sx.jump") }, chips.map(([id, k]) => el("a", { href: "#" + id, "data-sec": id }, icon(id), el("span", {}, T(k))))),
-    ...(user ? [sec("account", T("sx.account"), A)] : []), sec("look", T("sx.look"), L), sec("learn", T("sx.learn"), E), ...(user ? [sec("notif", T("sx.notif"), NN), sec("sec", T("sx.sec"), S)] : []));
+  body.append(sec("look", T("sx.look"), L), ...(user ? [sec("account", T("sx.account"), A), sec("notif", T("sx.notif"), NN), sec("sec", T("sx.sec"), S)] : []));
   if (user) await Promise.all([renderAccount(A, account), renderNotifPrefs(NN, account), renderSecurity(S, account)]);
 
   /* ---------- Appearance studio: every control writes the real preference (prefs.js), applies instantly and syncs to the account ---------- */
   const THEMES = [["light", "sx.light"], ["dark", "sx.dark"], ["system", "sx.system"]];
   const theme = segmented({ label: T("sx.theme"), value: P.all.themeMode, onChange: (v) => P.set({ themeMode: v }), cls: "st-seg-cards",
     options: THEMES.map(([v, k]) => ({ value: v, label: T(k), thumb: v })) });
-  const lang = segmented({ label: T("sx.lang"), value: P.lang, onChange: (v) => P.setLang(v), options: [{ value: "ar", label: T("sx.ar") }, { value: "en", label: T("sx.en") }] });
+  const lang = segmented({ cls: "st-lang", label: T("sx.lang"), value: P.lang, onChange: (v) => P.setLang(v), options: [{ value: "ar", label: T("sx.ar") }, { value: "en", label: T("sx.en") }] });
 
   const PRESETS = { teal: "#14b8a6", blue: "#3b82f6", violet: "#8b5cf6", rose: "#f43f5e", amber: "#f59e0b", slate: "#64748b" };
   const SECONDARY = { gold: "#d9a21b", blue: "#3b82f6", violet: "#8b5cf6", rose: "#e11d48", teal: "#14b8a6", slate: "#64748b" };
@@ -106,9 +104,6 @@ mount("index", async (body, account) => {
   const primary = swatches({ key: "accent", hexKey: "accentHex", presets: PRESETS, label: T("sx.primary") });
   const secondary = swatches({ key: "accent2", hexKey: "accent2Hex", presets: SECONDARY, auto: true, label: T("sx.secondary") });
 
-  const size = range({ id: "fontScale", label: T("sx.size"), min: 90, max: 130, step: 5, value: P.all.fontScale, fmt: (v) => v + "%", onInput: (v) => P.set({ fontScale: v }) });
-  const sizeCard = card(T("sx.size"), T("sx.sizeD"), el("div", { class: "st-size" }, el("span", { class: "st-size-a", "aria-hidden": "true" }, "A"), size, el("span", { class: "st-size-A", "aria-hidden": "true" }, "A")));
-
   /* live preview: a miniature lesson that uses the very same tokens as the site, so it always shows the truth */
   const prev = el("div", { class: "st-prev", "aria-hidden": "true" },
     el("div", { class: "st-prev-top" }, el("b", {}, T("sx.pv.title")), el("span", { class: "st-prev-chip" }, T("sx.pv.chip"))),
@@ -117,28 +112,16 @@ mount("index", async (body, account) => {
     el("pre", { class: "st-prev-code", dir: "ltr" }, el("b", {}, "const"), " level ", el("em", {}, "="), " ", el("u", {}, "3"), ";"),
     el("div", { class: "st-prev-row" }, el("span", { class: "st-prev-btn" }, T("sx.pv.btn")), el("span", { class: "st-prev-btn2" }, T("sx.pv.btn2"))));
 
+  /* language: interface + lesson text */
+  const explain = segmented({ label: T("sx.explain"), value: P.all.explainLang, onChange: (v) => P.set({ explainLang: v }), options: [{ value: "auto", label: T("sx.auto") }, { value: "ar", label: T("sx.ar") }, { value: "en", label: T("sx.en") }] });
+
   L.className = "st-stack st-bento st-bento-look";
   L.append(
     card(T("sx.theme"), T("sx.themeD"), theme),
     card(T("sx.primary"), T("sx.primaryD"), primary),
     card(T("sx.secondary"), T("sx.secondaryD"), secondary),
-    sizeCard,
-    card(T("sx.lang"), T("sx.langD"), lang),
+    card(T("sx.lang"), T("sx.langD"), lang, el("div", { class: "st-sub" }, el("strong", {}, T("sx.explain")), el("small", {}, T("sx.explainD")), explain)),
     card(T("sx.preview"), T("sx.previewD"), prev));
-
-  /* learning + accessibility */
-  const explain = segmented({ label: T("sx.explain"), value: P.all.explainLang, onChange: (v) => P.set({ explainLang: v }), options: [{ value: "auto", label: T("sx.auto") }, { value: "ar", label: T("sx.ar") }, { value: "en", label: T("sx.en") }] });
-  const ed = segmented({ label: T("sx.editor"), value: P.all.editorTheme, onChange: (v) => P.set({ editorTheme: v }), options: [{ value: "dark", label: T("sx.dark") }, { value: "light", label: T("sx.light") }] });
-  const edSize = range({ id: "editorSize", label: T("sx.edSize"), min: 11, max: 22, step: 1, value: P.all.editorSize, fmt: (v) => v + "px", onInput: (v) => P.set({ editorSize: v }) });
-  const reading = segmented({ label: T("sx.reading"), value: P.all.reading, onChange: (v) => P.set({ reading: v }), options: [{ value: "comfortable", label: T("sx.comfy") }, { value: "compact", label: T("sx.compact") }] });
-  const motion = segmented({ label: T("sx.motion"), value: P.all.motion, onChange: (v) => P.set({ motion: v }), options: [{ value: "system", label: T("sx.system") }, { value: "reduce", label: T("sx.reduce") }, { value: "full", label: T("sx.full") }] });
-  const hc = el("input", { type: "checkbox", id: "hiContrast", role: "switch", checked: P.all.contrast === "high" });
-  hc.addEventListener("change", () => P.set({ contrast: hc.checked ? "high" : "normal" }));
-  E.className = "st-stack st-bento"; 
-  E.append(card(T("sx.explain"), T("sx.explainD"), explain), card(T("sx.reading"), T("sx.readingD"), reading),
-    card(T("sx.editor"), T("sx.editorD"), ed), card(T("sx.edSize"), T("sx.edSizeD"), edSize),
-    card(T("sx.motion"), T("sx.motionD"), motion),
-    el("section", { class: "st-card st-card-row" }, el("label", { class: "st-toggle", for: "hiContrast" }, el("span", { class: "st-toggle-t" }, el("strong", {}, T("sx.contrast")), el("small", {}, T("sx.contrastD"))), hc)));
 
   /* save bar: preferences are saved the moment they change (this device always, the account when signed in) */
   const note = el("span", { class: "st-save-t", role: "status", "aria-live": "polite" });
@@ -153,10 +136,4 @@ mount("index", async (body, account) => {
   document.addEventListener("fayad:langchange", () => { window.removeEventListener("fayad:prefschange", onChange); window.removeEventListener("fayad:prefspushed", onPushed); }, { once: true });
   body.append(bar);
   if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
-  /* the side menu highlights the section being read */
-  const links = [...body.querySelectorAll(".st-chips a")];
-  if ("IntersectionObserver" in window && links.length) {
-    const spy = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) links.forEach((a) => a.toggleAttribute("aria-current", a.dataset.sec === e.target.id)); }, { rootMargin: "-20% 0px -65% 0px" });
-    body.querySelectorAll(".st-sec").forEach((x) => spy.observe(x));
-  }
 });

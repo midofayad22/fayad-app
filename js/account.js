@@ -20,6 +20,8 @@ const NAMES = { com: "Computer Fundamentals", prg: "Programming Fundamentals", h
 i18n?.extend({
   ar: {
     "ac.nav": "حسابي", "st.title": "الإعدادات", "pf.level": "المستوى", "pf.hearts": "القلوب", "pf.edit.avatar": "تغيير الصورة", "pf.ach.none": "لا إنجازات بعد", "pf.data.t": "بياناتك على هذا الجهاز", "ac.home": "الرئيسية", "ac.dashboard": "لوحة التقدم", "ac.profile": "الملف الشخصي",
+    "dv2.sub.guest": "تقدمك محفوظ على هذا الجهاز. سجّل الدخول لتتزامن نقاطك وترتيبك بين أجهزتك.", "dv2.sub.user": "كل أرقامك هنا مرتبطة بحسابك وتتزامن بين أجهزتك.", "dv2.hello": "أهلًا {name}", "dv2.new": "ابدأ رحلتك",
+    "dv2.sync.user": "متزامن مع حسابك", "dv2.sync.guest": "على هذا الجهاز فقط", "dv2.sync.pending": "جارٍ المزامنة…", "dv2.signin": "سجّل الدخول للمزامنة", "dv2.level": "المستوى", "dv2.lessons": "دروس", "dv2.ach.n": "{a} من {b}", "dv2.xp.guest": "سجّل الدخول لتكسب نقاط خبرة وتظهر في الترتيب الأسبوعي.", "dv2.all": "الكل", "dv2.showAll": "عرض كل الإنجازات", "dv2.showLess": "عرض أقل", "dv2.rank": "ترتيبك", "dv2.accuracy": "دقة الإجابات", "dv2.resumeIn": "تابع في {name}",
     "dv.recent": "آخر نشاط", "dv.continue": "تابع من حيث توقفت", "dv.resume": "متابعة", "dv.lesson": "الدرس {n}", "dv.norec": "سيظهر هنا نشاطك بعد أول درس.", "dv.rest": "المتبقي: {n} درسًا",
     "g.title": "مستواك ونقاط الخبرة", "g.level": "المستوى {n}", "g.xp": "{a} / {b} نقطة خبرة للمستوى التالي", "g.streak": "سلسلة الأيام", "g.days": "{n} يوم", "g.hearts": "القلوب", "g.week": "هذا الأسبوع", "g.board": "ترتيب هذا الأسبوع", "g.you": "أنت", "g.guest": "سجّل الدخول لتكسب نقاط خبرة تُحسب على الخادم، وتحافظ على سلسلة أيامك، وتظهر في ترتيب الأسبوع.", "g.noboard": "لا توجد نقاط هذا الأسبوع بعد. أكمل درسًا لتبدأ الترتيب.", "g.note": "تُحسب النقاط على الخادم من دروسك واختباراتك وألعابك المسجّلة، ولا يمكن تعديلها من المتصفح.", "g.next": "قلب جديد خلال {m} دقيقة",
     "d.title": "لوحة التقدم", "d.sub": "كل الأرقام هنا محسوبة من نشاطك الفعلي على هذا الجهاز.",
@@ -43,6 +45,8 @@ i18n?.extend({
   },
   en: {
     "ac.nav": "My account", "st.title": "Settings", "pf.level": "Level", "pf.hearts": "Hearts", "pf.edit.avatar": "Change picture", "pf.ach.none": "No achievements yet", "pf.data.t": "Your data on this device", "ac.home": "Home", "ac.dashboard": "Progress", "ac.profile": "Profile",
+    "dv2.sub.guest": "Your progress is saved on this device. Sign in to sync your points and ranking across devices.", "dv2.sub.user": "Every number here is tied to your account and syncs across your devices.", "dv2.hello": "Welcome, {name}", "dv2.new": "Start your journey",
+    "dv2.sync.user": "Synced to your account", "dv2.sync.guest": "On this device only", "dv2.sync.pending": "Syncing…", "dv2.signin": "Sign in to sync", "dv2.level": "Level", "dv2.lessons": "lessons", "dv2.ach.n": "{a} of {b}", "dv2.xp.guest": "Sign in to earn XP and appear in the weekly ranking.", "dv2.all": "All", "dv2.showAll": "Show all achievements", "dv2.showLess": "Show less", "dv2.rank": "Your rank", "dv2.accuracy": "Answer accuracy", "dv2.resumeIn": "Continue in {name}",
     "dv.recent": "Recent activity", "dv.continue": "Continue where you left off", "dv.resume": "Resume", "dv.lesson": "Lesson {n}", "dv.norec": "Your activity appears here after your first lesson.", "dv.rest": "{n} lessons remaining",
     "g.title": "Your level and XP", "g.level": "Level {n}", "g.xp": "{a} / {b} XP to the next level", "g.streak": "Day streak", "g.days": "{n} days", "g.hearts": "Hearts", "g.week": "This week", "g.board": "This week's ranking", "g.you": "You", "g.guest": "Sign in to earn server-verified XP, keep a day streak and appear in the weekly ranking.", "g.noboard": "No XP this week yet. Complete a lesson to start the ranking.", "g.note": "XP is calculated on the server from your recorded lessons, assessments and games; it cannot be edited from the browser.", "g.next": "Next heart in {m} min",
     "d.title": "Progress dashboard", "d.sub": "Every number here is computed from your real activity on this device.",
@@ -71,28 +75,41 @@ const progress = createProgress({ totals });
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 const nf = () => new Intl.NumberFormat(document.documentElement.lang === "en" ? "en" : "ar-EG-u-nu-latn");
 
-function statCard(value, label, sub) {
-  const c = el("div", "ac-stat");
+const KI = {
+  pts: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>', les: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5zM4 19V5.5"/>',
+  trk: '<path d="M5 21V4M5 5h11l-2 4 2 4H5"/>', acc: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l5-5"/>', cup: '<path d="M7 4h10v4a5 5 0 0 1-10 0zM5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3M12 13v4M8.5 21h7"/>',
+  xp: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', fire: '<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>', heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+};
+const svg = (k, cls) => { const i = el("i", cls || ""); i.setAttribute("aria-hidden", "true"); i.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + KI[k] + "</svg>"; return i; };
+function statCard(value, label, sub, icon) {
+  const c = el("div", "ac-stat dv2-kpi");
   c.append(el("b", "", value), el("span", "", label));
   if (sub) c.append(el("small", "", sub));
+  if (icon) c.append(svg(icon, "dv2-kpi-i"));
   return c;
 }
 
 function stats() { return computeStats(progress.snapshot(), tracks); }
 
 const lessonHash = (cur) => { const m = /(\d+)\s*$/.exec(cur || ""); return m ? `#lesson-${Number(m[1])}` : ""; };
+const SHORT = { com: "PC", prg: "{ }", html: "HTML", css: "CSS", js: "JS", ajs: "JS+", react: "Re", vue: "Vue", angular: "Ng", bs: "B5", tw: "TW" };
+const tile = (id) => { const t = el("span", "dv2-tile", SHORT[id] || id.toUpperCase()); t.setAttribute("aria-hidden", "true"); t.dataset.t = id; return t; };
 function renderContinue(s, n) {
   const box = $("dContinue"); box.textContent = "";
   const t = [...s.perTrack].filter((x) => x.started && !x.done).sort((a, b) => b.updatedAt - a.updatedAt)[0];
   box.hidden = !t; if (!t) return;
   const meta = tracks.find((x) => x.id === t.id); if (!meta) return;
-  const left = el("div", "dv-cont-t"); left.append(el("h2", "dv-cont-h", T("dv.continue")));
-  left.firstChild.id = "dContT";
-  left.append(el("strong", "", NAMES[t.id] || t.id), el("small", "", (t.current ? T("dv.lesson", { n: n.format(Number((/(\d+)\s*$/.exec(t.current) || [0, 0])[1])) }) + " · " : "") + T("dv.rest", { n: n.format(t.total - t.completed) })));
+  const eyebrow = el("h2", "dv2-eyebrow", T("dv.continue")); eyebrow.id = "dContT";
+  const body = el("div", "dv2-cont-b");
+  const info = el("div", "dv2-cont-i");
+  info.append(el("strong", "dv2-cont-n", NAMES[t.id] || t.id), el("small", "", (t.current ? T("dv.lesson", { n: n.format(Number((/(\d+)\s*$/.exec(t.current) || [0, 0])[1])) }) + " · " : "") + T("dv.rest", { n: n.format(t.total - t.completed) })));
+  body.append(tile(t.id), info);
   const bar = el("span", "ac-bar"); bar.setAttribute("role", "progressbar"); bar.setAttribute("aria-label", NAMES[t.id] || t.id); bar.setAttribute("aria-valuemin", "0"); bar.setAttribute("aria-valuemax", "100"); bar.setAttribute("aria-valuenow", String(t.percent));
-  const fill = el("span"); fill.style.width = `${t.percent}%`; bar.append(fill); left.append(bar);
-  const go = el("a", "ac-btn ac-btn-primary", T("dv.resume")); go.href = meta.path + lessonHash(t.current);
-  box.append(left, go);
+  const fill = el("span"); fill.style.width = `${t.percent}%`; bar.append(fill);
+  const pct = el("b", "dv2-cont-p", `${n.format(t.percent)}%`);
+  const go = el("a", "ac-btn ac-btn-primary dv2-go", T("dv.resume")); go.href = meta.path + lessonHash(t.current);
+  const row = el("div", "dv2-cont-r"); row.append(bar, pct);
+  box.append(eyebrow, body, row, go);
 }
 function renderRecent(s, n) {
   const ul = $("dRecent"); ul.textContent = "";
@@ -100,74 +117,111 @@ function renderRecent(s, n) {
   if (!rows.length) { ul.append(el("li", "dv-rec-empty", T("dv.norec"))); return; }
   const loc = document.documentElement.lang === "en" ? "en" : "ar-EG-u-nu-latn";
   for (const t of rows) {
-    const meta = tracks.find((x) => x.id === t.id); const li = el("li", "dv-rec"); const a = el("a", "", ""); a.href = meta ? meta.path + lessonHash(t.current) : "#";
+    const meta = tracks.find((x) => x.id === t.id); const li = el("li", "dv-rec dv2-rec"); const a = el("a", "", ""); a.href = meta ? meta.path + lessonHash(t.current) : "#";
     a.append(el("strong", "", NAMES[t.id] || t.id), el("small", "", T("t.lessons", { done: n.format(t.completed), total: n.format(t.total) })), el("time", "", new Date(t.updatedAt).toLocaleDateString(loc, { day: "numeric", month: "short" })));
     li.append(a); ul.append(li);
   }
 }
 
 let gameSeq = 0;
+function ring(pct, label) {
+  const R = 42, C = 2 * Math.PI * R, d = el("div", "dv2-ring");
+  d.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R}" class="rg-bg"/><circle cx="50" cy="50" r="${R}" class="rg-fg" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - Math.min(100, pct) / 100)).toFixed(1)}"/></svg>`;
+  d.append(el("b", "", label.v), el("small", "", label.l)); return d;
+}
+function setSync(kind) {
+  const b = $("dSync"); if (!b) return; b.dataset.kind = kind; b.textContent = T(kind === "user" ? "dv2.sync.user" : kind === "pending" ? "dv2.sync.pending" : "dv2.sync.guest");
+}
 async function renderGame() {
-  const box = $("dGame"); if (!box) return; box.textContent = ""; const seq = ++gameSeq;
+  const box = $("dGame"), side = $("dBoardCard"); if (!box) return; box.textContent = ""; const seq = ++gameSeq;
   const n = nf(); const user = F.user && F.user();
   box.hidden = false;
-  const h = el("h2", "dv-h", T("g.title")); h.id = "dGameT"; box.append(h);
-  if (!user) { box.append(el("p", "ac-note", T("g.guest"))); const a = el("a", "ac-btn ac-btn-primary", T("p.acc.signin")); a.href = "/login.html?next=" + encodeURIComponent("/dashboard.html"); box.append(a); return; }
+  const h = el("h2", "dv2-eyebrow", T("g.title")); h.id = "dGameT"; box.append(h);
+  if (!user) {
+    setSync("guest"); if (side) side.hidden = true;
+    const ln = el("div", "dv2-guest"); ln.append(el("p", "", T("dv2.xp.guest")));
+    const a = el("a", "ac-btn ac-btn-primary", T("p.acc.signin")); a.href = "/login.html?next=" + encodeURIComponent("/dashboard.html"); ln.append(a); box.append(ln); return;
+  }
+  setSync("pending");
   const data = await gamification();
   if (seq !== gameSeq) return;   // a newer render started while we were waiting: let it own the block
-  if (!data || !data.me) { box.append(el("p", "ac-note", T("p.acc.unavail"))); return; }
-  const m = data.me, wrap = el("div", "dv-game-grid");
-  const lvl = el("div", "dv-level"); lvl.append(el("b", "", T("g.level", { n: n.format(m.level) })), el("small", "", T("g.xp", { a: n.format(m.xp_in_level), b: n.format(m.xp_for_next) })));
-  const bar = el("span", "ac-bar"); bar.setAttribute("role", "progressbar"); bar.setAttribute("aria-label", T("g.level", { n: n.format(m.level) })); bar.setAttribute("aria-valuemin", "0"); bar.setAttribute("aria-valuemax", String(m.xp_for_next)); bar.setAttribute("aria-valuenow", String(m.xp_in_level));
-  const fill = el("span"); fill.style.width = `${Math.min(100, Math.round((m.xp_in_level / m.xp_for_next) * 100))}%`; bar.append(fill); lvl.append(bar);
-  const chips = el("div", "dv-chips");
-  const chip = (cls, v, l) => { const d = el("div", "dv-chip " + cls); d.append(el("b", "", v), el("span", "", l)); return d; };
-  chips.append(chip("is-xp", n.format(m.xp_total), "XP"), chip("is-streak", T("g.days", { n: n.format(m.streak_days) }), T("g.streak")), chip("is-heart", `${n.format(data.hearts ? data.hearts.hearts : 5)} / 5`, data.hearts && data.hearts.hearts < 5 ? T("g.next", { m: n.format(Math.max(1, Math.ceil(data.hearts.next_in_seconds / 60))) }) : T("g.hearts")), chip("is-week", n.format(m.week_xp), T("g.week")));
-  wrap.append(lvl, chips); box.append(wrap);
-  const bh = el("h3", "dv-sub", T("g.board")); box.append(bh);
-  const ol = el("ol", "dv-board");
+  if (!data || !data.me) { setSync("guest"); box.append(el("p", "ac-note", T("p.acc.unavail"))); if (side) side.hidden = true; return; }
+  setSync("user");
+  const m = data.me, pct = m.xp_for_next ? Math.round((m.xp_in_level / m.xp_for_next) * 100) : 0;
+  const top = el("div", "dv2-lvl");
+  top.append(ring(pct, { v: n.format(m.level), l: T("dv2.level") }));
+  const txt = el("div", "dv2-lvl-t"); txt.append(el("strong", "", T("g.level", { n: n.format(m.level) })), el("small", "", T("g.xp", { a: n.format(m.xp_in_level), b: n.format(m.xp_for_next) })));
+  const bar = el("span", "ac-bar"); bar.setAttribute("role", "progressbar"); bar.setAttribute("aria-label", T("g.level", { n: n.format(m.level) })); bar.setAttribute("aria-valuemin", "0"); bar.setAttribute("aria-valuemax", "100"); bar.setAttribute("aria-valuenow", String(pct));
+  const fill = el("span"); fill.style.width = `${Math.min(100, pct)}%`; bar.append(fill); txt.append(bar); top.append(txt); box.append(top);
+  const chips = el("div", "dv2-chips");
+  const chip = (icon, cls, v, l) => { const d = el("div", "dv2-chip " + cls); d.append(svg(icon, "dv2-chip-i")); const t = el("span"); t.append(el("b", "", v), el("small", "", l)); d.append(t); return d; };
+  chips.append(chip("xp", "is-xp", n.format(m.xp_total), "XP"), chip("fire", "is-streak", T("g.days", { n: n.format(m.streak_days) }), T("g.streak")), chip("heart", "is-heart", `${n.format(data.hearts ? data.hearts.hearts : 5)} / 5`, (data.hearts && T("g.hearts")) || T("g.hearts")));
+  box.append(chips);
+  if (!side) return;
+  side.textContent = ""; side.hidden = false;
+  const hd = el("div", "dv2-ch"); const hh = el("h2", "", T("g.board")); hh.id = "dBoardT"; hd.append(hh); side.append(hd);
+  const ol = el("ol", "dv2-board");
   if (!data.board.length) ol.append(el("li", "dv-rec-empty", T("g.noboard")));
-  for (const r of data.board) { const li = el("li", r.is_me ? "is-me" : ""); li.append(el("span", "dv-rank", n.format(r.rank)), el("strong", "", r.is_me ? `${r.display_name} · ${T("g.you")}` : r.display_name), el("em", "", `${n.format(r.xp)} XP`)); ol.append(li); }
-  box.append(ol, el("p", "ac-note", T("g.note")));
+  for (const r of data.board.slice(0, 5)) { const li = el("li", r.is_me ? "is-me" : ""); li.append(el("span", "dv-rank", n.format(r.rank)), el("strong", "", r.is_me ? `${r.display_name} · ${T("g.you")}` : r.display_name), el("em", "", `${n.format(r.xp)} XP`)); ol.append(li); }
+  side.append(ol);
 }
 
 function renderDashboard() {
   const s = stats(); const n = nf(); const g = s.totals;
-  $("dEmpty").hidden = g.completed > 0 || g.quizAttempts > 0 || g.tracksStarted > 0;
+  const empty = g.completed === 0 && g.quizAttempts === 0 && g.tracksStarted === 0;
+  $("dEmpty").hidden = !empty;
+  const user = F.user && F.user();
+  const nm = user && (user.name || user.email) ? String(user.name || user.email).split(/[\s@]/)[0] : "";
+  const h1 = document.querySelector(".dv2-head h1"); if (h1) h1.textContent = nm ? T("dv2.hello", { name: nm }) : T("d.title");
+  const sub = $("dSub"); if (sub) sub.textContent = user ? T("dv2.sub.user") : T("dv2.sub.guest");
   const box = $("dStats"); box.textContent = "";
   box.append(
-    statCard(n.format(s.points), T("s.points")),
-    statCard(n.format(g.completed), T("s.completed"), `${n.format(g.percent)}% ${T("s.percent")}`),
-    statCard(`\u2066${n.format(g.tracksDone)} / ${n.format(g.tracks)}\u2069`, T("s.tracks")),
-    statCard(n.format(g.tracksStarted), T("s.started")),
-    statCard(n.format(g.quizCorrect), T("s.correct")),
-    statCard(n.format(g.quizAttempts), T("s.attempts"), g.accuracy === null ? "" : `${T("s.accuracy")}: ${n.format(g.accuracy)}%`),
-    statCard(n.format(g.assessmentsPassed), T("s.assess")),
+    statCard(n.format(s.points), T("s.points"), "", "pts"),
+    statCard(n.format(g.completed), T("s.completed"), `${n.format(g.percent)}% ${T("s.percent")}`, "les"),
+    statCard(`\u2066${n.format(g.tracksDone)} / ${n.format(g.tracks)}\u2069`, T("s.tracks"), `${n.format(g.tracksStarted)} ${T("s.started")}`, "trk"),
+    statCard(g.accuracy === null ? "—" : `${n.format(g.accuracy)}%`, T("dv2.accuracy"), `${n.format(g.quizCorrect)} / ${n.format(g.quizAttempts)}`, "acc"),
+    statCard(n.format(g.assessmentsPassed), T("s.assess"), s.lastActivityAt ? `${T("s.last")}: ${new Date(s.lastActivityAt).toLocaleDateString(document.documentElement.lang === "en" ? "en" : "ar-EG-u-nu-latn", { day: "numeric", month: "short" })}` : "", "cup"),
   );
-  if (s.lastActivityAt) box.append(statCard(new Date(s.lastActivityAt).toLocaleDateString(document.documentElement.lang === "en" ? "en" : "ar-EG-u-nu-latn", { day: "numeric", month: "short", year: "numeric" }), T("s.last")));
 
   const list = $("dTracks"); list.textContent = "";
-  for (const t of s.perTrack) {
+  const touched = (t) => t.started || t.quizAttempts || (t.assessment && t.assessment.attempts);
+  const rank = (t) => (touched(t) && !t.done ? 0 : t.done ? 1 : 2);
+  const ordered = [...s.perTrack].sort((a, b) => rank(a) - rank(b) || b.updatedAt - a.updatedAt);
+  for (const t of ordered) {
     const meta = tracks.find((x) => x.id === t.id);
-    const card = el("a", "ac-track"); card.href = meta.path; card.dataset.course = t.id;
+    const card = el("a", "ac-track dv2-row" + (t.done ? " is-done" : touched(t) ? " is-on" : " is-idle")); card.href = meta.path; card.dataset.course = t.id;
+    const main = el("span", "dv2-row-m");
     const top = el("span", "ac-track-top");
     top.append(el("strong", "", NAMES[t.id] || t.id), el("em", "", t.done ? T("t.done") : t.started ? `${n.format(t.percent)}%` : T("t.none")));
     const bar = el("span", "ac-bar"); bar.setAttribute("role", "progressbar"); bar.setAttribute("aria-label", NAMES[t.id] || t.id);
     bar.setAttribute("aria-valuemin", "0"); bar.setAttribute("aria-valuemax", "100"); bar.setAttribute("aria-valuenow", String(t.percent));
     const fill = el("span"); fill.style.width = `${t.percent}%`; bar.append(fill);
-    card.append(top, bar, el("small", "", T("t.lessons", { done: n.format(t.completed), total: n.format(t.total) })));
-    if (t.quizAttempts) card.append(el("small", "", T("t.quiz", { c: n.format(t.quizCorrect), a: n.format(t.quizAttempts) })));
-    if (t.assessment && t.assessment.attempts) card.append(el("small", "", T("t.assess", { p: n.format(t.assessment.bestPct) }) + (t.assessment.passed ? ` — ${T("t.assess.pass")}` : "")));
-    list.append(card);
+    const meta2 = el("span", "dv2-row-s");
+    meta2.append(el("small", "", T("t.lessons", { done: n.format(t.completed), total: n.format(t.total) })));
+    if (t.quizAttempts) meta2.append(el("small", "", T("t.quiz", { c: n.format(t.quizCorrect), a: n.format(t.quizAttempts) })));
+    if (t.assessment && t.assessment.attempts) meta2.append(el("small", "", T("t.assess", { p: n.format(t.assessment.bestPct) }) + (t.assessment.passed ? ` — ${T("t.assess.pass")}` : "")));
+    main.append(top, bar, meta2);
+    card.append(tile(t.id), main); list.append(card);
   }
 
   renderContinue(s, n); renderRecent(s, n); renderGame();
-  const ach = $("dAch"); ach.textContent = "";
-  for (const a of s.achievements) {
+  const ach = $("dAch"); ach.textContent = ""; let earned = 0;
+  const ratio = (x) => (x.earned ? 2 : x.target ? x.progress / x.target : 0);
+  const sorted = [...s.achievements].sort((x, y) => ratio(y) - ratio(x));
+  const SHOW = 5; const extra = [];
+  sorted.forEach((a, i) => {
+    if (a.earned) earned++;
     const li = el("li", "ac-ach-item" + (a.earned ? " is-earned" : "")); li.dataset.id = a.id;
-    li.append(el("strong", "", T("a." + a.id)), el("small", "", a.earned ? T("a.earned") : `\u2066${n.format(a.progress)} / ${n.format(a.target)}\u2069 — ${T("a.locked")}`));
-    ach.append(li);
+    const ic = svg(a.earned ? "cup" : "pts", "dv2-ach-i");
+    const tx = el("span", "dv2-ach-t"); tx.append(el("strong", "", T("a." + a.id)), el("small", "", a.earned ? T("a.earned") : `\u2066${n.format(a.progress)} / ${n.format(a.target)}\u2069`));
+    li.append(ic, tx); if (i >= SHOW) { li.hidden = true; extra.push(li); } ach.append(li);
+  });
+  if (extra.length) {
+    const more = el("button", "dv2-more", T("dv2.showAll")); more.type = "button"; more.setAttribute("aria-expanded", "false");
+    more.addEventListener("click", () => { const open = more.getAttribute("aria-expanded") !== "true"; extra.forEach((x) => { x.hidden = !open; }); more.setAttribute("aria-expanded", String(open)); more.textContent = T(open ? "dv2.showLess" : "dv2.showAll"); });
+    const li = el("li", "dv2-more-li"); li.append(more); ach.append(li);
   }
+  const an = $("dAchN"); if (an) an.textContent = T("dv2.ach.n", { a: n.format(earned), b: n.format(s.achievements.length) });
   $("dPoints").textContent = T("d.points.note", { l: POINTS.lesson, c: POINTS.correctAnswer, t: POINTS.trackComplete, a: POINTS.assessmentPassed });
 }
 
