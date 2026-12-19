@@ -111,3 +111,17 @@ test("Layout Harbor: two parts on the map, and the simulator writes copyable cod
   for (const w of [320, 390, 768, 1280]) { await page.setViewportSize({ width: w, height: 800 }); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "no horizontal overflow at " + w); }
   assert.deepEqual(errors, []); await ctx.close();
 });
+
+test("Run button always applies and reports progress; the editor is the VS Code-style one", { timeout: 60000 }, async () => {
+  const { page, ctx, errors } = await open("#1");
+  await page.waitForSelector(".fy-cm", { timeout: 15000 });
+  await page.click(".gk-apply-btn");
+  await page.waitForFunction(() => /\d+ من \d+|كل الصناديق/.test(document.querySelector("#fqRun")?.textContent || ""));
+  const first = await page.locator("#fqRun").textContent();
+  await page.evaluate(() => { document.querySelector("#fqRun").textContent = ""; });
+  await page.click(".gk-apply-btn");   // unchanged code: must still run
+  await page.waitForFunction(() => (document.querySelector("#fqRun")?.textContent || "").length > 0);
+  assert.equal(await page.locator("#fqRun").textContent(), first);
+  assert.match(await page.locator(".fy-cm-status").textContent(), /UTF-8/);
+  assert.deepEqual(errors, []); await ctx.close();
+});
