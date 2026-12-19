@@ -138,7 +138,7 @@ function renderDashboard() {
   box.append(
     statCard(n.format(s.points), T("s.points")),
     statCard(n.format(g.completed), T("s.completed"), `${n.format(g.percent)}% ${T("s.percent")}`),
-    statCard(`${n.format(g.tracksDone)} / ${n.format(g.tracks)}`, T("s.tracks")),
+    statCard(`\u2066${n.format(g.tracksDone)} / ${n.format(g.tracks)}\u2069`, T("s.tracks")),
     statCard(n.format(g.tracksStarted), T("s.started")),
     statCard(n.format(g.quizCorrect), T("s.correct")),
     statCard(n.format(g.quizAttempts), T("s.attempts"), g.accuracy === null ? "" : `${T("s.accuracy")}: ${n.format(g.accuracy)}%`),

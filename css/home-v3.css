@@ -332,7 +332,7 @@ html[dir="rtl"] .rc:hover { box-shadow: inset -3px 0 0 var(--fy-course); }
 @media (min-width: 981px) {
   .rd-stage { position: relative; padding-inline-start: 64px; }
   .rd-stage::before { content: ""; position: absolute; inset-block: 44px -34px; inset-inline-start: 19px; width: 2px; border-radius: 2px; background: linear-gradient(to bottom, color-mix(in srgb, var(--fy-brand) 55%, transparent), color-mix(in srgb, var(--fy-brand) 10%, transparent)); }
-  .rd-stage:last-of-type::before { display: none; }
+  .rd-stage:last-child::before { display: none; }
   .rd-stage-h { display: block; margin-block: 0 8px; }
   .rd-stage-h small { display: none; }
   .rd-stage-h b { position: absolute; inset-inline-start: 0; inset-block-start: 0; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; font-size: 1rem; background: var(--fy-bg, #07141b); border: 2px solid var(--fy-brand); color: var(--fy-brand); }
@@ -343,4 +343,11 @@ html[dir="rtl"] .rc:hover { box-shadow: inset -3px 0 0 var(--fy-course); }
   .rc:hover { background: color-mix(in srgb, var(--fy-course, var(--fy-brand)) 9%, transparent); }
   .rc-pre { display: none; }
   .rc-go { opacity: .55; } .rc:hover .rc-go { opacity: 1; }
+}
+
+@media (min-width: 981px) {
+  .rd-stage { padding-block-end: 8px; margin-block-end: 20px; }
+  .rd-stage::before { inset-block-end: -20px; }
+  .rd-cards > .rc + .rc, html.rc-anim .rd-cards > .rc.is-in + .rc.is-in { border-block-start: 1px solid color-mix(in srgb, var(--fy-text) 14%, transparent) !important; border-radius: 0 !important; }
+  .rd-cards > .rc:hover { border-radius: 14px !important; }
 }

@@ -64,3 +64,12 @@
 .lbp-head[data-scope="games"] span:nth-child(3), .lbp-head[data-scope="games"] span:nth-child(4), .lbp-head[data-scope="learn"] span:nth-child(3), .lbp-head[data-scope="learn"] span:nth-child(4),
 .lbp-list[data-scope="games"] .lbp-c-k, .lbp-list[data-scope="games"] .lbp-c-g, .lbp-list[data-scope="learn"] .lbp-c-k, .lbp-list[data-scope="learn"] .lbp-c-g { display: none; }
 @media (max-width: 640px) { .lbp-head[data-scope="games"], .lbp-head[data-scope="learn"], .lbp-list[data-scope="games"] > li, .lbp-list[data-scope="learn"] > li { grid-template-columns: 1.8rem minmax(0, 1fr) 4.6rem; } }
+
+/* phones: tabs share one row, no long intro or fairness footnote — the table is the page */
+@media (max-width: 640px) {
+  .lbp-sub, .lbp .ac-note:not(#lbMsg) { display: none; }
+  .lbp-hero { padding: 16px; }
+  .lbp-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; flex-wrap: nowrap; }
+  .lbp-tabs button { min-height: 44px; padding: 0 6px; gap: 5px; justify-content: center; font-size: .82rem; white-space: nowrap; }
+  .lbp-tabs button svg { width: 16px; height: 16px; }
+}
