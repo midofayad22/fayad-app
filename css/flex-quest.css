@@ -178,3 +178,11 @@ html .fqg .fqg-tab[aria-selected="false"] { background: transparent; color: var(
 .fqg-lab, .fqg-chapters { margin-block-start: 0; }
 .fqg-chap { margin-block: 14px 0; }
 .fqg-slot, .fqg-slot .fq-frame { background: #081521; }
+
+/* phones: Layout Harbor opens straight into the levels — no logo, no long intro, no how-to panel */
+@media (max-width: 640px) {
+  .fqg-logo, .fqg-hero p, .gd-howto { display: none; }
+  .fqg-hero { padding: 14px 16px; } .fqg-hero h1 { font-size: 1.35rem; }
+  .fqg-parts { grid-template-columns: minmax(0, 1fr); gap: 10px; } .fqg-part { padding: 14px 16px; gap: 6px; } .fqg-part p { display: none; }
+  .fqg-tabs { position: sticky; top: 64px; z-index: 5; }
+}

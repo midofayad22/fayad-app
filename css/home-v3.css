@@ -285,3 +285,45 @@ html[dir="rtl"] .rc:hover { box-shadow: inset -3px 0 0 var(--fy-course); }
   .rc-count { grid-row: auto; margin-block-start: 8px; justify-self: start; } .rc-pre { display: none; }
   .rc-glyph { width: 48px; height: 48px; }
 }
+
+/* =====================================================================
+   Phones are a different design, not a squeezed desktop: only what helps a thumb-sized decision stays.
+   Hero: headline + two buttons + a short topic row. Courses: a compact list. Games: a 2×2 of tiles.
+   ===================================================================== */
+@media (max-width: 720px) {
+  /* hero */
+  .hm-win, .hs-facts, .hm-strip { display: none !important; }
+  .hs-chips .hs-chip:nth-child(n+5) { display: none; }
+  .hs { margin-block-start: 8px; } .hs-t { margin-bottom: 8px; }
+  .hm-actions { flex-direction: column; align-items: stretch; gap: 10px; }
+  .hm-actions .hm-cta, .hm-actions .hm-cta2 { width: 100%; justify-content: center; min-height: 52px; }
+  .hm-hero { padding-block-end: 28px; }
+
+  /* choose your path: one compact list per stage */
+  .rd-kicker, .rd-sub, .rd-nav, .rd-stage-h small { display: none; }
+  .rd-head { margin-block-end: 14px; } .rd-head h2 { font-size: 1.7rem; margin-bottom: 12px; }
+  .rd-head .rd-btn { width: 100%; justify-content: center; min-height: 48px; }
+  .rd-stage { margin-block-end: 22px; }
+  .rd-stage-h { font-size: 1rem; margin-bottom: 8px; } .rd-stage-h b { width: 26px; height: 26px; font-size: .78rem; }
+  .rd-cards, .rd-cards-2, .rd-cards-3 { border-radius: 16px; }
+  .rc, html.rc-anim .rc.is-in { grid-template-columns: 44px minmax(0, 1fr) 24px; grid-template-areas: "g t go" "g c go" "bar bar bar"; gap: 1px 12px; padding: 12px 14px; align-items: center; }
+  .rc-glyph { width: 44px; height: 44px; border-radius: 12px; }
+  .rc-oc, .rc-pre { display: none; }
+  .rc-title strong { font-size: 1rem; line-height: 1.35; }
+  .rc-count { grid-row: auto; margin: 0; padding: 0; background: none; font-size: .78rem; font-weight: 500; color: var(--fy-text-muted); }
+  .rc-go { width: 24px; height: 24px; background: none; } .rc-go svg { width: 18px; height: 18px; } .rc:hover .rc-go { background: none; color: var(--fy-course); }
+
+  /* how a lesson works: four numbered tiles, titles only */
+  .hm-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .hm-steps li { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--fy-border); border-radius: 14px; background: var(--fy-surface); }
+  .hm-steps li > div > span { display: none; } .hm-steps strong { font-size: .92rem; }
+
+  /* games: a 2×2 of tiles */
+  .gm-head .rd-sub, .gm-head .rd-kicker { display: none; }
+  .gm-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .gc { padding: 14px 12px; min-height: 0; gap: 8px; }
+  .gc-vis, .gc-desc, .gc-lv { display: none; }
+  .gc-chip { position: static; align-self: flex-start; font-size: .72rem; }
+  .gc-title, html .gc .gc-title { padding-block-start: 0; margin: 0; font-size: 1rem; line-height: 1.35; }
+  .gc-play { font-size: .85rem; }
+}
