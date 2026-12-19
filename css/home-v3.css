@@ -327,3 +327,20 @@ html[dir="rtl"] .rc:hover { box-shadow: inset -3px 0 0 var(--fy-course); }
   .gc-title, html .gc .gc-title { padding-block-start: 0; margin: 0; font-size: 1rem; line-height: 1.35; }
   .gc-play { font-size: .85rem; }
 }
+
+/* v6 (desktop): "اختر مسارك" as a roadmap — one rail, numbered stops, borderless rows; no captions, no prerequisite column */
+@media (min-width: 981px) {
+  .rd-stage { position: relative; padding-inline-start: 64px; }
+  .rd-stage::before { content: ""; position: absolute; inset-block: 44px -34px; inset-inline-start: 19px; width: 2px; border-radius: 2px; background: linear-gradient(to bottom, color-mix(in srgb, var(--fy-brand) 55%, transparent), color-mix(in srgb, var(--fy-brand) 10%, transparent)); }
+  .rd-stage:last-of-type::before { display: none; }
+  .rd-stage-h { display: block; margin-block: 0 8px; }
+  .rd-stage-h small { display: none; }
+  .rd-stage-h b { position: absolute; inset-inline-start: 0; inset-block-start: 0; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; font-size: 1rem; background: var(--fy-bg, #07141b); border: 2px solid var(--fy-brand); color: var(--fy-brand); }
+  .rd-stage-h span { font-size: 1.35rem; line-height: 40px; }
+  .rd-cards { border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; gap: 0 !important; }
+  .rc, html.rc-anim .rc.is-in { grid-template-columns: 52px minmax(0, 1fr) 110px 28px; grid-template-areas: "g t c go" "g o c go" "bar bar bar bar"; border: 0; border-radius: 14px; background: transparent; box-shadow: none; padding: 14px 16px; }
+  .rc + .rc { border-block-start: 1px solid color-mix(in srgb, var(--fy-text) 9%, transparent); border-start-start-radius: 0; border-start-end-radius: 0; }
+  .rc:hover { background: color-mix(in srgb, var(--fy-course, var(--fy-brand)) 9%, transparent); }
+  .rc-pre { display: none; }
+  .rc-go { opacity: .55; } .rc:hover .rc-go { opacity: 1; }
+}
