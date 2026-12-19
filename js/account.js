@@ -34,7 +34,7 @@ i18n?.extend({
     "a.first-lesson": "أول درس", "a.ten-lessons": "10 دروس", "a.fifty-lessons": "50 درسًا", "a.hundred-lessons": "100 درس",
     "a.first-track": "أول مسار مكتمل", "a.three-tracks": "3 مسارات مكتملة", "a.quiz-25": "25 إجابة صحيحة", "a.quiz-100": "100 إجابة صحيحة", "a.assessment": "نجاح في تقييم نهائي",
     "a.earned": "تم الإنجاز", "a.locked": "قيد التقدم",
-    "d.points.note": "{l} نقاط لكل درس مكتمل، و{c} لكل سؤال أُجيب عنه صحيحًا (مرة واحدة لكل سؤال)، و{t} لكل مسار مكتمل، و{a} لكل تقييم نهائي ناجح.",
+    "dv2.pt.sub": "قواعد حساب نقاطك ومستواك", "dv2.pt.l": "درس مكتمل", "dv2.pt.c": "إجابة صحيحة", "dv2.pt.t": "مسار مكتمل", "dv2.pt.a": "تقييم نهائي ناجح", "dv2.pt.u": "نقطة", "dv2.pt.once": "مرة واحدة لكل سؤال", "d.points.note": "{l} نقاط لكل درس مكتمل، و{c} لكل سؤال أُجيب عنه صحيحًا (مرة واحدة لكل سؤال)، و{t} لكل مسار مكتمل، و{a} لكل تقييم نهائي ناجح.",
     "pf.nostart": "لم تبدأ أي مسار بعد.", "pf.browse": "تصفّح المسارات", "pf.more": "{n} مسارًا آخر متاحًا للبدء",
     "pf.courses": "التقدم في المسارات", "pf.details": "تفاصيل الحساب", "pf.edit": "تعديل الملف الشخصي", "pf.guest": "زائر", "pf.guestNote": "تعلّم بدون حساب؛ يُحفظ تقدمك على هذا الجهاز. أنشئ حسابًا لحفظ اسمك وصورتك.", "pf.signedIn": "تم تسجيل الدخول. اسمك وصورتك محفوظان في حسابك.", "pf.accuracy": "دقة الإجابات", "pf.none": "لم تبدأ بعد", "pf.last": "آخر نشاط", "pf.noact": "لا يوجد نشاط بعد", "pf.started": "قيد التقدم", "pf.mode": "نوع الحساب", "pf.modeGuest": "زائر (على هذا الجهاز)", "pf.modeUser": "حساب مسجّل",
     "p.title": "الملف الشخصي", "p.sub": "بيانات حسابك وتفضيلاتك.", "p.summary": "ملخص التعلم", "p.seeDash": "افتح لوحة التقدم",
@@ -59,7 +59,7 @@ i18n?.extend({
     "a.first-lesson": "First lesson", "a.ten-lessons": "10 lessons", "a.fifty-lessons": "50 lessons", "a.hundred-lessons": "100 lessons",
     "a.first-track": "First course completed", "a.three-tracks": "3 courses completed", "a.quiz-25": "25 correct answers", "a.quiz-100": "100 correct answers", "a.assessment": "Passed a final assessment",
     "a.earned": "Earned", "a.locked": "In progress",
-    "d.points.note": "{l} points per completed lesson, {c} per quiz question answered correctly (once per question), {t} per completed course and {a} per passed final assessment.",
+    "dv2.pt.sub": "The rules behind your points.", "dv2.pt.l": "Lesson completed", "dv2.pt.c": "Correct answer", "dv2.pt.t": "Course completed", "dv2.pt.a": "Final assessment passed", "dv2.pt.u": "pts", "dv2.pt.once": "Once per question", "d.points.note": "{l} points per completed lesson, {c} per quiz question answered correctly (once per question), {t} per completed course and {a} per passed final assessment.",
     "pf.nostart": "You have not started a course yet.", "pf.browse": "Browse courses", "pf.more": "{n} more courses available",
     "pf.courses": "Course progress", "pf.details": "Account details", "pf.edit": "Edit profile", "pf.guest": "Guest", "pf.guestNote": "You are learning without an account; progress stays on this device. Create an account to keep your name and picture.", "pf.signedIn": "Signed in. Your name and picture are saved to your account.", "pf.accuracy": "Answer accuracy", "pf.none": "Not started", "pf.last": "Last activity", "pf.noact": "No activity yet", "pf.started": "In progress", "pf.mode": "Account type", "pf.modeGuest": "Guest (this device)", "pf.modeUser": "Registered account",
     "p.title": "Profile", "p.sub": "Your account details and preferences.", "p.summary": "Learning summary", "p.seeDash": "Open the progress dashboard",
@@ -222,7 +222,14 @@ function renderDashboard() {
     const li = el("li", "dv2-more-li"); li.append(more); ach.append(li);
   }
   const an = $("dAchN"); if (an) an.textContent = T("dv2.ach.n", { a: n.format(earned), b: n.format(s.achievements.length) });
-  $("dPoints").textContent = T("d.points.note", { l: POINTS.lesson, c: POINTS.correctAnswer, t: POINTS.trackComplete, a: POINTS.assessmentPassed });
+  var pe = $("dPoints");
+  if (pe) {
+    var rows = [["l", POINTS.lesson, "book"], ["c", POINTS.correctAnswer, "check"], ["t", POINTS.trackComplete, "flag"], ["a", POINTS.assessmentPassed, "trophy"]];
+    var pi = { book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>', check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>', flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', trophy: '<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 14v4M8 20h8"/>' };
+    pe.innerHTML = '<ul class="dv2-pts">' + rows.map(function (r) {
+      return '<li><span class="dv2-pt-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + pi[r[2]] + '</svg></span><span class="dv2-pt-tx"><b>' + T("dv2.pt." + r[0]) + '</b>' + (r[0] === "c" ? '<small>' + T("dv2.pt.once") + '</small>' : '') + '</span><span class="dv2-pt-n" dir="ltr">+' + r[1] + ' <small>' + T("dv2.pt.u") + '</small></span></li>';
+    }).join("") + '</ul>';
+  }
 }
 
 function avatarEl(u, big) {
