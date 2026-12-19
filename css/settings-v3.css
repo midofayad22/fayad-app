@@ -35,3 +35,71 @@ html[data-theme="dark"] .st-body { --sa: #2dd4bf; --sb: #a78bfa; --sc: #f2b84b; 
   .st-chips a { flex: none; min-height: 40px; padding-inline: 12px 14px; }
   .st-chips a[aria-current] { box-shadow: none; }
 }
+
+/* ===== v4 — mobile-first rebuild: one grouped panel per section, rows instead of cards, control beside its label on wide screens ===== */
+.st-wrap { max-width: 1040px; padding-block: 14px calc(96px + env(safe-area-inset-bottom, 0px)); }
+.st-head { padding: 4px 2px; margin: 0 0 12px; border: 0; border-radius: 0; background: none; }
+.st-head h1 { font-size: clamp(1.5rem, 4vw, 2rem); margin: 0; }
+.st-head p { display: none; }
+.st-content { gap: 0; }
+
+/* section = one calm panel; its cards become rows */
+.st-sec { margin-block: 22px 0; gap: 8px; }
+.st-sec-h { font-size: 1.05rem; gap: 10px; margin: 0 2px; }
+.st-sec-h .st-ico { width: 32px; height: 32px; border-radius: 10px; }
+.st-stack { gap: 0; border: 1px solid var(--fy-border); border-radius: 18px; background: var(--fy-surface); overflow: hidden; }
+.st-sec .st-card, .st-sec .st-card:hover { border: 0; border-radius: 0; background: transparent; box-shadow: none; padding: 16px 18px; gap: 10px; }
+.st-sec .st-stack > * + * { border-block-start: 1px solid var(--fy-border); }
+.st-sec .st-card h2 { font-size: 1rem; }
+.st-sec .st-desc { font-size: .88rem; line-height: 1.6; }
+.st-sec .st-hint { margin: 0; font-size: .86rem; line-height: 1.6; color: var(--fy-text-soft); }
+.st-sec .st-push { gap: 6px; }
+.st-sec .st-push .st-actions { margin-block-start: 4px; }
+
+/* segmented controls: equal-width pills on a phone, compact beside the label on wide screens */
+.st-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; padding: 4px; border-radius: 14px; background: var(--fy-bg-soft, var(--fy-bg)); border: 1px solid var(--fy-border); }
+.st-seg button { min-height: 42px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; font-size: .92rem; white-space: nowrap; }
+.st-seg button:hover { background: color-mix(in srgb, var(--c, var(--fy-brand)) 8%, transparent); }
+.st-sec .st-seg button[aria-checked="true"] { background: color-mix(in srgb, var(--c) 20%, var(--fy-surface)); box-shadow: inset 0 0 0 1.5px var(--c); border: 0; }
+
+/* toggles sit in the same rows */
+.st-sec .st-toggles .st-toggle { padding: 12px 0; }
+
+/* push-notification block, status pill */
+.st-push-badge { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 99px; background: var(--fy-bg-soft, var(--fy-bg)); border: 1px solid var(--fy-border); font-size: .85rem; font-weight: 700; }
+.st-push-badge.is-on { color: var(--c); border-color: var(--c); }
+
+/* forms */
+.st-sec .st-input { max-width: none; }
+.st-sec .st-form { max-width: 520px; }
+.st-sec .st-btn { min-height: 44px; }
+.st-sec .st-actions { gap: 8px; } .st-sec .st-actions .st-btn { flex: 1 1 180px; }
+
+/* guest / footer */
+.st-foot { margin-block-start: 22px; display: grid; gap: 12px; border: 0; padding: 0 2px; }
+.st-foot .st-btn { justify-self: start; }
+
+/* phones: chips are a segmented tab strip pinned under the header */
+@media (max-width: 860px) {
+  .st-content > .st-chips { top: 52px; margin-block: 0 4px; padding: 6px; border-radius: 14px; background: color-mix(in srgb, var(--fy-surface) 92%, transparent); backdrop-filter: blur(10px); }
+  .st-chips a { min-height: 38px; gap: 8px; padding-inline: 8px 12px; font-size: .9rem; }
+  .st-chips a .st-ico { width: 26px; height: 26px; border-radius: 8px; } .st-chips a .st-ico svg { width: 15px; height: 15px; }
+  .st-sec { scroll-margin-top: 110px; }
+}
+/* wide screens: label left, control right in one row; rail stays beside */
+@media (min-width: 861px) {
+  .st-content { grid-template-columns: 208px minmax(0, 1fr); gap: 0 32px; }
+  .st-content > .st-chips { top: 80px; padding: 8px; border-radius: 18px; }
+  .st-sec:first-of-type, .st-content > .st-chips + .st-sec { margin-block-start: 0; }
+  .st-sec .st-card:has(> .st-seg) { grid-template-columns: minmax(0, 1fr) minmax(220px, 340px); align-items: center; column-gap: 24px; }
+  .st-sec .st-card:has(> .st-seg) > h2, .st-sec .st-card:has(> .st-seg) > .st-desc { grid-column: 1; }
+  .st-sec .st-card:has(> .st-seg) > .st-seg { grid-column: 2; grid-row: 1 / span 2; }
+  .st-sec .st-card:has(> .st-seg) > h2:only-of-type { align-self: center; }
+}
+.st-sec .st-danger-box { margin: 4px 18px 18px; border-radius: 14px; padding-inline: 14px; }
+.st-sec .st-stack > .st-danger-box { border-block-start-width: 1px; }
+.st-sec .st-toggle { min-height: 48px; padding-block: 10px; }
+.st-sec .st-toggle-t strong { font-size: .98rem; } .st-sec .st-toggle-t small { font-size: .84rem; }
+.st-sec .st-inbox { margin: 0 18px 16px; justify-self: start; }
+.st-content > .st-card { padding: 16px 18px; margin-block-end: 14px; }
+.st-content > .st-card .st-btn { justify-self: start; }
