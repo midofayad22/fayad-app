@@ -351,3 +351,21 @@ html[dir="rtl"] .rc:hover { box-shadow: inset -3px 0 0 var(--fy-course); }
   .rd-cards > .rc + .rc, html.rc-anim .rd-cards > .rc.is-in + .rc.is-in { border-block-start: 1px solid color-mix(in srgb, var(--fy-text) 14%, transparent) !important; border-radius: 0 !important; }
   .rd-cards > .rc:hover { border-radius: 14px !important; }
 }
+
+/* v7 — one hover language for every course row (primary colour, not per-course), consistent count chip and stage navigator */
+.rc, html.rc-anim .rc.is-in { --fy-hover-bar: var(--fy-brand); }
+.rc:hover, html.rc-anim .rc.is-in:hover, html[dir="rtl"] .rc:hover { box-shadow: none; background: color-mix(in srgb, var(--fy-brand) 8%, transparent); }
+.rc::before { content: ""; position: absolute; inset-block: 12px; inset-inline-start: 0; width: 3px; border-radius: 3px; background: var(--fy-brand); transform: scaleY(0); transform-origin: center; transition: transform .28s cubic-bezier(.2,.8,.2,1); }
+.rc:hover::before, .rc:focus-visible::before { transform: scaleY(1); }
+.rc:focus-visible { outline: none; background: color-mix(in srgb, var(--fy-brand) 8%, transparent); }
+.rc-go { background: color-mix(in srgb, var(--fy-brand) 14%, transparent); color: var(--fy-brand); transition: background .2s, color .2s, transform .2s; }
+.rc:hover .rc-go, .rc:focus-visible .rc-go { background: var(--fy-brand); color: var(--fy-on-brand, #04110f); }
+.rc-count { background: var(--fy-brand-soft); color: var(--fy-text); border-color: color-mix(in srgb, var(--fy-brand) 28%, transparent); }
+.rc-count svg { color: var(--fy-brand); }
+@media (min-width: 1100px) {
+  .rd-nav { position: relative; gap: 6px; padding-inline-start: 0; }
+  .rd-nav a { border-radius: 14px; border-color: transparent; background: transparent; min-height: 44px; transition: background .2s, color .2s, border-color .2s; }
+  .rd-nav a:hover { background: color-mix(in srgb, var(--fy-brand) 9%, transparent); border-color: transparent; }
+  .rd-nav a.is-on { background: color-mix(in srgb, var(--fy-brand) 16%, transparent); color: var(--fy-text); border-color: color-mix(in srgb, var(--fy-brand) 45%, transparent); }
+  .rd-nav a.is-on b { background: var(--fy-brand); color: var(--fy-on-brand, #04110f); }
+}

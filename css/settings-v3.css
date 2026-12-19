@@ -182,3 +182,10 @@ html[data-motion="reduce"] .st-save-dot { animation: none !important; }
   .st-sw-row { gap: 6px; justify-content: space-between; } .st-sw-b { width: 32px; height: 32px; } .st-sw-b i { width: 23px; height: 23px; }
   .st-save-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .82rem; }
 }
+
+/* first paint: calm placeholder blocks until the page is built (replaced by JS, never a blank screen) */
+.st-skel { display: grid; gap: 14px; padding-block-start: 6px; }
+.st-skel i { display: block; border-radius: 18px; background: linear-gradient(90deg, var(--fy-surface), color-mix(in srgb, var(--fy-surface) 70%, var(--fy-border)), var(--fy-surface)); background-size: 220% 100%; animation: st-shim 1.4s ease-in-out infinite; }
+.st-sk-h { height: 38px; width: 42%; } .st-sk-c { height: 150px; } .st-sk-s { height: 90px; }
+@keyframes st-shim { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+html[data-motion="reduce"] .st-skel i { animation: none; }

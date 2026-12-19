@@ -44,10 +44,19 @@ async function load() {
   const my = ++seq, list = $("lbList"), msg = $("lbMsg"), me = $("lbMe");
   list.setAttribute("aria-busy", "true"); list.dataset.scope = scope; document.querySelector(".lbp-head").dataset.scope = scope; document.getElementById("lbTot").textContent = T(scope === "games" ? "lb.c.gpts" : scope === "learn" ? "lb.c.lpts" : "lb.c.total");
   if (!list.children.length) for (let i = 0; i < 6; i++) { const li = document.createElement("li"); li.className = "lbp-sk"; li.setAttribute("aria-hidden", "true"); list.appendChild(li); }
+  const ck = "fayad-lb-" + scope + (signedIn() ? "-in" : "-out");
+  let cached = null; try { cached = JSON.parse(sessionStorage.getItem(ck) || "null"); } catch { /* no cache */ }
+  if (cached && cached.length) { list.textContent = ""; paint(cached, list, msg, me); list.setAttribute("aria-busy", "true"); }   // show last known table at once, refresh behind it
   const rows = await leaderboard(LIMIT, scope);
   if (my !== seq) return;
-  list.removeAttribute("aria-busy"); list.textContent = ""; me.hidden = true; $("lbPodium").hidden = true;
+  list.removeAttribute("aria-busy");
+  if (rows && rows.length) { try { sessionStorage.setItem(ck, JSON.stringify(rows)); } catch { /* quota */ } }
+  if (!rows && cached && cached.length) return;   // service unreachable: keep showing the last known table
+  list.textContent = ""; me.hidden = true; $("lbPodium").hidden = true;
   if (!rows) { msg.textContent = T("lb.off"); return; }
+  paint(rows, list, msg, me);
+}
+function paint(rows, list, msg, me) {
   msg.textContent = rows.length ? "" : T("lb.empty");
   const f = NF(), cell = (v) => (typeof v === "number" || /^\d+$/.test(String(v)) ? f.format(Number(v)) : "—");
   const top = Math.max(1, ...rows.map(val));
