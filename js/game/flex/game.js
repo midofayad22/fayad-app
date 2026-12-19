@@ -12,12 +12,12 @@ const DICT = {
   ar: { "fq.home": "الرئيسية", "fq.hub": "الألعاب", "fq.dash": "لوحة التقدم", "fq.name": "ميناء التخطيط · Layout Harbor", "fq.mission": "مهمتك", "fq.mapShort": "الخريطة", "fq.prev": "المرحلة السابقة", "fq.hintN": "تلميح ({a}/{b})", "fq.sub": "أنت مشرف الميناء: اكتب CSS حقيقيًا ورتّب الصناديق على الرصيف بـ Flexbox ثم في ساحة الحاويات بـ Grid.", "fq.tabLevels": "المراحل", "fq.tabLab": "المحاكي (يكتب الكود)", "fq.partDone": "{a} من {b} مرحلة", "fq.open": "ابدأ", "fq.again": "أكمل", "fq.points": "نقاط اللعبة",
     "fq.note": "نقاط اللعبة تُحفظ على هذا الجهاز وتُحسب منفصلة عن نقاط الدروس: 10 نقاط لكل مرحلة تُحلّ لأول مرة (12 للمراحل المتقدمة)، و5 إضافية إن حللتها دون تلميح.",
     "fq.map": "← الخريطة", "fq.target": "الخطة (الهدف)", "fq.yours": "لوحتك", "fq.hint": "تلميح", "fq.sol": "أرني الحل", "fq.reset": "إعادة الضبط", "fq.learn": "تعلّم", "fq.won": "وصلت الشحنة!", "fq.alts": "طرق أخرى صحيحة", "fq.next": "المرحلة التالية",
-    level: "المرحلة {n}", placed: "{a} / {b} في مكانها", locked: "أنهِ المرحلة السابقة أولًا", noHint: "لا مزيد من التلميحات. جرّب «أرني الحل» إن علقت.", solShown: "هذا هو الحل المرجعي. اقرأه ثم اكتبه بنفسك لتفهمه.", pts: "+{p} نقطة", again: "حُلّت من قبل", allDone: "أنهيت كل المراحل! أنت مشرف الرصيف الأول 🏆",
+    level: "المرحلة {n}", runOk: "تم التشغيل: كل الصناديق في مكانها.", runPart: "تم التشغيل: {a} من {b} صناديق في مكانها. قارن مع «الخطة» وعدّل.", runFail: "تعذّر تطبيق الكود. راجع الأقواس والفواصل المنقوطة.", placed: "{a} / {b} في مكانها", locked: "أنهِ المرحلة السابقة أولًا", noHint: "لا مزيد من التلميحات. جرّب «أرني الحل» إن علقت.", solShown: "هذا هو الحل المرجعي. اقرأه ثم اكتبه بنفسك لتفهمه.", pts: "+{p} نقطة", again: "حُلّت من قبل", allDone: "أنهيت كل المراحل! أنت مشرف الرصيف الأول 🏆",
     mapHint: "المرحلة {n} · {s}", done: "محلولة", stars: "{n} من 3 نجوم", starWhy: "نجمة لحلّ المرحلة، نجمة لحلّها دون تلميح أو كشف الحل، ونجمة لحلّ مختصر." },
   en: { "fq.home": "Home", "fq.hub": "Games", "fq.dash": "Progress dashboard", "fq.name": "Layout Harbor", "fq.mission": "Your mission", "fq.mapShort": "Map", "fq.prev": "Previous level", "fq.hintN": "Hint ({a}/{b})", "fq.sub": "You run the harbor: write real CSS to line crates up on the dock with Flexbox, then in the container yard with Grid.", "fq.tabLevels": "Levels", "fq.tabLab": "Simulator (writes the code)", "fq.partDone": "{a} of {b} levels", "fq.open": "Start", "fq.again": "Continue", "fq.points": "Game points",
     "fq.note": "Game points are saved on this device and counted separately from lesson points: 10 per level solved for the first time (12 for the advanced ones), plus 5 if solved without a hint.",
     "fq.map": "← Map", "fq.target": "The plan (target)", "fq.yours": "Your board", "fq.hint": "Hint", "fq.sol": "Show solution", "fq.reset": "Reset", "fq.learn": "Learn", "fq.won": "Cargo delivered!", "fq.alts": "Other valid ways", "fq.next": "Next level",
-    level: "Level {n}", placed: "{a} / {b} in place", locked: "Finish the previous level first", noHint: "No more hints. Try 'Show solution' if you are stuck.", solShown: "This is the reference solution. Read it, then type it yourself to understand it.", pts: "+{p} points", again: "Already solved", allDone: "You finished every level! Harbor master 🏆",
+    level: "Level {n}", runOk: "Ran: every crate is in place.", runPart: "Ran: {a} of {b} crates are in place. Compare with the plan and adjust.", runFail: "Could not apply the code. Check braces and semicolons.", placed: "{a} / {b} in place", locked: "Finish the previous level first", noHint: "No more hints. Try 'Show solution' if you are stuck.", solShown: "This is the reference solution. Read it, then type it yourself to understand it.", pts: "+{p} points", again: "Already solved", allDone: "You finished every level! Harbor master 🏆",
     mapHint: "Level {n} · {s}", done: "solved", stars: "{n} of 3 stars", starWhy: "One star for solving, one for solving without a hint or the solution, one for a concise solution." },
 };
 F?.i18n?.extend({ ar: DICT.ar, en: DICT.en });
@@ -96,13 +96,16 @@ async function openLevel(n) {
 function hintLabel() { const l = lvl(); $("fqHintLbl").textContent = hintN ? T("fq.hintN", { a: hintN, b: l.hints.length }) : T("fq.hint"); }
 function setCode(css) {
   const ta = $("fqCss"); ta.value = css;
-  if (!editorUp) { editorUp = true; upgradeEditor(ta, { language: "css", onRun: () => da.run() }); }
+  if (!editorUp) { editorUp = true; upgradeEditor(ta, { language: "css", onRun: () => da.run(true) }); }
   da.reset(css);
 }
 
 async function refresh(animate = true) {
-  const l = lvl(), r = await mine.setCss($("fqCss").value, animate); if (!r || !targetRects) return;
+  const l = lvl(), run = $("fqRun"), r = await mine.setCss($("fqCss").value, animate);
+  if (!r || !targetRects) { run.className = "fqg-runmsg is-bad"; run.textContent = T("runFail"); return; }
   const c = compare(r, targetRects); mine.mark(c.ok);
+  const okN = c.ok.filter(Boolean).length;
+  run.className = "fqg-runmsg " + (c.all ? "is-ok" : "is-part"); run.textContent = c.all ? T("runOk") : T("runPart", { a: okN, b: c.ok.length });
   $("fqCount").textContent = T("placed", { a: c.ok.filter(Boolean).length, b: c.ok.length });
   const L = "ABCDEF"; $("fqChips").innerHTML = c.ok.map((ok, i) => `<i class="${ok ? "ok" : ""}">${L[i]}</i>`).join("");
   if (c.all && !solved) win();
@@ -122,6 +125,7 @@ function win() {
   document.dispatchEvent(new CustomEvent("fayad:gamepoints", { detail: { points: r.data.points } }));
 }
 
+const runMsg = document.createElement("p"); runMsg.id = "fqRun"; runMsg.className = "fqg-runmsg"; runMsg.setAttribute("role", "status"); runMsg.textContent = ""; $("fqCss").parentElement.appendChild(runMsg);
 const da = deferredApply({ ta: $("fqCss"), host: $("fqCss").parentElement, apply: () => refresh(true), key: "fy-auto-preview", btnClass: "fqg-btn primary", label: lang() === "en" ? "Run" : "تشغيل" });
 $("fqHint").addEventListener("click", () => {
   const l = lvl(); if (hintN >= l.hints.length) { $("fqMsg").textContent = T("noHint"); return; }

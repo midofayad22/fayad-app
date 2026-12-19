@@ -477,3 +477,9 @@ html[dir="rtl"] .fy-bar-brand::after, html[dir="rtl"] .ac-brand::after { transfo
 .fy-bar-brand:active img, .ac-brand:active img { transform: scale(.94); }
 .fy-bar-brand:focus-visible, .ac-brand:focus-visible { outline: 2px solid var(--fy-brand); outline-offset: 4px; border-radius: 10px; }
 @media (prefers-reduced-motion: reduce) { .fy-bar-brand, .ac-brand, .fy-bar-brand img, .ac-brand img, .fy-bar-brand::after, .ac-brand::after { transition: none; } }
+
+/* VS Code "Dark+" look for every in-page editor: neutral #1e1e1e surface, blue status bar, familiar token colours */
+.fy-cm { --fy-code-bg: #1e1e1e; --fy-code-surface: #252526; --fy-code-border: #333; --fy-code-line: #2a2d2e; --fy-code-text: #d4d4d4; --fy-code-muted: #858585; border-radius: 0; }
+.fy-cm .cm-activeLineGutter { color: #c6c6c6; } .fy-cm .cm-selectionBackground, .fy-cm.cm-focused .cm-selectionBackground { background: #264f78 !important; }
+.fy-cm .cm-cursor { border-left-color: #aeafad; }
+.fy-cm-status { background: #007acc; color: #fff; border-block-start: 0; font-weight: 500; }

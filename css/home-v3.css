@@ -269,3 +269,85 @@ html[dir="rtl"] .rc:hover { box-shadow: inset -3px 0 0 var(--fy-course); }
   html .hm-hero h1 { font-size: clamp(3rem, 3.2vw, 4.2rem); }
   .hm-hero-grid { gap: clamp(48px, 5vw, 96px); }
 }
+
+/* v5: course rows as an aligned table — no level words, fixed columns, one clear arrow */
+.rc, html.rc-anim .rc.is-in { grid-template-columns: 52px minmax(0, 1fr) 118px minmax(0, 190px) 36px; grid-template-areas: "g t c p go" "g o c p go" "bar bar bar bar bar"; column-gap: 20px; padding: 18px 22px; }
+.rc-lv { display: none; }
+.rc-meta { display: contents; }
+.rc-count { grid-area: c; grid-row: 1 / 3; align-self: center; justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 99px; background: color-mix(in srgb, var(--fy-course) 11%, transparent); color: var(--fy-text); font-weight: 600; white-space: nowrap; }
+.rc-pre { grid-area: p; grid-row: 1 / 3; align-self: center; justify-self: start; font-size: .8rem; line-height: 1.5; color: var(--fy-text-soft); }
+.rc-pre:empty { display: none; }
+.rc-glyph { width: 52px; height: 52px; border-radius: 14px; }
+.rc-title strong { font-size: 1.1rem; }
+.rc-oc { font-size: .9rem; }
+@media (max-width: 980px) {
+  .rc, html.rc-anim .rc.is-in { grid-template-columns: 48px minmax(0, 1fr) 34px; grid-template-areas: "g t go" "g o go" "g c go" "bar bar bar"; column-gap: 14px; padding: 16px; }
+  .rc-count { grid-row: auto; margin-block-start: 8px; justify-self: start; } .rc-pre { display: none; }
+  .rc-glyph { width: 48px; height: 48px; }
+}
+
+/* =====================================================================
+   Phones are a different design, not a squeezed desktop: only what helps a thumb-sized decision stays.
+   Hero: headline + two buttons + a short topic row. Courses: a compact list. Games: a 2×2 of tiles.
+   ===================================================================== */
+@media (max-width: 720px) {
+  /* hero */
+  .hm-win, .hs-facts, .hm-strip { display: none !important; }
+  .hs-chips .hs-chip:nth-child(n+5) { display: none; }
+  .hs { margin-block-start: 8px; } .hs-t { margin-bottom: 8px; }
+  .hm-actions { flex-direction: column; align-items: stretch; gap: 10px; }
+  .hm-actions .hm-cta, .hm-actions .hm-cta2 { width: 100%; justify-content: center; min-height: 52px; }
+  .hm-hero { padding-block-end: 28px; }
+
+  /* choose your path: one compact list per stage */
+  .rd-kicker, .rd-sub, .rd-nav, .rd-stage-h small { display: none; }
+  .rd-head { margin-block-end: 14px; } .rd-head h2 { font-size: 1.7rem; margin-bottom: 12px; }
+  .rd-head .rd-btn { width: 100%; justify-content: center; min-height: 48px; }
+  .rd-stage { margin-block-end: 22px; }
+  .rd-stage-h { font-size: 1rem; margin-bottom: 8px; } .rd-stage-h b { width: 26px; height: 26px; font-size: .78rem; }
+  .rd-cards, .rd-cards-2, .rd-cards-3 { border-radius: 16px; }
+  .rc, html.rc-anim .rc.is-in { grid-template-columns: 44px minmax(0, 1fr) 24px; grid-template-areas: "g t go" "g c go" "bar bar bar"; gap: 1px 12px; padding: 12px 14px; align-items: center; }
+  .rc-glyph { width: 44px; height: 44px; border-radius: 12px; }
+  .rc-oc, .rc-pre { display: none; }
+  .rc-title strong { font-size: 1rem; line-height: 1.35; }
+  .rc-count { grid-row: auto; margin: 0; padding: 0; background: none; font-size: .78rem; font-weight: 500; color: var(--fy-text-muted); }
+  .rc-go { width: 24px; height: 24px; background: none; } .rc-go svg { width: 18px; height: 18px; } .rc:hover .rc-go { background: none; color: var(--fy-course); }
+
+  /* how a lesson works: four numbered tiles, titles only */
+  .hm-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .hm-steps li { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--fy-border); border-radius: 14px; background: var(--fy-surface); }
+  .hm-steps li > div > span { display: none; } .hm-steps strong { font-size: .92rem; }
+
+  /* games: a 2×2 of tiles */
+  .gm-head .rd-sub, .gm-head .rd-kicker { display: none; }
+  .gm-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .gc { padding: 14px 12px; min-height: 0; gap: 8px; }
+  .gc-vis, .gc-desc, .gc-lv { display: none; }
+  .gc-chip { position: static; align-self: flex-start; font-size: .72rem; }
+  .gc-title, html .gc .gc-title { padding-block-start: 0; margin: 0; font-size: 1rem; line-height: 1.35; }
+  .gc-play { font-size: .85rem; }
+}
+
+/* v6 (desktop): "اختر مسارك" as a roadmap — one rail, numbered stops, borderless rows; no captions, no prerequisite column */
+@media (min-width: 981px) {
+  .rd-stage { position: relative; padding-inline-start: 64px; }
+  .rd-stage::before { content: ""; position: absolute; inset-block: 44px -34px; inset-inline-start: 19px; width: 2px; border-radius: 2px; background: linear-gradient(to bottom, color-mix(in srgb, var(--fy-brand) 55%, transparent), color-mix(in srgb, var(--fy-brand) 10%, transparent)); }
+  .rd-stage:last-child::before { display: none; }
+  .rd-stage-h { display: block; margin-block: 0 8px; }
+  .rd-stage-h small { display: none; }
+  .rd-stage-h b { position: absolute; inset-inline-start: 0; inset-block-start: 0; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; font-size: 1rem; background: var(--fy-bg, #07141b); border: 2px solid var(--fy-brand); color: var(--fy-brand); }
+  .rd-stage-h span { font-size: 1.35rem; line-height: 40px; }
+  .rd-cards { border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; gap: 0 !important; }
+  .rc, html.rc-anim .rc.is-in { grid-template-columns: 52px minmax(0, 1fr) 110px 28px; grid-template-areas: "g t c go" "g o c go" "bar bar bar bar"; border: 0; border-radius: 14px; background: transparent; box-shadow: none; padding: 14px 16px; }
+  .rc + .rc { border-block-start: 1px solid color-mix(in srgb, var(--fy-text) 9%, transparent); border-start-start-radius: 0; border-start-end-radius: 0; }
+  .rc:hover { background: color-mix(in srgb, var(--fy-course, var(--fy-brand)) 9%, transparent); }
+  .rc-pre { display: none; }
+  .rc-go { opacity: .55; } .rc:hover .rc-go { opacity: 1; }
+}
+
+@media (min-width: 981px) {
+  .rd-stage { padding-block-end: 8px; margin-block-end: 20px; }
+  .rd-stage::before { inset-block-end: -20px; }
+  .rd-cards > .rc + .rc, html.rc-anim .rd-cards > .rc.is-in + .rc.is-in { border-block-start: 1px solid color-mix(in srgb, var(--fy-text) 14%, transparent) !important; border-radius: 0 !important; }
+  .rd-cards > .rc:hover { border-radius: 14px !important; }
+}

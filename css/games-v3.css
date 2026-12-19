@@ -93,3 +93,18 @@ body.gh-leaving .gh-card:not(.is-opening) { opacity: .55; pointer-events: none; 
 .gh-grid > li, .gh-grid > li > a { height: 100%; }
 .gh-grid > li > a { display: flex; flex-direction: column; }
 @media (max-width: 760px) { .gh-steps, .gh-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* phones: the hub is a launcher — a 2×2 of tiles, no how-it-works row, no long copy */
+@media (max-width: 640px) {
+  .gh-steps, .gh-sub { display: none; }
+  .gh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .gh-vis { display: none; } .gh-card .gh-body { padding: 14px 12px; gap: 8px; } .gh-card h2 { font-size: 1rem; } .gh-card p { display: none; }
+}
+
+/* phones: tile tags never clip, glyph badge dropped (it collided with the tag), play pill sized to its label */
+@media (max-width: 640px) {
+  .gh-glyph { display: none; }
+  .gh-tag { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gh-card .gh-foot { flex-wrap: wrap; gap: 6px; }
+  .gh-card .gh-go { width: auto; height: auto; min-height: 36px; padding: 0 14px; border-radius: 99px; aspect-ratio: auto; }
+}

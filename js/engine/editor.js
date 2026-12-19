@@ -29,15 +29,16 @@ export async function upgradeEditor(textarea, { language = "js", onRun, labelOf 
   status.append(pos, hint);
 
   const highlight = cm.HighlightStyle.define([
-    { tag: [cm.tags.keyword, cm.tags.modifier, cm.tags.controlKeyword, cm.tags.operatorKeyword], color: "var(--fy-tok-kw, #c6a0ff)" },
-    { tag: [cm.tags.tagName, cm.tags.angleBracket], color: "var(--fy-tok-tag, #7fdce8)" },
-    { tag: [cm.tags.attributeName, cm.tags.propertyName, cm.tags.className], color: "var(--fy-tok-attr, #f0d58a)" },
-    { tag: [cm.tags.string, cm.tags.attributeValue, cm.tags.regexp], color: "var(--fy-tok-str, #8fe3b0)" },
-    { tag: [cm.tags.number, cm.tags.bool, cm.tags.null, cm.tags.atom], color: "var(--fy-tok-num, #ffae78)" },
-    { tag: [cm.tags.function(cm.tags.variableName), cm.tags.function(cm.tags.propertyName), cm.tags.definition(cm.tags.variableName)], color: "var(--fy-tok-fn, #8ab4ff)" },
-    { tag: [cm.tags.comment, cm.tags.lineComment, cm.tags.blockComment], color: "var(--fy-tok-cmt, #7c94a0)", fontStyle: "italic" },
-    { tag: [cm.tags.operator, cm.tags.punctuation, cm.tags.separator], color: "var(--fy-tok-op, #9db4bb)" },
-    { tag: [cm.tags.typeName, cm.tags.namespace], color: "var(--fy-tok-type, #ff8fa8)" },
+    { tag: [cm.tags.keyword, cm.tags.modifier, cm.tags.operatorKeyword], color: "var(--fy-tok-kw, #569cd6)" },
+    { tag: [cm.tags.controlKeyword, cm.tags.moduleKeyword], color: "#c586c0" },
+    { tag: [cm.tags.tagName, cm.tags.angleBracket], color: "var(--fy-tok-tag, #569cd6)" },
+    { tag: [cm.tags.attributeName, cm.tags.propertyName, cm.tags.className], color: "var(--fy-tok-attr, #9cdcfe)" },
+    { tag: [cm.tags.string, cm.tags.attributeValue, cm.tags.regexp], color: "var(--fy-tok-str, #ce9178)" },
+    { tag: [cm.tags.number, cm.tags.bool, cm.tags.null, cm.tags.atom], color: "var(--fy-tok-num, #b5cea8)" },
+    { tag: [cm.tags.function(cm.tags.variableName), cm.tags.function(cm.tags.propertyName), cm.tags.definition(cm.tags.variableName)], color: "var(--fy-tok-fn, #dcdcaa)" },
+    { tag: [cm.tags.comment, cm.tags.lineComment, cm.tags.blockComment], color: "var(--fy-tok-cmt, #6a9955)", fontStyle: "italic" },
+    { tag: [cm.tags.operator, cm.tags.punctuation, cm.tags.separator], color: "var(--fy-tok-op, #d4d4d4)" },
+    { tag: [cm.tags.typeName, cm.tags.namespace], color: "var(--fy-tok-type, #4ec9b0)" },
     { tag: cm.tags.invalid, color: "var(--fy-tok-bad, #ff6b7a)" },
   ]);
   const theme = cm.EditorView.theme({
@@ -87,7 +88,7 @@ export async function upgradeEditor(textarea, { language = "js", onRun, labelOf 
       }),
     ],
   });
-  hint.textContent = `${LANG_NAME[language] || "Code"} · Ctrl+Enter ▶ · Esc`;
+  hint.textContent = `Spaces: 2   UTF-8   ${LANG_NAME[language] || "Code"}   Ctrl+Enter ▶`;
   updateStatus(view.state);
 
   // external writes (starter code, reset) go through textarea.value; native edits (autofill, tests) arrive as "input" events

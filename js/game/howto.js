@@ -2,7 +2,7 @@
 const esc = (s) => String(s);
 export function mountHowTo({ host, before, key, steps, titles }) {
   const lang = () => (document.documentElement.lang === "en" ? "en" : "ar");
-  let closed = false; try { closed = localStorage.getItem("fy-howto-" + key) === "1"; } catch { /* storage unavailable */ }
+  let closed = false; try { const v = localStorage.getItem("fy-howto-" + key); closed = v === null ? matchMedia("(max-width: 640px)").matches : v === "1"; } catch { /* storage unavailable */ }
   const root = document.createElement("section"); root.className = "gd-howto"; root.setAttribute("aria-label", titles.ar);
   if (before && before.parentNode === host) host.insertBefore(root, before); else host.prepend(root);
   const save = (v) => { try { localStorage.setItem("fy-howto-" + key, v ? "1" : "0"); } catch { /* ignore */ } };

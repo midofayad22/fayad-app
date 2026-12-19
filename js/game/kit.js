@@ -70,10 +70,10 @@ export function deferredApply({ ta, host, apply, onDirty, idle = 1400, key = "fy
   const st = document.createElement("span"); st.textContent = ar ? "تحديث تلقائي بعد التوقف عن الكتابة" : "Auto-update after you stop typing";
   sw.append(cb, st); bar.append(btn, sw); host.appendChild(bar);
   const paint = () => { bar.classList.toggle("is-pending", pending); };
-  const run = () => { clearTimeout(timer); if (ta.value === last && !pending) return; last = ta.value; pending = false; paint(); apply(); };
-  btn.addEventListener("click", run);
+  const run = (force) => { clearTimeout(timer); if (force !== true && ta.value === last && !pending) return; last = ta.value; pending = false; paint(); apply(); };
+  btn.addEventListener("click", () => { run(true); btn.classList.remove("is-ran"); void btn.offsetWidth; btn.classList.add("is-ran"); });
   cb.addEventListener("change", () => { auto = cb.checked; try { localStorage.setItem(key, auto ? "1" : "0"); } catch { /* ignore */ } if (auto && pending) { clearTimeout(timer); timer = setTimeout(run, idle); } });
   ta.addEventListener("input", () => { pending = ta.value !== last; paint(); onDirty?.(); clearTimeout(timer); if (auto && pending) timer = setTimeout(run, idle); });
-  ta.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(); } });
+  ta.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(true); } });
   return { run, reset(v) { last = v ?? ta.value; pending = false; paint(); clearTimeout(timer); } };
 }
