@@ -199,3 +199,26 @@ html[dir="rtl"] .ab3-lk-go { transform: scaleX(-1); }
 .ab3-links .ab3-links-wide a { background: linear-gradient(135deg, rgba(31,209,191,.2), rgba(31,209,191,.06)); border-color: rgba(31,209,191,.5); }
 @media (max-width: 900px) { .ab3-maker { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .ab3-links { grid-template-columns: minmax(0, 1fr); } .ab3-me-side { padding: 16px; } .ab3-stack { margin-bottom: 2px; } }
+
+/* v3.2 — even cards: same size everywhere, last incomplete row centred instead of leaving a hole */
+.ab3-table tbody { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.ab3-table tr { flex: 0 0 calc((100% - 14px * 3) / 4); min-height: 168px; grid-template-rows: auto auto auto 1fr; align-content: start; }
+.ab3-table td:nth-of-type(2) { align-self: end; margin-block-start: 8px; }
+.ab3-table th a { line-height: 1.3; }
+@media (max-width: 1100px) { .ab3-table tr { flex-basis: calc((100% - 14px * 2) / 3); } }
+@media (max-width: 760px) { .ab3-table tr { flex-basis: calc((100% - 14px) / 2); min-height: 0; } }
+@media (max-width: 520px) { .ab3-table tbody { gap: 10px; } .ab3-table tr { flex-basis: 100%; } }
+.ab3-games li, .ab3-games li:nth-child(4), .ab3-games li:nth-child(5) { grid-column: span 2; }
+.ab3-games li:nth-child(4) { grid-column: 2 / span 2; } .ab3-games li:nth-child(5) { grid-column: 4 / span 2; }
+.ab3-games a { min-height: 180px; }
+@media (max-width: 900px) { .ab3-games li:nth-child(n) { grid-column: auto; } .ab3-games li:nth-child(5) { grid-column: 1 / -1; } .ab3-games a { min-height: 0; } }
+@media (max-width: 560px) { .ab3-games li:nth-child(5) { grid-column: auto; } }
+/* portfolio card: URL on its own quiet line, never crowding the title */
+.ab3-links .ab3-links-wide a { padding: 16px 18px; min-height: 76px; }
+.ab3-links-wide .ab3-lk-tx { gap: 4px; } .ab3-links-wide .ab3-lk-tx b { white-space: normal; line-height: 1.35; }
+.ab3-links-wide .ab3-lk-tx span { font-size: .78rem; opacity: .8; }
+@media (max-width: 560px) { .ab3-links-wide .ab3-lk-tx b { font-size: .98rem; } }
+.ab3-games { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.ab3-games li:nth-child(n) { grid-column: auto; }
+.ab3-games a { min-height: 190px; }
+@media (max-width: 560px) { .ab3-games a { min-height: 0; } }
