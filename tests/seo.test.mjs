@@ -55,7 +55,7 @@ test("arena pages have distinct crawlable intro text and the hub links to them",
 });
 
 test("lesson pages: every lesson id of every track has an AR and EN page; hreflang is reciprocal; thin pages are noindex and out of the sitemap", async () => {
-  const dirs = { html: "html-learning", css: "css-learning", js: "javascript-learning", react: "react-learning", vue: "vue-learning", angular: "angular-learning", ajs: "advanced-javascript", bs: "bootstrap-learning", tw: "tailwind-learning", com: "fundamentals/computer-basics", prg: "fundamentals/programming-basics" };
+  const dirs = { html: "html-learning", css: "css-learning", js: "javascript-learning", react: "react-learning", vue: "vue-learning", angular: "angular-learning", ajs: "advanced-javascript", ts: "typescript-learning", bs: "bootstrap-learning", tw: "tailwind-learning", com: "fundamentals/computer-basics", prg: "fundamentals/programming-basics" };
   const sm = read("sitemap.xml"); let total = 0, indexed = 0;
   for (const [id, dir] of Object.entries(dirs)) {
     const { lessons } = await import(`../content/${id}/index.js`);

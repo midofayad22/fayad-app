@@ -6,8 +6,8 @@ import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { startServer } from "./static-server.mjs";
 
-const COVERED = ["com", "prg", "html", "css", "js", "ajs", "bs", "tw", "react", "vue"];
-const ALL = ["com", "prg", "html", "css", "js", "ajs", "bs", "tw", "react", "vue"];
+const COVERED = ["com", "prg", "html", "css", "js", "ajs", "ts", "bs", "tw", "react", "vue"];
+const ALL = ["com", "prg", "html", "css", "js", "ajs", "ts", "bs", "tw", "react", "vue"];
 const AR = /[؀-ۿ]/;
 const txt = (o) => (typeof o === "string" ? o : o?.en || o?.ar || "");
 const qs = (l) => [...(l.quiz || []), ...(l.quizMore || [])];

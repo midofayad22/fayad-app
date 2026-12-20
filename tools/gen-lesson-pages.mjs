@@ -11,7 +11,7 @@ export const COURSES = {
   html: { dir: "html-learning", page: "html-learning.html" }, css: { dir: "css-learning", page: "css-learning.html" },
   js: { dir: "javascript-learning", page: "javascript-learning.html" }, react: { dir: "react-learning", page: "react-learning.html" },
   vue: { dir: "vue-learning", page: "vue-learning.html" }, angular: { dir: "angular-learning", page: "angular-learning.html" },
-  ajs: { dir: "advanced-javascript", page: "advanced-javascript.html" }, bs: { dir: "bootstrap-learning", page: "bootstrap-learning.html" },
+  ajs: { dir: "advanced-javascript", page: "advanced-javascript.html" }, ts: { dir: "typescript-learning", page: "typescript-learning.html" }, bs: { dir: "bootstrap-learning", page: "bootstrap-learning.html" },
   tw: { dir: "tailwind-learning", page: "tailwind-learning.html" },
   com: { dir: "fundamentals/computer-basics", page: "com.html" }, prg: { dir: "fundamentals/programming-basics", page: "prg.html" },
 };

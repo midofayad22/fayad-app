@@ -1,2 +1,111 @@
-// TypeScript course, part 4: lessons (compact bilingual table, see docs/ts-authoring.md).
-export const L = [];
+// TypeScript course, part 4: lessons ts-22..ts-28 (compact bilingual table, see docs/ts-authoring.md).
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const pre = (c) => `<pre><code>${esc(c)}</code></pre>`;
+const S = (ta, te, ha, he) => [[ta, te], [ha, he]];
+const Z = (qa, qe, o, c) => [[qa, qe], o, c];
+export const L = [
+  {
+    t: ["كتابة أنواع الـ APIs: fetch و JSON و DOM و Node", "Typing APIs: fetch, JSON, the DOM and Node"],
+    d: ["كيف تتعامل مع البيانات القادمة من خارج برنامجك بأمان: استجابات الشبكة، عناصر الصفحة، وبيئة Node، مع type guards للبيانات غير الموثوقة.", "How to handle data that comes from outside your program safely: network responses, page elements and the Node environment, with type guards for untrusted data."],
+    s: [
+      S("حدود النظام: أين ينتهي ما يعرفه المترجم", "The system boundary: where the compiler's knowledge ends",
+        `<p>الـ <code>TypeScript</code> يفحص الكود الذي كتبته أنت، لكنه لا يستطيع رؤية ما سيصل من الشبكة أو من ملف أو من <code>localStorage</code> وقت التشغيل. هذه البيانات تعبر "حدود النظام" وهناك تفقد الأنواع ضمانها. الدالة <code>res.json()</code> في <code>lib.dom</code> ترجع <code>Promise&lt;any&gt;</code>، و <code>JSON.parse</code> ترجع <code>any</code>، و <code>any</code> يطفئ الفحص في كل مكان يصله.</p><p>القاعدة العملية: أول سطر بعد القراءة يعطي القيمة النوع <code>unknown</code>، ثم تُضيّقه بفحص حقيقي وقت التشغيل. أما كتابة <code>as User</code> فهي وعد منك للمترجم لا فحص، فإن تغيّر شكل الاستجابة ستنهار الأخطاء بعيدًا عن مصدرها.</p>${pre("const data: unknown = await res.json(); // not any\nif (!isUser(data)) throw new TypeError(\"bad shape\");\ndata.name; // string, proven at run time")}`,
+        `<p><code>TypeScript</code> checks the code you wrote, but it cannot see what will arrive from the network, a file or <code>localStorage</code> at run time. That data crosses the "system boundary", and types lose their guarantee there. In <code>lib.dom</code>, <code>res.json()</code> returns <code>Promise&lt;any&gt;</code> and <code>JSON.parse</code> returns <code>any</code>, and <code>any</code> switches checking off everywhere it flows.</p><p>The practical rule: on the first line after reading, give the value the type <code>unknown</code>, then narrow it with a real run-time check. Writing <code>as User</code> is a promise you make to the compiler, not a check, so when the response shape changes the failures show up far away from their source.</p>${pre("const data: unknown = await res.json(); // not any\nif (!isUser(data)) throw new TypeError(\"bad shape\");\ndata.name; // string, proven at run time")}`),
+      S("Type guards لبيانات غير موثوقة", "Type guards for untrusted data",
+        `<p>الـ type guard دالة ترجع <code>v is T</code>، وجسمها هو الذي يتحقق فعلًا. ابدأ بحارس صغير <code>isRecord</code> يؤكد أن القيمة كائن غير <code>null</code> وغير مصفوفة، ثم ابنِ عليه حراس الكائنات الأكبر. بعد <code>isRecord(v)</code> تصبح الخصائص من النوع <code>unknown</code> فتفحص كل واحدة بـ <code>typeof</code>.</p><ul><li>الحارس الكاذب (يرجع <code>true</code> بدون فحص) أخطر من عدم وجود حارس.</li><li>الدالة العامة <code>getJson&lt;T&gt;(url, guard)</code> تربط النوع الناتج بحارس فعلي بدل <code>as</code>.</li><li>للأشكال الكبيرة استخدم مكتبة تحقق مثل <code>Zod</code> أو <code>Valibot</code>: تعرّف المخطط مرة واحدة فتحصل على المحقق والنوع معًا (<code>z.infer</code>).</li><li>دوال التأكيد <code>asserts v is T</code> مناسبة حين تريد الرمي بدل إرجاع <code>boolean</code>.</li></ul>`,
+        `<p>A type guard is a function that returns <code>v is T</code>, and its body is what actually verifies. Start with a small <code>isRecord</code> guard confirming the value is a non-<code>null</code>, non-array object, then build larger object guards on top. After <code>isRecord(v)</code> the properties are <code>unknown</code>, so you test each one with <code>typeof</code>.</p><ul><li>A lying guard (returns <code>true</code> without checking) is worse than having no guard.</li><li>A generic <code>getJson&lt;T&gt;(url, guard)</code> ties the result type to a real guard instead of <code>as</code>.</li><li>For big shapes use a validation library such as <code>Zod</code> or <code>Valibot</code>: you define the schema once and get both the validator and the type (<code>z.infer</code>).</li><li>Assertion functions <code>asserts v is T</code> fit when you want to throw rather than return a <code>boolean</code>.</li></ul>`),
+      S("كتابة أنواع الـ DOM", "Typing the DOM",
+        `<p>الأنواع الخاصة بالمتصفح تأتي من <code>lib.dom.d.ts</code>، فتأكد أن <code>lib</code> في <code>tsconfig</code> تتضمن <code>"DOM"</code> في مشاريع الواجهة. دوال البحث صريحة بأنها قد لا تجد شيئًا: <code>querySelector</code> ترجع <code>Element | null</code>، لذلك لا تستعمل نتيجتها قبل فحص <code>null</code>.</p><ul><li>مع اسم وسم مثل <code>"input"</code> تعرف <code>querySelector</code> النوع <code>HTMLInputElement</code> تلقائيًا.</li><li>مع محدد CSS عام مرّر نوعًا: <code>querySelector&lt;HTMLCanvasElement&gt;("#c")</code>. هذا تأكيد منك، فاتبعه بفحص.</li><li><code>event.target</code> نوعه <code>EventTarget | null</code>؛ ضيّقه بـ <code>instanceof HTMLInputElement</code>، أو استخدم <code>event.currentTarget</code> لأنه مطابق للعنصر المسجَّل عليه المستمع.</li><li>تجنب <code>!</code> إلا حين يضمن الـ HTML وجود العنصر فعلًا.</li></ul>${pre("const input = document.querySelector(\"input[name=q]\");\nif (input instanceof HTMLInputElement) {\n  console.log(input.value); // string\n}\nbutton.addEventListener(\"click\", (e) => e.currentTarget);")}`,
+        `<p>Browser types come from <code>lib.dom.d.ts</code>, so make sure <code>lib</code> in <code>tsconfig</code> includes <code>"DOM"</code> in front-end projects. The lookup functions are honest that they may find nothing: <code>querySelector</code> returns <code>Element | null</code>, so do not use its result before checking for <code>null</code>.</p><ul><li>With a tag name such as <code>"input"</code>, <code>querySelector</code> infers <code>HTMLInputElement</code> by itself.</li><li>With a general CSS selector pass a type: <code>querySelector&lt;HTMLCanvasElement&gt;("#c")</code>. That is an assertion from you, so follow it with a check.</li><li><code>event.target</code> is <code>EventTarget | null</code>; narrow it with <code>instanceof HTMLInputElement</code>, or use <code>event.currentTarget</code>, which matches the element the listener is attached to.</li><li>Avoid <code>!</code> unless the HTML genuinely guarantees the element exists.</li></ul>${pre("const input = document.querySelector(\"input[name=q]\");\nif (input instanceof HTMLInputElement) {\n  console.log(input.value); // string\n}\nbutton.addEventListener(\"click\", (e) => e.currentTarget);")}`),
+      S("كتابة أنواع Node", "Typing Node.js",
+        `<p>أنواع Node لا تأتي مع اللغة بل من الحزمة <code>@types/node</code>: ثبّتها كـ <code>devDependency</code> ورقم إصدارها يجب أن يطابق نسخة Node التي تشغّل بها. في <code>TypeScript 6</code> لم تعد حزم <code>@types</code> تُحمَّل كلها تلقائيًا، فاكتب <code>"types": ["node"]</code> في <code>tsconfig</code> صراحة. اجعل <code>lib</code> بدون <code>DOM</code> في مشاريع الخادم حتى لا تظهر <code>window</code> و <code>document</code> كأنهما متاحتان.</p><ul><li><code>process.env.X</code> نوعه <code>string | undefined</code>؛ اقرأه عبر دالة تتحقق وترمي خطأ واضحًا عند غيابه.</li><li>استورد بالبادئة <code>node:</code> مثل <code>import { readFile } from "node:fs/promises"</code>.</li><li><code>readFile(path, "utf8")</code> ترجع <code>string</code> بينما بدون الترميز ترجع <code>Buffer</code>، وهذا يتم عبر overloads.</li><li>الـ <code>fetch</code> العامة في Node 18+ موصوفة في <code>@types/node</code>، فتعمل نفس قواعد <code>unknown</code> السابقة.</li></ul>`,
+        `<p>Node's types do not ship with the language; they come from the <code>@types/node</code> package. Install it as a <code>devDependency</code> and keep its major version matching the Node you run. In <code>TypeScript 6</code> every <code>@types</code> package is no longer loaded automatically, so write <code>"types": ["node"]</code> in <code>tsconfig</code> explicitly. Leave <code>DOM</code> out of <code>lib</code> in server projects so <code>window</code> and <code>document</code> do not look available.</p><ul><li><code>process.env.X</code> is <code>string | undefined</code>; read it through a function that checks and throws a clear error when it is missing.</li><li>Import with the <code>node:</code> prefix, as in <code>import { readFile } from "node:fs/promises"</code>.</li><li><code>readFile(path, "utf8")</code> returns <code>string</code>, while without the encoding it returns <code>Buffer</code>, done with overloads.</li><li>The global <code>fetch</code> in Node 18+ is described by <code>@types/node</code>, so the same <code>unknown</code> rules apply.</li></ul>`),
+    ],
+    key: ["ما يصل من خارج البرنامج هو unknown حتى تثبت فحوصات وقت التشغيل عكس ذلك، و as ليست فحصًا.", "Anything that arrives from outside the program is unknown until a run-time check proves otherwise, and as is not a check."],
+    code: `// A minimal fetch-like shape (the real fetch comes from lib.dom or @types/node)
+interface HttpResponse {
+  ok: boolean;
+  status: number;
+  json(): Promise<unknown>;
+}
+type Fetcher = (url: string) => Promise<HttpResponse>;
+
+interface User {
+  id: number;
+  name: string;
+  email: string | null;
+}
+
+function isRecord(v: unknown): v is Record<string, unknown> {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
+}
+function isUser(v: unknown): v is User {
+  return isRecord(v) && typeof v.id === "number" && typeof v.name === "string" && (v.email === null || typeof v.email === "string");
+}
+
+class HttpError extends Error {
+  status: number;
+  constructor(status: number) {
+    super("HTTP " + status);
+    this.status = status;
+  }
+}
+
+async function getJson<T>(fetcher: Fetcher, url: string, guard: (v: unknown) => v is T): Promise<T> {
+  const res = await fetcher(url);
+  if (!res.ok) throw new HttpError(res.status);
+  const data: unknown = await res.json();
+  if (!guard(data)) throw new TypeError("Unexpected response shape from " + url);
+  return data;
+}
+
+const bodies: Record<string, unknown> = {
+  "/users/1": { id: 1, name: "Layla", email: null },
+  "/users/2": { id: "2", name: "Omar" },
+};
+const fake: Fetcher = async (url) => {
+  const body = bodies[url];
+  return { ok: body !== undefined, status: body !== undefined ? 200 : 404, json: async () => body };
+};
+
+const raw: unknown = JSON.parse('{"id":1}');
+// @ts-expect-error unknown must be narrowed before use
+console.log(raw.id);
+
+async function main() {
+  const user = await getJson(fake, "/users/1", isUser);
+  console.log(user.name, user.email ?? "no email");
+  for (const url of ["/users/2", "/users/9"]) {
+    try {
+      await getJson(fake, url, isUser);
+    } catch (e) {
+      if (e instanceof HttpError) console.log("http", e.status);
+      else if (e instanceof Error) console.log(e.name + ": " + e.message);
+    }
+  }
+}
+main();`,
+    out: "1\nLayla no email\nTypeError: Unexpected response shape from /users/2\nhttp 404",
+    exp: ["<p>الدالة <code>getJson</code> لا تثق بالخادم: تقرأ الجسم كـ <code>unknown</code> ثم تمرره للحارس. الاستجابة <code>/users/2</code> نجحت شبكيًا (200) لكن <code>id</code> فيها نص، فيرفضها الحارس بـ <code>TypeError</code>، أما <code>/users/9</code> فتنتهي بـ <code>HttpError</code> بالحالة 404. السطر المسبوق بـ <code>@ts-expect-error</code> يثبت أن قراءة خاصية من <code>unknown</code> خطأ ترجمة (لكنه يعمل وقت التشغيل لأن JS لا تعرف الأنواع، ولذلك يظهر 1 أولًا).</p>", "<p><code>getJson</code> does not trust the server: it reads the body as <code>unknown</code> and hands it to the guard. <code>/users/2</code> succeeded at the network level (200) but its <code>id</code> is a string, so the guard rejects it with a <code>TypeError</code>, while <code>/users/9</code> ends in an <code>HttpError</code> with status 404. The line under <code>@ts-expect-error</code> proves that reading a property of <code>unknown</code> is a compile error (it still runs, since the types are erased, which is why 1 prints first).</p>"],
+    prompt: ["اكتب حارسًا <code>isPost</code> لكائن فيه <code>id: number</code> و <code>title: string</code> و <code>tags: string[]</code>، ثم اختبره على قيمتين: واحدة صحيحة وواحدة فيها <code>tags</code> مصفوفة أرقام.", "Write a guard <code>isPost</code> for an object with <code>id: number</code>, <code>title: string</code> and <code>tags: string[]</code>, then test it on two values: a valid one and one whose <code>tags</code> is an array of numbers."],
+    starter: `interface Post {
+  id: number;
+  title: string;
+  tags: string[];
+}
+
+function isPost(v: unknown): v is Post {
+  // TODO: check id, title and every tag at run time
+  return false;
+}
+
+const good: unknown = { id: 1, title: "Hi", tags: ["a", "b"] };
+const bad: unknown = { id: 2, title: "Oops", tags: [1, 2] };
+console.log(isPost(good), isPost(bad));`,
+    q: [
+      Z("ما نوع النتيجة الأنسب لتخزين ما ترجعه JSON.parse قبل التحقق منه؟", "What is the best type for storing what JSON.parse returns before validating it?", [["unknown", "unknown"], ["any", "any"], ["object", "object"], ["never", "never"]], 0),
+      Z("ماذا تعني as User على استجابة شبكة؟", "What does as User on a network response mean?", [["تأكيد منك للمترجم بلا أي فحص وقت التشغيل", "An assertion to the compiler with no run-time check at all"], ["فحص بنية الاستجابة وقت التشغيل", "A run-time check of the response shape"], ["تحويل الاستجابة إلى كائن User جديد", "A conversion of the response to a new User object"], ["رفض الاستجابة إن لم تطابق", "Rejecting the response if it does not match"]], 0),
+      Z("ما نوع document.querySelector(\"#a\") عند استخدام lib.dom؟", "What is the type of document.querySelector(\"#a\") with lib.dom?", [["Element | null", "Element | null"], ["HTMLElement", "HTMLElement"], ["Element", "Element"], ["any", "any"]], 0),
+    ],
+  },
+];

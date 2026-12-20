@@ -1,7 +1,7 @@
 // Generates the FAYBIT brand SVGs (symbol, wordmark, horizontal logo, per-course accent variants). Run: node tools/make-brand.mjs
 import fs from "node:fs";
 const OUT = "assets/brand/";
-const ACCENTS = { default: "#14B8A6", html: "#F97316", css: "#2563EB", js: "#EAB308", ajs: "#F59E0B", react: "#06B6D4", vue: "#22C55E", angular: "#EF4444", bs: "#7C3AED", tw: "#0EA5E9" };
+const ACCENTS = { default: "#14B8A6", html: "#F97316", css: "#2563EB", js: "#EAB308", ajs: "#F59E0B", ts: "#3178C6", react: "#06B6D4", vue: "#22C55E", angular: "#EF4444", bs: "#7C3AED", tw: "#0EA5E9" };
 const mark = (accent, id = "m") => `<defs><linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0F766E"/><stop offset="1" stop-color="#0D9488"/></linearGradient><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D9488"/><stop offset="1" stop-color="#0B5F59"/></linearGradient></defs>
 <path fill="url(#${id}a)" d="M18 22Q18 8 33 8H78L68 24Q66 27 62 27H37Q33 27 30 30L18 43Z"/>
 <path fill="url(#${id}b)" d="M18 62 30 46Q33 42 38 42H64Q74 42 74 52Q74 62 64 62H46V80Q46 84 43 86L24 98Q18 101 18 94Z"/>

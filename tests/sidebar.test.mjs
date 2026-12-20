@@ -157,7 +157,7 @@ test("navbar account control: guest → login icon (same box as siblings); real 
 });
 
 test("every course: the whole logo uses that course's colour; the unified navbar title is shown on phones too (no overflow) and on desktop", async () => {
-  const pages = { html: "/html-learning/html-learning.html", css: "/css-learning/css-learning.html", js: "/javascript-learning/javascript-learning.html", ajs: "/advanced-javascript/advanced-javascript.html", bs: "/bootstrap-learning/bootstrap-learning.html", tw: "/tailwind-learning/tailwind-learning.html", react: "/react-learning/react-learning.html", angular: "/angular-learning/angular-learning.html", vue: "/vue-learning/vue-learning.html" };
+  const pages = { html: "/html-learning/html-learning.html", css: "/css-learning/css-learning.html", js: "/javascript-learning/javascript-learning.html", ajs: "/advanced-javascript/advanced-javascript.html", ts: "/typescript-learning/typescript-learning.html", bs: "/bootstrap-learning/bootstrap-learning.html", tw: "/tailwind-learning/tailwind-learning.html", react: "/react-learning/react-learning.html", angular: "/angular-learning/angular-learning.html", vue: "/vue-learning/vue-learning.html" };
   const colours = {};
   for (const [id, path] of Object.entries(pages)) for (const w of [390, 1280]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: 800 }, serviceWorkers: "block" }); await ctx.addInitScript(() => localStorage.setItem("fayad-language", "en")); await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());

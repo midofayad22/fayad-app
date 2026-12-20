@@ -8,7 +8,7 @@ import { startServer } from "./static-server.mjs";
 const PAGES = [
   ["com", "/fundamentals/computer-basics/com.html", 28], ["prg", "/fundamentals/programming-basics/prg.html", 28],
   ["html", "/html-learning/html-learning.html", 20], ["css", "/css-learning/css-learning.html", 20], ["js", "/javascript-learning/javascript-learning.html", 20],
-  ["ajs", "/advanced-javascript/advanced-javascript.html", 15], ["bs", "/bootstrap-learning/bootstrap-learning.html", 15], ["tw", "/tailwind-learning/tailwind-learning.html", 15],
+  ["ajs", "/advanced-javascript/advanced-javascript.html", 15], ["ts", "/typescript-learning/typescript-learning.html", 15], ["bs", "/bootstrap-learning/bootstrap-learning.html", 15], ["tw", "/tailwind-learning/tailwind-learning.html", 15],
   ["react", "/react-learning/react-learning.html", 20], ["vue", "/vue-learning/vue-learning.html", 15], ["ang", "/angular-learning/angular-learning.html", 25],
 ];
 let server, browser, base;

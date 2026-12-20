@@ -4,6 +4,7 @@
   Runtimes (track.runtime):
     "dom-js"   learner JavaScript runs in the sandboxed runner against a small stage document; text output pane
     "js"       console-only JavaScript (Worker runtime)
+    "ts"       TypeScript: strict type-check + transpile in a Worker (ts-core.js), emitted JS runs like "js"
     "html"     learner HTML is previewed live in the sandboxed runner
     "css"      learner CSS is applied to the track's demo markup (track.preview.html) in the sandboxed runner
     "sim-*"    simplified non-executing preview (js/engine/sims.js)
@@ -12,6 +13,7 @@
   shipped with the repo; everything else (titles, questions, options, learner output) is inserted as text.
   Language: content text objects ({ar, en}) fall back to Arabic; the interface comes from strings.js. Re-renders on "fayad:langchange".
 */
+import { compileTs, formatDiagnostics, PRELUDE } from "./ts-client.js";
 import { t } from "./schema.js";
 import { strings } from "./strings.js";
 import { buildShell } from "./course-shell.js";
@@ -33,7 +35,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
   let lang = initialLang || readLang();
   let S = strings(lang);
   const runtime = track.runtime;
-  const hasPlayground = ["dom-js", "js", "html", "css"].includes(runtime) || runtime.startsWith("sim-");
+  const hasPlayground = ["dom-js", "js", "ts", "html", "css"].includes(runtime) || runtime.startsWith("sim-");
   const livePreview = runtime === "html" || runtime === "css" || runtime.startsWith("sim-");
 
   const root = doc.getElementById("courseRoot");
@@ -252,6 +254,28 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
 
   function showOutput(msg) { el.output.textContent = msg; }
 
+  /* TypeScript runtime: type-check + transpile in a Worker (js/engine/ts-core.js), then run the emitted JavaScript in the same console sandbox as the js runtime. */
+  async function runTs(my, code) {
+    let res;
+    showOutput(S("output.tsLoading"));
+    try { res = await compileTs(code); } catch { if (my === runId) showOutput(S("output.tsFail")); return; }
+    if (my !== runId) return;
+    const head = res.diagnostics.length ? S("output.tsErrors") + "\n" + formatDiagnostics(res.diagnostics) + "\n\n" + S("output.tsRun") + "\n" : "";
+    const lines = []; let err = null, timedOut = false;
+    showOutput(head + S("output.running"));
+    runner = createRunner(el.previewHost, {
+      runtime: "js", format: "text", title: S("preview.title"), timeoutMs: 3000,
+      onConsole: (e) => { if (my === runId && e.level !== "result") lines.push(e.text); },
+      onError: (e) => { if (my === runId && err === null) err = e.message; },
+      onStatus: (st) => {
+        if (my !== runId) return;
+        if (st === "timeout") { timedOut = true; showOutput(head + S("output.timeout")); return; }
+        if (st === "done" && !timedOut) showOutput(head + (err !== null ? S("output.error", { message: err }) : lines.join("\n") || S("output.ran")));
+      },
+    });
+    runner.run({ js: PRELUDE + res.js });
+  }
+
   function run() {
     el.previewHost.querySelector(".fy-empty")?.remove();
     const my = ++runId;
@@ -263,9 +287,10 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
 
     if (runtime === "dom-js") { runDomJs(my, code); return; }
 
-    if (runtime === "js") {
+    if (runtime === "js" || runtime === "ts") {
       const lines = []; let err = null, timedOut = false;
       showOutput(S("output.running"));
+      if (runtime === "ts") { runTs(my, code); return; }
       runner = createRunner(el.previewHost, {
         runtime: "js", format: "text", title: S("preview.title"), timeoutMs: 3000,
         onConsole: (e) => { if (my === runId && e.level !== "result") lines.push(e.text); },
@@ -390,7 +415,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     });
     el.runButton.addEventListener("click", run);
     // VS Code-like editor (lazy, optional): never blocks the lesson, the plain textarea keeps working if it fails to load
-    const edLang = runtime === "css" ? "css" : runtime === "sim-react" ? "jsx" : runtime === "html" || runtime === "sim-angular" ? "html" : "js";
+    const edLang = runtime === "css" ? "css" : runtime === "sim-react" ? "jsx" : runtime === "html" || runtime === "sim-angular" ? "html" : runtime === "ts" ? "ts" : "js";
     const idle = win.requestIdleCallback || ((f) => win.setTimeout(f, 200));
     idle(() => upgradeEditor(el.jsEditor, { language: edLang, onRun: () => el.runButton.click(), labelOf: () => S("editor.aria") }));
     el.resetButton.addEventListener("click", () => { el.jsEditor.value = starterOf(state.lesson); clearResult(); });

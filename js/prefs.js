@@ -33,6 +33,7 @@
       ["html-learning", "html"],
       ["css-learning", "css"],
       ["advanced-javascript", "ajs"],
+      ["typescript-learning", "ts"],
       ["javascript-learning", "js"],
       ["bootstrap-learning", "bs"],
       ["tailwind-learning", "tw"],
@@ -415,7 +416,7 @@
 (function () {
   try {
     var d = document, root = d.documentElement, p = location.pathname;
-    if (!/^\/(?:(?:html|css|javascript|react|vue|angular|bootstrap|tailwind)-learning|advanced-javascript|fundamentals)\//.test(p) || !window.FY_READY) return;
+    if (!/^\/(?:(?:html|css|javascript|react|vue|angular|bootstrap|tailwind|typescript)-learning|advanced-javascript|fundamentals)\//.test(p) || !window.FY_READY) return;
     window.FY_READY.need("lesson", 2500);
     var booting = root.classList.contains("fy-booting");
     if (!booting) {

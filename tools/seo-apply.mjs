@@ -4,7 +4,7 @@ import fs from "node:fs"; import path from "node:path";
 export const OLD = "https://fayad-learning.vercel.app", ORIGIN = "https://faybit.vercel.app";
 const files = []; (function w(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (["node_modules", ".git", "legacy", "tests", "docs", "vendor"].includes(e.name)) continue; const p = path.join(d, e.name); e.isDirectory() ? w(p) : /\.(html|xml|txt|json|mjs)$/.test(e.name) && !/package(-lock)?\.json$/.test(e.name) && files.push(p); } })(".");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-const NAMES = { "html-learning": "HTML", "css-learning": "CSS", "javascript-learning": "JavaScript", "advanced-javascript": "Advanced JavaScript", "react-learning": "React", "vue-learning": "Vue", "angular-learning": "Angular", "tailwind-learning": "Tailwind CSS", "bootstrap-learning": "Bootstrap" };
+const NAMES = { "html-learning": "HTML", "css-learning": "CSS", "javascript-learning": "JavaScript", "advanced-javascript": "Advanced JavaScript", "typescript-learning": "TypeScript", "react-learning": "React", "vue-learning": "Vue", "angular-learning": "Angular", "tailwind-learning": "Tailwind CSS", "bootstrap-learning": "Bootstrap" };
 let changed = 0;
 for (const f of files) {
   let s = fs.readFileSync(f, "utf8"), o = s;

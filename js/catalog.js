@@ -29,6 +29,10 @@
       list: "fayad-ajs-completed-lessons", current: "fayad-ajs-current-lesson",
     },
     {
+      id: "ts", group: "web", en: "full", path: "/typescript-learning/typescript-learning.html", total: 28,
+      list: "fayad-ts-completed-lessons", current: "fayad-ts-current-lesson",
+    },
+    {
       id: "bs", group: "web", en: "full", path: "/bootstrap-learning/bootstrap-learning.html", total: 20,
       list: "fayad-bs-completed-lessons", current: "fayad-bs-current-lesson",
     },

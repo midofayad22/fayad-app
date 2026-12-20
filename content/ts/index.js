@@ -6,7 +6,8 @@ import { L as L2 } from "./lessons-2.js";
 import { L as L3 } from "./lessons-3.js";
 import { L as L4 } from "./lessons-4.js";
 
-const RAW = [...L1, ...L2, ...L3, ...L4];
+// Ids come from fixed part offsets (part 1 = ts-01..07, 2 = 08..14, 3 = 15..21, 4 = 22..28), so a part that is still being written never shifts the others.
+const RAW = [...L1.map((l, i) => [i, l]), ...L2.map((l, i) => [7 + i, l]), ...L3.map((l, i) => [14 + i, l]), ...L4.map((l, i) => [21 + i, l])];
 const id = (i) => `ts-${String(i + 1).padStart(2, "0")}`;
 const T = ([ar, en]) => ({ ar, en });
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => id(a - 1 + i));
@@ -30,7 +31,7 @@ export const track = {
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-export const lessons = RAW.map((l, i) => ({
+export const lessons = RAW.map(([i, l]) => ({
   id: id(i),
   title: T(l.t),
   description: T(l.d),
