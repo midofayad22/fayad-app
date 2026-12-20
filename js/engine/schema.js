@@ -14,7 +14,7 @@ export function validateTrack(track, lessons) {
   const errors = [];
   if (!isObj(track) || !nonEmpty(track.id)) return ["track.id missing"];
   if (track.layout !== undefined && !["foundation", "foundation-lite"].includes(track.layout)) errors.push(`track.layout invalid: ${track.layout}`);
-  if (!(["dom-js", "js", "html", "css", "none"].includes(track.runtime) || /^sim-[a-z]+$/.test(track.runtime || ""))) errors.push(`track.runtime invalid: ${track.runtime}`);
+  if (!(["dom-js", "js", "ts", "html", "css", "none"].includes(track.runtime) || /^sim-[a-z]+$/.test(track.runtime || ""))) errors.push(`track.runtime invalid: ${track.runtime}`);
   checkText(errors, "track.title", track.title, { optional: true });
   checkText(errors, "track.practiceHeading", track.practiceHeading, { optional: true });
   checkText(errors, "track.exampleHeading", track.exampleHeading, { optional: true });

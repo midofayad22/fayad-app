@@ -11,7 +11,7 @@ const UI = {
   en: { deep: "Go deeper", interview: "Interview questions", refs: "Trusted references", junior: "Junior", mid: "Mid", senior: "Senior", open: "Open reference", intro: "Questions that keep coming up in job interviews. Answer out loud first, then open the model answer." },
 };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const SRC = { MDN: "MDN Web Docs", W3S: "W3Schools", WEB: "web.dev", W3C: "W3C", WHATWG: "WHATWG", JSI: "javascript.info", DOCS: "Official docs" };
+const SRC = { TS: "TypeScript Docs", NODE: "Node.js Docs", MDN: "MDN Web Docs", W3S: "W3Schools", WEB: "web.dev", W3C: "W3C", WHATWG: "WHATWG", JSI: "javascript.info", DOCS: "Official docs" };
 
 export function cards(entry, l) {
   const u = UI[l], out = [];
