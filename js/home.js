@@ -10,7 +10,7 @@
 
   F.i18n.extend({
     ar: {
-      "w.hi": "أهلًا، {name}", "w.sum": "أكملت {done} من {total} درسًا في المسارات المحفوظة", "w.sumNone": "ابدأ أول درس وسنحفظ تقدمك هنا", "w.me": "حسابي",
+      "w.k": "أهلًا بعودتك", "w.say": "مرحبًا {name}!", "w.c.done": "درسًا مكتملًا", "w.c.tracks": "مسارات بدأتها", "w.c.pct": "من كل الدروس", "w.hi": "أهلًا، {name}", "w.sum": "أكملت {done} من {total} درسًا في المسارات المحفوظة", "w.sumNone": "ابدأ أول درس وسنحفظ تقدمك هنا", "w.me": "حسابي",
       "nav.home": "الرئيسية",
       "menu.game": "الألعاب", "menu.account": "حسابي", "menu.dashboard": "لوحة التقدم", "menu.dashboard.sub": "دروسك ونقاطك وإنجازاتك", "menu.profile": "الملف الشخصي", "menu.profile.sub": "الحساب وبيانات التقدم",
       "nav.courses": "المسارات",
@@ -156,7 +156,7 @@
       "n.resume": "تابع", "n.more": "مساراتك الأخرى",
     },
     en: {
-      "w.hi": "Welcome back, {name}", "w.sum": "{done} of {total} lessons completed in tracks that record progress", "w.sumNone": "Start your first lesson and your progress will appear here", "w.me": "My account",
+      "w.k": "Welcome back", "w.say": "Hi {name}!", "w.c.done": "lessons completed", "w.c.tracks": "tracks started", "w.c.pct": "of all lessons", "w.hi": "Welcome back, {name}", "w.sum": "{done} of {total} lessons completed in tracks that record progress", "w.sumNone": "Start your first lesson and your progress will appear here", "w.me": "My account",
       "nav.home": "Home",
       "menu.game": "Games", "menu.account": "My account", "menu.dashboard": "Progress dashboard", "menu.dashboard.sub": "Your lessons, points and achievements", "menu.profile": "Profile", "menu.profile.sub": "Account and progress data",
       "nav.courses": "Courses",
@@ -617,6 +617,16 @@
     $("#hmWelcomeHi", box).textContent = F.i18n.t("w.hi", { name: name || "" }).replace(/[،,]\s*$/, "");
     $("#hmWelcomeSum", box).textContent = done > 0 ? F.i18n.t("w.sum", { done: done, total: total }) : F.i18n.t("w.sumNone");
     $("#hmWelcomeMe", box).textContent = F.i18n.t("w.me");
+    var started = 0; F.catalog.tracks.forEach(function (t) { if (p[t.id].done) started++; });
+    var chips = $("#hmWelcomeChips", box), pct = total ? Math.round((done / total) * 100) : 0;
+    $("#hmWelcomeK", box).textContent = F.i18n.t("w.k");
+    chips.textContent = "";
+    [[done, F.i18n.t("w.c.done"), "done"], [started, F.i18n.t("w.c.tracks"), "tracks"], [pct + "%", F.i18n.t("w.c.pct"), "pct"]].forEach(function (c) {
+      var li = document.createElement("li"); li.dataset.k = c[2];
+      var b = document.createElement("b"); b.textContent = c[0]; var sp = document.createElement("span"); sp.textContent = c[1];
+      li.append(b, sp); chips.appendChild(li);
+    });
+    if (F.mountMascot) F.mountMascot($("#hmWelcomeStage", box), { say: F.i18n.t("w.say", { name: (name || "").split(/\s+/)[0] }) });
     box.hidden = false;
   }
   function render() { renderWelcome(); fillStats(); paintProgress(); renderNext(); stageMeta(); paintSegments(); }
