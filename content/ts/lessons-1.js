@@ -226,4 +226,135 @@ console.log(toggle("idle"));`,
       [["متى يكون نوع الإرجاع <code>never</code>؟", "When is a return type <code>never</code>?"], [["عندما لا تنتهي الدالة بشكل طبيعي (ترمي دائمًا)", "When the function never completes normally (always throws)"], ["عندما ترجع <code>undefined</code>", "When it returns <code>undefined</code>"], ["عندما لا يكون لها معاملات", "When it has no parameters"], ["عندما تكون async", "When it is async"]], 0],
     ],
   },
+  {
+    t: ["المصفوفات والـ tuples والـ enums", "Arrays, tuples and enums"],
+    d: ["كتابة المصفوفات بنوعين، وtuples بأطوال وأنواع ثابتة، وreadonly، وenum مقابل union من نصوص و<code>as const</code>.", "Typing arrays two ways, tuples with fixed length and types, readonly, and enum versus a union of strings and <code>as const</code>."],
+    s: [
+      [["المصفوفات", "Arrays"], [
+        "<p>تُكتب مصفوفة الأرقام <code>number[]</code> أو <code>Array&lt;number&gt;</code> وهما متطابقان. المصفوفة الفارغة <code>[]</code> المهيّأة بلا نوع تُستنتج <code>never[]</code> في الوضع الصارم ما لم تكتب النوع، فاكتب <code>const xs: number[] = []</code>. ولحماية المصفوفة من التعديل استخدم <code>readonly number[]</code> أو <code>ReadonlyArray&lt;number&gt;</code>؛ تختفي عندها <code>push</code> و<code>sort</code> من النوع. ومع <code>noUncheckedIndexedAccess</code> يصبح <code>xs[0]</code> من النوع <code>number | undefined</code> وهذا أصدق.</p>",
+        "<p>An array of numbers is written <code>number[]</code> or <code>Array&lt;number&gt;</code>; they are identical. An empty <code>[]</code> initialized without a type is inferred as <code>never[]</code> in strict mode unless you write the type, so write <code>const xs: number[] = []</code>. To protect an array from mutation use <code>readonly number[]</code> or <code>ReadonlyArray&lt;number&gt;</code>; <code>push</code> and <code>sort</code> then disappear from the type. With <code>noUncheckedIndexedAccess</code> <code>xs[0]</code> becomes <code>number | undefined</code>, which is more honest.</p>"]],
+      [["Tuples", "Tuples"], [
+        "<p>الـ tuple مصفوفة بطول وأنواع مواضع ثابتة: <code>[string, number]</code>. تناسب إرجاع قيمتين من دالة، ويمكن تسميتها للتوثيق: <code>[name: string, age: number]</code>. تدعم عناصر اختيارية <code>[string, number?]</code> وعناصر rest <code>[string, ...number[]]</code>. الوصول خارج الطول يُرفض وقت الترجمة. يستخدمها React في <code>useState</code> مثلًا.</p>",
+        "<p>A tuple is an array with a fixed length and a type per position: <code>[string, number]</code>. It suits returning two values from a function and can be labeled for documentation: <code>[name: string, age: number]</code>. It supports optional elements <code>[string, number?]</code> and rest elements <code>[string, ...number[]]</code>. Access beyond the length is rejected at compile time. React uses them in <code>useState</code>, for example.</p>"]],
+      [["enum مقابل union من نصوص", "enum versus a union of strings"], [
+        "<p>الـ <code>enum</code> يولّد كائنًا فعليًا وقت التشغيل: الرقمي يعطي أرقامًا تلقائية بالتسلسل ويدعم البحث العكسي، والنصي <code>enum Role { Admin = \"admin\" }</code> أوضح. المشكلة أن الـ enum ميزة ليست جزءًا من JavaScript، وبعض أدوات التحويل لا تدعم <code>const enum</code> وإعدادات مثل <code>erasableSyntaxOnly</code> تمنعه. البديل الحديث: كائن عادي مع <code>as const</code> ونوع مشتق منه، أو union من نصوص حرفية. وهو يعمل مع كل الأدوات ولا يضيف شيفرة غريبة.</p>",
+        "<p>An <code>enum</code> generates a real object at run time: a numeric one assigns sequential numbers automatically and supports reverse lookup, and a string one <code>enum Role { Admin = \"admin\" }</code> is clearer. The catch is that enum is a feature that is not part of JavaScript, some transpilers do not support <code>const enum</code>, and settings like <code>erasableSyntaxOnly</code> forbid it. The modern alternative is a plain object with <code>as const</code> and a derived type, or a union of string literals. It works with every tool and adds no foreign code.</p>"]],
+    ],
+    key: ["tuple للقيم المتعددة ثابتة الشكل، وreadonly للحماية، و«كائن as const + نوع مشتق» بديل حديث عن enum.", "Use a tuple for fixed-shape multiple values, readonly for protection, and an \"as const object + derived type\" as the modern alternative to enum."],
+    code: `const scores: number[] = [90, 72, 85];
+const names: Array<string> = ["Sara", "Omar"];
+const empty: string[] = [];
+empty.push("first");
+
+const frozen: readonly number[] = [1, 2, 3];
+// @ts-expect-error readonly arrays have no push
+frozen.push(4);
+
+type Point = [x: number, y: number];
+const origin: Point = [0, 0];
+function move(p: Point, dx: number): Point {
+  return [p[0] + dx, p[1]];
+}
+console.log(move(origin, 5));
+// @ts-expect-error a Point has exactly two elements
+const bad: Point = [1, 2, 3];
+
+enum Level { Low, Mid, High }
+console.log(Level.Mid, Level[2]);
+
+const Role = { Admin: "admin", Guest: "guest" } as const;
+type Role = (typeof Role)[keyof typeof Role];
+function canEdit(r: Role): boolean {
+  return r === Role.Admin;
+}
+console.log(canEdit("admin"), canEdit(Role.Guest));
+
+const [first, ...rest] = scores;
+console.log(first, rest, names.length, empty, frozen.length, bad.length);`,
+    out: "[ 5, 0 ]\n1 High\ntrue false\n90 [ 72, 85 ] 2 [ 'first' ] 4 3",
+    exp: [
+      "<p>الـ tuple <code>Point</code> يرفض ثلاثة عناصر وقت الترجمة (والسطر يعمل مع ذلك لأن الأنواع تُمحى، فطول <code>bad</code> يظهر 3). الـ <code>enum Level</code> رقمي يبدأ من صفر فـ <code>Level.Mid</code> يساوي 1 و<code>Level[2]</code> بحث عكسي يعطي <code>High</code>. الكائن <code>Role</code> مع <code>as const</code> ونوعه المشتق يعطيان نفس الفائدة بلا enum، ولاحظ أن الاسم نفسه استُخدم لقيمة ولنوع.</p>",
+      "<p>The <code>Point</code> tuple rejects three elements at compile time (the line still runs because types are erased, so <code>bad.length</code> shows 3). The numeric <code>enum Level</code> starts at zero so <code>Level.Mid</code> is 1 and <code>Level[2]</code> is a reverse lookup giving <code>High</code>. The <code>Role</code> object with <code>as const</code> and its derived type gives the same benefit without an enum; notice the same name is used for a value and for a type.</p>",
+    ],
+    prompt: ["عرّف tuple باسم <code>Range</code> من رقمين (بداية ونهاية) واكتب دالة <code>size</code> تُرجع الفرق بينهما، ثم اطبع <code>size([3, 10])</code>.", "Define a tuple named <code>Range</code> of two numbers (start and end) and write a function <code>size</code> that returns the difference, then print <code>size([3, 10])</code>."],
+    starter: `type Range = [start: number, end: number];
+
+function size(r: Range): number {
+  return r[1] - r[0];
+}
+
+console.log(size([3, 10]));`,
+    q: [
+      [["ما الفرق بين <code>number[]</code> و<code>[number, number]</code>؟", "What is the difference between <code>number[]</code> and <code>[number, number]</code>?"], [["الثاني بطول ثابت يساوي اثنين", "The second has a fixed length of two"], ["الأول أسرع", "The first is faster"], ["لا فرق", "There is no difference"], ["الثاني لا يقبل أرقامًا", "The second does not accept numbers"]], 0],
+      [["ماذا يمنع <code>readonly number[]</code>؟", "What does <code>readonly number[]</code> prevent?"], [["استخدام دوال التعديل مثل <code>push</code>", "Using mutating methods such as <code>push</code>"], ["قراءة العناصر", "Reading the elements"], ["استخدام <code>map</code>", "Using <code>map</code>"], ["حلقة <code>for</code>", "A <code>for</code> loop"]], 0],
+      [["ما بديل <code>enum</code> الذي لا يضيف شيفرة خاصة بـ TypeScript؟", "What is an alternative to <code>enum</code> that adds no TypeScript-specific code?"], [["كائن <code>as const</code> ونوع مشتق", "An <code>as const</code> object and a derived type"], ["<code>any[]</code>", "<code>any[]</code>"], ["<code>void</code>", "<code>void</code>"], ["<code>namespace</code>", "<code>namespace</code>"]], 0],
+    ],
+  },
+  {
+    t: ["الدوال: المعاملات والإرجاع والتحميل الزائد", "Functions: parameters, returns and overloads"],
+    d: ["أنواع المعاملات الاختيارية والافتراضية وrest، ونوع الدالة، وvoid، وthis، والـ overloads، وتضييق نوع callback.", "Optional, default and rest parameters, function types, void, this, overloads, and typing callbacks."],
+    s: [
+      [["معاملات اختيارية وافتراضية وrest", "Optional, default and rest parameters"], [
+        "<p>المعامل الاختياري يأخذ علامة <code>?</code> ونوعه يصبح <code>T | undefined</code>: <code>(name?: string)</code>. المعامل الافتراضي <code>(n = 10)</code> يستنتج نوعه من القيمة. معامل rest نوعه مصفوفة: <code>(...nums: number[])</code>. الاختياري يجب أن يأتي بعد المطلوب. ولا تخلط بين <code>name?: string</code> و<code>name: string | undefined</code>؛ الأول يمكن حذفه عند الاستدعاء والثاني يجب تمريره صراحة.</p>",
+        "<p>An optional parameter takes a <code>?</code> and its type becomes <code>T | undefined</code>: <code>(name?: string)</code>. A default parameter <code>(n = 10)</code> infers its type from the value. A rest parameter is an array type: <code>(...nums: number[])</code>. Optional parameters must come after required ones. Do not confuse <code>name?: string</code> with <code>name: string | undefined</code>; the first can be omitted in a call while the second must be passed explicitly.</p>"]],
+      [["أنواع الدوال وcallbacks وvoid", "Function types, callbacks and void"], [
+        "<p>نوع الدالة يُكتب <code>(a: number, b: number) =&gt; number</code>. يمكنك تسميته بـ <code>type</code> وتمريره كمعامل (callback). الأسماء في النوع للتوثيق فقط. وجود <code>void</code> كنوع إرجاع لـ callback يعني «تجاهل ما يرجع»: يمكن تمرير دالة ترجع قيمة إلى معامل نوعه <code>() =&gt; void</code> وهذا مقصود، فمثلًا <code>forEach</code> لا يهتم بإرجاع callback. أما الدالة المُعرّفة نفسها بـ <code>: void</code> فلا يجوز أن ترجع قيمة.</p>",
+        "<p>A function type is written <code>(a: number, b: number) =&gt; number</code>. You can name it with <code>type</code> and pass it as a parameter (callback). The names inside the type are for documentation only. A <code>void</code> return type on a callback means \"ignore what is returned\": a function that returns a value can be passed where <code>() =&gt; void</code> is expected, which is intentional, for example <code>forEach</code> does not care what its callback returns. But a function declared with <code>: void</code> itself must not return a value.</p>"]],
+      [["التحميل الزائد وthis", "Overloads and this"], [
+        "<p>الـ overloads تعطي دالة واحدة أكثر من توقيع: تكتب التواقيع العامة أولًا ثم التنفيذ الذي لا يراه المستدعي. استخدمها عندما يرتبط نوع الإرجاع بنوع المدخل (نص يرجع مصفوفة، وأرقام ترجع رقمًا). لكن قبل ذلك جرّب union أو generics لأنها أبسط. وفي دوال تعتمد على <code>this</code> تعلن نوعه كمعامل وهمي أول <code>function f(this: Button)</code> ويُحذف عند الترجمة.</p>",
+        "<p>Overloads give one function more than one signature: you write the public signatures first and then the implementation, which callers do not see. Use them when the return type depends on the input type (a string returns an array, numbers return a number). But try a union or generics first because they are simpler. For functions that rely on <code>this</code> you declare its type as a fake first parameter <code>function f(this: Button)</code>, which is erased on compilation.</p>"]],
+    ],
+    key: ["اكتب أنواع المعاملات صراحة، وفضّل المعاملات الافتراضية على الاختيارية، وlimit الـ overloads لحالات ارتباط الإرجاع بالمدخل.", "Write parameter types explicitly, prefer default over optional parameters, and limit overloads to cases where the return depends on the input."],
+    code: `function greet(name: string, punctuation = "!", title?: string): string {
+  const who = title ? title + " " + name : name;
+  return "Hello " + who + punctuation;
+}
+console.log(greet("Sara"));
+console.log(greet("Omar", "?", "Dr."));
+
+function sum(...nums: number[]): number {
+  return nums.reduce((a, b) => a + b, 0);
+}
+console.log(sum(), sum(1, 2, 3));
+
+type Compare<T> = (a: T, b: T) => number;
+const byLength: Compare<string> = (a, b) => a.length - b.length;
+console.log(["ccc", "a", "bb"].sort(byLength));
+
+const seen: number[] = [];
+[1, 2, 3].forEach((n) => seen.push(n)); // returns number, still fine for void
+console.log(seen);
+
+function parse(input: string): string[];
+function parse(input: number): number;
+function parse(input: string | number): string[] | number {
+  return typeof input === "string" ? input.split(",") : input * 2;
+}
+const a = parse("x,y");   // string[]
+const b = parse(21);      // number
+console.log(a, b);
+// @ts-expect-error no overload accepts a boolean
+parse(true);
+
+interface Counter { count: number; inc(this: Counter): void }
+const c: Counter = { count: 0, inc() { this.count++; } };
+c.inc();
+console.log(c.count);`,
+    out: "Hello Sara!\nHello Dr. Omar?\n0 6\n[ 'a', 'bb', 'ccc' ]\n[ 1, 2, 3 ]\n[ 'x', 'y' ] 42\n1",
+    exp: [
+      "<p><code>punctuation</code> له قيمة افتراضية فنوعه <code>string</code> تلقائيًا، و<code>title?</code> اختياري. <code>sum</code> تستقبل أي عدد من الأرقام. <code>Compare&lt;T&gt;</code> نوع دالة عام نستخدمه في <code>sort</code>. <code>forEach</code> قبل callback يرجع رقمًا لأن نوعه <code>void</code> يتجاهل الإرجاع. أما <code>parse</code> فتوقيعان عامان وتنفيذ واحد؛ لذلك <code>parse(true)</code> مرفوض رغم أن التنفيذ نفسه يقبل union.</p>",
+      "<p><code>punctuation</code> has a default so its type is <code>string</code> automatically, and <code>title?</code> is optional. <code>sum</code> accepts any number of numbers. <code>Compare&lt;T&gt;</code> is a generic function type used in <code>sort</code>. <code>forEach</code> accepts a callback that returns a number because its <code>void</code> type ignores the return. <code>parse</code> has two public signatures and one implementation; therefore <code>parse(true)</code> is rejected even though the implementation itself accepts a union.</p>",
+    ],
+    prompt: ["اكتب دالة <code>repeat</code> تأخذ نصًا وعددًا افتراضيه 2 وتُرجع النص مكررًا بفاصل شرطة، ثم اطبع <code>repeat(\"ab\")</code>.", "Write a function <code>repeat</code> that takes a string and a count defaulting to 2 and returns the string repeated with a dash separator, then print <code>repeat(\"ab\")</code>."],
+    starter: `function repeat(text: string, times = 2): string {
+  return Array(times).fill(text).join("-");
+}
+
+console.log(repeat("ab"));`,
+    q: [
+      [["ما نوع <code>n</code> في <code>function f(n = 10)</code>؟", "What is the type of <code>n</code> in <code>function f(n = 10)</code>?"], [["<code>number</code>", "<code>number</code>"], ["<code>any</code>", "<code>any</code>"], ["<code>10</code>", "<code>10</code>"], ["<code>unknown</code>", "<code>unknown</code>"]], 0],
+      [["أين يجب أن يوضع المعامل الاختياري؟", "Where must an optional parameter be placed?"], [["بعد المعاملات المطلوبة", "After the required parameters"], ["قبل كل شيء", "Before everything"], ["بعد rest فقط", "Only after rest"], ["في أي مكان", "Anywhere"]], 0],
+      [["لماذا يقبل <code>forEach</code> دالة ترجع قيمة؟", "Why does <code>forEach</code> accept a callback that returns a value?"], [["لأن <code>void</code> في نوع callback يعني تجاهل الإرجاع", "Because <code>void</code> in a callback type means ignore the return"], ["لأن TypeScript لا يفحص callbacks", "Because TypeScript does not check callbacks"], ["لأن القيمة تُحذف تلقائيًا", "Because the value is removed automatically"], ["لأنها تتحول إلى <code>any</code>", "Because it turns into <code>any</code>"]], 0],
+    ],
+  },
 ];

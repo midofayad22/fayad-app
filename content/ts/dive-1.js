@@ -166,4 +166,68 @@ run(p.mode); // ok`)]),
       ts("handbook/2/types-from-types.html", "الدليل: الأنواع المشتقة من الأنواع", "TypeScript Handbook: Creating Types from Types"),
       ts("handbook/type-inference.html", "الدليل: الاستنتاج", "TypeScript Handbook: Type Inference"),
       w3("typescript_simple_types.php", "W3Schools: الأنواع البسيطة", "W3Schools: TypeScript Simple Types")]),
+  "ts-04": E(
+    [dp("عناصر المصفوفة والفهرس الآمن", "Array elements and safe indexing",
+      ["<code>xs[5]</code> على مصفوفة من 3 عناصر يُعطي <code>undefined</code> وقت التشغيل لكن TypeScript يقول <code>number</code>. تفعيل <code>noUncheckedIndexedAccess</code> يغيّر النوع إلى <code>number | undefined</code> فتُجبر على فحص الوجود. هو ليس ضمن <code>strict</code> لكنه يُنصح به في المشاريع الجديدة. للحلقات استخدم <code>for...of</code> الذي لا يمر بالفهرس.",
+        pre(`const xs = [10, 20, 30];
+const v = xs[5];        // number (without the flag)
+// with noUncheckedIndexedAccess: number | undefined
+if (v !== undefined) console.log(v + 1);`)],
+      ["<code>xs[5]</code> on a 3-element array gives <code>undefined</code> at run time but TypeScript says <code>number</code>. Enabling <code>noUncheckedIndexedAccess</code> changes the type to <code>number | undefined</code> so you must check for existence. It is not part of <code>strict</code> but is recommended for new projects. For loops use <code>for...of</code>, which does not go through indexes.",
+        pre(`const xs = [10, 20, 30];
+const v = xs[5];        // number (without the flag)
+// with noUncheckedIndexedAccess: number | undefined
+if (v !== undefined) console.log(v + 1);`)]),
+     dp("كائن as const مقابل enum بالتفصيل", "as const object versus enum in detail",
+      ["<code>as const</code> يجعل الكائن للقراءة فقط بقيم حرفية، و<code>typeof Role</code> يعطي نوع الكائن و<code>keyof typeof Role</code> مفاتيحه، وبفهرسته بالمفاتيح تحصل على union القيم. تكسب: لا شيفرة إضافية، وتتوافق القيم مع نصوص عادية قادمة من API (<code>\"admin\"</code> يُقبل مباشرة) بينما الـ enum النصي لا يقبل النص العادي. وتخسر: الـ enum يعطي اسمًا واحدًا بنوعه وقيمته بسهولة وبحثًا عكسيًا للرقمي.",
+        "الخلاصة العملية: للقيم المتبادلة مع الخارج (JSON، قاعدة بيانات) فضّل union أو <code>as const</code>."],
+      ["<code>as const</code> makes the object read-only with literal values, <code>typeof Role</code> gives the object type and <code>keyof typeof Role</code> its keys, and indexing by the keys gives the union of values. You gain: no extra code, and values are compatible with plain strings coming from an API (<code>\"admin\"</code> is accepted directly) whereas a string enum does not accept a plain string. You lose: enum gives one name for type and value with ease, and reverse lookup for numeric ones.",
+        "The practical takeaway: for values exchanged with the outside (JSON, a database) prefer a union or <code>as const</code>."])],
+    [iq("junior", "ما الفرق بين <code>type</code> الـ tuple والمصفوفة؟", "What is the difference between a tuple and an array type?",
+        "الـ tuple بطول ثابت وأنواع محددة لكل موضع، والمصفوفة بطول مفتوح ونوع واحد للعناصر.",
+        "A tuple has a fixed length and a specific type per position, an array has an open length and one element type."),
+      iq("junior", "كيف أمنع تعديل مصفوفة؟", "How do I prevent an array from being modified?",
+        "أكتب نوعها <code>readonly T[]</code> أو أستخدم <code>as const</code> على القيمة الحرفية؛ وهذا فحص وقت الترجمة فقط ولا يجمّد المصفوفة وقت التشغيل (لذلك <code>Object.freeze</code> لو أردت ذلك).",
+        "I write its type as <code>readonly T[]</code> or use <code>as const</code> on the literal; this is a compile-time check only and does not freeze the array at run time (use <code>Object.freeze</code> for that)."),
+      iq("mid", "ما عيوب الـ enum الرقمي؟", "What are the drawbacks of numeric enums?",
+        "يقبل أي رقم تقريبًا في بعض الإصدارات القديمة، ويولّد كائنًا بحثًا مزدوجًا، ويخفي معنى القيم عند الطباعة، ويصعب تغيير ترتيبه دون كسر البيانات المخزنة.",
+        "In older versions it accepted nearly any number, it generates a two-way lookup object, hides value meaning when printed, and is hard to reorder without breaking stored data."),
+      iq("senior", "ما <code>erasableSyntaxOnly</code> ولماذا ظهر؟", "What is <code>erasableSyntaxOnly</code> and why did it appear?",
+        "خيار يمنع الصيغ التي تحتاج تحويلًا حقيقيًا (enum، namespace، خصائص المعاملات في الكلاسات) ليبقى كل TypeScript قابلًا للحذف ببساطة، وهو ما يتيح لـ Node تشغيل ملفات <code>.ts</code> بإزالة الأنواع فقط.",
+        "An option that forbids syntax needing real transformation (enum, namespace, parameter properties in classes) so all TypeScript can simply be erased, which lets Node run <code>.ts</code> files by just stripping types.")],
+    [ts("handbook/2/everyday-types.html#arrays", "الدليل: المصفوفات", "TypeScript Handbook: Arrays"),
+      ts("handbook/2/objects.html#tuple-types", "الدليل: Tuple types", "TypeScript Handbook: Tuple Types"),
+      ts("handbook/enums.html", "الدليل: Enums", "TypeScript Handbook: Enums"),
+      w3("typescript_arrays.php", "W3Schools: المصفوفات", "W3Schools: TypeScript Arrays")]),
+  "ts-05": E(
+    [dp("التبعية في المعاملات (parameter bivariance) وstrictFunctionTypes", "Parameter variance and strictFunctionTypes",
+      ["عند تعيين دالة إلى نوع دالة، يتحقق المترجم من المعاملات بالعكس (contravariance): الدالة التي تقبل نوعًا أعم يمكن استخدامها مكان دالة تقبل نوعًا أضيق، لا العكس. الخيار <code>strictFunctionTypes</code> (ضمن strict) يفرض ذلك على الدوال، بينما تبقى الطرق المكتوبة بصيغة method مرنة (bivariant) لأسباب توافق. نتيجة عملية: عرّف أحداثك بصيغة خاصية دالة <code>onClick: (e: Ev) =&gt; void</code> لتحصل على فحص أصرم.",
+        pre(`type Handler = (e: MouseEvent) => void;
+const generic: (e: Event) => void = () => {};
+const ok: Handler = generic;   // accepts wider type: fine
+// const bad: (e: Event) => void = (e: MouseEvent) => {}; // error`)],
+      ["When assigning a function to a function type the compiler checks parameters in reverse (contravariance): a function that accepts a wider type can stand in for one that accepts a narrower type, not the other way round. The option <code>strictFunctionTypes</code> (part of strict) enforces this for functions, while members written in method syntax stay lenient (bivariant) for compatibility reasons. Practical result: declare your events as function properties <code>onClick: (e: Ev) =&gt; void</code> to get stricter checking.",
+        pre(`type Handler = (e: MouseEvent) => void;
+const generic: (e: Event) => void = () => {};
+const ok: Handler = generic;   // accepts wider type: fine
+// const bad: (e: Event) => void = (e: MouseEvent) => {}; // error`)]),
+     dp("الـ overloads: الترتيب والتنفيذ", "Overloads: order and the implementation",
+      ["المترجم يجرّب التواقيع من الأعلى إلى الأسفل ويأخذ أول مطابق، فضع الأخص أولًا. توقيع التنفيذ لا يُحسب كأحد التواقيع العامة، ويجب أن يكون متوافقًا مع كلها. وإن وجدت نفسك تكتب خمسة overloads فالغالب أن generic مع conditional type أو دوال منفصلة التسمية أوضح."],
+      ["The compiler tries signatures from top to bottom and takes the first match, so put the most specific first. The implementation signature does not count as a public one and must be compatible with all of them. If you find yourself writing five overloads, a generic with a conditional type or separately named functions is usually clearer."])],
+    [iq("junior", "كيف أجعل معاملًا اختياريًا؟", "How do I make a parameter optional?",
+        "بإضافة <code>?</code> بعد اسمه، أو بإعطائه قيمة افتراضية.",
+        "By adding <code>?</code> after its name, or by giving it a default value."),
+      iq("junior", "ما نوع الإرجاع المستنتج لدالة بلا <code>return</code>؟", "What return type is inferred for a function with no <code>return</code>?",
+        "<code>void</code>.",
+        "<code>void</code>."),
+      iq("mid", "ما الفرق بين <code>void</code> و<code>undefined</code> كنوع إرجاع؟", "What is the difference between <code>void</code> and <code>undefined</code> as a return type?",
+        "<code>undefined</code> يعني أن الدالة يجب أن تُرجع القيمة <code>undefined</code> صراحةً، أما <code>void</code> فتعني «لا يهم ما يرجع»، ولذلك يُستخدم في callbacks.",
+        "<code>undefined</code> means the function must explicitly return the value <code>undefined</code>, while <code>void</code> means \"what is returned does not matter\", so it is used for callbacks."),
+      iq("senior", "ما هو contravariance للمعاملات ولماذا يهم؟", "What is parameter contravariance and why does it matter?",
+        "الدالة المقبولة مكان نوع دالة يجب أن تتقبل كل ما يتقبله النوع المتوقع (أو أكثر). يمنع هذا تمرير معالج يتوقع نوعًا أضيق إلى مكان سيُستدعى فيه بنوع أعم فيفشل وقت التشغيل.",
+        "A function accepted in place of a function type must accept everything the expected type accepts (or more). This prevents passing a handler that expects a narrower type to a place where it will be called with a wider one and fail at run time.")],
+    [ts("handbook/2/functions.html", "الدليل: عن الدوال", "TypeScript Handbook: More on Functions"),
+      ts("handbook/2/everyday-types.html#functions", "الدليل: الدوال اليومية", "TypeScript Handbook: Functions in Everyday Types"),
+      mdn("Web/JavaScript/Guide/Functions", "MDN: الدوال", "MDN: Functions"),
+      w3("typescript_functions.php", "W3Schools: الدوال", "W3Schools: TypeScript Functions")]),
 };
