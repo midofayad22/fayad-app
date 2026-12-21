@@ -164,4 +164,64 @@ console.log(g.greet());`,
       [["متى تفضّل التركيب على الوراثة؟", "When do you prefer composition over inheritance?"], [["حين تكون العلاقة «يملك» لا «هو نوع من»", "When the relation is \"has a\" not \"is a kind of\""], ["دائمًا الوراثة أفضل", "Inheritance is always better"], ["فقط مع generics", "Only with generics"], ["فقط للدوال", "Only for functions"]], 0],
     ],
   },
+  {
+    t: ["الوحدات وملفات التعريف و@types والتوسعة", "Modules, declaration files, @types and augmentation"],
+    d: ["import وexport وimport type، وملفات <code>.d.ts</code>، وحزم <code>@types/*</code>، وdeclare وdeclare global، وتوسعة المكتبات (module augmentation) والـ namespaces القديمة.", "import, export and import type, <code>.d.ts</code> files, <code>@types/*</code> packages, declare and declare global, module augmentation, and legacy namespaces."],
+    s: [
+      [["الوحدات: ما يجعل الملف وحدة", "Modules: what makes a file a module"], [
+        "<p>أي ملف فيه <code>import</code> أو <code>export</code> على المستوى الأعلى هو <em>وحدة</em> لها نطاقها الخاص، وغير ذلك هو سكربت عام تتشارك ملفاته المتغيرات. لذلك تضيف <code>export {}</code> لإجبار ملف على أن يكون وحدة. استخدم <code>import type { User } from \"./user\"</code> (أو <code>import { type User }</code>) لاستيراد أنواع تُمحى كليًا، وهو مطلوب مع <code>verbatimModuleSyntax</code> ويجعل نية الاستيراد واضحة للأدوات. وتفضّل التصدير المسمّى <code>export function</code> على <code>export default</code> لأنه يحافظ على الاسم ويسهل إعادة التسمية والبحث.</p>",
+        "<p>Any file with a top-level <code>import</code> or <code>export</code> is a <em>module</em> with its own scope; otherwise it is a global script whose files share variables. So you add <code>export {}</code> to force a file to be a module. Use <code>import type { User } from \"./user\"</code> (or <code>import { type User }</code>) to import types that are erased entirely; it is required with <code>verbatimModuleSyntax</code> and makes the import intent clear to tooling. Prefer a named export <code>export function</code> over <code>export default</code> since it keeps the name and eases renaming and searching.</p>"]],
+      [["ملفات التعريف و@types", "Declaration files and @types"], [
+        "<p>ملف <code>.d.ts</code> يحتوي أنواعًا فقط بلا شيفرة تنفيذ، ويصف مكتبة JavaScript. المكتبات الحديثة تشحنها بنفسها (الحقل <code>types</code> في package.json). وللمكتبات القديمة توجد حزم DefinitelyTyped باسم <code>@types/اسم-الحزمة</code> تثبتها كتبعية تطوير. وإن لم يوجد أي تعريف تعلن وحدة بسيطة <code>declare module \"lib\";</code> فتصبح كل عناصرها <code>any</code> (مؤقتًا). وعند <code>skipLibCheck</code> لا تُفحص ملفات التعريف نفسها لتسريع الترجمة.</p>",
+        "<p>A <code>.d.ts</code> file contains types only, with no implementation code, and describes a JavaScript library. Modern libraries ship their own (the <code>types</code> field in package.json). For older libraries there are DefinitelyTyped packages named <code>@types/package-name</code> that you install as a dev dependency. If no definition exists you declare a bare module <code>declare module \"lib\";</code> and all its members become <code>any</code> (temporarily). With <code>skipLibCheck</code> the declaration files themselves are not checked, speeding up compilation.</p>"]],
+      [["declare والتوسعة والـ namespaces", "declare, augmentation and namespaces"], [
+        "<p><code>declare</code> يعلن وجود شيء في وقت التشغيل لا يعرفه المترجم (متغير عام من سكربت خارجي مثلًا) دون توليد شيفرة. ومن داخل وحدة تستخدم <code>declare global { ... }</code> لتوسيع النطاق العام كإضافة دالة إلى <code>Array</code>، وتستخدم <code>declare module \"express\" { interface Request { user?: User } }</code> لتوسيع واجهة في مكتبة (module augmentation) بفضل دمج الواجهات. أما <code>namespace</code> فهو أسلوب قديم قبل وحدات ES؛ استخدمه للتعريفات الخارجية فقط ولا تكتب جديدًا بالـ namespaces.</p>",
+        "<p><code>declare</code> announces that something exists at run time that the compiler does not know (a global variable from an external script, say) without generating code. From inside a module you use <code>declare global { ... }</code> to extend the global scope, such as adding a method to <code>Array</code>, and <code>declare module \"express\" { interface Request { user?: User } }</code> to extend a library's interface (module augmentation) thanks to interface merging. A <code>namespace</code> is an old style predating ES modules; use it for external declarations only and do not write new code with namespaces.</p>"]],
+    ],
+    key: ["ملف = وحدة إن فيه import/export. import type للأنواع، و@types للمكتبات القديمة، وdeclare global للتوسعة.", "A file is a module if it has import/export. import type for types, @types for old libraries, declare global for augmentation."],
+    code: `export {}; // makes this file a module so declare global is allowed
+
+export interface User { id: number; name: string }
+export const MAX = 3;
+export function makeUser(id: number, name: string): User {
+  return { id, name };
+}
+
+declare global {
+  interface Array<T> {
+    last(): T | undefined;
+  }
+}
+Array.prototype.last = function <T>(this: T[]): T | undefined {
+  return this[this.length - 1];
+};
+console.log([1, 2, 3].last(), ([] as string[]).last());
+
+declare const __BUILD__: string; // provided at run time by a bundler
+const build: string = typeof __BUILD__ === "undefined" ? "dev" : __BUILD__;
+console.log("build:", build);
+
+interface Window2 { appName: string }
+interface Window2 { version: number }  // interfaces merge
+const w: Window2 = { appName: "faybit", version: 2 };
+console.log(w, makeUser(1, "Sara"), MAX);`,
+    out: "3 undefined\nbuild: dev\n{ appName: 'faybit', version: 2 } { id: 1, name: 'Sara' } 3",
+    exp: [
+      "<p><code>export {}</code> وسائر الصادرات تجعل الملف وحدة، وهذا شرط <code>declare global</code>. التوسعة أضافت <code>last()</code> إلى <code>Array</code> نوعًا، وأضفنا التنفيذ بأنفسنا وقت التشغيل: التعريف وحده لا ينشئ الدالة. <code>declare const __BUILD__</code> يعلن متغيرًا يحقنه أداة البناء؛ ولو لم يكن موجودًا فـ <code>typeof</code> يحمي من الخطأ. وأخيرًا دمج الواجهتين <code>Window2</code>.</p>",
+      "<p><code>export {}</code> and the other exports make the file a module, a requirement of <code>declare global</code>. The augmentation added <code>last()</code> to <code>Array</code> as a type, and we supplied the implementation ourselves at run time: a declaration alone does not create the function. <code>declare const __BUILD__</code> announces a variable injected by a build tool; if it is missing, <code>typeof</code> guards against an error. Finally the two <code>Window2</code> interfaces merge.</p>",
+    ],
+    prompt: ["أنشئ <code>export interface Point</code> ودالة <code>export function dist</code> تحسب المسافة من الأصل، ثم اطبع <code>dist({x:3,y:4})</code>.", "Create an <code>export interface Point</code> and an <code>export function dist</code> computing the distance from the origin, then print <code>dist({x:3,y:4})</code>."],
+    starter: `export interface Point { x: number; y: number }
+
+export function dist(p: Point): number {
+  return Math.hypot(p.x, p.y);
+}
+
+console.log(dist({ x: 3, y: 4 }));`,
+    q: [
+      [["متى يكون الملف وحدة (module)؟", "When is a file a module?"], [["عندما فيه import أو export أعلى المستوى", "When it has a top-level import or export"], ["عندما ينتهي بـ .ts", "When it ends in .ts"], ["دائمًا", "Always"], ["عندما فيه class", "When it has a class"]], 0],
+      [["ما فائدة <code>import type</code>؟", "What is <code>import type</code> for?"], [["استيراد أنواع تُمحى كليًا من الناتج", "Importing types that are fully erased from the output"], ["استيراد دوال أسرع", "Importing functions faster"], ["استيراد ملفات JSON", "Importing JSON files"], ["منع الاستيراد", "Preventing imports"]], 0],
+      [["ما وظيفة حزمة <code>@types/node</code>؟", "What does the <code>@types/node</code> package do?"], [["توفر تعريفات أنواع لواجهات Node", "Provides type definitions for Node's APIs"], ["تثبّت Node", "Installs Node"], ["تشغّل TypeScript", "Runs TypeScript"], ["تحذف الأخطاء", "Removes errors"]], 0],
+    ],
+  },
 ];

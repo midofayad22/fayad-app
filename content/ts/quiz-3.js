@@ -30,4 +30,18 @@ export const EXTRA = {
       "الوراثة من كلاس واحد فقط، أما الواجهات فيمكن تنفيذ عدد منها.",
       "Inheritance is from one class only, whereas any number of interfaces can be implemented."),
   ],
+  "ts-17": [
+    Q("ما سبب هذا الخطأ؟ <code>declare global { interface Array&lt;T&gt; { last(): T } }</code> في ملف بلا import/export", "What causes this error? <code>declare global { interface Array&lt;T&gt; { last(): T } }</code> in a file with no import/export",
+      [["الملف ليس وحدة، و<code>declare global</code> تتطلب وحدة", "The file is not a module and <code>declare global</code> requires a module"], ["لأن Array لا توسَّع", "Because Array cannot be extended"], ["بسبب T", "Because of T"], ["لا يوجد خطأ", "There is no error"]], 0,
+      "أضف <code>export {}</code> ليصبح الملف وحدة فتعمل التوسعة العامة.",
+      "Add <code>export {}</code> so the file becomes a module and the global augmentation works."),
+    Q("بعد التوسعة <code>declare global</code> لـ <code>Array.last</code>، ماذا يحدث وقت التشغيل دون تنفيذ؟", "After a <code>declare global</code> augmentation for <code>Array.last</code>, what happens at run time with no implementation?",
+      [["يرمي TypeError لأن الدالة غير موجودة", "It throws a TypeError because the function does not exist"], ["تُنشأ تلقائيًا", "It is created automatically"], ["يُرجع undefined", "It returns undefined"], ["يتجاهله المترجم", "The compiler ignores it"]], 0,
+      "التعريفات تصف ولا تنفذ؛ يجب أن توفر التنفيذ فعليًا (<code>Array.prototype.last = ...</code>).",
+      "Declarations describe but do not implement; you must actually provide the implementation (<code>Array.prototype.last = ...</code>)."),
+    Q("أي اختيار يجعل نوعًا من مكتبة بلا تعريف <code>any</code> بسرعة؟", "Which choice quickly makes a type from a library with no definition <code>any</code>?",
+      [["<code>declare module \"lib\";</code>", "<code>declare module \"lib\";</code>"], ["<code>import type lib</code>", "<code>import type lib</code>"], ["<code>export {}</code>", "<code>export {}</code>"], ["<code>namespace lib</code>", "<code>namespace lib</code>"]], 0,
+      "تعريف وحدة مجرد يجعل كل ما فيها <code>any</code>، وهو حل مؤقت حتى تُكتب أنواع حقيقية.",
+      "A bare module declaration makes everything in it <code>any</code>, a temporary fix until real types are written."),
+  ],
 };
