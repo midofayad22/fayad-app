@@ -358,4 +358,97 @@ console.log(todos.length);`,
       [["لماذا يناسب الاتحاد المميَّز الـ reducer؟", "Why does a discriminated union suit the reducer?"], [["يعرف المترجم حمولة كل فعل داخل كل case", "The compiler knows each action's payload inside each case"], ["لأنه أسرع", "Because it is faster"], ["لأنه يمنع الحالة", "Because it blocks state"], ["لأنه يخفي الأخطاء", "Because it hides errors"]], 0],
     ],
   },
+  {
+    t: ["TypeScript مع Vue وAngular", "TypeScript with Vue and Angular"],
+    d: ["Vue 3: <code>&lt;script setup lang=\"ts\"&gt;</code> وdefineProps وdefineEmits وref وcomputed وPinia، وAngular: الخدمات والحقن والـ signals والنماذج المكتوبة وRxJS، وvue-tsc وng build.", "Vue 3: <code>&lt;script setup lang=\"ts\"&gt;</code>, defineProps, defineEmits, ref, computed and Pinia, and Angular: services, injection, signals, typed forms and RxJS, plus vue-tsc and ng build."],
+    s: [
+      [["Vue 3 مع TypeScript", "Vue 3 with TypeScript"], [
+        "<p>تضيف <code>lang=\"ts\"</code> إلى <code>&lt;script setup&gt;</code>. تعريف الـ props بنوع مباشر: <code>const props = defineProps&lt;{ title: string; count?: number }&gt;()</code> والأحداث <code>defineEmits&lt;{ (e: \"save\", id: number): void }&gt;()</code> فيُفحص اسم الحدث وحمولته. <code>ref&lt;number&gt;(0)</code> يعطي <code>Ref&lt;number&gt;</code> وتصل لقيمته بـ <code>.value</code> في السكربت، و<code>computed</code> يستنتج نوعه من الدالة. وفحص القوالب <code>&lt;template&gt;</code> يحتاج <code>vue-tsc</code> بدل <code>tsc</code> (يفهم ملفات <code>.vue</code>)، ولذلك يصبح سكربت الفحص <code>vue-tsc --noEmit</code>. وPinia stores مكتوبة بالأنواع بشكل كامل.</p>",
+        "<p>You add <code>lang=\"ts\"</code> to <code>&lt;script setup&gt;</code>. Define props with a direct type: <code>const props = defineProps&lt;{ title: string; count?: number }&gt;()</code> and events <code>defineEmits&lt;{ (e: \"save\", id: number): void }&gt;()</code> so the event name and payload are checked. <code>ref&lt;number&gt;(0)</code> gives <code>Ref&lt;number&gt;</code> and you reach its value with <code>.value</code> in the script, and <code>computed</code> infers its type from the function. Checking <code>&lt;template&gt;</code> needs <code>vue-tsc</code> instead of <code>tsc</code> (it understands <code>.vue</code> files), so the check script becomes <code>vue-tsc --noEmit</code>. Pinia stores are fully typed.</p>"]],
+      [["Angular: كتابة قوية افتراضيًا", "Angular: strongly typed by default"], [
+        "<p>Angular مبنية بـ TypeScript ومشروعها الجديد يبدأ بـ <code>strict</code>. الخدمات كلاسات بـ <code>@Injectable</code> وتُحقن بـ <code>inject(MyService)</code> (أو المُنشئ) فيُستنتج النوع. <strong>Signals</strong> هي أسلوب التفاعل الحديث: <code>signal&lt;number&gt;(0)</code> و<code>computed(() =&gt; ...)</code> و<code>effect</code> وكلها عامة الأنواع. النماذج المكتوبة <code>FormControl&lt;string&gt;</code> تعطي قيمًا بنوعها الصحيح. والـ <code>HttpClient.get&lt;User[]&gt;(url)</code> يأخذ معامل نوع لكنه لا يتحقق وقت التشغيل. وRxJS عمادها <code>Observable&lt;T&gt;</code> مع المشغّلات <code>map</code> و<code>switchMap</code> التي تحفظ الأنواع. والقوالب تُفحص بأنواعها بـ <code>strictTemplates</code>.</p>",
+        "<p>Angular is built with TypeScript and a new project starts with <code>strict</code>. Services are classes with <code>@Injectable</code> injected with <code>inject(MyService)</code> (or the constructor) so the type is inferred. <strong>Signals</strong> are the modern reactivity style: <code>signal&lt;number&gt;(0)</code>, <code>computed(() =&gt; ...)</code> and <code>effect</code>, all generic. Typed forms <code>FormControl&lt;string&gt;</code> give values with their correct type. <code>HttpClient.get&lt;User[]&gt;(url)</code> takes a type parameter but does not validate at run time. RxJS is built on <code>Observable&lt;T&gt;</code> with operators <code>map</code> and <code>switchMap</code> that preserve types. Templates are type-checked with <code>strictTemplates</code>.</p>"]],
+      [["ما يجمع الإطارات", "What the frameworks share"], [
+        "<p>المبادئ واحدة: (1) نوع صريح عند حدود المكوّن (props/inputs/emits/outputs). (2) حالة بالاتحاد المميَّز. (3) التحقق من بيانات الخادم وقت التشغيل مهما كان معامل النوع. (4) فحص الأنواع في CI بأداة الإطار (<code>vue-tsc</code> أو <code>ng build</code>). (5) اشتق الأنواع من مصدر واحد (مخطط API أو Zod). وإن كنت تتعلم إطارًا هنا فابدأ بدورة الإطار نفسه ثم عد لتقوية الأنواع.</p>",
+        "<p>The principles are the same: (1) an explicit type at the component boundary (props/inputs/emits/outputs). (2) State as a discriminated union. (3) Validate server data at run time whatever the type parameter. (4) Type-check in CI with the framework's tool (<code>vue-tsc</code> or <code>ng build</code>). (5) Derive types from one source (an API schema or Zod). If you are learning a framework here, start with that framework's own course then come back to strengthen types.</p>"]],
+    ],
+    key: ["الأنواع عند حدود المكوّن، وأدوات فحص الإطار في CI، والتحقق من البيانات الخارجية بغض النظر عن معامل النوع.", "Types at the component boundary, the framework's checker in CI, and validating external data regardless of a type parameter."],
+    code: `// Mini reactivity primitives that mirror Vue's ref/computed and Angular's signal.
+interface Ref<T> { value: T }
+function ref<T>(initial: T): Ref<T> { return { value: initial }; }
+function computed<T>(getter: () => T): { readonly value: T } {
+  return { get value() { return getter(); } };
+}
+
+const count = ref(1);                          // Ref<number>
+const double = computed(() => count.value * 2);
+count.value = 5;
+console.log(double.value);
+// @ts-expect-error count holds a number
+count.value = "five";
+
+// defineProps / defineEmits style: types carry the contract.
+interface Props { title: string; count?: number }
+type Emits = { save: [id: number]; cancel: [] };
+function defineEmits<E extends Record<string, unknown[]>>() {
+  const log: string[] = [];
+  return {
+    emit<K extends keyof E & string>(name: K, ...args: E[K]) { log.push(name + "(" + args.join(",") + ")"); },
+    log,
+  };
+}
+const emits = defineEmits<Emits>();
+emits.emit("save", 7);
+emits.emit("cancel");
+// @ts-expect-error "save" needs a number
+emits.emit("save", "7");
+const props: Props = { title: "Panel" };
+console.log(props.title, props.count ?? 0, emits.log);
+
+// Angular-style typed signal with an injectable service token.
+interface Signal<T> { (): T; set(v: T): void }
+function signal<T>(initial: T): Signal<T> {
+  let v = initial;
+  const s = (() => v) as Signal<T>;
+  s.set = (next) => { v = next; };
+  return s;
+}
+class Token<T> { constructor(readonly name: string) {} declare readonly _type?: T; }
+const registry = new Map<Token<unknown>, unknown>();
+function provide<T>(token: Token<T>, value: T): void { registry.set(token, value); }
+function inject<T>(token: Token<T>): T {
+  if (!registry.has(token)) throw new Error("No provider for " + token.name);
+  return registry.get(token) as T;
+}
+interface Api { users(): string[] }
+const API = new Token<Api>("API");
+provide(API, { users: () => ["Sara", "Omar"] });
+const users = signal<string[]>([]);
+users.set(inject(API).users());
+console.log(users().length, users()[0]);`,
+    out: "10\nPanel 0 [ 'save(7)', 'cancel()', 'save(7)' ]\n2 Sara",
+    exp: [
+      "<p>الأجزاء الأولى تحاكي <code>ref</code> و<code>computed</code> في Vue: <code>Ref&lt;number&gt;</code> يرفض نصًا. <code>defineEmits</code> تستخدم خريطة <code>Emits</code> بمصفوفات معاملات (tuples) فيُفحص اسم الحدث وحمولته بأسلوب Vue 3.3+. والجزء الأخير بأسلوب Angular: <code>signal&lt;T&gt;</code> وحقن بـ <code>Token&lt;T&gt;</code> يربط الرمز بنوع الخدمة، فـ <code>inject(API)</code> يعطي <code>Api</code> بلا تأكيد من المستدعي.</p>",
+      "<p>The first parts mimic Vue's <code>ref</code> and <code>computed</code>: <code>Ref&lt;number&gt;</code> rejects a string. <code>defineEmits</code> uses the <code>Emits</code> map with parameter tuples so the event name and payload are checked, in the Vue 3.3+ style. The last part is Angular style: <code>signal&lt;T&gt;</code> and injection with <code>Token&lt;T&gt;</code> linking the token to the service type, so <code>inject(API)</code> gives <code>Api</code> without an assertion from the caller.</p>",
+    ],
+    prompt: ["أضف الحدث <code>delete: [id: number, soft: boolean]</code> إلى <code>Emits</code> وأطلقه بقيم صحيحة ثم اطبع السجل.", "Add the event <code>delete: [id: number, soft: boolean]</code> to <code>Emits</code> and emit it with valid values then print the log."],
+    starter: `type Emits = { save: [id: number]; delete: [id: number, soft: boolean] };
+
+function emitter<E extends Record<string, unknown[]>>() {
+  const log: string[] = [];
+  return {
+    emit<K extends keyof E & string>(name: K, ...args: E[K]) { log.push(name + ":" + args.join("/")); },
+    log,
+  };
+}
+
+const em = emitter<Emits>();
+em.emit("delete", 3, true);
+console.log(em.log);`,
+    q: [
+      [["أي أداة تفحص أنواع ملفات <code>.vue</code>؟", "Which tool type-checks <code>.vue</code> files?"], [["<code>vue-tsc</code>", "<code>vue-tsc</code>"], ["<code>tsc</code> وحده", "<code>tsc</code> alone"], ["<code>eslint</code> فقط", "<code>eslint</code> only"], ["<code>prettier</code>", "<code>prettier</code>"]], 0],
+      [["ما فائدة <code>defineProps&lt;{...}&gt;()</code>؟", "What is <code>defineProps&lt;{...}&gt;()</code> for?"], [["تعريف الـ props بنوع يُفحص وقت الترجمة", "Defining props with a type checked at compile time"], ["جلب البيانات من الخادم", "Fetching data from the server"], ["تحويل Vue إلى React", "Converting Vue to React"], ["إنشاء حالة عامة", "Creating global state"]], 0],
+      [["هل يتحقق <code>http.get&lt;User[]&gt;(url)</code> من الرد وقت التشغيل؟", "Does <code>http.get&lt;User[]&gt;(url)</code> validate the response at run time?"], [["لا، هو معامل نوع فقط", "No, it is only a type parameter"], ["نعم دائمًا", "Yes always"], ["فقط في الوضع الصارم", "Only in strict mode"], ["فقط مع RxJS", "Only with RxJS"]], 0],
+    ],
+  },
 ];

@@ -57,4 +57,18 @@ export const EXTRA = {
       "يرث المكوّن النوع الأصلي ويمكنك إضافة خصائصك بتقاطع أو extends.",
       "The component inherits the native type and you can add your own props with an intersection or extends."),
   ],
+  "ts-26": [
+    Q("ما الخطأ المحتمل: <code>const n = ref&lt;number&gt;(0); n = 5;</code> ثم <code>n.value</code>؟", "What is the likely mistake: <code>const n = ref&lt;number&gt;(0); n = 5;</code> then <code>n.value</code>?",
+      [["n ثابت من نوع Ref: التعديل يكون بـ <code>n.value = 5</code>", "n is a const of type Ref: modification is via <code>n.value = 5</code>"], ["لا خطأ", "No mistake"], ["ref ممنوعة", "ref is forbidden"], ["value غير موجودة", "value does not exist"]], 0,
+      "إسناد قيمة إلى المتغير نفسه مرفوض لأنه <code>const</code> ولأنه ليس رقمًا؛ القيمة داخل <code>.value</code>.",
+      "Assigning to the variable itself is rejected because it is <code>const</code> and not a number; the value lives in <code>.value</code>."),
+    Q("لماذا يفيد الحقن بـ <code>Token&lt;T&gt;</code> مقارنة بنص اسم الخدمة؟", "Why is injection with <code>Token&lt;T&gt;</code> better than a service-name string?",
+      [["يربط الرمز بنوع الخدمة فتُرجع <code>inject</code> النوع الصحيح دون تأكيد", "It ties the token to the service type so <code>inject</code> returns the right type without an assertion"], ["أسرع وقت التشغيل", "Faster at run time"], ["لأن النصوص ممنوعة", "Because strings are forbidden"], ["لا فائدة", "No benefit"]], 0,
+      "النص لا يحمل معلومة نوع فيضطر المستدعي لكتابة النوع يدويًا وقد يخطئ.",
+      "A string carries no type information so the caller must write the type manually and may be wrong."),
+    Q("ما الذي يفحصه <code>strictTemplates</code> في Angular؟", "What does <code>strictTemplates</code> check in Angular?",
+      [["أنواع التعابير والارتباطات داخل قوالب HTML", "The types of expressions and bindings inside HTML templates"], ["سرعة التحميل", "Loading speed"], ["تنسيق الشيفرة", "Code formatting"], ["حجم الحزمة", "Bundle size"]], 0,
+      "يكتشف أخطاء مثل تمرير نص إلى input رقمي أو استخدام خاصية غير موجودة.",
+      "It finds errors such as passing a string to a numeric input or using a missing property."),
+  ],
 };

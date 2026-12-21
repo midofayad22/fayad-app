@@ -152,4 +152,35 @@ function Alert(p: AlertProps) {
       doc("https://react-typescript-cheatsheet.netlify.app/", "React TypeScript Cheatsheet", "React TypeScript Cheatsheet"),
       ts("handbook/jsx.html", "الدليل: JSX", "TypeScript Handbook: JSX"),
       w3s("typescript_basic_generics.php", "W3Schools: Generics", "W3Schools: TypeScript Generics")]),
+  "ts-26": E(
+    [dp("القوالب خارج نطاق tsc", "Templates are outside tsc's scope",
+      ["ملفات <code>.vue</code> وقوالب Angular ليست TypeScript خالصًا، فلا يفحصها <code>tsc</code> وحده. في Vue تستخدم <code>vue-tsc</code> وفي Angular مترجم <code>ngc</code> مع <code>strictTemplates</code>. ومحرر VS Code يستخدم إضافة Vue (Volar) أو Angular Language Service لتقديم الإكمال في القوالب. إن لم تشغّل هذه الأدوات في CI فقد تمرّ أخطاء القوالب إلى الإنتاج رغم نجاح <code>tsc</code>.",
+        pre(`// package.json (Vue)
+"typecheck": "vue-tsc --noEmit"
+// package.json (Angular)
+"build": "ng build"   // strictTemplates in tsconfig angularCompilerOptions`)],
+      ["<code>.vue</code> files and Angular templates are not pure TypeScript, so <code>tsc</code> alone does not check them. In Vue you use <code>vue-tsc</code> and in Angular the <code>ngc</code> compiler with <code>strictTemplates</code>. The VS Code editor uses the Vue extension (Volar) or the Angular Language Service for template completion. If you do not run these tools in CI, template errors may reach production even though <code>tsc</code> passes.",
+        pre(`// package.json (Vue)
+"typecheck": "vue-tsc --noEmit"
+// package.json (Angular)
+"build": "ng build"   // strictTemplates in tsconfig angularCompilerOptions`)]),
+     dp("اختيار طريقة التفاعل: Signals مقابل RxJS", "Choosing reactivity: Signals versus RxJS",
+      ["Signals ممتازة للحالة المتزامنة داخل المكوّنات (قيمة حالية دائمًا، واعتماديات تلقائية). RxJS لتدفقات الزمن: أحداث متكررة، إلغاء، إعادة المحاولة، دمج مصادر. في Angular الحديثة تُستخدم معًا مع <code>toSignal</code> و<code>toObservable</code>. في Vue يؤدي <code>ref</code> دور signal، ويبقى RxJS اختياريًا."],
+      ["Signals are excellent for synchronous state inside components (always a current value, automatic dependencies). RxJS is for streams over time: repeated events, cancellation, retries, merging sources. In modern Angular they are used together with <code>toSignal</code> and <code>toObservable</code>. In Vue <code>ref</code> plays the role of a signal and RxJS stays optional."])],
+    [iq("junior", "كيف تفعّل TypeScript في مكوّن Vue؟", "How do you enable TypeScript in a Vue component?",
+        "بإضافة <code>lang=\"ts\"</code> إلى وسم <code>&lt;script setup&gt;</code>.",
+        "By adding <code>lang=\"ts\"</code> to the <code>&lt;script setup&gt;</code> tag."),
+      iq("mid", "ما الفرق بين <code>vue-tsc</code> و<code>tsc</code>؟", "What is the difference between <code>vue-tsc</code> and <code>tsc</code>?",
+        "<code>vue-tsc</code> يفهم ملفات <code>.vue</code> وقوالبها فيفحص الأنواع فيها، أما <code>tsc</code> فلا يعالجها.",
+        "<code>vue-tsc</code> understands <code>.vue</code> files and their templates so it checks types in them, while <code>tsc</code> does not process them."),
+      iq("mid", "كيف تكتب خدمة Angular قابلة للاختبار؟", "How do you write a testable Angular service?",
+        "كلاس <code>@Injectable</code> يعتمد على واجهات أو رموز حقن لا تنفيذات مباشرة، فيمكن استبدال الاعتماديات في الاختبار بمزوّدات وهمية بالنوع نفسه.",
+        "An <code>@Injectable</code> class depending on interfaces or injection tokens not direct implementations, so dependencies can be replaced in tests by fake providers of the same type."),
+      iq("senior", "كيف تضمن تطابق أنواع الواجهة الأمامية مع الخادم؟", "How do you ensure front-end types match the server?",
+        "توليد الأنواع من مصدر مشترك (OpenAPI أو tRPC أو مخطط مشترك بـ Zod في monorepo) بدل كتابتها مرتين، مع التحقق وقت التشغيل عند الحدود.",
+        "Generating types from a shared source (OpenAPI, tRPC or a shared Zod schema in a monorepo) instead of writing them twice, with run-time validation at the boundary.")],
+    [doc("https://vuejs.org/guide/typescript/overview.html", "Vue: TypeScript", "Vue: TypeScript with Vue"),
+      doc("https://vuejs.org/guide/typescript/composition-api.html", "Vue: Composition API مع TS", "Vue: TS with Composition API"),
+      doc("https://angular.dev/guide/typescript-configuration", "Angular: إعداد TypeScript", "Angular: TypeScript configuration"),
+      doc("https://angular.dev/guide/signals", "Angular: Signals", "Angular: Signals")]),
 };
