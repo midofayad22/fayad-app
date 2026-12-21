@@ -16,4 +16,18 @@ export const EXTRA = {
       "حقول الابن تُهيّأ بعد عودة super()، فعند استدعاء init من مُنشئ الأب ما زال x غير موجود. لا تستدعِ دوالًا قابلة للتجاوز من المُنشئ.",
       "Subclass fields are initialized after super() returns, so when the base constructor calls init, x does not exist yet. Do not call overridable methods from a constructor."),
   ],
+  "ts-16": [
+    Q("ماذا يحدث؟ <code>class A { constructor() { this.x = 1; } x: number; }  class B extends A { constructor() { this.y = 2; super(); } y = 0; }</code>", "What happens? <code>class A { constructor() { this.x = 1; } x: number; }  class B extends A { constructor() { this.y = 2; super(); } y = 0; }</code>",
+      [["خطأ: لا يجوز استخدام this قبل super()", "Error: this cannot be used before super()"], ["يعمل عاديًا", "Works normally"], ["y تصبح undefined", "y becomes undefined"], ["يتجاهل super", "Ignores super"]], 0,
+      "في كلاس فرعي لا يوجد <code>this</code> حتى يعود <code>super()</code>، ومترجم TypeScript يرفض ذلك وقت الترجمة وJavaScript يرمي ReferenceError.",
+      "In a subclass there is no <code>this</code> until <code>super()</code> returns; TypeScript rejects it at compile time and JavaScript would throw a ReferenceError."),
+    Q("لماذا يفيد <code>noImplicitOverride</code> عند إعادة تسمية دالة في الأب؟", "Why is <code>noImplicitOverride</code> useful when renaming a method in the parent?",
+      [["يكشف الفروع التي لم تعد تعيد تعريف شيئًا", "It reveals subclasses that no longer override anything"], ["يسرّع التنفيذ", "It speeds up execution"], ["يحذف الدالة من الفروع", "It deletes the method from subclasses"], ["يمنع الوراثة", "It forbids inheritance"]], 0,
+      "مع <code>override</code> يرفض المترجم العضو الذي لا يوجد له مقابل في الأب، فلا تبقى دالة يتيمة يظن الجميع أنها تُستدعى.",
+      "With <code>override</code> the compiler rejects a member with no counterpart in the parent, so no orphan method remains that everyone thinks is called."),
+    Q("أي مما يلي يمكن لكلاس تنفيذه؟", "Which of the following can a class do?",
+      [["<code>implements A, B</code> لواجهتين", "<code>implements A, B</code> for two interfaces"], ["<code>extends A, B</code> لكلاسين", "<code>extends A, B</code> for two classes"], ["<code>implements</code> كلاسًا مجردًا دون أعضائه", "<code>implements</code> an abstract class without its members"], ["<code>extends</code> واجهة", "<code>extends</code> an interface"]], 0,
+      "الوراثة من كلاس واحد فقط، أما الواجهات فيمكن تنفيذ عدد منها.",
+      "Inheritance is from one class only, whereas any number of interfaces can be implemented."),
+  ],
 };

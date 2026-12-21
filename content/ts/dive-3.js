@@ -46,4 +46,39 @@ export const DEEP = {
       mdn("Web/JavaScript/Reference/Classes/Private_elements", "عناصر الكلاس الخاصة (#) في MDN", "Private elements (#) in MDN"),
       w3s("typescript_classes.php", "الكلاسات في W3Schools", "Classes in W3Schools"),
       ts("tsconfig/#erasableSyntaxOnly", "الخيار erasableSyntaxOnly", "The erasableSyntaxOnly option")]),
+  "ts-16": E(
+    [dp("ترتيب التهيئة في الوراثة", "Initialization order in inheritance",
+      ["ترتيب التنفيذ: حقول الأب ثم مُنشئ الأب، ثم حقول الفرع بعد عودة <code>super()</code>، ثم بقية مُنشئ الفرع. لذلك إن استدعى مُنشئ الأب دالة يعاد تعريفها في الفرع فسترى حقول الفرع غير مهيّأة بعد. تجنب استدعاء دوال قابلة لإعادة التعريف داخل المُنشئ.",
+        pre(`class Base { constructor() { this.init(); } init() {} }
+class Child extends Base {
+  value = 42;
+  override init() { console.log(this.value); } // prints undefined
+}
+new Child();`)],
+      ["Execution order: the parent's fields then the parent's constructor, then the subclass fields after <code>super()</code> returns, then the rest of the subclass constructor. So if the parent constructor calls a method overridden in the subclass, it sees the subclass fields not yet initialized. Avoid calling overridable methods inside a constructor.",
+        pre(`class Base { constructor() { this.init(); } init() {} }
+class Child extends Base {
+  value = 42;
+  override init() { console.log(this.value); } // prints undefined
+}
+new Child();`)]),
+     dp("mixin أم تركيب؟", "Mixin or composition?",
+      ["الـ mixins تعمل لكنها تجعل تتبع الأنواع ورسائل الأخطاء أصعب وتتعارض أسماء الأعضاء بصمت. في كثير من الحالات يكفي التركيب: <code>class Note { stamp = new Timestamp() }</code>. استعمل mixin عندما تحتاج فعلًا أن تظهر القدرة على نفس الكائن كأنها جزء منه (مثل مكوّنات واجهة)."],
+      ["Mixins work but make type tracking and error messages harder, and member names can collide silently. In many cases composition is enough: <code>class Note { stamp = new Timestamp() }</code>. Use a mixin when you really need the capability to appear on the same object as if part of it (such as UI components)."])],
+    [iq("junior", "ما الفرق بين <code>extends</code> و<code>implements</code>؟", "What is the difference between <code>extends</code> and <code>implements</code>?",
+        "<code>extends</code> يرث الشيفرة من كلاس واحد، و<code>implements</code> يتحقق فقط أن الكلاس يطابق واجهة ولا ينقل شيئًا.",
+        "<code>extends</code> inherits code from one class, <code>implements</code> only checks that the class matches an interface and transfers nothing."),
+      iq("mid", "متى تستخدم كلاسًا مجردًا بدل واجهة؟", "When do you use an abstract class instead of an interface?",
+        "حين أريد مشاركة تنفيذ جزئي وحالة بين الفروع مع فرض أعضاء معينة، فالواجهة لا تحمل شيفرة وتُمحى.",
+        "When I want to share partial implementation and state between subclasses while forcing certain members; an interface carries no code and is erased."),
+      iq("mid", "لماذا يجب استدعاء super قبل this؟", "Why must super be called before this?",
+        "لأن كائن الفرع يُنشأ بواسطة مُنشئ الأب؛ قبل ذلك لا يوجد <code>this</code> بعد.",
+        "Because the subclass object is created by the parent's constructor; before that there is no <code>this</code> yet."),
+      iq("senior", "ما مخاطر الوراثة العميقة وكيف تعالجها؟", "What are the risks of deep inheritance and how do you address them?",
+        "تجعل التغيير في الأب يكسر الفروع (fragile base class) وتخفي مصدر السلوك. أحدّ العمق، أفضّل التركيب والواجهات، وأستخدم override لأعرف متى يتغير الأب.",
+        "A change in the base breaks subclasses (the fragile base class problem) and hides where behaviour comes from. I limit depth, prefer composition and interfaces, and use override so I learn when the base changes.")],
+    [ts("docs/handbook/2/classes.html#inheritance-implements", "الدليل: الكلاسات والوراثة", "TypeScript Handbook: Classes and Inheritance"),
+      ts("docs/handbook/mixins.html", "الدليل: Mixins", "TypeScript Handbook: Mixins"),
+      mdn("Web/JavaScript/Reference/Classes/extends", "MDN: extends", "MDN: extends"),
+      w3s("typescript_classes.php", "W3Schools: الكلاسات", "W3Schools: TypeScript Classes")]),
 };

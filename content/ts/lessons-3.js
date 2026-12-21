@@ -88,4 +88,80 @@ console.log(Account.isAccount(acc), Account.isAccount({ balance: 1 }));`,
       [["ما حدود الكلاس abstract؟", "What is the limit of an abstract class?"], [["لا يمكن إنشاء نسخة منه في الكود المفحوص، ويفرض تنفيذ أعضائه المجردة على الأبناء", "It cannot be instantiated in type-checked code and forces subclasses to implement its abstract members"], ["يمنع الوراثة منه", "It prevents inheriting from it"], ["يمنع وجود دوال مكتملة فيه", "It forbids complete methods inside it"], ["يجعل كل أعضائه private", "It makes every member private"]], 0],
     ],
   },
+  {
+    t: ["الوراثة وimplements وoverride والـ mixins", "Inheritance, implements, override and mixins"],
+    d: ["extends وsuper وoverride وclass مجردة، وimplements لتنفيذ عقد، والتركيب بدل الوراثة، ونمط الـ mixins.", "extends, super, override and abstract classes, implements to follow a contract, composition over inheritance, and the mixin pattern."],
+    s: [
+      [["extends وsuper وoverride", "extends, super and override"], [
+        "<p>الكلاس الفرعي يرث الأعضاء ويُعيد تعريفها. الكلمة <code>override</code> (من 4.3) تخبر المترجم أنك تقصد إعادة التعريف: إن حذف أحد الأب تلك الدالة أو غيّر اسمها يُرفض الكلاس بدل أن تتحول إعادة التعريف إلى دالة جديدة بصمت. الخيار <code>noImplicitOverride</code> يجعلها إلزامية. في المُنشئ يجب استدعاء <code>super(...)</code> قبل استخدام <code>this</code>. والكلاس المجرد <code>abstract</code> لا يُنشأ منه كائن ويُجبر الفروع على تنفيذ أعضائه المجردة.</p>",
+        "<p>A subclass inherits members and redefines them. The <code>override</code> keyword (since 4.3) tells the compiler you mean to redefine: if the parent removes or renames that method the class is rejected instead of the redefinition silently becoming a new method. The option <code>noImplicitOverride</code> makes it mandatory. In a constructor you must call <code>super(...)</code> before using <code>this</code>. An <code>abstract</code> class cannot be instantiated and forces subclasses to implement its abstract members.</p>"]],
+      [["implements: العقد بلا وراثة", "implements: a contract without inheritance"], [
+        "<p><code>class Dog implements Animal</code> تتحقق أن الكلاس يوفّر كل أعضاء الواجهة، لكنها لا تنقل أي شيء: هي فحص فقط وتُمحى. يمكن تنفيذ أكثر من واجهة <code>implements A, B</code> بينما الوراثة بكلاس واحد فقط. والواجهة عقد يسهّل الاختبار والتبديل (حقن التبعيات): تعتمد الشيفرة على <code>Logger</code> لا على <code>ConsoleLogger</code>.</p>",
+        "<p><code>class Dog implements Animal</code> checks that the class provides every member of the interface, but it transfers nothing: it is only a check and is erased. You can implement several interfaces <code>implements A, B</code> whereas inheritance is from one class only. An interface is a contract that eases testing and swapping (dependency injection): code depends on <code>Logger</code> not <code>ConsoleLogger</code>.</p>"]],
+      [["التركيب والـ mixins", "Composition and mixins"], [
+        "<p>الوراثة العميقة تُنتج هرمًا هشًّا. الإرشاد: فضّل <em>التركيب</em> (كائن يحوي كائنًا آخر) على الوراثة إلا للعلاقة «هو نوع من» الواضحة. وعند الحاجة لدمج سلوكات من عدة مصادر يُستخدم نمط الـ mixin: دالة تأخذ كلاسًا وتُرجع كلاسًا موسَّعًا، ونوعها <code>new (...args: any[]) =&gt; object</code>. يفيد في إضافة قدرات مثل <code>Timestamped</code> و<code>Serializable</code> لعدة كلاسات.</p>",
+        "<p>Deep inheritance produces a brittle hierarchy. The guidance: prefer <em>composition</em> (an object holding another object) over inheritance except for a clear \"is a kind of\" relation. When you need to combine behaviours from several sources the mixin pattern is used: a function taking a class and returning an extended class, typed <code>new (...args: any[]) =&gt; object</code>. It helps add capabilities such as <code>Timestamped</code> and <code>Serializable</code> to several classes.</p>"]],
+    ],
+    key: ["استخدم override لحماية إعادة التعريف، وimplements للعقود، وفضّل التركيب على الوراثة العميقة.", "Use override to protect redefinitions, implements for contracts, and prefer composition over deep inheritance."],
+    code: `abstract class Shape {
+  constructor(public readonly name: string) {}
+  abstract area(): number;
+  describe(): string {
+    return this.name + " area=" + this.area().toFixed(1);
+  }
+}
+
+class Circle extends Shape {
+  constructor(private r: number) { super("circle"); }
+  area(): number { return Math.PI * this.r ** 2; }
+}
+class Square extends Shape {
+  constructor(private s: number) { super("square"); }
+  area(): number { return this.s ** 2; }
+  override describe(): string { return "[" + super.describe() + "]"; }
+}
+// @ts-expect-error abstract classes cannot be instantiated
+new Shape("x");
+for (const s of [new Circle(1), new Square(2)]) console.log(s.describe());
+
+interface Logger { log(msg: string): void }
+class ConsoleLogger implements Logger {
+  log(msg: string) { console.log("LOG:", msg); }
+}
+class Service {
+  constructor(private logger: Logger) {}
+  run() { this.logger.log("running"); }
+}
+new Service(new ConsoleLogger()).run();
+
+type Ctor<T = object> = new (...args: any[]) => T;
+function Timestamped<B extends Ctor>(Base: B) {
+  return class extends Base {
+    createdAt = 1700000000000;
+  };
+}
+class Note { constructor(public text: string) {} }
+const TimedNote = Timestamped(Note);
+const note = new TimedNote("hello");
+console.log(note.text, note.createdAt);`,
+    out: "circle area=3.1\n[square area=4.0]\nLOG: running\nhello 1700000000000",
+    exp: [
+      "<p><code>Shape</code> مجرد: يفرض <code>area()</code> ويوفّر <code>describe()</code>. <code>Square</code> يعيد تعريف <code>describe</code> مع <code>override</code> ويستدعي <code>super</code>. <code>Service</code> يعتمد على الواجهة <code>Logger</code> لا على التنفيذ، فيمكن تمرير مسجّل اختباري. وأخيرًا <code>Timestamped</code> mixin يعيد كلاسًا موسَّعًا من <code>Note</code> فيحمل الخاصيتين.</p>",
+      "<p><code>Shape</code> is abstract: it forces <code>area()</code> and provides <code>describe()</code>. <code>Square</code> redefines <code>describe</code> with <code>override</code> and calls <code>super</code>. <code>Service</code> depends on the <code>Logger</code> interface not the implementation, so a test logger can be passed. Finally <code>Timestamped</code> is a mixin returning an extended class of <code>Note</code> carrying both properties.</p>",
+    ],
+    prompt: ["عرّف واجهة <code>Greeter</code> بدالة <code>greet(): string</code> وكلاس <code>English</code> ينفذها ويعيد <code>\"Hello\"</code>، ثم اطبع الناتج.", "Define an interface <code>Greeter</code> with a method <code>greet(): string</code> and a class <code>English</code> implementing it that returns <code>\"Hello\"</code>, then print the result."],
+    starter: `interface Greeter { greet(): string }
+
+class English implements Greeter {
+  greet(): string { return "Hello"; }
+}
+
+const g: Greeter = new English();
+console.log(g.greet());`,
+    q: [
+      [["ماذا تفعل الكلمة <code>override</code>؟", "What does the keyword <code>override</code> do?"], [["تتأكد أن العضو موجود فعلًا في الأب", "Verifies the member really exists in the parent"], ["تحذف عضو الأب", "Deletes the parent's member"], ["تجعل العضو خاصًا", "Makes the member private"], ["تغيّر القيمة وقت التشغيل", "Changes the value at run time"]], 0],
+      [["هل <code>implements</code> ينقل الشيفرة من الواجهة؟", "Does <code>implements</code> transfer code from the interface?"], [["لا، هو فحص فقط", "No, it is only a check"], ["نعم، ينسخ الدوال", "Yes, it copies the methods"], ["فقط للخصائص", "Only for properties"], ["فقط في الوضع الصارم", "Only in strict mode"]], 0],
+      [["متى تفضّل التركيب على الوراثة؟", "When do you prefer composition over inheritance?"], [["حين تكون العلاقة «يملك» لا «هو نوع من»", "When the relation is \"has a\" not \"is a kind of\""], ["دائمًا الوراثة أفضل", "Inheritance is always better"], ["فقط مع generics", "Only with generics"], ["فقط للدوال", "Only for functions"]], 0],
+    ],
+  },
 ];
