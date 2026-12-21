@@ -397,4 +397,85 @@ console.log(s.init(), s.init());`,
       [["لماذا يُنصح بتجنب enum حاليًا؟", "Why is enum advised against currently?"], [["لأنه صيغة تحتاج توليد شيفرة وتتعارض مع type stripping", "Because it is syntax needing code generation and conflicting with type stripping"], ["لأنه محذوف من اللغة", "Because it was removed from the language"], ["لأنه بطيء", "Because it is slow"], ["لأنه لا يدعم النصوص", "Because it does not support strings"]], 0],
     ],
   },
+  {
+    t: ["الأنواع مع الكود غير المتزامن", "Types for asynchronous code"],
+    d: ["Promise&lt;T&gt; وasync/await وAwaited وPromise.all وallSettled وtuples، وأنواع callbacks، والإلغاء بـ AbortController، وتدفقات async iterators.", "Promise&lt;T&gt;, async/await, Awaited, Promise.all and allSettled with tuples, callback types, cancellation with AbortController, and async iterators."],
+    s: [
+      [["Promise وasync/await", "Promise and async/await"], [
+        "<p>الدالة <code>async</code> تُرجع دائمًا <code>Promise</code> حتى لو كتبت <code>return 5</code>: نوعها <code>Promise&lt;number&gt;</code>، ولا تكتب <code>Promise</code> يدويًا في نوع الإرجاع إلا للتوضيح. و<code>await</code> يفك الوعد: <code>await p</code> من نوع <code>T</code>. والنوع المساعد <code>Awaited&lt;T&gt;</code> يفك الوعود المتداخلة. تجنّب الخلط: دالة تُرجع <code>Promise&lt;Promise&lt;T&gt;&gt;</code> لا وجود لها فعليًا لأن الوعود تُسطَّح.</p>",
+        "<p>An <code>async</code> function always returns a <code>Promise</code> even if you write <code>return 5</code>: its type is <code>Promise&lt;number&gt;</code>, and you do not write <code>Promise</code> manually in the return type except for clarity. <code>await</code> unwraps the promise: <code>await p</code> is of type <code>T</code>. The utility type <code>Awaited&lt;T&gt;</code> unwraps nested promises. Avoid confusion: a function returning <code>Promise&lt;Promise&lt;T&gt;&gt;</code> does not really exist since promises are flattened.</p>"]],
+      [["Promise.all وallSettled", "Promise.all and allSettled"], [
+        "<p>مع <code>Promise.all([a, b])</code> يحافظ TypeScript على ترتيب الأنواع كأنها tuple: إن كان <code>a: Promise&lt;number&gt;</code> و<code>b: Promise&lt;string&gt;</code> فالناتج <code>[number, string]</code>. فشل أحدها يرفض الكل. و<code>Promise.allSettled</code> يعطي مصفوفة نتائج كل منها <code>{status: \"fulfilled\", value}</code> أو <code>{status: \"rejected\", reason}</code> وهو اتحاد مميَّز تضيّقه بـ <code>status</code>. و<code>reason</code> من نوع <code>any</code> فتعامله كـ <code>unknown</code>.</p>",
+        "<p>With <code>Promise.all([a, b])</code> TypeScript preserves the types in order like a tuple: if <code>a: Promise&lt;number&gt;</code> and <code>b: Promise&lt;string&gt;</code> the result is <code>[number, string]</code>. If one fails all reject. <code>Promise.allSettled</code> gives an array of results each <code>{status: \"fulfilled\", value}</code> or <code>{status: \"rejected\", reason}</code>, a discriminated union you narrow by <code>status</code>. <code>reason</code> is typed <code>any</code> so treat it as <code>unknown</code>.</p>"]],
+      [["الإلغاء والتدفقات", "Cancellation and streams"], [
+        "<p>الوعد لا يُلغى بذاته؛ تمرّر <code>AbortSignal</code> إلى الدالة ومنها إلى <code>fetch</code>، وعند الإلغاء يُرمى <code>DOMException</code> باسم <code>AbortError</code>. للتدفقات استخدم <code>AsyncGenerator&lt;T&gt;</code> مع <code>for await (const x of gen())</code>. ونصيحة: غلّف الـ callbacks القديمة بوعود (<code>new Promise&lt;T&gt;((resolve, reject) =&gt; ...)</code>) ليمكن استخدام await وأنواع واضحة. ولا تنسَ أن أخطاء الوعود غير محددة النوع (<code>unknown</code>) وهو موضوع الدرس التالي.</p>",
+        "<p>A promise cannot be cancelled by itself; you pass an <code>AbortSignal</code> to the function and from it to <code>fetch</code>, and on cancellation a <code>DOMException</code> named <code>AbortError</code> is thrown. For streams use <code>AsyncGenerator&lt;T&gt;</code> with <code>for await (const x of gen())</code>. A tip: wrap old callbacks in promises (<code>new Promise&lt;T&gt;((resolve, reject) =&gt; ...)</code>) so await and clear types can be used. And remember that promise errors are untyped (<code>unknown</code>), the topic of the next lesson.</p>"]],
+    ],
+    key: ["async ترجع Promise دائمًا، وPromise.all تحفظ tuple الأنواع، وallSettled اتحاد مميَّز، والإلغاء بـ AbortSignal.", "async always returns a Promise, Promise.all preserves the tuple of types, allSettled is a discriminated union, and cancellation uses AbortSignal."],
+    code: `const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+async function getNumber(): Promise<number> {
+  await delay(1);
+  return 42;
+}
+async function getName() {           // inferred: Promise<string>
+  await delay(1);
+  return "Sara";
+}
+
+async function main() {
+  const n = await getNumber();       // number
+  const [a, b] = await Promise.all([getNumber(), getName()]); // [number, string]
+  console.log(n, a, b.toUpperCase());
+
+  const results = await Promise.allSettled([
+    getNumber(),
+    Promise.reject(new Error("boom")),
+  ]);
+  for (const r of results) {
+    if (r.status === "fulfilled") console.log("ok", r.value);
+    else console.log("failed", (r.reason as Error).message);
+  }
+
+  type Deep = Awaited<Promise<Promise<string[]>>>;   // string[]
+  const deep: Deep = ["x"];
+  console.log(deep);
+
+  async function* countdown(from: number): AsyncGenerator<number> {
+    for (let i = from; i > 0; i--) { await delay(1); yield i; }
+  }
+  const seen: number[] = [];
+  for await (const v of countdown(3)) seen.push(v);
+  console.log(seen);
+
+  const ctrl = new AbortController();
+  const slow = new Promise<string>((resolve, reject) => {
+    ctrl.signal.addEventListener("abort", () => reject(new Error("aborted")));
+    setTimeout(() => resolve("done"), 50);
+  });
+  ctrl.abort();
+  try { await slow; } catch (e) { console.log(e instanceof Error ? e.message : "?"); }
+}
+main();`,
+    out: "42 42 SARA\nok 42\nfailed boom\n[ 'x' ]\n[ 3, 2, 1 ]\naborted",
+    exp: [
+      "<p><code>getName</code> دالة async لم نكتب نوع إرجاعها فاستنتج المترجم <code>Promise&lt;string&gt;</code>. <code>Promise.all</code> أعطت tuple فـ <code>b</code> نص بدقة. <code>allSettled</code> أعطت اتحادًا مميَّزًا بالحقل <code>status</code>. <code>Awaited</code> فكّ وعدين متداخلين. المولّد <code>AsyncGenerator&lt;number&gt;</code> يُستهلك بـ <code>for await</code>. وأخيرًا الإلغاء بـ <code>AbortController</code> رفض الوعد قبل انتهاء المؤقّت.</p>",
+      "<p><code>getName</code> is an async function with no written return type so the compiler inferred <code>Promise&lt;string&gt;</code>. <code>Promise.all</code> gave a tuple so <code>b</code> is precisely a string. <code>allSettled</code> gave a discriminated union on <code>status</code>. <code>Awaited</code> unwrapped two nested promises. The <code>AsyncGenerator&lt;number&gt;</code> is consumed with <code>for await</code>. Finally cancellation via <code>AbortController</code> rejected the promise before the timer finished.</p>",
+    ],
+    prompt: ["اكتب دالة <code>timeout&lt;T&gt;(p: Promise&lt;T&gt;, ms: number): Promise&lt;T&gt;</code> ترفض إن تأخر الوعد، وجرّبها مع وعد سريع.", "Write a function <code>timeout&lt;T&gt;(p: Promise&lt;T&gt;, ms: number): Promise&lt;T&gt;</code> that rejects if the promise takes too long, and try it with a fast promise."],
+    starter: `function timeout<T>(p: Promise<T>, ms: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const id = setTimeout(() => reject(new Error("timeout")), ms);
+    p.then((v) => { clearTimeout(id); resolve(v); },
+           (e) => { clearTimeout(id); reject(e); });
+  });
+}
+
+timeout(Promise.resolve("fast"), 100).then(console.log);`,
+    q: [
+      [["ما نوع <code>async function f() { return 1; }</code>؟", "What is the type of <code>async function f() { return 1; }</code>?"], [["<code>() =&gt; Promise&lt;number&gt;</code>", "<code>() =&gt; Promise&lt;number&gt;</code>"], ["<code>() =&gt; number</code>", "<code>() =&gt; number</code>"], ["<code>() =&gt; void</code>", "<code>() =&gt; void</code>"], ["<code>() =&gt; any</code>", "<code>() =&gt; any</code>"]], 0],
+      [["ما نوع ناتج <code>Promise.all([p1, p2])</code> مع number وstring؟", "What is the result type of <code>Promise.all([p1, p2])</code> with number and string?"], [["<code>[number, string]</code>", "<code>[number, string]</code>"], ["<code>(number | string)[]</code>", "<code>(number | string)[]</code>"], ["<code>any[]</code>", "<code>any[]</code>"], ["<code>Promise&lt;never&gt;</code>", "<code>Promise&lt;never&gt;</code>"]], 0],
+      [["كيف تُلغى عملية fetch؟", "How is a fetch operation cancelled?"], [["بتمرير <code>AbortSignal</code> من <code>AbortController</code>", "By passing an <code>AbortSignal</code> from an <code>AbortController</code>"], ["بحذف الوعد", "By deleting the promise"], ["بـ <code>promise.cancel()</code>", "With <code>promise.cancel()</code>"], ["لا يمكن", "It cannot be done"]], 0],
+    ],
+  },
 ];

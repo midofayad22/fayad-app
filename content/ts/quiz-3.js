@@ -72,4 +72,18 @@ export const EXTRA = {
       "مفيد للدوال التي تستقبل إعدادات أو مصفوفات وتريد الحفاظ على قيمها الدقيقة.",
       "Useful for functions receiving configuration or arrays whose exact values you want preserved."),
   ],
+  "ts-20": [
+    Q("ما الخطأ المنطقي هنا؟ <code>items.forEach(async (x) =&gt; { await save(x); }); console.log(\"done\");</code>", "What is the logic error here? <code>items.forEach(async (x) =&gt; { await save(x); }); console.log(\"done\");</code>",
+      [["forEach لا ينتظر الوعود فيُطبع done قبل انتهاء الحفظ", "forEach does not await promises so done prints before saving finishes"], ["لا خطأ", "No error"], ["save لا تعمل داخل forEach", "save does not work inside forEach"], ["async ممنوعة في الدوال السهمية", "async is forbidden in arrow functions"]], 0,
+      "نوع callback هو <code>void</code> فيتجاهل الوعد المُرجَع. استخدم <code>for...of</code> مع await أو <code>await Promise.all(items.map(save))</code>.",
+      "The callback type is <code>void</code> so the returned promise is ignored. Use <code>for...of</code> with await or <code>await Promise.all(items.map(save))</code>."),
+    Q("ما نوع <code>r</code> في <code>const [r] = await Promise.allSettled([p])</code> قبل التضييق؟", "What is the type of <code>r</code> in <code>const [r] = await Promise.allSettled([p])</code> before narrowing?",
+      [["<code>PromiseSettledResult&lt;T&gt;</code> اتحاد fulfilled وrejected", "<code>PromiseSettledResult&lt;T&gt;</code>, a union of fulfilled and rejected"], ["<code>T</code>", "<code>T</code>"], ["<code>Error</code>", "<code>Error</code>"], ["<code>never</code>", "<code>never</code>"]], 0,
+      "تضيّقه بفحص <code>r.status</code> قبل الوصول إلى <code>value</code> أو <code>reason</code>.",
+      "You narrow it by checking <code>r.status</code> before accessing <code>value</code> or <code>reason</code>."),
+    Q("ما الذي يضمنه <code>Awaited&lt;Promise&lt;Promise&lt;number&gt;&gt;&gt;</code>؟", "What does <code>Awaited&lt;Promise&lt;Promise&lt;number&gt;&gt;&gt;</code> give?",
+      [["<code>number</code>", "<code>number</code>"], ["<code>Promise&lt;number&gt;</code>", "<code>Promise&lt;number&gt;</code>"], ["<code>unknown</code>", "<code>unknown</code>"], ["<code>never</code>", "<code>never</code>"]], 0,
+      "يفك كل المستويات تكراريًا مثل ما يفعل await فعليًا.",
+      "It unwraps all levels recursively just as await really does."),
+  ],
 };
