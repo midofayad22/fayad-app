@@ -357,4 +357,73 @@ console.log(repeat("ab"));`,
       [["لماذا يقبل <code>forEach</code> دالة ترجع قيمة؟", "Why does <code>forEach</code> accept a callback that returns a value?"], [["لأن <code>void</code> في نوع callback يعني تجاهل الإرجاع", "Because <code>void</code> in a callback type means ignore the return"], ["لأن TypeScript لا يفحص callbacks", "Because TypeScript does not check callbacks"], ["لأن القيمة تُحذف تلقائيًا", "Because the value is removed automatically"], ["لأنها تتحول إلى <code>any</code>", "Because it turns into <code>any</code>"]], 0],
     ],
   },
+  {
+    t: ["الكائنات: type مقابل interface", "Objects: type versus interface"],
+    d: ["وصف شكل الكائن، والخصائص الاختيارية وreadonly وindex signatures، والفرق العملي بين type وinterface، والفحص الزائد للكائنات الحرفية.", "Describing object shapes, optional and readonly properties, index signatures, the practical difference between type and interface, and excess property checks."],
+    s: [
+      [["وصف شكل الكائن", "Describing an object shape"], [
+        "<p>تصف الكائن بقائمة خصائص وأنواعها: <code>{ id: number; name: string }</code>. الخاصية الاختيارية <code>email?: string</code> والقراءة فقط <code>readonly id: number</code>. TypeScript بنيوي (structural): يكفي أن يملك الكائن الخصائص المطلوبة ليُقبل، ولا يهم اسم النوع، وهذا يسمى duck typing على مستوى الأنواع. فلا تحتاج إلى كلاس لتطابق نوعًا.</p>",
+        "<p>You describe an object with a list of properties and their types: <code>{ id: number; name: string }</code>. An optional property is <code>email?: string</code> and a read-only one <code>readonly id: number</code>. TypeScript is structural: an object is accepted if it has the required properties, whatever the name of its type, which is duck typing at the type level. So you do not need a class to match a type.</p>"]],
+      [["index signatures والفحص الزائد", "Index signatures and excess property checks"], [
+        "<p>للقواميس بمفاتيح غير معروفة: <code>{ [key: string]: number }</code> أو الأفضل <code>Record&lt;string, number&gt;</code>. وعند تمرير <em>كائن حرفي</em> مباشرة تُفحص الخصائص الزائدة فيُرفض الخطأ الإملائي <code>nmae</code>؛ أما المتغير الوسيط فلا يُفحص بهذه الطريقة لأنه بنيوي. وتفعيل <code>noUncheckedIndexedAccess</code> يجعل قراءة المفتاح <code>T | undefined</code> وهذا صحيح للقواميس.</p>",
+        "<p>For dictionaries with unknown keys: <code>{ [key: string]: number }</code> or better <code>Record&lt;string, number&gt;</code>. When you pass an <em>object literal</em> directly, excess properties are checked so a typo like <code>nmae</code> is rejected; an intermediate variable is not checked this way because typing is structural. Enabling <code>noUncheckedIndexedAccess</code> makes reading a key <code>T | undefined</code>, which is correct for dictionaries.</p>"]],
+      [["type أم interface؟", "type or interface?"], [
+        "<p>كلاهما يصف الكائنات. <code>interface</code> يمتد بـ <code>extends</code> ويمكن <em>دمجه</em> (declaration merging) بتكرار الاسم، وهذا مفيد لتوسيع مكتبات. <code>type</code> يصف أيضًا union وtuple وأنواعًا مشتقة ولا يُدمج. القاعدة العملية: استخدم <code>interface</code> لأشكال الكائنات والـ API العامة، و<code>type</code> لكل ما عدا ذلك، والأهم أن يتفق الفريق على قاعدة واحدة. لا فرق ملموس في الأداء في الاستخدام اليومي.</p>",
+        "<p>Both describe objects. An <code>interface</code> extends with <code>extends</code> and can be <em>merged</em> (declaration merging) by repeating the name, which is useful for augmenting libraries. A <code>type</code> also describes unions, tuples and derived types and does not merge. A practical rule: use <code>interface</code> for object shapes and public APIs and <code>type</code> for everything else; above all, agree on one rule as a team. There is no noticeable performance difference in everyday use.</p>"]],
+    ],
+    key: ["الأنواع بنيوية: الشكل هو ما يهم. interface لأشكال الكائنات وقابل للدمج، وtype للاتحادات والمشتقات.", "Types are structural: shape is what matters. Interface for object shapes (mergeable), type for unions and derived types."],
+    code: `interface User {
+  readonly id: number;
+  name: string;
+  email?: string;
+}
+
+interface Admin extends User {
+  permissions: string[];
+}
+
+const sara: User = { id: 1, name: "Sara" };
+// @ts-expect-error id is readonly
+sara.id = 2;
+
+const root: Admin = { id: 0, name: "root", permissions: ["*"] };
+function show(u: User): string {
+  return u.id + ":" + u.name + (u.email ? " <" + u.email + ">" : "");
+}
+console.log(show(sara), show(root)); // an Admin is structurally a User
+
+// @ts-expect-error excess property in an object literal
+show({ id: 3, name: "Lina", nmae: "typo" });
+
+const prices: Record<string, number> = { apple: 3, pear: 5 };
+prices["kiwi"] = 7;
+console.log(Object.keys(prices).length, prices.apple);
+
+type Id = number | string;      // a type alias can name a union
+interface Box { value: Id }
+interface Box { label: string } // declaration merging
+const box: Box = { value: "a1", label: "first" };
+console.log(box);`,
+    out: "2:Sara 0:root\n3 3\n{ value: 'a1', label: 'first' }",
+    exp: [
+      "<p><code>Admin</code> يرث <code>User</code> فيُقبل حيث يُتوقع <code>User</code> (بنيوي). تعديل <code>id</code> مرفوض لأنه <code>readonly</code>، والخاصية الزائدة <code>nmae</code> في الكائن الحرفي مرفوضة. <code>Record&lt;string, number&gt;</code> قاموس مفتوح. وأخيرًا <code>Box</code> معرّفة مرتين فتُدمج في نوع واحد يحمل الخاصيتين، وهذا ممكن مع <code>interface</code> فقط.</p>",
+      "<p><code>Admin</code> extends <code>User</code>, so it is accepted wherever <code>User</code> is expected (structural). Changing <code>id</code> is rejected because it is <code>readonly</code>, and the excess <code>nmae</code> property in the object literal is rejected. <code>Record&lt;string, number&gt;</code> is an open dictionary. Finally <code>Box</code> is declared twice and merged into one type carrying both properties, which works with <code>interface</code> only.</p>",
+    ],
+    prompt: ["عرّف <code>interface Product</code> بالخصائص <code>title</code> نص و<code>price</code> رقم، واكتب دالة <code>label</code> تُرجع <code>title - price</code> ثم اطبع <code>label({ title: \"Pen\", price: 3 })</code>.", "Define <code>interface Product</code> with <code>title</code> (string) and <code>price</code> (number), write a function <code>label</code> that returns <code>title - price</code>, then print <code>label({ title: \"Pen\", price: 3 })</code>."],
+    starter: `interface Product {
+  title: string;
+  price: number;
+}
+
+function label(p: Product): string {
+  return p.title + " - " + p.price;
+}
+
+console.log(label({ title: "Pen", price: 3 }));`,
+    q: [
+      [["ماذا تعني «البنيوية» في TypeScript؟", "What does \"structural typing\" mean in TypeScript?"], [["يُقبل الكائن إذا طابق الشكل المطلوب ولو لم يعلن النوع", "An object is accepted if it matches the required shape even without declaring the type"], ["يجب أن يرث الكائن النوع بالاسم", "The object must inherit the type by name"], ["الأنواع تُفحص وقت التشغيل", "Types are checked at run time"], ["لا يُسمح بالخصائص الإضافية أبدًا", "Extra properties are never allowed"]], 0],
+      [["أي بنية تدعم declaration merging؟", "Which construct supports declaration merging?"], [["<code>interface</code>", "<code>interface</code>"], ["<code>type</code>", "<code>type</code>"], ["tuple", "tuple"], ["<code>enum</code> فقط", "<code>enum</code> only"]], 0],
+      [["ما الذي يلتقط الخطأ الإملائي في كائن حرفي مباشر؟", "What catches a typo in a direct object literal?"], [["فحص الخصائص الزائدة", "The excess property check"], ["فحص وقت التشغيل", "A run-time check"], ["الـ readonly", "readonly"], ["الـ any", "any"]], 0],
+    ],
+  },
 ];

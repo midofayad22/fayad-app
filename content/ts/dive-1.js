@@ -230,4 +230,35 @@ const ok: Handler = generic;   // accepts wider type: fine
       ts("handbook/2/everyday-types.html#functions", "الدليل: الدوال اليومية", "TypeScript Handbook: Functions in Everyday Types"),
       mdn("Web/JavaScript/Guide/Functions", "MDN: الدوال", "MDN: Functions"),
       w3("typescript_functions.php", "W3Schools: الدوال", "W3Schools: TypeScript Functions")]),
+  "ts-06": E(
+    [dp("البنيوية مقابل الاسمية ومشكلة الأنواع المتشابهة", "Structural versus nominal typing and look-alike types",
+      ["لأن الأنواع بنيوية فإن <code>UserId</code> و<code>OrderId</code> إذا كان كلاهما <code>number</code> قابلان للتبديل دون تحذير، وهذا مصدر أخطاء حقيقية. الحل المعروف هو الأنواع الموسومة (branded types) التي نراها في درس لاحق. وبالمقابل البنيوية تسهّل الاختبار: يكفيك تمرير كائن بسيط يطابق الشكل بدل محاكاة كلاس كامل.",
+        pre(`type UserId = number;
+type OrderId = number;
+const u: UserId = 1;
+const o: OrderId = u; // allowed: same structure`)],
+      ["Because types are structural, <code>UserId</code> and <code>OrderId</code>, if both are <code>number</code>, are interchangeable without a warning, which is a real source of bugs. The known fix is branded types, which we see in a later lesson. On the other hand structural typing makes testing easier: you just pass a plain object matching the shape instead of mocking a whole class.",
+        pre(`type UserId = number;
+type OrderId = number;
+const u: UserId = 1;
+const o: OrderId = u; // allowed: same structure`)]),
+     dp("اختر type أم interface عمليًا", "Choosing type or interface in practice",
+      ["رسائل الخطأ في <code>interface</code> تعرض الاسم، وفي <code>type</code> المعقد قد تعرض البنية كاملة. <code>extends</code> يكتشف التعارض مبكرًا ويعطي خطأ عند الوراثة، بينما التقاطع <code>&amp;</code> قد يُنتج <code>never</code> بصمت. لذلك للأشكال التي تُورَّث فضّل interface، ولأي شيء يحتاج union أو mapped type فلا بديل عن type."],
+      ["Error messages show the name for an <code>interface</code>, while for a complex <code>type</code> they may print the whole structure. <code>extends</code> detects conflicts early and errors on inheritance, whereas an intersection <code>&amp;</code> may silently produce <code>never</code>. So for shapes that get extended prefer interface, and for anything needing a union or a mapped type there is no alternative to type."])],
+    [iq("junior", "ما الفرق بين <code>type</code> و<code>interface</code>؟", "What is the difference between <code>type</code> and <code>interface</code>?",
+        "كلاهما يصف الكائنات؛ interface قابل للدمج والوراثة بـ extends، وtype يصف union وtuple والأنواع المشتقة ولا يُدمج.",
+        "Both describe objects; interface can be merged and extended with extends, type describes unions, tuples and derived types and cannot merge."),
+      iq("junior", "كيف أصف قاموسًا بمفاتيح غير معروفة؟", "How do I describe a dictionary with unknown keys?",
+        "<code>Record&lt;string, T&gt;</code> أو index signature <code>{ [k: string]: T }</code>.",
+        "<code>Record&lt;string, T&gt;</code> or an index signature <code>{ [k: string]: T }</code>."),
+      iq("mid", "لماذا يقبل TypeScript كائنًا بخصائص زائدة أحيانًا ويرفضه أحيانًا؟", "Why does TypeScript sometimes accept an object with extra properties and sometimes reject it?",
+        "الفحص الزائد يعمل فقط على كائن حرفي يُسند مباشرة إلى نوع معروف، لأنه الحالة التي يغلب أن يكون فيها الزائد خطأ إملائيًا. المتغيرات تُقارن بنيويًا.",
+        "The excess check works only on an object literal assigned directly to a known type, since that is where extras are most likely typos. Variables are compared structurally."),
+      iq("senior", "كيف تمنع خلط معرّفين من نفس النوع الأساسي؟", "How do you stop two identifiers of the same base type being mixed up?",
+        "باستخدام branded types: <code>type UserId = number &amp; { readonly __brand: \"UserId\" }</code> مع دالة إنشاء تتحقق من القيمة، فلا يُقبل رقم عادي ولا معرّف من نوع آخر.",
+        "With branded types: <code>type UserId = number &amp; { readonly __brand: \"UserId\" }</code> plus a constructor function that validates the value, so neither a plain number nor another id type is accepted.")],
+    [ts("handbook/2/objects.html", "الدليل: أنواع الكائنات", "TypeScript Handbook: Object Types"),
+      ts("handbook/2/everyday-types.html#differences-between-type-aliases-and-interfaces", "الدليل: type مقابل interface", "TypeScript Handbook: Type Aliases and Interfaces"),
+      ts("handbook/declaration-merging.html", "الدليل: دمج التعريفات", "TypeScript Handbook: Declaration Merging"),
+      w3("typescript_object_types.php", "W3Schools: أنواع الكائنات", "W3Schools: TypeScript Object Types")]),
 };

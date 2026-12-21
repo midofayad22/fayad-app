@@ -72,4 +72,18 @@ export const EXTRA = {
       "الـ overloads أثقل في القراءة فاستخدمها حين لا تكفي union أو generics.",
       "Overloads are heavier to read so use them when a union or generics are not enough."),
   ],
+  "ts-06": [
+    Q("لماذا لا يُرفض <code>const o = {a:1, b:2}; const x: {a:number} = o;</code>؟", "Why is <code>const o = {a:1, b:2}; const x: {a:number} = o;</code> not rejected?",
+      [["فحص الخصائص الزائدة يطبق على الكائنات الحرفية المباشرة فقط", "Excess property checks apply only to direct object literals"], ["لأن <code>b</code> اختيارية", "Because <code>b</code> is optional"], ["لأن o من النوع any", "Because o is of type any"], ["لأن TypeScript لا يفحص الكائنات", "Because TypeScript does not check objects"]], 0,
+      "المتغير <code>o</code> له شكل يحتوي <code>a</code> فهو متوافق بنيويًا، أما الكائن الحرفي الموضوع مباشرة فيُفحص بصرامة.",
+      "The variable <code>o</code> has a shape containing <code>a</code> so it is structurally compatible, while a literal placed directly is checked strictly."),
+    Q("ماذا يعطي <code>interface A {x:1} interface A {y:2}</code>؟", "What does <code>interface A {x:1} interface A {y:2}</code> produce?",
+      [["نوع واحد بالخاصيتين x وy", "One type with both x and y"], ["خطأ تكرار تعريف", "A duplicate definition error"], ["النوع الثاني يستبدل الأول", "The second replaces the first"], ["نوع <code>never</code>", "The type <code>never</code>"]], 0,
+      "هذا هو declaration merging، ولو كانا <code>type</code> لظهر خطأ تعريف مكرر.",
+      "This is declaration merging; with <code>type</code> you would get a duplicate identifier error."),
+    Q("ما الذي يفعله <code>readonly</code> وقت التشغيل؟", "What does <code>readonly</code> do at run time?",
+      [["لا شيء، فهو فحص وقت الترجمة فقط", "Nothing, it is a compile-time check only"], ["يجمّد الكائن", "It freezes the object"], ["يرمي خطأ عند التعديل", "It throws on modification"], ["يخفي الخاصية", "It hides the property"]], 0,
+      "الأنواع تُمحى عند الترجمة. للتجميد الفعلي استخدم <code>Object.freeze</code>.",
+      "Types are erased on compilation. For real freezing use <code>Object.freeze</code>."),
+  ],
 };
