@@ -77,4 +77,35 @@ pick<string | number>(1, "a");     // explicit T`)]),
       ts("handbook/2/functions.html#generic-functions", "الدليل: الدوال العامة", "TypeScript Handbook: Generic Functions"),
       w3("typescript_generics.php", "W3Schools: Generics", "W3Schools: TypeScript Generics"),
       mdn("Web/JavaScript/Reference/Global_Objects/Array/map", "MDN: Array.map", "MDN: Array.prototype.map")]),
+  "ts-10": E(
+    [dp("القيد ليس نوعًا للمخرج", "A constraint is not the output type",
+      ["الخطأ الشائع: <code>function id(x: { length: number }): { length: number }</code> تُضيع النوع الأصلي: تمرر نصًا وتحصل على <code>{length:number}</code> فلا تستطيع استدعاء <code>toUpperCase</code>. أما <code>&lt;T extends {length:number}&gt;(x: T): T</code> فتُبقيه. هذه هي الفائدة الأساسية للقيود: «تقبل شيئًا بحد أدنى وتحتفظ بالنوع الكامل».",
+        pre(`function a(x: { length: number }) { return x; }
+function b<T extends { length: number }>(x: T) { return x; }
+a("hi").toUpperCase; // error: not on { length }
+b("hi").toUpperCase; // ok: T = "hi"`)],
+      ["A common mistake: <code>function id(x: { length: number }): { length: number }</code> loses the original type: you pass a string and get <code>{length:number}</code> so you cannot call <code>toUpperCase</code>. But <code>&lt;T extends {length:number}&gt;(x: T): T</code> keeps it. This is the core value of constraints: \"accept something with a minimum while keeping the full type\".",
+        pre(`function a(x: { length: number }) { return x; }
+function b<T extends { length: number }>(x: T) { return x; }
+a("hi").toUpperCase; // error: not on { length }
+b("hi").toUpperCase; // ok: T = "hi"`)]),
+     dp("const type parameters", "const type parameters",
+      ["منذ TypeScript 5.0 يمكن كتابة <code>function f&lt;const T&gt;(x: T)</code> ليستنتج المترجم النوع الحرفي والقراءة فقط كأنك كتبت <code>as const</code> عند الاستدعاء. مفيد لدوال تأخذ إعدادات أو مسارات وتريد الحفاظ على القيم الدقيقة دون أن يضطر المستدعي لكتابة <code>as const</code>."],
+      ["Since TypeScript 5.0 you can write <code>function f&lt;const T&gt;(x: T)</code> so the compiler infers the literal, read-only type as if you wrote <code>as const</code> at the call. Useful for functions taking configuration or routes where you want to keep exact values without the caller having to write <code>as const</code>."])],
+    [iq("junior", "ما معنى <code>extends</code> في معامل النوع؟", "What does <code>extends</code> mean in a type parameter?",
+        "قيد: يجب أن يكون T نوعًا فرعيًا من النوع المذكور أي يملك على الأقل خصائصه.",
+        "A constraint: T must be a subtype of the stated type, i.e. have at least its properties."),
+      iq("mid", "لماذا نكتب <code>K extends keyof T</code> بدل <code>string</code>؟", "Why write <code>K extends keyof T</code> instead of <code>string</code>?",
+        "لضمان أن المفتاح موجود فعلًا، ولحساب نوع القيمة <code>T[K]</code> بدقة، ولتحصل على إكمال تلقائي للمفاتيح.",
+        "To guarantee the key actually exists, to compute the value type <code>T[K]</code> precisely, and to get autocomplete for keys."),
+      iq("mid", "ما الفرق بين الدالة العامة المقيّدة والدالة التي تأخذ النوع المقيِّد مباشرة؟", "What is the difference between a constrained generic function and one taking the constraint type directly?",
+        "العامة المقيّدة تحتفظ بالنوع المحدد المُمرَّر في المخرج، أما المباشرة فتُرجع النوع الأعم فتفقد المعلومات.",
+        "The constrained generic preserves the specific passed type in the output, whereas the direct one returns the wider type and loses information."),
+      iq("senior", "كيف تصمم repository عامًا آمنًا في TypeScript؟", "How would you design a safe generic repository in TypeScript?",
+        "واجهة <code>Repo&lt;T extends {id: ID}, ID = T[\"id\"]&gt;</code> مع دوال find/add/update، ونوع منفصل للإنشاء <code>Omit&lt;T, \"id\"&gt;</code>، وتنفيذات متعددة (ذاكرة، API) تحترم نفس العقد، فيسهل الاختبار.",
+        "An interface <code>Repo&lt;T extends {id: ID}, ID = T[\"id\"]&gt;</code> with find/add/update, a separate creation type <code>Omit&lt;T, \"id\"&gt;</code>, and several implementations (memory, API) honoring the same contract, which makes testing easy.")],
+    [ts("handbook/2/generics.html#generic-constraints", "الدليل: القيود", "TypeScript Handbook: Generic Constraints"),
+      ts("handbook/2/generics.html#generic-classes", "الدليل: الكلاسات العامة", "TypeScript Handbook: Generic Classes"),
+      ts("handbook/2/keyof-types.html", "الدليل: keyof", "TypeScript Handbook: Keyof Type Operator"),
+      w3("typescript_keyof.php", "W3Schools: keyof", "W3Schools: TypeScript Keyof")]),
 };

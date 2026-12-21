@@ -135,4 +135,75 @@ console.log(last([1, 2, 3]));`,
       [["متى لا حاجة لمعامل نوع؟", "When is a type parameter unnecessary?"], [["عندما يظهر مرة واحدة فقط", "When it appears only once"], ["عندما تكون الدالة async", "When the function is async"], ["عندما تأخذ مصفوفة", "When it takes an array"], ["أبدًا", "Never"]], 0],
     ],
   },
+  {
+    t: ["الأنواع العامة ٢: القيود والكلاسات العامة", "Generics II: constraints and generic classes"],
+    d: ["تقييد T بـ <code>extends</code>، وربط المفاتيح بالقيم بـ <code>K extends keyof T</code>، وكلاسات وواجهات عامة، ومعاملات افتراضية.", "Constraining T with <code>extends</code>, tying keys to values with <code>K extends keyof T</code>, generic classes and interfaces, and default parameters."],
+    s: [
+      [["القيود بـ extends", "Constraints with extends"], [
+        "<p>أحيانًا تحتاج أن يملك <code>T</code> شيئًا محددًا: <code>function longest&lt;T extends { length: number }&gt;(a: T, b: T): T</code>. يقبل النصوص والمصفوفات لأن لكليهما <code>length</code>، ويرفض الأرقام. القيد لا يضيّق النوع المُرجع: يعود <code>T</code> نفسه (النص يبقى نصًا) وهذا ما يميزه عن كتابة النوع المقيِّد مباشرة.</p>",
+        "<p>Sometimes <code>T</code> must have something specific: <code>function longest&lt;T extends { length: number }&gt;(a: T, b: T): T</code>. It accepts strings and arrays because both have <code>length</code>, and rejects numbers. The constraint does not widen the returned type: <code>T</code> itself comes back (a string stays a string), which is what distinguishes it from writing the constraint type directly.</p>"]],
+      [["ربط المفاتيح بالقيم", "Tying keys to values"], [
+        "<p>النمط الكلاسيكي: <code>function get&lt;T, K extends keyof T&gt;(obj: T, key: K): T[K]</code>. هنا <code>K</code> يجب أن يكون اسم خاصية موجودة في <code>T</code>، ونوع الناتج هو نوع هذه الخاصية بالضبط. خطأ إملائي في اسم المفتاح يُرفض، والإكمال التلقائي يقترح المفاتيح. وسنفصّل <code>keyof</code> و<code>T[K]</code> في درس لاحق.</p>",
+        "<p>The classic pattern: <code>function get&lt;T, K extends keyof T&gt;(obj: T, key: K): T[K]</code>. Here <code>K</code> must be the name of a property that exists in <code>T</code>, and the result type is exactly that property's type. A typo in the key name is rejected and autocomplete suggests keys. We detail <code>keyof</code> and <code>T[K]</code> in a later lesson.</p>"]],
+      [["كلاسات وواجهات عامة", "Generic classes and interfaces"], [
+        "<p>يمكن للكلاس أن يكون عامًا: <code>class Stack&lt;T&gt; { private items: T[] = []; push(x: T) {...} pop(): T | undefined {...} }</code>. المعامل ينتشر لكل الأعضاء، ويُحدد عند الإنشاء <code>new Stack&lt;number&gt;()</code>. الأعضاء الثابتة (static) لا يمكنها استخدام معامل نوع الكلاس. ومعامل النوع الافتراضي والقيد يمكن جمعهما: <code>&lt;T extends object = {}&gt;</code>.</p>",
+        "<p>A class can be generic: <code>class Stack&lt;T&gt; { private items: T[] = []; push(x: T) {...} pop(): T | undefined {...} }</code>. The parameter spreads to all members and is fixed at creation <code>new Stack&lt;number&gt;()</code>. Static members cannot use the class's type parameter. A default and a constraint can be combined: <code>&lt;T extends object = {}&gt;</code>.</p>"]],
+    ],
+    key: ["قيّد T بما تحتاجه فقط، وابقِ على النوع الأصلي في المخرج، واربط المفاتيح بالقيم بـ K extends keyof T.", "Constrain T to just what you need, keep the original type in the output, and tie keys to values with K extends keyof T."],
+    code: `function longest<T extends { length: number }>(a: T, b: T): T {
+  return a.length >= b.length ? a : b;
+}
+console.log(longest("abc", "de"), longest([1, 2], [3]));
+// @ts-expect-error numbers have no length
+longest(10, 20);
+
+function get<T, K extends keyof T>(obj: T, key: K): T[K] {
+  return obj[key];
+}
+const user = { name: "Sara", age: 30 };
+const nm = get(user, "name"); // string
+const ag = get(user, "age");  // number
+console.log(nm, ag + 1);
+// @ts-expect-error "email" is not a key of user
+get(user, "email");
+
+class Stack<T> {
+  private items: T[] = [];
+  push(x: T): this { this.items.push(x); return this; }
+  pop(): T | undefined { return this.items.pop(); }
+  get size(): number { return this.items.length; }
+}
+const st = new Stack<number>().push(1).push(2);
+console.log(st.pop(), st.size);
+
+interface Repo<T extends { id: number }> {
+  find(id: number): T | undefined;
+  add(item: T): void;
+}
+class MemoryRepo<T extends { id: number }> implements Repo<T> {
+  private data = new Map<number, T>();
+  find(id: number) { return this.data.get(id); }
+  add(item: T) { this.data.set(item.id, item); }
+}
+const repo = new MemoryRepo<{ id: number; title: string }>();
+repo.add({ id: 1, title: "first" });
+console.log(repo.find(1)?.title, repo.find(2));`,
+    out: "abc [ 1, 2 ]\nSara 31\n2 1\nfirst undefined",
+    exp: [
+      "<p><code>longest</code> تقبل أي شيء له <code>length</code> وترجع نفس نوع المدخل. <code>get</code> تضمن أن المفتاح موجود، ونوع الناتج يتبع الخاصية. <code>Stack&lt;T&gt;</code> تُرجع <code>this</code> من <code>push</code> للسلسلة (chaining). و<code>MemoryRepo</code> مثال واقعي: قيد <code>T extends {id: number}</code> يتيح استخدام <code>item.id</code> داخل الكلاس.</p>",
+      "<p><code>longest</code> accepts anything with a <code>length</code> and returns the same type as the input. <code>get</code> guarantees the key exists, and the result type follows the property. <code>Stack&lt;T&gt;</code> returns <code>this</code> from <code>push</code> for chaining. <code>MemoryRepo</code> is a realistic example: the constraint <code>T extends {id: number}</code> allows using <code>item.id</code> inside the class.</p>",
+    ],
+    prompt: ["اكتب دالة عامة <code>pluck</code> تأخذ مصفوفة كائنات ومفتاحًا <code>K extends keyof T</code> وتُرجع مصفوفة قيم ذلك المفتاح، ثم جرّبها على أسماء مستخدمين.", "Write a generic function <code>pluck</code> that takes an array of objects and a key <code>K extends keyof T</code> and returns an array of that key's values, then try it on user names."],
+    starter: `function pluck<T, K extends keyof T>(items: T[], key: K): T[K][] {
+  return items.map((i) => i[key]);
+}
+
+const users = [{ name: "Sara", age: 30 }, { name: "Omar", age: 25 }];
+console.log(pluck(users, "name"));`,
+    q: [
+      [["ماذا يفعل <code>T extends { id: number }</code>؟", "What does <code>T extends { id: number }</code> do?"], [["يشترط أن يملك T خاصية id رقمية", "Requires T to have a numeric id property"], ["يجعل T مساويًا للكائن بالضبط", "Makes T exactly equal that object"], ["يمنع الخصائص الأخرى", "Forbids other properties"], ["يحوّل T إلى كلاس", "Turns T into a class"]], 0],
+      [["ماذا يعني <code>K extends keyof T</code>؟", "What does <code>K extends keyof T</code> mean?"], [["K اسم خاصية موجودة في T", "K is the name of a property existing in T"], ["K قيمة من T", "K is a value of T"], ["K يساوي T", "K equals T"], ["K مصفوفة", "K is an array"]], 0],
+      [["هل يمكن لعضو static استخدام <code>T</code> من <code>class Stack&lt;T&gt;</code>؟", "Can a static member use <code>T</code> from <code>class Stack&lt;T&gt;</code>?"], [["لا، لأنه ينتمي للكلاس لا للنسخ", "No, because it belongs to the class not instances"], ["نعم دائمًا", "Yes always"], ["فقط للدوال", "Only for methods"], ["فقط مع any", "Only with any"]], 0],
+    ],
+  },
 ];

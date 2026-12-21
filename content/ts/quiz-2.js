@@ -30,4 +30,18 @@ export const EXTRA = {
       "القيمة الافتراضية لمعامل النوع تعمل مثل الوسائط الافتراضية للدوال.",
       "A type parameter default works like default arguments of functions."),
   ],
+  "ts-10": [
+    Q("ما الفرق بين <code>function f&lt;T extends string&gt;(x: T): T</code> و<code>function f(x: string): string</code> عند <code>f(\"a\")</code>؟", "What is the difference between <code>function f&lt;T extends string&gt;(x: T): T</code> and <code>function f(x: string): string</code> for <code>f(\"a\")</code>?",
+      [["الأولى ترجع النوع الحرفي <code>\"a\"</code> والثانية <code>string</code>", "The first returns the literal type <code>\"a\"</code> and the second <code>string</code>"], ["لا فرق", "No difference"], ["الأولى لا تترجم", "The first does not compile"], ["الثانية أدق", "The second is more precise"]], 0,
+      "عندما يُقيَّد T بنوع بدائي يحتفظ بالحرفية المستنتجة، وهذا مفيد لمفاتيح وقيم ثابتة.",
+      "When T is constrained to a primitive it keeps the inferred literal, useful for constant keys and values."),
+    Q("لماذا يفشل <code>function get&lt;T&gt;(o: T, k: string): T[k]</code>؟", "Why does <code>function get&lt;T&gt;(o: T, k: string): T[k]</code> fail?",
+      [["لا ضمان أن k مفتاح في T، ويجب <code>K extends keyof T</code>", "Nothing guarantees k is a key of T; it needs <code>K extends keyof T</code>"], ["لأن T لا يمكن فهرسته أبدًا", "Because T can never be indexed"], ["لأن النصوص ممنوعة", "Because strings are forbidden"], ["لا يفشل", "It does not fail"]], 0,
+      "للفهرسة <code>T[K]</code> يجب أن يكون K من مفاتيح T.",
+      "For the indexed access <code>T[K]</code>, K must be one of T's keys."),
+    Q("ما نوع <code>pluck(users, \"age\")</code> إن كان <code>pluck&lt;T, K extends keyof T&gt;(i: T[], k: K): T[K][]</code>؟", "What is the type of <code>pluck(users, \"age\")</code> if <code>pluck&lt;T, K extends keyof T&gt;(i: T[], k: K): T[K][]</code>?",
+      [["<code>number[]</code> إن كانت age رقمًا", "<code>number[]</code> if age is a number"], ["<code>any[]</code>", "<code>any[]</code>"], ["<code>(string | number)[]</code> دائمًا", "Always <code>(string | number)[]</code>"], ["<code>unknown</code>", "<code>unknown</code>"]], 0,
+      "لأن K يُستنتج حرفيًا <code>\"age\"</code> فيُحسب <code>T[\"age\"]</code> بدقة.",
+      "Because K is inferred literally as <code>\"age\"</code> so <code>T[\"age\"]</code> is computed precisely."),
+  ],
 };
