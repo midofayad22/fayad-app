@@ -43,4 +43,18 @@ export const EXTRA = {
       "هي فحص وقت ترجمة بلا أي أثر في الناتج.",
       "It is a compile-time check with no effect on the output."),
   ],
+  "ts-25": [
+    Q("ما مشكلة <code>const ref = useRef&lt;HTMLInputElement&gt;(null); ref.current.focus();</code>؟", "What is wrong with <code>const ref = useRef&lt;HTMLInputElement&gt;(null); ref.current.focus();</code>?",
+      [["<code>current</code> قد يكون null قبل الربط فيجب <code>ref.current?.focus()</code>", "<code>current</code> may be null before attachment so use <code>ref.current?.focus()</code>"], ["لا مشكلة", "No problem"], ["focus غير موجودة", "focus does not exist"], ["useRef ممنوع", "useRef is forbidden"]], 0,
+      "الـ ref يُملأ بعد العرض، وفي النوع <code>HTMLInputElement | null</code>.",
+      "The ref is filled after render, and its type is <code>HTMLInputElement | null</code>."),
+    Q("لماذا يُنصح بتجنب <code>React.FC</code> اليوم؟", "Why is avoiding <code>React.FC</code> advised today?",
+      [["لا تضيف فائدة وتعقّد المكوّنات العامة وكانت تضيف children ضمنيًا قديمًا", "It adds no benefit, complicates generic components and used to add implicit children"], ["لأنها محذوفة", "Because it was removed"], ["لأنها بطيئة", "Because it is slow"], ["لأنها لا تدعم props", "Because it does not support props"]], 0,
+      "الدالة العادية بنوع props صريح أبسط وأوضح وتعمل مع generics.",
+      "A plain function with an explicit props type is simpler and clearer and works with generics."),
+    Q("كيف تجعل مكوّنًا يقبل كل خصائص <code>button</code> الأصلية؟", "How do you make a component accept all native <code>button</code> attributes?",
+      [["بتوسيع <code>React.ComponentProps&lt;\"button\"&gt;</code>", "By extending <code>React.ComponentProps&lt;\"button\"&gt;</code>"], ["بكتابتها كلها يدويًا", "By writing them all manually"], ["باستخدام any", "By using any"], ["لا يمكن", "It cannot be done"]], 0,
+      "يرث المكوّن النوع الأصلي ويمكنك إضافة خصائصك بتقاطع أو extends.",
+      "The component inherits the native type and you can add your own props with an intersection or extends."),
+  ],
 };

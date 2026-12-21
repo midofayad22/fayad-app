@@ -266,4 +266,96 @@ console.log(out.join("\\n"));`,
       [["ما وظيفة Prettier؟", "What does Prettier do?"], [["تنسيق الشكل تلقائيًا", "Automatic formatting of appearance"], ["اكتشاف الأخطاء المنطقية", "Detecting logic bugs"], ["ترجمة TypeScript", "Compiling TypeScript"], ["تشغيل الاختبارات", "Running tests"]], 0],
     ],
   },
+  {
+    t: ["TypeScript مع React", "TypeScript with React"],
+    d: ["أنواع الـ props والمكوّنات العامة، وuseState وuseReducer وuseRef، وأنواع الأحداث، وقواعد الـ children، وReact 19، وكيف تُنمذج الحالات بالاتحادات المميَّزة.", "Typing props and generic components, useState, useReducer and useRef, event types, the children rules, React 19, and modelling state with discriminated unions."],
+    s: [
+      [["الـ props والمكوّنات", "Props and components"], [
+        "<p>مكوّن React دالة تأخذ <code>props</code> وتُرجع JSX، فتكتب نوع الـ props بـ <code>interface</code> أو <code>type</code> وتعلنه معاملًا: <code>function Button({ label, onClick }: ButtonProps)</code>. لا تحتاج <code>React.FC</code> اليوم (لا فائدة منها وتخفي قدرات). المحتوى الداخلي: <code>children: React.ReactNode</code>. وخصائص HTML المرمَّرة تُشتق بـ <code>React.ComponentProps&lt;\"button\"&gt;</code> أو <code>React.ComponentPropsWithoutRef</code>، فيرث المكوّن كل خصائص الزر. وتستخدم الاتحادات المميَّزة للـ props التي تتغير حسب متغير (variant).</p>",
+        "<p>A React component is a function that takes <code>props</code> and returns JSX, so you write the props type with an <code>interface</code> or <code>type</code> and declare it as the parameter: <code>function Button({ label, onClick }: ButtonProps)</code>. You do not need <code>React.FC</code> today (no benefit and it hides capabilities). Inner content: <code>children: React.ReactNode</code>. Forwarded HTML attributes are derived with <code>React.ComponentProps&lt;\"button\"&gt;</code> or <code>React.ComponentPropsWithoutRef</code>, so the component inherits every button attribute. Use discriminated unions for props that change by a variant.</p>"]],
+      [["الـ hooks", "Hooks"], [
+        "<p><code>useState(0)</code> يستنتج <code>number</code>؛ وللقيم التي تبدأ فارغة اكتب النوع: <code>useState&lt;User | null&gt;(null)</code>. <code>useReducer</code> مع اتحاد مميَّز للأفعال (actions) يعطي مخفّضًا (reducer) مفحوصًا بالكامل. <code>useRef&lt;HTMLInputElement&gt;(null)</code> يعطي <code>RefObject</code> يُملأ بعد العرض فتفحص <code>ref.current</code> قبل الاستخدام. و<code>useContext</code> مع قيمة افتراضية <code>null</code> يتطلب حارسًا داخل hook مخصص يرمي إن استُخدم خارج المزوّد. والـ hooks المخصصة تُرجع tuple بـ <code>as const</code> أو كائنًا.</p>",
+        "<p><code>useState(0)</code> infers <code>number</code>; for values that start empty write the type: <code>useState&lt;User | null&gt;(null)</code>. <code>useReducer</code> with a discriminated union of actions gives a fully checked reducer. <code>useRef&lt;HTMLInputElement&gt;(null)</code> gives a <code>RefObject</code> filled after render so you check <code>ref.current</code> before use. <code>useContext</code> with a <code>null</code> default needs a guard inside a custom hook that throws if used outside the provider. Custom hooks return a tuple with <code>as const</code> or an object.</p>"]],
+      [["الأحداث والمكوّنات العامة", "Events and generic components"], [
+        "<p>معالجات الأحداث لها أنواع: <code>React.ChangeEvent&lt;HTMLInputElement&gt;</code> و<code>React.MouseEvent&lt;HTMLButtonElement&gt;</code> و<code>React.FormEvent&lt;HTMLFormElement&gt;</code>، ويمكن كتابة المعالج مضمّنًا فيُستنتج النوع من العنصر. والمكوّن العام <code>function List&lt;T&gt;({ items, render }: { items: T[]; render: (item: T) =&gt; ReactNode })</code> يربط نوع العنصر بدالة العرض. وفي React 19 صار <code>ref</code> معاملًا عاديًا للمكوّنات الدالية، وهناك <code>useActionState</code> و<code>use</code>. ومع Next.js وReact Server Components فاحرص أن أنواع الـ props المنقولة من الخادم للعميل قابلة للتسلسل.</p>",
+        "<p>Event handlers have types: <code>React.ChangeEvent&lt;HTMLInputElement&gt;</code>, <code>React.MouseEvent&lt;HTMLButtonElement&gt;</code> and <code>React.FormEvent&lt;HTMLFormElement&gt;</code>, and you can write the handler inline so the type is inferred from the element. A generic component <code>function List&lt;T&gt;({ items, render }: { items: T[]; render: (item: T) =&gt; ReactNode })</code> ties the item type to the render function. In React 19 <code>ref</code> became a normal prop for function components, and there are <code>useActionState</code> and <code>use</code>. With Next.js and React Server Components make sure the prop types passed from server to client are serializable.</p>"]],
+    ],
+    key: ["اكتب props بنوع صريح، وحالة بالاتحاد المميَّز، وreducer بأفعال مفحوصة، ومكوّنات عامة لقوائم قابلة لإعادة الاستخدام.", "Write props with an explicit type, state with a discriminated union, a reducer with checked actions, and generic components for reusable lists."],
+    code: `// We model React's ideas with plain functions so the types can run anywhere.
+type ReactNode = string | number | null | ReactNode[];
+
+interface ButtonProps {
+  label: string;
+  variant?: "primary" | "ghost";
+  onClick?: (e: { type: "click" }) => void;
+}
+function Button({ label, variant = "primary", onClick }: ButtonProps): string {
+  onClick?.({ type: "click" });
+  return "<button class=" + variant + ">" + label + "</button>";
+}
+console.log(Button({ label: "Save", onClick: (e) => console.log("event:", e.type) }));
+// @ts-expect-error variant must be "primary" | "ghost"
+Button({ label: "x", variant: "danger" });
+
+interface ListProps<T> { items: T[]; render: (item: T, index: number) => ReactNode }
+function List<T>({ items, render }: ListProps<T>): string {
+  return "<ul>" + items.map((it, i) => "<li>" + String(render(it, i)) + "</li>").join("") + "</ul>";
+}
+console.log(List({ items: [{ name: "Sara" }, { name: "Omar" }], render: (u) => u.name.toUpperCase() }));
+
+type Action = { type: "add"; text: string } | { type: "toggle"; id: number } | { type: "clear" };
+interface Todo { id: number; text: string; done: boolean }
+function reducer(state: Todo[], action: Action): Todo[] {
+  switch (action.type) {
+    case "add": return [...state, { id: state.length + 1, text: action.text, done: false }];
+    case "toggle": return state.map((t) => (t.id === action.id ? { ...t, done: !t.done } : t));
+    case "clear": return [];
+  }
+}
+let todos: Todo[] = [];
+for (const a of [{ type: "add", text: "learn" }, { type: "add", text: "ship" }, { type: "toggle", id: 1 }] as Action[]) {
+  todos = reducer(todos, a);
+}
+console.log(todos.map((t) => (t.done ? "[x] " : "[ ] ") + t.text).join(", "));
+
+type Query<T> = { status: "loading" } | { status: "error"; message: string } | { status: "success"; data: T };
+function view(q: Query<string[]>): string {
+  if (q.status === "loading") return "spinner";
+  if (q.status === "error") return "error: " + q.message;
+  return q.data.length + " items";
+}
+console.log(view({ status: "loading" }), view({ status: "success", data: ["a"] }));
+
+function useState<S>(initial: S): readonly [S, (next: S) => void] {
+  let value = initial;
+  return [value, (next) => { value = next; }] as const;
+}
+const [count] = useState(0);
+console.log(count + 1);`,
+    out: "event: click\n<button class=primary>Save</button>\n<ul><li>SARA</li><li>OMAR</li></ul>\n[x] learn, [ ] ship\nspinner 1 items\n1",
+    exp: [
+      "<p>أحاكي هنا أفكار React بدوال عادية لتعمل الأنواع في أي مكان. <code>ButtonProps</code> نوع الـ props مع variant اتحادي. <code>List&lt;T&gt;</code> مكوّن عام ينتقل نوع عنصره إلى <code>render</code> فيعرف المترجم أن <code>u.name</code> نص. <code>reducer</code> يعالج اتحاد أفعال مميَّزًا فيتحقق المترجم أن كل حالة تُرجع مصفوفة. و<code>Query&lt;T&gt;</code> يمثل حالات الطلب بلا تناقض. و<code>useState</code> المبسطة تُرجع tuple للقراءة فقط.</p>",
+      "<p>Here I model React's ideas with plain functions so the types work anywhere. <code>ButtonProps</code> is the props type with a union variant. <code>List&lt;T&gt;</code> is a generic component whose item type flows into <code>render</code> so the compiler knows <code>u.name</code> is a string. <code>reducer</code> handles a discriminated union of actions so the compiler verifies each case returns an array. <code>Query&lt;T&gt;</code> represents request states without contradiction. The simplified <code>useState</code> returns a read-only tuple.</p>",
+    ],
+    prompt: ["أضف الفعل <code>{ type: \"remove\"; id: number }</code> إلى <code>Action</code> وعالجه في <code>reducer</code> ثم احذف المهمة 1 واطبع عدد المتبقي.", "Add the action <code>{ type: \"remove\"; id: number }</code> to <code>Action</code> and handle it in <code>reducer</code> then remove task 1 and print the remaining count."],
+    starter: `type Action = { type: "add"; text: string } | { type: "remove"; id: number };
+interface Todo { id: number; text: string }
+
+function reducer(state: Todo[], a: Action): Todo[] {
+  switch (a.type) {
+    case "add": return [...state, { id: state.length + 1, text: a.text }];
+    case "remove": return state.filter((t) => t.id !== a.id);
+  }
+}
+
+let todos = reducer([], { type: "add", text: "a" });
+todos = reducer(todos, { type: "add", text: "b" });
+todos = reducer(todos, { type: "remove", id: 1 });
+console.log(todos.length);`,
+    q: [
+      [["كيف تكتب نوع حالة تبدأ فارغة في <code>useState</code>؟", "How do you type state that starts empty in <code>useState</code>?"], [["<code>useState&lt;User | null&gt;(null)</code>", "<code>useState&lt;User | null&gt;(null)</code>"], ["<code>useState(null)</code> فقط", "Just <code>useState(null)</code>"], ["<code>useState&lt;any&gt;()</code>", "<code>useState&lt;any&gt;()</code>"], ["لا يمكن", "It cannot be done"]], 0],
+      [["أي نوع يوصف به محتوى <code>children</code>؟", "Which type describes the content of <code>children</code>?"], [["<code>React.ReactNode</code>", "<code>React.ReactNode</code>"], ["<code>string</code>", "<code>string</code>"], ["<code>JSX</code>", "<code>JSX</code>"], ["<code>HTMLElement</code>", "<code>HTMLElement</code>"]], 0],
+      [["لماذا يناسب الاتحاد المميَّز الـ reducer؟", "Why does a discriminated union suit the reducer?"], [["يعرف المترجم حمولة كل فعل داخل كل case", "The compiler knows each action's payload inside each case"], ["لأنه أسرع", "Because it is faster"], ["لأنه يمنع الحالة", "Because it blocks state"], ["لأنه يخفي الأخطاء", "Because it hides errors"]], 0],
+    ],
+  },
 ];

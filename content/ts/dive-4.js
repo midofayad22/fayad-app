@@ -117,4 +117,39 @@ export default tseslint.config(
       doc("https://vitest.dev/guide/testing-types.html", "Vitest: اختبار الأنواع", "Vitest: Testing types"),
       doc("https://prettier.io/docs/", "توثيق Prettier", "Prettier documentation"),
       ts("handbook/release-notes/typescript-3-0.html#project-references", "Project References", "Project References")]),
+  "ts-25": E(
+    [dp("props متغيرة حسب variant بالاتحاد المميَّز", "Variant-dependent props with a discriminated union",
+      ["مكوّن <code>Alert</code> يحتاج <code>onRetry</code> فقط عندما يكون <code>kind=\"error\"</code>. بدل جعله اختياريًا دائمًا، اجعل الـ props اتحادًا مميَّزًا: يُلزم المترجم بتمريره في حالة الخطأ ويمنعه في غيرها. انتبه: عند فك الـ props بالتفكيك (destructuring) في توقيع الدالة قد يضيع التضييق في إصدارات قديمة؛ مع TS 4.6 فصاعدًا يعمل للمتغيرات المفككة من نفس الاتحاد.",
+        pre(`type AlertProps =
+  | { kind: "info"; text: string }
+  | { kind: "error"; text: string; onRetry: () => void };
+function Alert(p: AlertProps) {
+  if (p.kind === "error") p.onRetry();   // narrowed
+}`)],
+      ["An <code>Alert</code> component needs <code>onRetry</code> only when <code>kind=\"error\"</code>. Instead of making it always optional, make the props a discriminated union: the compiler forces passing it in the error case and forbids it otherwise. Note: when destructuring props in the function signature narrowing could be lost in old versions; from TS 4.6 onward it works for destructured variables of the same union.",
+        pre(`type AlertProps =
+  | { kind: "info"; text: string }
+  | { kind: "error"; text: string; onRetry: () => void };
+function Alert(p: AlertProps) {
+  if (p.kind === "error") p.onRetry();   // narrowed
+}`)]),
+     dp("أنواع React في المشاريع الحديثة", "React types in modern projects",
+      ["الأنواع تأتي من <code>@types/react</code> و<code>@types/react-dom</code> (أو من الحزمة نفسها لاحقًا). في React 19 تغيّرت أمور: <code>ref</code> كـ prop، وإزالة <code>defaultProps</code> للمكوّنات الدالية، وأنواع <code>useRef</code> تتطلب وسيطًا. وللبيانات: TanStack Query وReact Hook Form مع Zod توفر أنواعًا مشتقة من المخطط. والـ Server Components تفرض أن تكون الـ props القابلة للنقل بيانات بسيطة لا دوال."],
+      ["Types come from <code>@types/react</code> and <code>@types/react-dom</code> (or from the package itself later). In React 19 things changed: <code>ref</code> as a prop, removal of <code>defaultProps</code> for function components, and <code>useRef</code> types requiring an argument. For data: TanStack Query and React Hook Form with Zod provide types derived from the schema. Server Components require that props crossing the boundary be simple data not functions."])],
+    [iq("junior", "كيف تكتب نوع props لمكوّن؟", "How do you write the props type of a component?",
+        "<code>interface Props {...}</code> ثم <code>function C({ a }: Props)</code>.",
+        "<code>interface Props {...}</code> then <code>function C({ a }: Props)</code>."),
+      iq("mid", "كيف تكتب hook مخصصًا يُرجع قيمتين؟", "How do you write a custom hook returning two values?",
+        "أُرجع tuple للقراءة فقط بـ <code>as const</code> أو أكتب نوع الإرجاع <code>readonly [T, (v: T) =&gt; void]</code> وإلا استُنتج مصفوفة اتحاد.",
+        "I return a read-only tuple with <code>as const</code> or write the return type <code>readonly [T, (v: T) =&gt; void]</code>, otherwise a union array is inferred."),
+      iq("mid", "ما نوع حدث تغيير input؟", "What is the type of an input change event?",
+        "<code>React.ChangeEvent&lt;HTMLInputElement&gt;</code>، ويُستنتج تلقائيًا إن كُتب المعالج مضمّنًا في JSX.",
+        "<code>React.ChangeEvent&lt;HTMLInputElement&gt;</code>, inferred automatically if the handler is written inline in JSX."),
+      iq("senior", "كيف تصمم مكوّنًا عامًا قابلًا لإعادة الاستخدام مثل Select؟", "How do you design a reusable generic component such as Select?",
+        "بمعامل نوع <code>T</code> للخيارات مع دوال <code>getLabel</code> و<code>getValue</code>، وقيمة مختارة من النوع <code>T | null</code>، و<code>onChange: (v: T) =&gt; void</code>؛ فيُستنتج النوع من البيانات ولا حاجة لتحويل نصوص.",
+        "With a type parameter <code>T</code> for options and <code>getLabel</code> and <code>getValue</code> functions, a selected value of type <code>T | null</code>, and <code>onChange: (v: T) =&gt; void</code>; the type is inferred from the data and no string conversions are needed.")],
+    [doc("https://react.dev/learn/typescript", "React: استخدام TypeScript", "React: Using TypeScript"),
+      doc("https://react-typescript-cheatsheet.netlify.app/", "React TypeScript Cheatsheet", "React TypeScript Cheatsheet"),
+      ts("handbook/jsx.html", "الدليل: JSX", "TypeScript Handbook: JSX"),
+      w3s("typescript_basic_generics.php", "W3Schools: Generics", "W3Schools: TypeScript Generics")]),
 };
