@@ -188,4 +188,82 @@ console.log(email("a@b.com"));`,
       [["كيف يمنع الـ Emitter المكتوب خطأ اسم الحدث؟", "How does a typed Emitter prevent a wrong event name?"], [["بقيد <code>K extends keyof Events</code>", "With the constraint <code>K extends keyof Events</code>"], ["بفحص وقت التشغيل", "With a run-time check"], ["بـ any", "With any"], ["لا يمنعه", "It does not"]], 0],
     ],
   },
+  {
+    t: ["الأدوات وجودة الشيفرة: ESLint وPrettier وVitest وCI", "Tooling and quality: ESLint, Prettier, Vitest and CI"],
+    d: ["typescript-eslint وقواعدها المهمة، وPrettier، واختبار الشيفرة والأنواع بـ Vitest، وسكربتات package.json، وفحص <code>tsc --noEmit</code> في CI، وأدوات التشغيل tsx وNode.", "typescript-eslint and its key rules, Prettier, testing code and types with Vitest, package.json scripts, <code>tsc --noEmit</code> in CI, and runners like tsx and Node."],
+    s: [
+      [["ESLint وPrettier", "ESLint and Prettier"], [
+        "<p><code>tsc</code> يفحص الأنواع، لكن <strong>typescript-eslint</strong> يفحص الجودة والأخطاء المنطقية مستعينًا بمعلومات الأنواع: <code>no-floating-promises</code> و<code>no-misused-promises</code> و<code>no-explicit-any</code> و<code>switch-exhaustiveness-check</code> و<code>consistent-type-imports</code>. تُفعّل المجموعات <code>strict</code> و<code>stylistic</code> الجاهزة. أما <strong>Prettier</strong> فمنسّق للشكل فقط (مسافات وفواصل) فلا تجادل فريقك في الأسلوب. القاعدة: ESLint للأخطاء، Prettier للشكل، ولا تخلط مهامهما.</p>",
+        "<p><code>tsc</code> checks types, but <strong>typescript-eslint</strong> checks quality and logic bugs using type information: <code>no-floating-promises</code>, <code>no-misused-promises</code>, <code>no-explicit-any</code>, <code>switch-exhaustiveness-check</code> and <code>consistent-type-imports</code>. Enable the ready <code>strict</code> and <code>stylistic</code> sets. <strong>Prettier</strong> is a formatter for appearance only (spaces and commas) so you do not argue style with your team. The rule: ESLint for bugs, Prettier for format, and do not mix their jobs.</p>"]],
+      [["الاختبار بـ Vitest", "Testing with Vitest"], [
+        "<p>Vitest (أو Jest) يشغّل ملفات <code>*.test.ts</code> مباشرة. اكتب اختبارات للمنطق المهم: <code>expect(add(1,2)).toBe(3)</code>. وللأنواع نفسها استخدم <code>expectTypeOf</code> من Vitest أو الأداة <code>tsd</code> لاختبار أن نوعًا معينًا يُشتق كما تتوقع أو أن شيفرة معينة <em>لا</em> تترجم. وفي الاختبار نفسه تُكتب أنواع البيانات الوهمية (mocks) فتتأكد أن الاختبارات تتبع تغيّر الواجهات.</p>",
+        "<p>Vitest (or Jest) runs <code>*.test.ts</code> files directly. Write tests for important logic: <code>expect(add(1,2)).toBe(3)</code>. For types themselves use <code>expectTypeOf</code> from Vitest or the <code>tsd</code> tool to test that a type is derived as you expect or that certain code does <em>not</em> compile. Mock data types are also written in the test so tests follow interface changes.</p>"]],
+      [["السكربتات وCI والتشغيل", "Scripts, CI and running"], [
+        "<p>في <code>package.json</code>: <code>\"typecheck\": \"tsc --noEmit\"</code> و<code>\"lint\": \"eslint .\"</code> و<code>\"test\": \"vitest run\"</code>، ويجمعها CI (مثل GitHub Actions) لكل طلب دمج فلا تُدمج شيفرة بأخطاء أنواع. للتشغيل السريع أثناء التطوير: <code>tsx file.ts</code> أو Node الحديثة مباشرة (<code>node file.ts</code>) التي تحذف الأنواع فقط بلا فحص. ولاحظ: تشغيل الملف لا يفحص الأنواع، فالفحص دائمًا بـ <code>tsc --noEmit</code>.</p>",
+        "<p>In <code>package.json</code>: <code>\"typecheck\": \"tsc --noEmit\"</code>, <code>\"lint\": \"eslint .\"</code> and <code>\"test\": \"vitest run\"</code>, and CI (such as GitHub Actions) runs them for every pull request so code with type errors is not merged. For quick running in development: <code>tsx file.ts</code> or modern Node directly (<code>node file.ts</code>) which only strips types without checking. Note: running a file does not type-check, so checking is always <code>tsc --noEmit</code>.</p>"]],
+    ],
+    key: ["ثلاثة بوابات: tsc للأنواع، ESLint للأخطاء، Vitest للسلوك، وكلها في CI قبل الدمج.", "Three gates: tsc for types, ESLint for bugs, Vitest for behaviour, all in CI before merging."],
+    code: `// Type-level tests: compile-time assertions with no run-time cost.
+type Equal<A, B> =
+  (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
+type Expect<T extends true> = T;
+
+type Tests = [
+  Expect<Equal<Awaited<Promise<string>>, string>>,
+  Expect<Equal<Partial<{ a: number }>, { a?: number }>>,
+  Expect<Equal<Parameters<(x: string, y: number) => void>, [x: string, y: number]>>,
+];
+// @ts-expect-error this assertion is false, so the type test fails to compile
+type Broken = Expect<Equal<string, number>>;
+
+// A tiny run-time test runner (Vitest gives you this with better reporting).
+const results: string[] = [];
+function test(name: string, fn: () => void): void {
+  try { fn(); results.push("PASS " + name); }
+  catch (e) { results.push("FAIL " + name + ": " + (e instanceof Error ? e.message : String(e))); }
+}
+function expectEqual<T>(actual: T, expected: T): void {
+  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+    throw new Error("expected " + JSON.stringify(expected) + " got " + JSON.stringify(actual));
+  }
+}
+
+const add = (a: number, b: number): number => a + b;
+const slug = (s: string): string => s.trim().toLowerCase().replace(/\\s+/g, "-");
+
+test("add", () => expectEqual(add(1, 2), 3));
+test("slug", () => expectEqual(slug("  Hello TypeScript "), "hello-typescript"));
+test("broken", () => expectEqual(add(1, 1), 3));
+console.log(results.join("\\n"));
+
+const scripts = {
+  typecheck: "tsc --noEmit",
+  lint: "eslint .",
+  test: "vitest run",
+} as const;
+const ci = Object.values(scripts).join(" && ");
+console.log(ci);
+const keep: [Tests, Broken] | undefined = undefined;
+console.log(keep);`,
+    out: "PASS add\nPASS slug\nFAIL broken: expected 3 got 2\ntsc --noEmit && eslint . && vitest run\nundefined",
+    exp: [
+      "<p><code>Equal</code> و<code>Expect</code> يشكّلان اختبار أنواع: إن لم تتحقق المساواة فشلت الترجمة (والسطر <code>Broken</code> يُظهر ذلك). الاختبارات الثلاثة الأولى تؤكد سلوك <code>Awaited</code> و<code>Partial</code> و<code>Parameters</code>. بعد ذلك مشغّل اختبارات صغير يجمع النتائج؛ الاختبار الثالث يفشل عمدًا ليظهر التقرير. و<code>scripts</code> ثم <code>ci</code> يمثلان ما يشغّله CI بالترتيب.</p>",
+      "<p><code>Equal</code> and <code>Expect</code> form a type test: if equality does not hold, compilation fails (the <code>Broken</code> line shows it). The first three tests confirm the behaviour of <code>Awaited</code>, <code>Partial</code> and <code>Parameters</code>. Then a small test runner collects results; the third test fails on purpose to show the report. The <code>scripts</code> and <code>ci</code> represent what CI runs in order.</p>",
+    ],
+    prompt: ["أضف اختبارًا باسم <code>mul</code> يتحقق أن <code>mul(2,3)</code> يساوي 6 ثم اطبع النتائج.", "Add a test named <code>mul</code> checking that <code>mul(2,3)</code> equals 6 then print the results."],
+    starter: `const out: string[] = [];
+function test(name: string, fn: () => void) {
+  try { fn(); out.push("PASS " + name); }
+  catch (e) { out.push("FAIL " + name); }
+}
+
+const mul = (a: number, b: number): number => a * b;
+test("mul", () => { if (mul(2, 3) !== 6) throw new Error("bad"); });
+console.log(out.join("\\n"));`,
+    q: [
+      [["ما الفرق بين <code>tsc</code> وESLint؟", "What is the difference between <code>tsc</code> and ESLint?"], [["tsc يفحص الأنواع وESLint يفحص الجودة والأخطاء المنطقية", "tsc checks types and ESLint checks quality and logic bugs"], ["لا فرق", "No difference"], ["ESLint ينسّق الشكل", "ESLint formats appearance"], ["tsc يشغّل الاختبارات", "tsc runs tests"]], 0],
+      [["هل <code>tsx file.ts</code> يفحص الأنواع؟", "Does <code>tsx file.ts</code> type-check?"], [["لا، يشغّل بعد حذف الأنواع فقط", "No, it runs after stripping types only"], ["نعم دائمًا", "Yes always"], ["فقط مع strict", "Only with strict"], ["فقط في CI", "Only in CI"]], 0],
+      [["ما وظيفة Prettier؟", "What does Prettier do?"], [["تنسيق الشكل تلقائيًا", "Automatic formatting of appearance"], ["اكتشاف الأخطاء المنطقية", "Detecting logic bugs"], ["ترجمة TypeScript", "Compiling TypeScript"], ["تشغيل الاختبارات", "Running tests"]], 0],
+    ],
+  },
 ];

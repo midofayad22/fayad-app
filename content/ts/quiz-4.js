@@ -29,4 +29,18 @@ export const EXTRA = {
       "لا قيمة من النوع <code>never</code> فلا يمكن تمرير أي حالة هدف.",
       "No value has type <code>never</code> so no target state can be passed."),
   ],
+  "ts-24": [
+    Q("لماذا لا يكفي نجاح الاختبارات لضمان سلامة الأنواع؟", "Why is passing tests not enough to guarantee type safety?",
+      [["لأن أدوات التشغيل مثل Vitest تحذف الأنواع ولا تفحصها، فيلزم <code>tsc --noEmit</code>", "Because runners like Vitest strip types and do not check them, so <code>tsc --noEmit</code> is needed"], ["لأن الاختبارات لا تعمل مع TypeScript", "Because tests do not work with TypeScript"], ["لأن الأنواع تُفحص وقت الاختبار", "Because types are checked at test time"], ["لا حاجة للفحص", "No checking is needed"]], 0,
+      "التحويل السريع بـ esbuild أو SWC يمحو الأنواع فقط، فيمكن أن ينجح الاختبار وفي الشيفرة أخطاء أنواع.",
+      "Fast transforms by esbuild or SWC only erase types so a test can pass while the code has type errors."),
+    Q("ما قاعدة typescript-eslint التي تكشف نسيان await؟", "Which typescript-eslint rule detects a forgotten await?",
+      [["<code>no-floating-promises</code>", "<code>no-floating-promises</code>"], ["<code>no-unused-vars</code>", "<code>no-unused-vars</code>"], ["<code>semi</code>", "<code>semi</code>"], ["<code>quotes</code>", "<code>quotes</code>"]], 0,
+      "تتطلب معلومات الأنواع (type-aware linting) لتعرف أن التعبير وعد.",
+      "It requires type information (type-aware linting) to know the expression is a promise."),
+    Q("ما الذي يضمنه اختبار نوع <code>Expect&lt;Equal&lt;A, B&gt;&gt;</code>؟", "What does a type test <code>Expect&lt;Equal&lt;A, B&gt;&gt;</code> guarantee?",
+      [["أن A وB متطابقان تمامًا وإلا فشلت الترجمة", "That A and B are exactly identical or compilation fails"], ["أن القيم متساوية وقت التشغيل", "That the values are equal at run time"], ["أن الدالة سريعة", "That the function is fast"], ["أن الاختبار يعمل في المتصفح", "That the test runs in the browser"]], 0,
+      "هي فحص وقت ترجمة بلا أي أثر في الناتج.",
+      "It is a compile-time check with no effect on the output."),
+  ],
 };

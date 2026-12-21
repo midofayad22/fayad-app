@@ -82,4 +82,39 @@ new Req().url("/a").build();   // ok
       ts("handbook/2/mapped-types.html", "الدليل: Mapped Types", "TypeScript Handbook: Mapped Types"),
       doc("https://github.com/sindresorhus/type-fest", "مكتبة type-fest", "The type-fest library"),
       w3s("typescript_basic_generics.php", "W3Schools: Generics", "W3Schools: TypeScript Generics")]),
+  "ts-24": E(
+    [dp("typescript-eslint: القواعد المعتمدة على الأنواع", "typescript-eslint: type-aware rules",
+      ["القواعد العادية تقرأ الشيفرة فقط، أما <em>type-aware linting</em> فتشغّل المترجم لتعرف أنواع التعابير، وبه تكشف أخطاء كبيرة: وعد غير مُنتظَر، استخدام <code>any</code> غير آمن (<code>no-unsafe-assignment</code>)، قارنات غير ضرورية، وحالات switch ناقصة. التكلفة بطء أكبر، فاضبط <code>projectService: true</code> وشغّلها في CI وفي المحرر. ابدأ بمجموعة <code>recommendedTypeChecked</code> ثم ارفع إلى <code>strictTypeChecked</code>.",
+        pre(`// eslint.config.js
+import tseslint from "typescript-eslint";
+export default tseslint.config(
+  ...tseslint.configs.strictTypeChecked,
+  { languageOptions: { parserOptions: { projectService: true } } },
+);`)],
+      ["Ordinary rules only read the code, while <em>type-aware linting</em> runs the compiler to know the types of expressions, and thereby catches serious bugs: an unawaited promise, unsafe <code>any</code> use (<code>no-unsafe-assignment</code>), unnecessary comparisons and incomplete switch cases. The cost is more slowness, so set <code>projectService: true</code> and run it in CI and the editor. Start with <code>recommendedTypeChecked</code> then raise to <code>strictTypeChecked</code>.",
+        pre(`// eslint.config.js
+import tseslint from "typescript-eslint";
+export default tseslint.config(
+  ...tseslint.configs.strictTypeChecked,
+  { languageOptions: { parserOptions: { projectService: true } } },
+);`)]),
+     dp("ثلاث طبقات من الأمان", "Three layers of safety",
+      ["(1) الأنواع تمنع فئة كاملة من الأخطاء وقت الكتابة. (2) lint يمنع الأنماط الخطرة. (3) الاختبارات تثبت السلوك الفعلي. ولا تحل طبقة محل أخرى: الأنواع لا تعرف أن <code>add</code> تجمع ولا تطرح. وفي CI رتّبها من الأسرع (format ثم typecheck ثم lint) إلى الأبطأ (الاختبارات) لتفشل بسرعة."],
+      ["(1) Types prevent a whole class of bugs at write time. (2) lint prevents dangerous patterns. (3) Tests prove actual behaviour. No layer replaces another: types do not know that <code>add</code> adds rather than subtracts. In CI order them from fastest (format then typecheck then lint) to slowest (tests) so it fails fast."])],
+    [iq("junior", "ما الفرق بين Prettier وESLint؟", "What is the difference between Prettier and ESLint?",
+        "Prettier يُنسّق الشكل، وESLint يكتشف الأخطاء والأنماط السيئة.",
+        "Prettier formats appearance, ESLint finds bugs and bad patterns."),
+      iq("mid", "لماذا نشغّل <code>tsc --noEmit</code> في CI؟", "Why run <code>tsc --noEmit</code> in CI?",
+        "لأن المحوّلات السريعة تحذف الأنواع دون فحص، فهذا الأمر هو الذي يفحصها فعليًا ويمنع دمج أخطاء الأنواع.",
+        "Because fast transformers strip types without checking, so this command is what actually checks them and blocks merging type errors."),
+      iq("mid", "كيف تختبر الأنواع نفسها؟", "How do you test types themselves?",
+        "بـ <code>expectTypeOf</code> في Vitest أو <code>tsd</code> أو نمط <code>Expect&lt;Equal&lt;A,B&gt;&gt;</code>، وللشيفرة التي يجب أن تفشل <code>@ts-expect-error</code>.",
+        "With <code>expectTypeOf</code> in Vitest, <code>tsd</code> or the <code>Expect&lt;Equal&lt;A,B&gt;&gt;</code> pattern, and <code>@ts-expect-error</code> for code that must fail."),
+      iq("senior", "كيف تسرّع الفحص في مشروع ضخم؟", "How do you speed up checking in a huge project?",
+        "<code>incremental</code> وreferences مع <code>tsc -b</code>، و<code>skipLibCheck</code>، وتقسيم الحزم، وتخزين الناتج مؤقتًا في CI، وتجنب الأنواع الشرطية العميقة، وانتظار المترجم الأصلي في TS 7.",
+        "<code>incremental</code> and references with <code>tsc -b</code>, <code>skipLibCheck</code>, splitting packages, caching output in CI, avoiding deep conditional types, and looking forward to the native compiler in TS 7.")],
+    [doc("https://typescript-eslint.io/getting-started/", "typescript-eslint: البدء", "typescript-eslint: Getting started"),
+      doc("https://vitest.dev/guide/testing-types.html", "Vitest: اختبار الأنواع", "Vitest: Testing types"),
+      doc("https://prettier.io/docs/", "توثيق Prettier", "Prettier documentation"),
+      ts("handbook/release-notes/typescript-3-0.html#project-references", "Project References", "Project References")]),
 };
