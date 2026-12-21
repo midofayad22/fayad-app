@@ -15,7 +15,7 @@ const page = document.body.dataset.page;
 const $ = (id) => document.getElementById(id);
 const T = (k, p) => (i18n ? i18n.t(k, p) : k);
 
-const NAMES = { com: "Computer Fundamentals", prg: "Programming Fundamentals", html: "HTML", css: "CSS", js: "JavaScript", react: "React", vue: "Vue", angular: "Angular", ajs: "Advanced JavaScript", bs: "Bootstrap 5", tw: "Tailwind CSS" };
+const NAMES = { com: "Computer Fundamentals", prg: "Programming Fundamentals", html: "HTML", css: "CSS", js: "JavaScript", react: "React", vue: "Vue", angular: "Angular", ajs: "Advanced JavaScript", ts: "TypeScript", bs: "Bootstrap 5", tw: "Tailwind CSS" };
 
 i18n?.extend({
   ar: {
@@ -92,7 +92,7 @@ function statCard(value, label, sub, icon) {
 function stats() { return computeStats(progress.snapshot(), tracks); }
 
 const lessonHash = (cur) => { const m = /(\d+)\s*$/.exec(cur || ""); return m ? `#lesson-${Number(m[1])}` : ""; };
-const SHORT = { com: "PC", prg: "{ }", html: "HTML", css: "CSS", js: "JS", ajs: "JS+", react: "Re", vue: "Vue", angular: "Ng", bs: "B5", tw: "TW" };
+const SHORT = { com: "PC", prg: "{ }", html: "HTML", css: "CSS", js: "JS", ajs: "JS+", ts: "TS", react: "Re", vue: "Vue", angular: "Ng", bs: "B5", tw: "TW" };
 const tile = (id) => { const t = el("span", "dv2-tile", SHORT[id] || id.toUpperCase()); t.setAttribute("aria-hidden", "true"); t.dataset.t = id; return t; };
 function renderContinue(s, n) {
   const box = $("dContinue"); box.textContent = "";

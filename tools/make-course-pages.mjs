@@ -16,6 +16,11 @@ const PAGES = {
     title: "تعلم Advanced JavaScript — Closures وProxy وAsync وأكثر | FAYAD",
     desc: "كورس JavaScript متقدم بدروس تفاعلية: النطاق والـ Closures وthis والـ prototypes والكلاسات وProxy والمولدات وحلقة الأحداث والـ async وأنماط التصميم والأداء.",
   },
+  ts: {
+    name: "TypeScript", dir: "typescript-learning", fresh: true,
+    title: "تعلم TypeScript — الأنواع والـ Generics والـ Narrowing وربطها بالأطر | FAYAD",
+    desc: "كورس TypeScript عميق بدروس تفاعلية: تجهيز بيئة العمل وVS Code، الأنواع، الـ generics، الـ narrowing، الأنواع المساعدة، tsconfig، والعمل مع React وVue وAngular وأسئلة المقابلات، مع فحص حقيقي للأنواع في المتصفح.",
+  },
   bs: {
     name: "Bootstrap 5", dir: "bootstrap-learning", fresh: true,
     title: "تعلم Bootstrap 5 — الشبكة والمكونات والتصميم المتجاوب | FAYAD",

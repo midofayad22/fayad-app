@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { allTexts } from "../js/engine/with-english.js";
 import { checkPair } from "../tools/lib/check-en.js";
 
-for (const id of ["com", "prg", "html", "css", "js", "ajs", "bs", "tw", "react", "vue", "angular"]) {
+for (const id of ["com", "prg", "html", "css", "js", "ajs", "ts", "bs", "tw", "react", "vue", "angular"]) {
   test(`${id}: all text exists in English and keeps tags, code and expressions`, async () => {
     const { track, lessons } = await import(`../content/${id}/index.js`);
     const texts = allTexts(track, lessons);

@@ -81,6 +81,7 @@
       "t.title": "المسار التعليمي",
       "t.sub": "أربع مراحل مرتّبة. اتبعها بالترتيب، أو ابدأ من المرحلة التي تناسبك.",
       "t.cssfw": "أطر CSS",
+      "t.ts": "الأنواع الساكنة والـ generics والـ narrowing والأنواع المساعدة وإعداد tsconfig وربط TypeScript بالأطر وأسئلة المقابلات.",
       "t.ajs": "النطاق والـ Closures والـ prototypes وProxy والمولدات وحلقة الأحداث والـ async وأنماط التصميم.",
       "t.bs": "الشبكة والأدوات المساعدة والنماذج والمكونات التفاعلية والوضع الداكن وRTL (Bootstrap 5.3).",
       "t.tw": "فلسفة Utility-First والتخطيط والتجاوب والحالات والوضع الداكن والتخصيص بـ @theme (Tailwind v4).",
@@ -123,7 +124,7 @@
       "st.2.d": "ابنِ الصفحة وصمّمها وأضف التفاعل: HTML وCSS وJavaScript.",
       "st.3": "تعمّق وأدوات",
       "st.3.s": "تعمّق",
-      "st.3.d": "JavaScript المتقدم، وأطر CSS الجاهزة لتسريع العمل.",
+      "st.3.d": "JavaScript المتقدم وTypeScript، وأطر CSS الجاهزة لتسريع العمل.",
       "st.4": "أطر العمل",
       "st.4.s": "أطر العمل",
       "st.4.d": "ابنِ واجهات كاملة بإطار حديث: اختر React أو Vue أو Angular.",
@@ -226,6 +227,7 @@
       "t.title": "The learning path",
       "t.sub": "Four ordered stages. Follow them in order, or start at the stage that fits you.",
       "t.cssfw": "CSS frameworks",
+      "t.ts": "Static types, generics, narrowing, utility types, tsconfig, using TypeScript with frameworks and interview questions.",
       "t.ajs": "Scope, closures, prototypes, Proxy, generators, the event loop, async patterns and design patterns.",
       "t.bs": "Grid, utilities, forms, interactive components, dark mode and RTL (Bootstrap 5.3).",
       "t.tw": "Utility-first thinking, layout, responsive design, states, dark mode and @theme customization (Tailwind v4).",
@@ -268,7 +270,7 @@
       "st.2.d": "Build, style and add behaviour to a page: HTML, CSS and JavaScript.",
       "st.3": "Go deeper",
       "st.3.s": "Go deeper",
-      "st.3.d": "Advanced JavaScript, and ready-made CSS frameworks to speed up your work.",
+      "st.3.d": "Advanced JavaScript and TypeScript, and ready-made CSS frameworks to speed up your work.",
       "st.4": "Frameworks",
       "st.4.s": "Frameworks",
       "st.4.d": "Build complete interfaces with a modern framework: pick React, Vue or Angular.",
@@ -316,6 +318,7 @@
  "oc.html": "تبني صفحة ويب سليمة البنية بعناصر دلالية ونماذج وجداول وإمكانية وصول.",
  "oc.css": "تصمّم صفحات متجاوبة: المحددات والتتابع ونموذج الصندوق وFlexbox وGrid.",
  "oc.js": "تجعل الصفحة تتفاعل: أساسيات اللغة وDOM والأحداث والوحدات وPromises وFetch.",
+ "oc.ts": "اكتب JavaScript بأنواع آمنة: نظام الأنواع والـ generics والـ narrowing وربطها بالأطر.",
  "oc.ajs": "تفهم ما تحت الغطاء: النطاق والـ Closures وحلقة الأحداث والمولدات وأنماط التصميم.",
  "oc.bs": "تبني واجهات جاهزة بسرعة بالشبكة والمكونات والأدوات المساعدة.",
  "oc.tw": "تصمّم مباشرة في الـ HTML بفئات Utility، مع التجاوب والوضع الداكن والتخصيص.",
@@ -331,6 +334,7 @@
  "pr.css": "يتطلب: HTML",
  "pr.js": "يتطلب: HTML وCSS",
  "pr.ajs": "يتطلب: JavaScript",
+ "pr.ts": "يتطلب: JavaScript",
  "pr.bs": "يتطلب: HTML وCSS",
  "pr.tw": "يتطلب: CSS",
  "pr.angular": "يتطلب: JavaScript",
@@ -371,6 +375,7 @@
  "oc.html": "Build a well-structured web page with semantic elements, forms, tables and accessibility.",
  "oc.css": "Design responsive pages: selectors, the cascade, the box model, Flexbox and Grid.",
  "oc.js": "Make the page interactive: language basics, the DOM, events, modules, Promises and Fetch.",
+ "oc.ts": "Write safer JavaScript with types: the type system, generics, narrowing and using it with frameworks.",
  "oc.ajs": "Understand what is under the hood: scope, closures, the event loop, generators and design patterns.",
  "oc.bs": "Build ready-made interfaces fast with the grid, components and utilities.",
  "oc.tw": "Style directly in HTML with utility classes, including responsive design, dark mode and theming.",
@@ -386,6 +391,7 @@
  "pr.css": "Requires: HTML",
  "pr.js": "Requires: HTML and CSS",
  "pr.ajs": "Requires: JavaScript",
+ "pr.ts": "Requires: JavaScript",
  "pr.bs": "Requires: HTML and CSS",
  "pr.tw": "Requires: CSS",
  "pr.angular": "Requires: JavaScript",
@@ -516,8 +522,8 @@
   }
 
   // ---- next step (hero card + hero button) ----
-  var NAMES = { com: "Computer Fundamentals", prg: "Programming Fundamentals", html: "HTML", css: "CSS", js: "JavaScript", ajs: "Advanced JavaScript", bs: "Bootstrap 5", tw: "Tailwind CSS", react: "React", vue: "Vue", angular: "Angular" };
-  var BADGES = { com: "CS", prg: "{ }", html: "HTML", css: "CSS", js: "JS", ajs: "+JS", bs: "BS", tw: "TW", react: "Re", vue: "Vue", angular: "Ng" };
+  var NAMES = { com: "Computer Fundamentals", prg: "Programming Fundamentals", html: "HTML", css: "CSS", js: "JavaScript", ajs: "Advanced JavaScript", ts: "TypeScript", bs: "Bootstrap 5", tw: "Tailwind CSS", react: "React", vue: "Vue", angular: "Angular" };
+  var BADGES = { com: "CS", prg: "{ }", html: "HTML", css: "CSS", js: "JS", ajs: "+JS", ts: "TS", bs: "BS", tw: "TW", react: "Re", vue: "Vue", angular: "Ng" };
 
   function pickNext(p) {
     var last = F.catalog.lastTrack();
@@ -581,7 +587,7 @@
     });
   }
   // 4-segment overview of real progress per stage (only tracks that record completed lessons contribute)
-  var STAGES = [["com", "prg"], ["html", "css", "js"], ["ajs", "bs", "tw"], ["react", "vue", "angular"]];
+  var STAGES = [["com", "prg"], ["html", "css", "js"], ["ajs", "ts", "bs", "tw"], ["react", "vue", "angular"]];
   function paintSegments() {
     var p = F.catalog.progress();
     STAGES.forEach(function (ids, i) {

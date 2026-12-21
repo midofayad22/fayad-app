@@ -10,7 +10,7 @@ const loadCM = () => (cmPromise = cmPromise || import("/vendor/codemirror-6/cm.j
 const rawGet = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").get;
 const rawSet = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
 
-const LANG_NAME = { html: "HTML", css: "CSS", js: "JavaScript", jsx: "JSX" };
+const LANG_NAME = { html: "HTML", css: "CSS", js: "JavaScript", jsx: "JSX", ts: "TypeScript" };
 
 export async function upgradeEditor(textarea, { language = "js", onRun, labelOf } = {}) {
   if (!textarea || textarea.__fyEditor) return null;
@@ -59,7 +59,7 @@ export async function upgradeEditor(textarea, { language = "js", onRun, labelOf 
     ".cm-foldPlaceholder": { backgroundColor: "transparent", border: "none", color: "#9db4bb" },
   }, { dark: true });
 
-  const lang = language === "html" ? cm.html() : language === "css" ? cm.css() : cm.javascript({ jsx: language === "jsx" });
+  const lang = language === "html" ? cm.html() : language === "css" ? cm.css() : cm.javascript({ jsx: language === "jsx", typescript: language === "ts" });
   let applyingExternal = false;
   const runKey = { key: "Mod-Enter", preventDefault: true, run: () => { if (onRun) onRun(); return true; } };
   const leaveKey = { key: "Escape", run: (v) => { v.contentDOM.blur(); textarea.dispatchEvent(new CustomEvent("fy-editor-escape")); return true; } };

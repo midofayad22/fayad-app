@@ -13,7 +13,7 @@ export const PAGES = [
   "/", "/login.html", "/about/about.html", "/html-learning/html-learning.html", "/css-learning/css-learning.html",
   "/javascript-learning/javascript-learning.html", "/react-learning/react-learning.html", "/vue-learning/vue-learning.html",
   "/angular-learning/angular-learning.html", "/fundamentals/computer-basics/com.html", "/fundamentals/programming-basics/prg.html",
-  "/advanced-javascript/advanced-javascript.html", "/bootstrap-learning/bootstrap-learning.html", "/tailwind-learning/tailwind-learning.html",
+  "/advanced-javascript/advanced-javascript.html", "/typescript-learning/typescript-learning.html", "/bootstrap-learning/bootstrap-learning.html", "/tailwind-learning/tailwind-learning.html",
   "/dashboard.html", "/profile.html", "/play/flex-quest.html", "/play/index.html", "/play/adventure.html", "/play/zombie.html", "/play/js-arena.html",
 ];
 const NOINDEX = ["/login.html", "/dashboard.html", "/profile.html"];

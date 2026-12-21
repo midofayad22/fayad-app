@@ -37,7 +37,7 @@ test("the homepage presents the real tracks, with no 18-week roadmap or timeline
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   assert.doesNotMatch(html, /18[- ]week|roadmap|rm-weeks|rm-seg|class="rm/i);
   const ids = await page.$$eval("[data-course-card]", (els) => els.map((e) => e.dataset.courseCard));
-  assert.deepEqual(ids.sort(), ["ajs", "angular", "bs", "com", "css", "html", "js", "prg", "react", "tw", "vue"].sort());
+  assert.deepEqual(ids.sort(), ["ajs", "angular", "bs", "com", "css", "html", "js", "prg", "react", "ts", "tw", "vue"].sort());
   assert.equal(await page.locator("[data-course-card=python]").count(), 0);
   for (const id of ids) assert.match(await page.locator(`[data-course-card="${id}"]`).getAttribute("href"), /\.html$/);
   await ctx.close();

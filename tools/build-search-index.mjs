@@ -13,7 +13,7 @@ export const COURSES = [
   { id: "com", path: "/fundamentals/computer-basics/com.html", title: { ar: "أساسيات الكمبيوتر", en: "Computer Basics" } },
   { id: "prg", path: "/fundamentals/programming-basics/prg.html", title: { ar: "أساسيات البرمجة", en: "Programming Basics" } },
   { id: "html", path: "/html-learning/html-learning.html" }, { id: "css", path: "/css-learning/css-learning.html" },
-  { id: "js", path: "/javascript-learning/javascript-learning.html" }, { id: "ajs", path: "/advanced-javascript/advanced-javascript.html" },
+  { id: "js", path: "/javascript-learning/javascript-learning.html" }, { id: "ajs", path: "/advanced-javascript/advanced-javascript.html" }, { id: "ts", path: "/typescript-learning/typescript-learning.html" },
   { id: "bs", path: "/bootstrap-learning/bootstrap-learning.html" }, { id: "tw", path: "/tailwind-learning/tailwind-learning.html" },
   { id: "react", path: "/react-learning/react-learning.html" }, { id: "vue", path: "/vue-learning/vue-learning.html" }, { id: "angular", path: "/angular-learning/angular-learning.html" },
 ];

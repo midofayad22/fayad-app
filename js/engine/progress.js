@@ -57,6 +57,7 @@ export const LEGACY = {
   angular: { current: "fayad-angular-current-lesson", currentBase: 0, quizMap: "fayad-angular-quiz-progress-v2", quizQuestions: 6 },
   // New courses never had a previous implementation; these keys only keep js/catalog.js (homepage progress) working.
   ajs: { list: "fayad-ajs-completed-lessons", listBase: 0, current: "fayad-ajs-current-lesson", currentBase: 0 },
+  ts: { list: "fayad-ts-completed-lessons", listBase: 0, current: "fayad-ts-current-lesson", currentBase: 0 },
   bs: { list: "fayad-bs-completed-lessons", listBase: 0, current: "fayad-bs-current-lesson", currentBase: 0 },
   tw: { list: "fayad-tw-completed-lessons", listBase: 0, current: "fayad-tw-current-lesson", currentBase: 0 },
 };
