@@ -278,4 +278,73 @@ console.log(px("md"));`,
       [["ما نوع <code>(typeof arr)[number]</code> لمصفوفة <code>as const</code>؟", "What is <code>(typeof arr)[number]</code> for an <code>as const</code> array?"], [["اتحاد عناصرها الحرفية", "The union of its literal elements"], ["<code>number</code>", "<code>number</code>"], ["<code>string[]</code>", "<code>string[]</code>"], ["<code>never</code>", "<code>never</code>"]], 0],
     ],
   },
+  {
+    t: ["الأنواع المُعيَّنة والشرطية وinfer", "Mapped types, conditional types and infer"],
+    d: ["تحويل نوع إلى آخر بالحلقة على المفاتيح <code>{[K in keyof T]: ...}</code>، والاختيار بين نوعين بـ <code>T extends U ? X : Y</code>، واستخراج الأنواع الداخلية بـ <code>infer</code>.", "Transforming one type into another by looping over keys <code>{[K in keyof T]: ...}</code>, choosing between types with <code>T extends U ? X : Y</code>, and extracting inner types with <code>infer</code>."],
+    s: [
+      [["Mapped types", "Mapped types"], [
+        "<p>تمر على مفاتيح نوع وتنشئ نوعًا جديدًا: <code>type Flags&lt;T&gt; = { [K in keyof T]: boolean }</code>. يمكنك إضافة أو إزالة المعدّلات بـ <code>+readonly</code>/<code>-readonly</code> و<code>+?</code>/<code>-?</code>، وإعادة تسمية المفاتيح بـ <code>as</code>: <code>[K in keyof T as `get${Capitalize&lt;K&amp;string&gt;}`]</code>. معظم الأنواع المساعدة المدمجة (Partial وRequired وReadonly وPick وRecord) مبنية هكذا.</p>",
+        "<p>You loop over a type's keys and create a new type: <code>type Flags&lt;T&gt; = { [K in keyof T]: boolean }</code>. You can add or remove modifiers with <code>+readonly</code>/<code>-readonly</code> and <code>+?</code>/<code>-?</code>, and rename keys with <code>as</code>: <code>[K in keyof T as `get${Capitalize&lt;K&amp;string&gt;}`]</code>. Most built-in utility types (Partial, Required, Readonly, Pick, Record) are built this way.</p>"]],
+      [["Conditional types", "Conditional types"], [
+        "<p>الشكل <code>T extends U ? X : Y</code> هو «if» على مستوى الأنواع. مع union عارٍ (naked) تُوزَّع الحالة على كل عضو: <code>ToArray&lt;string | number&gt;</code> تعطي <code>string[] | number[]</code>. ولتعطيل التوزيع لفّ المعامل بمصفوفة <code>[T] extends [U]</code>. وتُستخدم لبناء أنواع تتغير حسب المدخل، كنوع إرجاع يعتمد على الوسيط.</p>",
+        "<p>The form <code>T extends U ? X : Y</code> is an \"if\" at the type level. With a naked union the condition distributes over each member: <code>ToArray&lt;string | number&gt;</code> gives <code>string[] | number[]</code>. To disable distribution wrap the parameter in an array <code>[T] extends [U]</code>. They are used to build types that vary with the input, such as a return type depending on an argument.</p>"]],
+      [["infer", "infer"], [
+        "<p>داخل الفرع الشرطي تعلن متغير نوع بـ <code>infer</code> ليلتقط جزءًا من النوع المطابق: <code>type Elem&lt;T&gt; = T extends (infer E)[] ? E : never</code>. هكذا تعمل <code>ReturnType</code> و<code>Parameters</code> و<code>Awaited</code>. وتستطيع تكرار المنطق (recursion) لتفكيك أنواع متداخلة. الاستعمال المفرط يجعل الأنواع غير مقروءة وبطيئة الترجمة، فاستعمله حيث يوفّر فعلًا تكرارًا كبيرًا.</p>",
+        "<p>Inside the conditional branch you declare a type variable with <code>infer</code> to capture a part of the matched type: <code>type Elem&lt;T&gt; = T extends (infer E)[] ? E : never</code>. This is how <code>ReturnType</code>, <code>Parameters</code> and <code>Awaited</code> work. You can recurse to unpack nested types. Overuse makes types unreadable and slow to compile, so use it where it genuinely saves substantial repetition.</p>"]],
+    ],
+    key: ["Mapped = حلقة على المفاتيح، Conditional = if على الأنواع، infer = التقاط جزء من نوع.", "Mapped = a loop over keys, Conditional = an if on types, infer = capture part of a type."],
+    code: `type Flags<T> = { [K in keyof T]: boolean };
+type Settings = { dark: string; lang: string };
+const enabled: Flags<Settings> = { dark: true, lang: false };
+console.log(enabled);
+
+type Mutable<T> = { -readonly [K in keyof T]: T[K] };
+type Locked = { readonly id: number; readonly name: string };
+const draft: Mutable<Locked> = { id: 1, name: "a" };
+draft.name = "b";
+console.log(draft);
+
+type Getters<T> = {
+  [K in keyof T as \`get\${Capitalize<K & string>}\`]: () => T[K];
+};
+type UserGetters = Getters<{ name: string; age: number }>;
+const g: UserGetters = { getName: () => "Sara", getAge: () => 30 };
+console.log(g.getName(), g.getAge());
+
+type ToArray<T> = T extends unknown ? T[] : never;
+type A = ToArray<string | number>; // string[] | number[]
+const a: A = ["x"];
+console.log(a);
+
+type Elem<T> = T extends (infer E)[] ? E : never;
+const e: Elem<boolean[]> = true;
+type Ret<T> = T extends (...args: any[]) => infer R ? R : never;
+function make() { return { id: 1, ok: true }; }
+const r: Ret<typeof make> = { id: 2, ok: false };
+console.log(e, r);
+
+type IsString<T> = [T] extends [string] ? "yes" : "no";
+const y: IsString<"a"> = "yes";
+const n: IsString<number> = "no";
+// @ts-expect-error the type is "yes"
+const bad: IsString<"a"> = "no";
+console.log(y, n, bad);`,
+    out: "{ dark: true, lang: false }\n{ id: 1, name: 'b' }\nSara 30\n[ 'x' ]\ntrue { id: 2, ok: false }\nyes no no",
+    exp: [
+      "<p><code>Flags</code> تحوّل كل قيمة إلى boolean، و<code>Mutable</code> تزيل <code>readonly</code> بـ <code>-readonly</code>، و<code>Getters</code> تعيد تسمية المفاتيح بقالب نصي فنحصل على <code>getName</code> و<code>getAge</code>. <code>ToArray</code> توزّع على الـ union. <code>Elem</code> و<code>Ret</code> تلتقطان نوع العنصر ونوع الإرجاع بـ <code>infer</code>. ولاحظ أن <code>bad</code> يُطبع <code>no</code> لأن الأنواع تُمحى رغم رفض المترجم له.</p>",
+      "<p><code>Flags</code> turns every value into boolean, <code>Mutable</code> removes <code>readonly</code> with <code>-readonly</code>, and <code>Getters</code> renames keys with a template string giving <code>getName</code> and <code>getAge</code>. <code>ToArray</code> distributes over the union. <code>Elem</code> and <code>Ret</code> capture the element type and return type with <code>infer</code>. Note that <code>bad</code> prints <code>no</code> because types are erased even though the compiler rejects it.</p>",
+    ],
+    prompt: ["اكتب نوع <code>Nullable&lt;T&gt;</code> يجعل كل خصائص T من نوع <code>T[K] | null</code> ثم أنشئ كائنًا منه.", "Write a type <code>Nullable&lt;T&gt;</code> that makes every property of T of type <code>T[K] | null</code> then create an object of it."],
+    starter: `type Nullable<T> = { [K in keyof T]: T[K] | null };
+
+type User = { name: string; age: number };
+const u: Nullable<User> = { name: "Sara", age: null };
+
+console.log(u);`,
+    q: [
+      [["ماذا يفعل <code>-?</code> في mapped type؟", "What does <code>-?</code> do in a mapped type?"], [["يجعل كل الخصائص مطلوبة", "Makes every property required"], ["يجعلها اختيارية", "Makes them optional"], ["يحذفها", "Deletes them"], ["يحولها إلى never", "Turns them into never"]], 0],
+      [["ماذا يعطي <code>ToArray&lt;string | number&gt;</code> مع <code>T extends unknown ? T[] : never</code>؟", "What does <code>ToArray&lt;string | number&gt;</code> give with <code>T extends unknown ? T[] : never</code>?"], [["<code>string[] | number[]</code>", "<code>string[] | number[]</code>"], ["<code>(string | number)[]</code>", "<code>(string | number)[]</code>"], ["<code>never</code>", "<code>never</code>"], ["<code>unknown[]</code>", "<code>unknown[]</code>"]], 0],
+      [["ما وظيفة <code>infer R</code>؟", "What does <code>infer R</code> do?"], [["يلتقط جزءًا من النوع المطابق في فرع شرطي", "Captures part of the matched type in a conditional branch"], ["ينفذ كودًا وقت التشغيل", "Runs code at run time"], ["يعرّف دالة", "Defines a function"], ["يحذف النوع", "Deletes the type"]], 0],
+    ],
+  },
 ];

@@ -58,4 +58,18 @@ export const EXTRA = {
       "يصبح tuple للقراءة فقط بقيم حرفية.",
       "It becomes a read-only tuple of literal values."),
   ],
+  "ts-12": [
+    Q("ما نتيجة <code>type X = [string | number] extends [string] ? 1 : 2</code>؟", "What is the result of <code>type X = [string | number] extends [string] ? 1 : 2</code>?",
+      [["<code>2</code>", "<code>2</code>"], ["<code>1</code>", "<code>1</code>"], ["<code>1 | 2</code>", "<code>1 | 2</code>"], ["<code>never</code>", "<code>never</code>"]], 0,
+      "لف المعامل بمصفوفة يمنع التوزيع فيُقارن الـ union كله بـ <code>[string]</code> وهو ليس فرعًا منه.",
+      "Wrapping the parameter in an array prevents distribution so the whole union is compared with <code>[string]</code>, and it is not a subtype."),
+    Q("ماذا ينتج <code>type R = ReturnType&lt;typeof f&gt;</code> إن كانت <code>f</code> عامة <code>&lt;T&gt;(x: T) =&gt; T</code>؟", "What does <code>type R = ReturnType&lt;typeof f&gt;</code> give if <code>f</code> is generic <code>&lt;T&gt;(x: T) =&gt; T</code>?",
+      [["<code>unknown</code>", "<code>unknown</code>"], ["<code>T</code>", "<code>T</code>"], ["<code>any</code>", "<code>any</code>"], ["<code>never</code>", "<code>never</code>"]], 0,
+      "المعامل العام لا يمكن حله بلا وسيط فيُستبدل بقيده (unknown هنا).",
+      "A generic parameter cannot be resolved without an argument so it is replaced by its constraint (unknown here)."),
+    Q("ما الذي يحوّله <code>{ [K in keyof T]: T[K] }</code> دون معدّلات على <code>T</code> بسيط؟", "What does <code>{ [K in keyof T]: T[K] }</code> do with no modifiers on a plain <code>T</code>?",
+      [["ينتج نوعًا مطابقًا (homomorphic) يحافظ على readonly والاختيارية", "Produces an identical (homomorphic) type preserving readonly and optionality"], ["يجعل كل شيء اختياريًا", "Makes everything optional"], ["يحذف الخصائص الاختيارية", "Removes optional properties"], ["يرمي خطأ", "Throws an error"]], 0,
+      "الـ mapped type على <code>keyof T</code> مباشرة يحافظ على معدّلات الأصل، لذلك يُستخدم -readonly و-? صراحة للتغيير.",
+      "A mapped type directly over <code>keyof T</code> preserves the original's modifiers, which is why -readonly and -? are used explicitly to change them."),
+  ],
 };
