@@ -145,4 +145,43 @@ new Child();`)]),
       ts("docs/handbook/tsconfig-json.html", "الدليل: tsconfig.json", "TypeScript Handbook: tsconfig.json"),
       ts("docs/handbook/project-references.html", "الدليل: Project References", "TypeScript Handbook: Project References"),
       w3s("typescript_config.php", "W3Schools: tsconfig", "W3Schools: TypeScript Configuration")]),
+  "ts-19": E(
+    [dp("using: try/finally أنظف", "using: a cleaner try/finally",
+      ["<code>using</code> يربط تحرير المورد بنطاقه: عند الخروج (عاديًا أو باستثناء) تُستدعى <code>[Symbol.dispose]</code> بترتيب عكسي للتصريح. يغني عن كتل <code>try/finally</code> المتداخلة لملفات واتصالات وأقفال. تحتاج <code>lib: [\"esnext.disposable\"]</code> وبيئة تدعم الرمز. وهناك <code>DisposableStack</code> لتجميع عدة موارد. هذه الميزة مصممة لتبقى قابلة للحذف في الأنواع لكنها تحتاج تحويلًا من المترجم في الأهداف القديمة.",
+        pre(`function open(name: string) {
+  return { name, [Symbol.dispose]() { console.log("closed", name); } };
+}
+{
+  using a = open("a");
+  using b = open("b");
+  console.log("working");
+}  // closed b, then closed a`)],
+      ["<code>using</code> ties releasing a resource to its scope: on exit (normal or by exception) <code>[Symbol.dispose]</code> is called in reverse order of declaration. It replaces nested <code>try/finally</code> blocks for files, connections and locks. It needs <code>lib: [\"esnext.disposable\"]</code> and a runtime supporting the symbol. There is a <code>DisposableStack</code> to gather several resources. The feature is designed so types remain erasable but it needs a compiler transform for old targets.",
+        pre(`function open(name: string) {
+  return { name, [Symbol.dispose]() { console.log("closed", name); } };
+}
+{
+  using a = open("a");
+  using b = open("b");
+  console.log("working");
+}  // closed b, then closed a`)]),
+     dp("ماذا حدث لـ enum وnamespace؟", "What happened to enum and namespace?",
+      ["لم يُحذفا حفاظًا على الشيفرة الموجودة، لكن اللغة تتجه لفصل «الأنواع» عن «الشيفرة»: تشغيل Node لملفات <code>.ts</code> مباشرة بإزالة الأنواع لا يدعم enum وnamespace (إلا بعلم تحويل). النمط الحديث: <code>as const</code> للثوابت، وعبارات وحدات ES للتنظيم، وخصائص كلاس صريحة بدل parameter properties."],
+      ["They were not removed, to protect existing code, but the language is heading toward separating \"types\" from \"code\": Node running <code>.ts</code> files directly by stripping types does not support enum and namespace (except with a transform flag). The modern pattern: <code>as const</code> for constants, ES module statements for organization, and explicit class fields instead of parameter properties."])],
+    [iq("junior", "ما الـ decorators؟", "What are decorators?",
+        "دوال تُطبَّق على كلاس أو عضو بعلامة <code>@</code> لتعديل سلوكه أو إضافة بيانات عنه.",
+        "Functions applied to a class or member with <code>@</code> to modify its behaviour or attach data to it."),
+      iq("mid", "ما الفرق بين decorators في Angular القديمة والقياسية؟", "What is the difference between old Angular decorators and standard ones?",
+        "Angular استخدمت <code>experimentalDecorators</code> مع <code>emitDecoratorMetadata</code>؛ والقياسية TC39 بلا metadata وبكائن context، وهما غير متوافقتين فتحتاج المكتبة دعم أحدهما.",
+        "Angular used <code>experimentalDecorators</code> with <code>emitDecoratorMetadata</code>; the standard TC39 ones have no metadata and use a context object; they are incompatible so a library must support one or the other."),
+      iq("mid", "متى تستخدم using؟", "When do you use using?",
+        "حين يكون لديك مورد يجب تحريره (ملف، اتصال، قفل) وأريد ضمان تحريره عند الخروج مهما حدث دون try/finally.",
+        "When I have a resource that must be released (file, connection, lock) and want to guarantee release on exit whatever happens, without try/finally."),
+      iq("senior", "كيف تؤثر خطة TypeScript 7 على مشروعك؟", "How does the TypeScript 7 plan affect your project?",
+        "المترجم الأصلي أسرع كثيرًا في الفحص والمحرر لكن واجهة JavaScript للأدوات المبنية على <code>typescript</code> تتغير، فأتحقق أن أدواتي (eslint وبناء الوثائق) متوافقة، وأبقي على 6.x حيث يلزم، وأستفيد من فصل الأنواع عن الشيفرة.",
+        "The native compiler is much faster for checking and the editor, but the JavaScript API that tools built on <code>typescript</code> rely on changes, so I check my tools (eslint, docs builders) are compatible, stay on 6.x where needed, and benefit from separating types from code.")],
+    [ts("docs/handbook/release-notes/typescript-5-0.html", "ملاحظات 5.0: decorators", "Release notes 5.0: decorators"),
+      ts("docs/handbook/release-notes/typescript-5-2.html", "ملاحظات 5.2: using", "Release notes 5.2: using"),
+      ts("docs/handbook/release-notes/typescript-5-4.html", "ملاحظات 5.4: NoInfer", "Release notes 5.4: NoInfer"),
+      nd("typescript.html", "Node: تشغيل TypeScript", "Node: Running TypeScript")]),
 };

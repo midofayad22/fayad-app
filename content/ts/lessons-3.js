@@ -310,4 +310,91 @@ console.log(flags({ strict: true, skipLibCheck: true }).join("+"));`,
       [["ما فائدة <code>noEmit</code>؟", "What is <code>noEmit</code> for?"], [["فحص الأنواع دون توليد ملفات JavaScript", "Type-checking without generating JavaScript files"], ["منع الأخطاء", "Preventing errors"], ["تحسين الأداء وقت التشغيل", "Improving run-time performance"], ["إخفاء التحذيرات", "Hiding warnings"]], 0],
     ],
   },
+  {
+    t: ["الميزات الحديثة: decorators وusing وNoInfer وغيرها", "Modern features: decorators, using, NoInfer and more"],
+    d: ["المزخرفات القياسية (TC39) بدل التجريبية، والكلمة accessor، وتصريحات using لإدارة الموارد، وNoInfer، وconst في معاملات النوع، والبدائل الحديثة للـ enum، وTS 6 وTS 7.", "Standard (TC39) decorators instead of experimental ones, the accessor keyword, using declarations for resource management, NoInfer, const type parameters, modern alternatives to enum, and TS 6 and TS 7."],
+    s: [
+      [["Decorators القياسية", "Standard decorators"], [
+        "<p>منذ TypeScript 5.0 تدعم اللغة المزخرفات وفق مواصفة TC39 (مرحلة 3) دون أي علم تجريبي، وهي <em>مختلفة</em> عن <code>experimentalDecorators</code> القديم الذي استخدمته Angular سنوات. المزخرف دالة تستقبل العنصر الأصلي وكائن سياق <code>context</code> يحمل النوع <code>kind</code> والاسم <code>name</code>، وتُرجع بديلًا: <code>function log(target, context: ClassMethodDecoratorContext)</code>. تُستخدم للتسجيل والقياس والتخزين المؤقت والتحقق. والكلمة <code>accessor</code> تُنشئ خاصية مع getter وsetter ضمنيين يمكن للمزخرف التحكم بهما.</p>",
+        "<p>Since TypeScript 5.0 the language supports decorators per the TC39 specification (stage 3) without any experimental flag, and they are <em>different</em> from the old <code>experimentalDecorators</code> that Angular used for years. A decorator is a function receiving the original element and a <code>context</code> object carrying <code>kind</code> and <code>name</code>, and returning a replacement: <code>function log(target, context: ClassMethodDecoratorContext)</code>. They are used for logging, timing, caching and validation. The <code>accessor</code> keyword creates a property with an implicit getter and setter that a decorator can control.</p>"]],
+      [["using وإدارة الموارد وNoInfer", "using, resource management and NoInfer"], [
+        "<p>التصريح <code>using file = openFile()</code> (TS 5.2، من مقترح Explicit Resource Management) يستدعي <code>file[Symbol.dispose]()</code> تلقائيًا عند الخروج من النطاق ولو حدث استثناء، مثل <code>try/finally</code> لكن أنظف، و<code>await using</code> للموارد غير المتزامنة. يحتاج بيئة تشغيل تدعم <code>Symbol.dispose</code> (Node حديث) و<code>lib</code> مناسبة. أما <code>NoInfer&lt;T&gt;</code> (TS 5.4) فيمنع موضعًا معينًا من المشاركة في استنتاج <code>T</code>، فتُحدَّد القيمة الافتراضية من الوسيط الأول فقط.</p>",
+        "<p>The declaration <code>using file = openFile()</code> (TS 5.2, from the Explicit Resource Management proposal) automatically calls <code>file[Symbol.dispose]()</code> on leaving the scope even if an exception occurs, like <code>try/finally</code> but cleaner, and <code>await using</code> for async resources. It needs a runtime supporting <code>Symbol.dispose</code> (modern Node) and a suitable <code>lib</code>. <code>NoInfer&lt;T&gt;</code> (TS 5.4) stops a given position from taking part in inferring <code>T</code>, so the default is determined by the first argument only.</p>"]],
+      [["اتجاه اللغة: صيغة قابلة للحذف وTS 6/7", "Where the language is going: erasable syntax and TS 6/7"], [
+        "<p>الاتجاه الحالي أن تكون أنواع TypeScript <em>قابلة للحذف</em> كليًا: تشغّل Node الحديثة ملفات <code>.ts</code> بإزالة الأنواع فقط (type stripping)، والخيار <code>erasableSyntaxOnly</code> يمنع الصيغ التي تحتاج توليد شيفرة (enum وnamespace وخصائص الباراميتر). لذلك تفضّل اليوم الكائنات <code>as const</code> على enum. والإصدار 6.0 آخر إصدار مبني بشيفرة JavaScript، ويأتي 7.0 بمترجم أصلي مكتوب بلغة Go أسرع بكثير. موقع المنصة يستخدم 6.0 داخل المتصفح لأن 7 لا يوفّر واجهة JavaScript للمتصفح بعد.</p>",
+        "<p>The current direction is for TypeScript types to be fully <em>erasable</em>: modern Node runs <code>.ts</code> files by just removing the types (type stripping), and the option <code>erasableSyntaxOnly</code> forbids syntax that needs code generation (enum, namespace, parameter properties). So today you prefer <code>as const</code> objects over enum. Version 6.0 is the last release built on JavaScript code, and 7.0 brings a native compiler written in Go that is much faster. This platform uses 6.0 inside the browser because 7 does not yet provide a JavaScript API for the browser.</p>"]],
+    ],
+    key: ["استخدم المزخرفات القياسية لا التجريبية، وusing لتنظيف الموارد، وصيغة قابلة للحذف لتتوافق مع Node والأدوات الحديثة.", "Use standard decorators not experimental ones, using for resource cleanup, and erasable syntax to be compatible with Node and modern tools."],
+    code: `function logged<This, Args extends unknown[], R>(
+  method: (this: This, ...args: Args) => R,
+  context: ClassMethodDecoratorContext<This, (this: This, ...args: Args) => R>,
+) {
+  const name = String(context.name);
+  return function (this: This, ...args: Args): R {
+    console.log("call " + name + "(" + args.join(",") + ")");
+    return method.call(this, ...args);
+  };
+}
+
+class Calc {
+  @logged
+  add(a: number, b: number): number { return a + b; }
+
+  accessor total = 0;
+}
+const c = new Calc();
+console.log(c.add(2, 3));
+c.total += 5;
+console.log(c.total);
+
+function pick<T extends string>(options: T[], fallback: NoInfer<T>): T {
+  return options[0] ?? fallback;
+}
+console.log(pick(["small", "large"], "small"));
+// @ts-expect-error "huge" is not one of the options; NoInfer stops it widening T
+pick(["small", "large"], "huge");
+
+function tuple<const T extends readonly unknown[]>(...xs: T): T {
+  return xs;
+}
+const t = tuple("a", 1, true);           // readonly ["a", 1, true]
+console.log(t, t.length);
+
+const Mode = { Fast: "fast", Safe: "safe" } as const;   // erasable alternative to enum
+type Mode = (typeof Mode)[keyof typeof Mode];
+const m: Mode = Mode.Safe;
+console.log(m);`,
+    out: "call add(2,3)\n5\n5\nsmall\n[ 'a', 1, true ] 3\nsafe",
+    exp: [
+      "<p><code>logged</code> مزخرف قياسي للدوال: يستقبل الدالة وسياقها ويُرجع دالة بديلة تسجّل الاستدعاء ثم تنفذ الأصل. <code>accessor total</code> خاصية بـ getter/setter ضمنيين. <code>NoInfer&lt;T&gt;</code> يجعل <code>fallback</code> يُفحص مقابل <code>T</code> المستنتج من <code>options</code> فقط، فلا يتوسع T ليقبل <code>\"huge\"</code> رغم أن التنفيذ يطبعه عاديًا. و<code>const T</code> تحفظ tuple الحرفي دون <code>as const</code> عند الاستدعاء.</p>",
+      "<p><code>logged</code> is a standard method decorator: it receives the method and its context and returns a replacement function that logs the call then runs the original. <code>accessor total</code> is a property with implicit getter/setter. <code>NoInfer&lt;T&gt;</code> makes <code>fallback</code> be checked against the <code>T</code> inferred from <code>options</code> only, so T does not widen to accept <code>\"huge\"</code> even though at run time it would simply run. And <code>const T</code> preserves the literal tuple without <code>as const</code> at the call.</p>",
+    ],
+    prompt: ["اكتب مزخرف دوال <code>once</code> يجعل الدالة تُنفذ مرة واحدة فقط ويُرجع نفس النتيجة بعدها (ابدأ من مزخرف <code>logged</code>).", "Write a method decorator <code>once</code> making the method run only once and return the same result afterwards (start from the <code>logged</code> decorator)."],
+    starter: `function once<This, Args extends unknown[], R>(
+  method: (this: This, ...args: Args) => R,
+  _context: ClassMethodDecoratorContext<This, (this: This, ...args: Args) => R>,
+) {
+  let done = false;
+  let result: R;
+  return function (this: This, ...args: Args): R {
+    if (!done) {
+      result = method.call(this, ...args);
+      done = true;
+    }
+    return result;
+  };
+}
+
+class Setup {
+  @once
+  init(): number { console.log("initializing"); return 42; }
+}
+const s = new Setup();
+console.log(s.init(), s.init());`,
+    q: [
+      [["ما الفرق بين المزخرفات القياسية والتجريبية؟", "What is the difference between standard and experimental decorators?"], [["القياسية وفق TC39 وتستقبل كائن context، والتجريبية قديمة بتوقيع مختلف", "Standard follow TC39 and receive a context object, experimental are older with a different signature"], ["لا فرق", "No difference"], ["القياسية تعمل في المتصفح فقط", "Standard work only in the browser"], ["التجريبية أسرع", "Experimental are faster"]], 0],
+      [["ماذا يفعل <code>using</code>؟", "What does <code>using</code> do?"], [["يستدعي dispose تلقائيًا عند الخروج من النطاق", "Calls dispose automatically on leaving the scope"], ["يستورد وحدة", "Imports a module"], ["يعرّف نوعًا", "Defines a type"], ["يحذف متغيرًا", "Deletes a variable"]], 0],
+      [["لماذا يُنصح بتجنب enum حاليًا؟", "Why is enum advised against currently?"], [["لأنه صيغة تحتاج توليد شيفرة وتتعارض مع type stripping", "Because it is syntax needing code generation and conflicting with type stripping"], ["لأنه محذوف من اللغة", "Because it was removed from the language"], ["لأنه بطيء", "Because it is slow"], ["لأنه لا يدعم النصوص", "Because it does not support strings"]], 0],
+    ],
+  },
 ];

@@ -58,4 +58,18 @@ export const EXTRA = {
       "يجعل الناتج متنبَّأً به لأدوات التحويل التي تعالج كل ملف منفردًا.",
       "It makes the output predictable for transform tools that process each file alone."),
   ],
+  "ts-19": [
+    Q("ما الذي يميّز <code>NoInfer&lt;T&gt;</code>؟", "What distinguishes <code>NoInfer&lt;T&gt;</code>?",
+      [["يمنع الموضع من التأثير في استنتاج T", "It stops the position from influencing T's inference"], ["يلغي الاستنتاج كليًا", "It cancels inference entirely"], ["يحوّل T إلى any", "It turns T into any"], ["يُستخدم وقت التشغيل", "It is used at run time"]], 0,
+      "يبقى الموضع مفحوصًا مقابل T لكنه لا يقترح مرشحًا له، فلا يتوسع T بسببه.",
+      "The position is still checked against T but contributes no candidate, so T does not widen because of it."),
+    Q("لماذا لا تعمل المزخرفات القديمة (<code>experimentalDecorators</code>) مع توقيع المزخرفات القياسية؟", "Why don't old (<code>experimentalDecorators</code>) decorators work with the standard decorator signature?",
+      [["الأولى تستقبل (target, key, descriptor) والثانية (value, context)", "The old take (target, key, descriptor) and the new (value, context)"], ["لأنها محذوفة", "Because they were removed"], ["لأنها تعمل بنفس الشكل", "Because they work the same way"], ["لأن context غير موجود", "Because context does not exist"]], 0,
+      "التوقيعان متنافيان؛ المكتبات مثل Angular قديمًا اعتمدت التجريبي وتنتقل تدريجيًا.",
+      "The two signatures are incompatible; libraries such as Angular historically relied on the experimental one and are moving gradually."),
+    Q("ماذا يضمن <code>const T</code> في <code>function f&lt;const T&gt;(x: T)</code>؟", "What does <code>const T</code> guarantee in <code>function f&lt;const T&gt;(x: T)</code>?",
+      [["استنتاج حرفي للقراءة فقط كأن المستدعي كتب as const", "A literal, read-only inference as if the caller wrote as const"], ["أن T ثابت وقت التشغيل", "That T is constant at run time"], ["منع تمرير الكائنات", "Forbidding objects"], ["تحويل T إلى string", "Converting T to string"]], 0,
+      "مفيد للدوال التي تستقبل إعدادات أو مصفوفات وتريد الحفاظ على قيمها الدقيقة.",
+      "Useful for functions receiving configuration or arrays whose exact values you want preserved."),
+  ],
 };
