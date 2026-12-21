@@ -85,4 +85,18 @@ export const EXTRA = {
       "استخدم <code>unknown</code> ثم ضيّق، وراقب انتشار any بقواعد lint.",
       "Use <code>unknown</code> then narrow, and watch any spreading with lint rules."),
   ],
+  "ts-28": [
+    Q("ما ناتج <code>type A = (a: Animal) =&gt; void; const f: A = (d: Dog) =&gt; {};</code> مع <code>strictFunctionTypes</code> حيث Dog يرث Animal؟", "What happens with <code>type A = (a: Animal) =&gt; void; const f: A = (d: Dog) =&gt; {};</code> under <code>strictFunctionTypes</code> where Dog extends Animal?",
+      [["خطأ: المعامل contravariant فلا تُقبل دالة تتوقع نوعًا أضيق", "Error: the parameter is contravariant so a function expecting a narrower type is not accepted"], ["مقبول دائمًا", "Always accepted"], ["مقبول لأن Dog أضيق", "Accepted because Dog is narrower"], ["يتحول إلى any", "Turns into any"]], 0,
+      "الدالة المُمرَّرة قد تُستدعى بأي Animal وقد لا يكون Dog فتفشل؛ لذلك يجب أن تقبل نوعًا أعم.",
+      "The passed function may be called with any Animal which might not be a Dog and fail; so it must accept a wider type."),
+    Q("ما أصدق وصف لما تفعله الأنواع وقت التشغيل؟", "What is the most accurate description of what types do at run time?",
+      [["لا شيء: تُمحى كليًا عند الترجمة", "Nothing: they are erased entirely on compilation"], ["تتحقق من القيم", "They validate values"], ["تحوّل القيم", "They convert values"], ["تُسرّع الشيفرة", "They speed up the code"]], 0,
+      "لذلك نحتاج تحققًا وقت التشغيل عند الحدود.",
+      "That is why run-time validation is needed at the boundaries."),
+    Q("أي حل يمنع إضافة حالة جديدة دون معالجتها في كل switch؟", "Which solution prevents adding a new case without handling it in every switch?",
+      [["الفحص الشامل بإسناد القيمة إلى never في default", "Exhaustiveness checking by assigning the value to never in default"], ["استخدام any", "Using any"], ["حذف default", "Removing default"], ["إضافة تعليق", "Adding a comment"]], 0,
+      "عند إضافة حالة جديدة تفشل الترجمة في كل مكان لم تُعالج فيه.",
+      "When a new case is added compilation fails everywhere it is not handled."),
+  ],
 };

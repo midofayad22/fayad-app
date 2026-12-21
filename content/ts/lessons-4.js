@@ -518,4 +518,114 @@ console.log(avg([2, 4]));`,
       [["ما فائدة <code>// @ts-check</code>؟", "What is <code>// @ts-check</code> for?"], [["فحص ملف JavaScript بدون إعادة تسميته", "Checking a JavaScript file without renaming it"], ["حذف الأنواع", "Removing types"], ["تشغيل الاختبارات", "Running tests"], ["ضغط الملف", "Minifying the file"]], 0],
     ],
   },
+  {
+    t: ["التحضير للمقابلات والمشروع الختامي", "Interview preparation and the capstone"],
+    d: ["أكثر أسئلة مقابلات TypeScript تكرارًا بإجاباتها، وأفخاخ الأنواع، وكيف تشرح قراراتك، ومشروع ختامي صغير يجمع Branded وGenerics وResult والاتحاد المميَّز والأنواع المساعدة.", "The most frequent TypeScript interview questions with answers, type traps, how to explain your decisions, and a small capstone combining branded types, generics, Result, discriminated unions and utility types."],
+    s: [
+      [["الأسئلة المتكررة", "The recurring questions"], [
+        "<p>(1) <strong>type أم interface؟</strong> كلاهما للكائنات؛ interface يُدمج ويُورَّث، وtype للاتحادات والمشتقات. (2) <strong>any وunknown وnever؟</strong> إطفاء الفحص، أعلى نوع آمن يتطلب تضييقًا، وأدنى نوع بلا قيم. (3) <strong>ما الـ generics ولماذا؟</strong> ربط الأنواع ببعضها مع إعادة الاستخدام. (4) <strong>ما الأنواع البنيوية؟</strong> التوافق بالشكل لا بالاسم. (5) <strong>كيف تضيّق نوعًا؟</strong> typeof وinstanceof وin والاتحاد المميَّز وtype guards. (6) <strong>ما الأنواع المساعدة؟</strong> Partial وPick وOmit وRecord وReturnType وغيرها. (7) <strong>ما الفرق بين unknown وany؟</strong> الأول آمن. (8) <strong>ماذا تفعل أنواعك وقت التشغيل؟</strong> لا شيء، فهي تُمحى.</p>",
+        "<p>(1) <strong>type or interface?</strong> Both for objects; interface merges and extends, type is for unions and derived types. (2) <strong>any, unknown and never?</strong> Turn checking off, the safe top type requiring narrowing, and the bottom type with no values. (3) <strong>What are generics and why?</strong> Relating types to each other with reuse. (4) <strong>What is structural typing?</strong> Compatibility by shape not name. (5) <strong>How do you narrow a type?</strong> typeof, instanceof, in, discriminated unions and type guards. (6) <strong>What are utility types?</strong> Partial, Pick, Omit, Record, ReturnType and others. (7) <strong>What is the difference between unknown and any?</strong> The first is safe. (8) <strong>What do your types do at run time?</strong> Nothing, they are erased.</p>"]],
+      [["أسئلة متقدمة وأفخاخ", "Advanced questions and traps"], [
+        "<p>(1) <strong>ما الـ conditional وmapped وtemplate literal types؟</strong> منطق على الأنواع، وحلقة على المفاتيح، ونصوص مولَّدة. (2) <strong>ماذا يفعل <code>satisfies</code>؟</strong> يتحقق دون توسيع. (3) <strong>كيف تمنع خلط المعرفات؟</strong> أنواع موسومة. (4) <strong>ما حدود <code>as</code>؟</strong> لا فحص وقت التشغيل، قد يكذب. (5) <strong>ماذا يعني <code>strict</code>؟</strong> مجموعة أعلام أهمها strictNullChecks وnoImplicitAny. (6) <strong>كيف تتحقق من بيانات API؟</strong> مخطط وقت التشغيل (Zod) يشتق النوع. (7) <strong>variance؟</strong> المعاملات contravariant والإرجاع covariant. (8) <strong>الفخ الشائع:</strong> <code>Object.keys(obj)</code> يُرجع <code>string[]</code> لا <code>(keyof T)[]</code> لأن الكائنات قد تحمل خصائص إضافية بنيويًا.</p>",
+        "<p>(1) <strong>What are conditional, mapped and template literal types?</strong> Logic on types, a loop over keys, and generated strings. (2) <strong>What does <code>satisfies</code> do?</strong> Checks without widening. (3) <strong>How do you prevent mixing ids?</strong> Branded types. (4) <strong>What are the limits of <code>as</code>?</strong> No run-time check, it may lie. (5) <strong>What does <code>strict</code> mean?</strong> A group of flags, chiefly strictNullChecks and noImplicitAny. (6) <strong>How do you validate API data?</strong> A run-time schema (Zod) deriving the type. (7) <strong>Variance?</strong> Parameters are contravariant and returns covariant. (8) <strong>A common trap:</strong> <code>Object.keys(obj)</code> returns <code>string[]</code> not <code>(keyof T)[]</code> because objects may structurally carry extra properties.</p>"]],
+      [["كيف تُجيب وتبرهن", "How to answer and demonstrate"], [
+        "<p>أفضل إجابة: تعريف قصير ثم مثال صغير ثم <em>متى لا تستخدمه</em>. اكتب الشيفرة بصوت مسموع ووضّح المقايضات (قراءة مقابل صرامة). في الاختبارات العملية: ابدأ بالأنواع (نمذجة البيانات) ثم الدوال، وقيّد generics بقدر الحاجة، وتجنب <code>any</code>، واستخدم اتحادات مميَّزة للحالات. وفي مشروعك الشخصي أظهر: strict مفعّل، وlint، واختبارات، وتحقق من الحدود، وأنواع مشتقة من مصدر واحد. وهذا بالضبط ما يبنيه المثال الختامي أدناه.</p>",
+        "<p>The best answer: a short definition then a small example then <em>when not to use it</em>. Write code aloud and explain trade-offs (readability versus strictness). In practical tests: start with the types (data modelling) then the functions, constrain generics only as needed, avoid <code>any</code>, and use discriminated unions for states. In your own project show: strict enabled, lint, tests, boundary validation, and types derived from one source. This is exactly what the capstone example below builds.</p>"]],
+    ],
+    key: ["عرّف ثم مثّل ثم اذكر متى لا تستخدمه؛ وأظهر في مشروعك strict وتحقق الحدود وأنواعًا مشتقة.", "Define, give an example, then say when not to use it; and show strict, boundary validation and derived types in your project."],
+    code: `// Capstone: a small typed task service combining the course's key ideas.
+type Brand<T, B extends string> = T & { readonly __brand: B };
+type TaskId = Brand<number, "TaskId">;
+
+const Priority = { Low: "low", High: "high" } as const;
+type Priority = (typeof Priority)[keyof typeof Priority];
+
+interface Task {
+  id: TaskId;
+  title: string;
+  priority: Priority;
+  done: boolean;
+}
+type NewTask = Omit<Task, "id" | "done">;
+type TaskPatch = Partial<Omit<Task, "id">>;
+
+type Result<T, E = string> = { ok: true; value: T } | { ok: false; error: E };
+const ok = <T>(value: T): Result<T> => ({ ok: true, value });
+const fail = (error: string): Result<never> => ({ ok: false, error });
+
+interface Repo<T extends { id: number }> {
+  add(item: T): void;
+  get(id: T["id"]): T | undefined;
+  all(): readonly T[];
+}
+class MemoryRepo<T extends { id: number }> implements Repo<T> {
+  private items = new Map<number, T>();
+  add(item: T): void { this.items.set(item.id, item); }
+  get(id: T["id"]): T | undefined { return this.items.get(id); }
+  all(): readonly T[] { return [...this.items.values()]; }
+}
+
+class TaskService {
+  private nextId = 1;
+  constructor(private repo: Repo<Task>) {}
+
+  create(input: unknown): Result<Task> {
+    if (typeof input !== "object" || input === null) return fail("input must be an object");
+    const { title, priority } = input as Record<string, unknown>;
+    if (typeof title !== "string" || title.trim() === "") return fail("title is required");
+    if (priority !== Priority.Low && priority !== Priority.High) return fail("invalid priority");
+    const draft: NewTask = { title: title.trim(), priority };
+    const task: Task = { ...draft, id: this.nextId++ as TaskId, done: false };
+    this.repo.add(task);
+    return ok(task);
+  }
+  update(id: TaskId, patch: TaskPatch): Result<Task> {
+    const current = this.repo.get(id);
+    if (!current) return fail("task " + id + " not found");
+    const next: Task = { ...current, ...patch };
+    this.repo.add(next);
+    return ok(next);
+  }
+}
+
+const service = new TaskService(new MemoryRepo<Task>());
+const a = service.create({ title: "  Learn TypeScript ", priority: "high" });
+const b = service.create({ title: "", priority: "low" });
+const c = service.create({ title: "x", priority: "urgent" });
+console.log(a.ok ? a.value.title + " (" + a.value.priority + ")" : a.error);
+console.log(b.ok ? "created" : b.error, "|", c.ok ? "created" : c.error);
+if (a.ok) {
+  const u = service.update(a.value.id, { done: true });
+  console.log(u.ok ? "done=" + u.value.done : u.error);
+}
+// @ts-expect-error a plain number is not a TaskId
+service.update(99, { done: true });`,
+    out: "Learn TypeScript (high)\ntitle is required | invalid priority\ndone=true",
+    exp: [
+      "<p>المثال الختامي يجمع: نوعًا موسومًا <code>TaskId</code>، وثوابت <code>as const</code> يُشتق منها <code>Priority</code>، وأنواعًا مشتقة بـ <code>Omit</code> و<code>Partial</code>، ونمط <code>Result</code> بدل الاستثناءات، ومستودعًا عامًا مقيَّدًا، وتحققًا من مدخل مجهول <code>unknown</code> عند الحد. كل خطوة صغيرة لكن مجتمعة تعطي شيفرة يصعب إساءة استخدامها. اشرح هذه القرارات في مقابلتك.</p>",
+      "<p>The capstone combines: a branded <code>TaskId</code>, <code>as const</code> constants from which <code>Priority</code> is derived, types derived with <code>Omit</code> and <code>Partial</code>, the <code>Result</code> pattern instead of exceptions, a constrained generic repository, and validation of an <code>unknown</code> input at the boundary. Each step is small but together they give code that is hard to misuse. Explain these decisions in your interview.</p>",
+    ],
+    prompt: ["أضف دالة <code>complete(id)</code> إلى الخدمة تُرجع Result وتضبط <code>done</code> إلى true، ثم اطبع نتيجتها لمهمة موجودة.", "Add a <code>complete(id)</code> method to the service returning a Result and setting <code>done</code> to true, then print its result for an existing task."],
+    starter: `type Result<T> = { ok: true; value: T } | { ok: false; error: string };
+interface Task { id: number; title: string; done: boolean }
+
+class Tasks {
+  private items = new Map<number, Task>([[1, { id: 1, title: "Ship", done: false }]]);
+  complete(id: number): Result<Task> {
+    const t = this.items.get(id);
+    if (!t) return { ok: false, error: "not found" };
+    const next = { ...t, done: true };
+    this.items.set(id, next);
+    return { ok: true, value: next };
+  }
+}
+
+const r = new Tasks().complete(1);
+console.log(r.ok ? r.value.done : r.error);`,
+    q: [
+      [["ما أفضل شكل لإجابة سؤال تقني في مقابلة؟", "What is the best shape for answering a technical interview question?"], [["تعريف قصير ثم مثال ثم متى لا يُستخدم", "A short definition then an example then when not to use it"], ["إجابة من كلمة واحدة", "A one-word answer"], ["حفظ نص طويل", "Reciting a long text"], ["تجنب الأمثلة", "Avoiding examples"]], 0],
+      [["لماذا يُرجع <code>Object.keys</code> النوع <code>string[]</code>؟", "Why does <code>Object.keys</code> return <code>string[]</code>?"], [["لأن الكائن قد يحمل خصائص إضافية بنيويًا", "Because an object may structurally carry extra properties"], ["خطأ في اللغة", "A language bug"], ["لأن المفاتيح دائمًا نصوص فقط", "Because keys are always only strings"], ["لأنه قديم", "Because it is old"]], 0],
+      [["ما الذي يُظهر نضجك في مشروع TypeScript شخصي؟", "What shows your maturity in a personal TypeScript project?"], [["strict وlint واختبارات وتحقق من الحدود", "strict, lint, tests and boundary validation"], ["استخدام any في كل مكان", "Using any everywhere"], ["بلا اختبارات", "No tests"], ["أنواع طويلة معقدة", "Long complicated types"]], 0],
+    ],
+  },
 ];
