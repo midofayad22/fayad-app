@@ -17,7 +17,7 @@ export const EXTRA = {
       "The early return removes string from the remaining path and the compiler understands this via flow analysis."),
   ],
   "ts-09": [
-    Q("ما نوع <code>x</code>؟ <code>function f&lt;T&gt;(a: T, b: T): T { return a; } const x = f(1, \"a\");</code>", "What happens? <code>function f&lt;T&gt;(a: T, b: T): T { return a; } const x = f(1, \"a\");</code>",
+    Q("ما الذي يحدث؟ <code>function f&lt;T&gt;(a: T, b: T): T { return a; } const x = f(1, \"a\");</code>", "What happens? <code>function f&lt;T&gt;(a: T, b: T): T { return a; } const x = f(1, \"a\");</code>",
       [["خطأ: لا يوجد T واحد يناسب الرقم والنص", "Error: no single T fits both the number and the string"], ["x من النوع <code>string | number</code>", "x is of type <code>string | number</code>"], ["x من النوع <code>any</code>", "x is of type <code>any</code>"], ["يعمل دون مشاكل", "Works with no problem"]], 0,
       "المترجم يستنتج T من أول وسيط (<code>number</code>) ثم يرفض النص. لحل ذلك اكتب <code>f&lt;string | number&gt;(1, \"a\")</code> أو استخدم معاملين.",
       "The compiler infers T from the first argument (<code>number</code>) then rejects the string. Fix it by writing <code>f&lt;string | number&gt;(1, \"a\")</code> or using two parameters."),

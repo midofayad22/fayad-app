@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>الأنواع المُعيَّنة والشرطية وinfer — TypeScript | FAYBIT</title>
+    <meta name="description" content="تحويل نوع إلى آخر بالحلقة على المفاتيح &lt;code&gt;{[K in keyof T]: ...}&lt;/code&gt;، والاختيار بين نوعين بـ &lt;code&gt;T extends U ? X : Y&lt;/code&gt;، واستخراج الأنواع…" />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-12.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-12.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-12.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-12.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="الأنواع المُعيَّنة والشرطية وinfer — TypeScript | FAYBIT" />
+    <meta property="og:description" content="تحويل نوع إلى آخر بالحلقة على المفاتيح &lt;code&gt;{[K in keyof T]: ...}&lt;/code&gt;، والاختيار بين نوعين بـ &lt;code&gt;T extends U ? X : Y&lt;/code&gt;، واستخراج الأنواع…" />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-12.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"الأنواع المُعيَّنة والشرطية وinfer","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-12.html"}]},{"@type":"LearningResource","name":"الأنواع المُعيَّنة والشرطية وinfer","description":"تحويل نوع إلى آخر بالحلقة على المفاتيح <code>{[K in keyof T]: ...}</code>، والاختيار بين نوعين بـ <code>T extends U ? X : Y</code>، واستخراج الأنواع…","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-12.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-12.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 12 من 28</p>
+      <h1 class="lp-h1">الأنواع المُعيَّنة والشرطية وinfer</h1>
+      <p class="lp-lead">تحويل نوع إلى آخر بالحلقة على المفاتيح &lt;code&gt;{[K in keyof T]: ...}&lt;/code&gt;، والاختيار بين نوعين بـ &lt;code&gt;T extends U ? X : Y&lt;/code&gt;، واستخراج الأنواع الداخلية بـ &lt;code&gt;infer&lt;/code&gt;.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-12">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>Mapped types</h2><p>تمر على مفاتيح نوع وتنشئ نوعًا جديدًا: <code>type Flags&lt;T&gt; = { [K in keyof T]: boolean }</code>. يمكنك إضافة أو إزالة المعدّلات بـ <code>+readonly</code>/<code>-readonly</code> و<code>+?</code>/<code>-?</code>، وإعادة تسمية المفاتيح بـ <code>as</code>: <code>[K in keyof T as `get${Capitalize&lt;K&amp;string&gt;}`]</code>. معظم الأنواع المساعدة المدمجة (Partial وRequired وReadonly وPick وRecord) مبنية هكذا.</p></article><article class="content-card"><h2>Conditional types</h2><p>الشكل <code>T extends U ? X : Y</code> هو «if» على مستوى الأنواع. مع union عارٍ (naked) تُوزَّع الحالة على كل عضو: <code>ToArray&lt;string | number&gt;</code> تعطي <code>string[] | number[]</code>. ولتعطيل التوزيع لفّ المعامل بمصفوفة <code>[T] extends [U]</code>. وتُستخدم لبناء أنواع تتغير حسب المدخل، كنوع إرجاع يعتمد على الوسيط.</p></article><article class="content-card"><h2>infer</h2><p>داخل الفرع الشرطي تعلن متغير نوع بـ <code>infer</code> ليلتقط جزءًا من النوع المطابق: <code>type Elem&lt;T&gt; = T extends (infer E)[] ? E : never</code>. هكذا تعمل <code>ReturnType</code> و<code>Parameters</code> و<code>Awaited</code>. وتستطيع تكرار المنطق (recursion) لتفكيك أنواع متداخلة. الاستعمال المفرط يجعل الأنواع غير مقروءة وبطيئة الترجمة، فاستعمله حيث يوفّر فعلًا تكرارًا كبيرًا.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>Mapped = حلقة على المفاتيح، Conditional = if على الأنواع، infer = التقاط جزء من نوع.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>type Flags&lt;T&gt; = { [K in keyof T]: boolean };
+type Settings = { dark: string; lang: string };
+const enabled: Flags&lt;Settings&gt; = { dark: true, lang: false };
+console.log(enabled);
+type Mutable&lt;T&gt; = { -readonly [K in keyof T]: T[K] };
+type Locked = { readonly id: number; readonly name: string };
+const draft: Mutable&lt;Locked&gt; = { id: 1, name: "a" };
+draft.name = "b";
+console.log(draft);
+type Getters&lt;T&gt; = {
+[K in keyof T as `get${Capitalize&lt;K &amp; string&gt;}`]: () =&gt; T[K];
+};
+type UserGetters = Getters&lt;{ name: string; age: number }&gt;;
+const g: UserGetters = { getName: () =&gt; "Sara", getAge: () =&gt; 30 };
+console.log(g.getName(), g.getAge());
+type ToArray&lt;T&gt; = T extends unknown ? T[] : never;
+type A = ToArray&lt;string | number&gt;; // string[] | number[]
+const a: A = ["x"];
+console.log(a);
+type Elem&lt;T&gt; = T extends (infer E)[] ? E : never;
+const e: Elem&lt;boolean[]&gt; = true;
+type Ret&lt;T&gt; = T extends (...args: any[]) =&gt; infer R ? R : never;
+function make() { return { id: 1, ok: true }; }
+const r: Ret&lt;typeof make&gt; = { id: 2, ok: false };
+console.log(e, r);
+type IsString&lt;T&gt; = [T] extends [string] ? "yes" : "no";
+const y: IsString&lt;"a"&gt; = "yes";
+const n: IsString&lt;number&gt; = "no";
+// @ts-expect-error the type is "yes"
+const bad: IsString&lt;"a"&gt; = "no";
+console.log(y, n, bad);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">{ dark: true, lang: false }
+{ id: 1, name: 'b' }
+Sara 30
+[ 'x' ]
+true { id: 2, ok: false }
+yes no no</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p><code>Flags</code> تحوّل كل قيمة إلى boolean، و<code>Mutable</code> تزيل <code>readonly</code> بـ <code>-readonly</code>، و<code>Getters</code> تعيد تسمية المفاتيح بقالب نصي فنحصل على <code>getName</code> و<code>getAge</code>. <code>ToArray</code> توزّع على الـ union. <code>Elem</code> و<code>Ret</code> تلتقطان نوع العنصر ونوع الإرجاع بـ <code>infer</code>. ولاحظ أن <code>bad</code> يُطبع <code>no</code> لأن الأنواع تُمحى رغم رفض المترجم له.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">اكتب نوع &lt;code&gt;Nullable&amp;lt;T&amp;gt;&lt;/code&gt; يجعل كل خصائص T من نوع &lt;code&gt;T[K] | null&lt;/code&gt; ثم أنشئ كائنًا منه.</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>التوزيع في الأنواع الشرطية</h2><p>عندما يكون المعامل المفحوص عاريًا (T وحده قبل extends) وأُعطي union، يُنفَّذ الشرط على كل عضو ثم تُجمع النتائج. هذا سر عمل <code>Exclude&lt;T, U&gt;</code> و<code>Extract</code>: <code>Exclude&lt;"a"|"b", "a"&gt;</code> تفحص كل عضو فتعطي <code>"b"</code>. و<code>never</code> هو «اتحاد فارغ» فيُنتج الشرط الموزَّع عليه <code>never</code> دائمًا، وهو مصدر مفاجآت حتى تلف المعامل بمصفوفة.</p><pre><code>type Exclude2&lt;T, U&gt; = T extends U ? never : T;
+type R = Exclude2&lt;"a" | "b" | "c", "a"&gt;; // "b" | "c"</code></pre></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>تكلفة الأنواع المعقدة</h2><p>الأنواع الشرطية المتداخلة والتكرارية تبطئ المترجم والمحرر وقد تصل إلى حد العمق (<em>Type instantiation is excessively deep</em>). إرشادات: أبقِ الأنواع في ملفات الأنواع ولا تكررها، استعمل أنواعًا مسماة بدل التعبيرات الطويلة (تُخزَّن مؤقتًا)، اكتب اختبارات أنواع بسيطة، واقبل شيئًا من التكرار بدل نوع لا يفهمه أحد.</p></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">ما الـ mapped type؟</span></summary><div class="iq-a"><p>نوع يُبنى بالمرور على مفاتيح نوع آخر وتحويل كل خاصية، مثل <code>Partial</code>.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">كيف تُنفَّذ <code>Partial&lt;T&gt;</code> داخليًا؟</span></summary><div class="iq-a"><p><code>type Partial&lt;T&gt; = { [K in keyof T]?: T[K] }</code> أي mapped type يضيف <code>?</code> لكل خاصية.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">ما الفرق بين <code>Exclude</code> و<code>Omit</code>؟</span></summary><div class="iq-a"><p><code>Exclude</code> يعمل على أعضاء union فيحذف بعضها، و<code>Omit</code> يعمل على مفاتيح كائن فيحذف خصائص.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">كيف تكتب نوعًا يحول كل دوال كائن إلى نسخ async؟</span></summary><div class="iq-a"><p>mapped type مع شرط: <code>{ [K in keyof T]: T[K] extends (...a: infer A) =&gt; infer R ? (...a: A) =&gt; Promise&lt;Awaited&lt;R&gt;&gt; : T[K] }</code>، ويُلتقط الوسائط والإرجاع بـ infer.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/mapped-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: Mapped Types</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/conditional-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: Conditional Types</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/conditional-types.html#inferring-within-conditional-types" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: infer</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_utility_types.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: Utility Types</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا يفعل &lt;code&gt;-?&lt;/code&gt; في mapped type؟</strong></p><ul><li>يجعل كل الخصائص مطلوبة</li><li>يجعلها اختيارية</li><li>يحذفها</li><li>يحولها إلى never</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يجعل كل الخصائص مطلوبة</strong></p></details></li><li><p><strong>ماذا يعطي &lt;code&gt;ToArray&amp;lt;string | number&amp;gt;&lt;/code&gt; مع &lt;code&gt;T extends unknown ? T[] : never&lt;/code&gt;؟</strong></p><ul><li>&lt;code&gt;string[] | number[]&lt;/code&gt;</li><li>&lt;code&gt;(string | number)[]&lt;/code&gt;</li><li>&lt;code&gt;never&lt;/code&gt;</li><li>&lt;code&gt;unknown[]&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;string[] | number[]&lt;/code&gt;</strong></p></details></li><li><p><strong>ما وظيفة &lt;code&gt;infer R&lt;/code&gt;؟</strong></p><ul><li>يلتقط جزءًا من النوع المطابق في فرع شرطي</li><li>ينفذ كودًا وقت التشغيل</li><li>يعرّف دالة</li><li>يحذف النوع</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يلتقط جزءًا من النوع المطابق في فرع شرطي</strong></p></details></li><li><p><strong>ما نتيجة &lt;code&gt;type X = [string | number] extends [string] ? 1 : 2&lt;/code&gt;؟</strong></p><ul><li>&lt;code&gt;2&lt;/code&gt;</li><li>&lt;code&gt;1&lt;/code&gt;</li><li>&lt;code&gt;1 | 2&lt;/code&gt;</li><li>&lt;code&gt;never&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;2&lt;/code&gt;</strong></p><p>لف المعامل بمصفوفة يمنع التوزيع فيُقارن الـ union كله بـ &lt;code&gt;[string]&lt;/code&gt; وهو ليس فرعًا منه.</p></details></li><li><p><strong>ماذا ينتج &lt;code&gt;type R = ReturnType&amp;lt;typeof f&amp;gt;&lt;/code&gt; إن كانت &lt;code&gt;f&lt;/code&gt; عامة &lt;code&gt;&amp;lt;T&amp;gt;(x: T) =&amp;gt; T&lt;/code&gt;؟</strong></p><ul><li>&lt;code&gt;unknown&lt;/code&gt;</li><li>&lt;code&gt;T&lt;/code&gt;</li><li>&lt;code&gt;any&lt;/code&gt;</li><li>&lt;code&gt;never&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;unknown&lt;/code&gt;</strong></p><p>المعامل العام لا يمكن حله بلا وسيط فيُستبدل بقيده (unknown هنا).</p></details></li><li><p><strong>ما الذي يحوّله &lt;code&gt;{ [K in keyof T]: T[K] }&lt;/code&gt; دون معدّلات على &lt;code&gt;T&lt;/code&gt; بسيط؟</strong></p><ul><li>ينتج نوعًا مطابقًا (homomorphic) يحافظ على readonly والاختيارية</li><li>يجعل كل شيء اختياريًا</li><li>يحذف الخصائص الاختيارية</li><li>يرمي خطأ</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>ينتج نوعًا مطابقًا (homomorphic) يحافظ على readonly والاختيارية</strong></p><p>الـ mapped type على &lt;code&gt;keyof T&lt;/code&gt; مباشرة يحافظ على معدّلات الأصل، لذلك يُستخدم -readonly و-? صراحة للتغيير.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-12">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <a rel="prev" href="/typescript-learning/lessons/ts-11.html"><small>الدرس السابق</small><strong>keyof وtypeof والوصول بالفهرس وas const وsatisfies</strong></a>
+        <a rel="next" href="/typescript-learning/lessons/ts-13.html"><small>الدرس التالي</small><strong>الأنواع المساعدة المدمجة (Utility Types)</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>What TypeScript is and why we use it — TypeScript | FAYBIT</title>
+    <meta name="description" content="TypeScript is JavaScript plus a static type system that the compiler checks and then erases, so what runs is plain JavaScript." />
+    <link rel="canonical" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-01.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-01.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-01.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-01.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="What TypeScript is and why we use it — TypeScript | FAYBIT" />
+    <meta property="og:description" content="TypeScript is JavaScript plus a static type system that the compiler checks and then erases, so what runs is plain JavaScript." />
+    <meta property="og:url" content="https://faybit.vercel.app/en/typescript-learning/lessons/ts-01.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"What TypeScript is and why we use it","item":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-01.html"}]},{"@type":"LearningResource","name":"What TypeScript is and why we use it","description":"TypeScript is JavaScript plus a static type system that the compiler checks and then erases, so what runs is plain JavaScript.","url":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-01.html","inLanguage":"en","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">Skip to content</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/en/typescript-learning/lessons/index.html">Lessons</a><a href="/typescript-learning/lessons/ts-01.html" hreflang="ar" lang="ar">العربية</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">Lesson 1 of 28</p>
+      <h1 class="lp-h1">What TypeScript is and why we use it</h1>
+      <p class="lp-lead">TypeScript is JavaScript plus a static type system that the compiler checks and then erases, so what runs is plain JavaScript.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-1">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="en" dir="ltr"><article class="content-card"><h2>A layer on top of JavaScript</h2><p>TypeScript is a <strong>superset</strong> of JavaScript: every valid JavaScript program is also syntactically valid TypeScript, and what the language adds is <strong>types</strong> that you write next to your values (<code>name: string</code>) to describe the shape of data. Those types are checked <em>before</em> the program runs, while you type in the editor or at build time.</p><p>The practical payoff is threefold: mistakes are caught early (calling a function with the wrong argument, reading a property that does not exist), the editor gives precise autocomplete, and the code documents itself because a type says what a function expects and returns. On large projects and teams, safe renaming and refactoring become possible because the compiler points at every place that is affected.</p></article><article class="content-card"><h2>Type erasure and tsc</h2><p>The compiler <code>tsc</code> does two separate jobs: it <strong>checks</strong> types and reports errors, and it <strong>emits</strong> JavaScript files after deleting everything that exists only as a type (<code>interface</code>, <code>type</code>, type annotations). This is <strong>type erasure</strong>: types leave no trace at run time.</p><p>An important consequence: you cannot write <code>if (x instanceof Course)</code> when <code>Course</code> is an <code>interface</code>, because it is gone. And any data that arrives from outside (a network response, a file, <code>JSON.parse</code>) has a shape the compiler cannot guarantee no matter which types you declare, so you need run-time checks at the boundaries. Emit normally happens even when there are type errors (unless you turn on <code>noEmitOnError</code>), so errors are a structural warning, not a run-time barrier.</p></article><article class="content-card"><h2>A gradual system you tighten over time</h2><p>TypeScript is <strong>gradual</strong>: you can introduce it into a JavaScript project one file at a time. The type <code>any</code> switches checking off at a given point, while <code>unknown</code> is the safe alternative that forces you to check before use. The compiler option <code>strict</code> turns on a family of checks (such as <code>strictNullChecks</code> and <code>noImplicitAny</code>) and is the recommended setting for any new project; every example in this course is checked in strict mode.</p><p>TypeScript is also <strong>structural</strong>: it cares about the shape of an object, not the name of the type you declared. An object that has the required properties with the right types is accepted wherever that shape is requested. We go deeper into this in lesson 6.</p></article><article class="content-card"><h2>TypeScript 6 and 7 in 2026</h2><p>The team shipped <strong>TypeScript 6.0</strong> as <strong>the last release built on the original JavaScript codebase</strong>, with deprecations of old options to prepare the move. <strong>TypeScript 7.0 followed in July 2026</strong>: a <strong>native compiler written in Go</strong>, with the team reporting roughly 10x faster full builds and lower memory use, and 7.1 followed in December 2026. You still install it with <code>npm i -D typescript</code> and run it as <code>tsc</code>.</p><p>Version 7 removed legacy options with hard errors (such as <code>target: es5</code>, <code>baseUrl</code> and <code>moduleResolution: node10</code>) and changed some defaults (<code>strict</code> is now on). The <strong>language semantics</strong> we study (types, generics, narrowing) did not change, so what you learn here applies to both. The editor in this course runs the real 6.0 compiler inside your browser.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>TypeScript checks types at build time and then erases them: the output is plain JavaScript, so external data still needs run-time validation.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>Code example</span><h2>TypeScript code</h2></div>
+</div>
+<pre dir="ltr"><code>interface Course {
+title: string;
+hours: number;
+}
+function describe(c: Course): string {
+return c.title.toUpperCase() + " (" + c.hours.toFixed(1) + "h)";
+}
+console.log(describe({ title: "typescript", hours: 12 }));
+function tryDescribe(run: () =&gt; string): string {
+try {
+return run();
+} catch (e) {
+return e instanceof Error ? e.name : "unknown";
+}
+}
+// The compiler rejects this call, but the emitted JavaScript still runs it:
+const wrong = tryDescribe(() =&gt;
+// @ts-expect-error hours must be a number
+describe({ title: "oops", hours: "12" }),
+);
+console.log("wrong argument at runtime:", wrong);
+// A cast is a promise to the compiler, not a check:
+const parsed: unknown = JSON.parse('{"title":"cast","hours":"3"}');
+const sneaky = parsed as Course;
+console.log("cast hides the bug:", tryDescribe(() =&gt; describe(sneaky)));
+// Only the function survives erasure; Course left no trace.
+console.log("erased:", typeof describe, describe.length);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">TYPESCRIPT (12.0h)
+wrong argument at runtime: TypeError
+cast hides the bug: TypeError
+erased: function 1</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>Understanding the code</h3>
+<div><p>The first call is fine. In the second the compiler rejects passing <code>"12"</code> where a number is required (we mark it with <code>@ts-expect-error</code>, and the test proves the error is real), yet the emitted JavaScript still runs and throws a <code>TypeError</code> because a string has no <code>toFixed</code>. In the third, <code>as Course</code> tells the compiler "trust me" so it stays silent, and the bug shows up at run time. The last line proves that only the function survived erasure.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>Try it yourself</span><h2>Try it yourself</h2></div>
+</div>
+<p class="practice-description">Define an &lt;code&gt;interface&lt;/code&gt; named &lt;code&gt;Book&lt;/code&gt; with &lt;code&gt;title&lt;/code&gt; and &lt;code&gt;pages&lt;/code&gt;, write a function &lt;code&gt;label&lt;/code&gt; that returns a string like &lt;code&gt;Dune (412 pages)&lt;/code&gt;, and print its result for one book.</p>
+<div class="practice-output">
+<span>Output</span>
+<div aria-live="polite">The result will appear here.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">Go deeper</h2><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>What tsc actually does</h2><p>The compiler runs in phases: it parses files into a tree, binds names to their declarations, checks types, and finally emits JavaScript and/or <code>.d.ts</code> files. Checking and emitting are independent, which is why tools such as esbuild, or Node itself, can strip types without checking anything, while <code>tsc --noEmit</code> remains responsible for checking alone.</p><pre><code>// input.ts
+interface User { id: number; name: string }
+const u: User = { id: 1, name: "Sara" };
+console.log(u.name.toUpperCase());
+// output.js (after tsc): types are simply gone
+const u = { id: 1, name: "Sara" };
+console.log(u.name.toUpperCase());</code></pre><p>The consequence: type errors do not stop a program by themselves, and a program that runs successfully does not prove the types are sound. In continuous integration run the check explicitly instead of assuming that a build "succeeded".</p></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Types are a promise, not a guarantee</h2><p>A type in TypeScript is a claim that the compiler accepts and then builds upon. The places where a developer makes a claim without evidence are <code>as</code>, <code>any</code>, the <code>!</code> operator and incorrect library declarations. Data coming from the network, storage or a user has an unknown shape at run time no matter what is written.</p><pre><code>// Compile-time only: the compiler trusts the annotation
+const data = JSON.parse(text) as { id: number };
+// Run-time check at the boundary: now the type is earned
+function isUser(v: unknown): v is { id: number } {
+return typeof v === "object" &amp;&amp; v !== null &amp;&amp; typeof (v as { id?: unknown }).id === "number";
+}</code></pre><p>The answer is not to avoid TypeScript but to validate at the boundaries (libraries such as Zod, or hand-written type guard functions) and then let the rest of the code trust the types. We return to this in the error-handling and API-typing lessons.</p></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Why the compiler moved to Go</h2><p>As projects grew, checking became slow on the old engine written in JavaScript. In TypeScript 7.0 (July 2026) the team rewrote the compiler in Go as a native program that exploits multiple cores and shared memory, keeping checking behavior as identical as possible, so full builds are roughly 10x faster and the editor responds much more quickly.</p><p>What it means for you: the same <code>tsc</code> command and the same TypeScript code. Tools that use the compiler's programmatic API (lint rules, some frameworks) are affected until a new API is available, and old options were removed with hard errors. Read the release notes before upgrading a large project.</p></article><article class="content-card iq-card"><div class="info-label">Interview questions</div><h2>Interview questions</h2><p>Questions that keep coming up in job interviews. Answer out loud first, then open the model answer.</p><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">What is the difference between TypeScript and JavaScript?</span></summary><div class="iq-a"><p>TypeScript is JavaScript plus a static type system. Types are checked at build time and then erased, and the output is JavaScript that runs anywhere. Any valid JavaScript is valid TypeScript, but not the other way round.</p></div></details><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">Does TypeScript run directly in the browser?</span></summary><div class="iq-a"><p>No. Browsers only run JavaScript, so files must be converted by <code>tsc</code> or a build tool such as Vite or esbuild. In modern Node you can run <code>.ts</code> files that contain only erasable syntax directly, without type checking.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">What is type erasure and what are its practical consequences?</span></summary><div class="iq-a"><p>It is the removal of all type constructs during compilation. Consequences: no <code>instanceof</code> on an <code>interface</code>, no way to change behavior based on a generic type, and no guarantee about external data, so we use type guards or validation libraries at the boundaries.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">What is the difference between <code>any</code> and <code>unknown</code>?</span></summary><div class="iq-a"><p><code>any</code> switches checking off: the value can be used any way and assigned to any type. <code>unknown</code> accepts any value but allows no use until you narrow the type with a check. Prefer <code>unknown</code> for untrusted data.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">Senior</span><span class="iq-q">How would you convince a team to adopt TypeScript in a large JavaScript codebase?</span></summary><div class="iq-a"><p>I would go incremental, not rewrite: <code>allowJs</code> and <code>checkJs</code> or JSDoc, then convert the most-changed files and shared boundaries (API contracts, models) first, run <code>tsc --noEmit</code> in CI, and raise strictness gradually. I would measure success by bugs caught before production and the speed of refactors.</p></div></details></article><article class="content-card refs-card"><div class="info-label">Trusted references</div><h2>Trusted references</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: TypeScript for the Absolute Beginner</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/basic-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: The Basics (static type-checking, erased types)</span></a></li><li><a href="https://www.typescriptlang.org/docs/tsconfig/" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TSConfig reference (strict and the rest)</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_intro.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: TypeScript Introduction</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What happens to an &lt;code&gt;interface&lt;/code&gt; when the file is compiled to JavaScript?</strong></p><ul><li>It is removed entirely and leaves no run-time trace</li><li>It becomes a class</li><li>It becomes an empty object</li><li>It is kept as a comment the browser checks</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It is removed entirely and leaves no run-time trace</strong></p></details></li><li><p><strong>Which statement about TypeScript is correct?</strong></p><ul><li>It checks types at build time and then emits plain JavaScript</li><li>It checks types while the program runs in the browser</li><li>It replaces JavaScript with another language that browsers cannot run</li><li>It makes every variable keep its type at run time</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It checks types at build time and then emits plain JavaScript</strong></p></details></li><li><p><strong>Why is a TypeScript type not enough to guarantee the shape of a &lt;code&gt;JSON.parse&lt;/code&gt; result?</strong></p><ul><li>Because types are erased at run time and the data comes from outside</li><li>Because JSON.parse does not work with TypeScript</li><li>Because JSON only accepts numbers</li><li>Because the compiler cannot read JSON files</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Because types are erased at run time and the data comes from outside</strong></p></details></li><li><p><strong>What does this print after compilation? &lt;code&gt;const n = JSON.parse('&quot;5&quot;') as number; console.log(n + 1);&lt;/code&gt;</strong></p><ul><li>6</li><li>51</li><li>A compile error because as does not convert the string</li><li>NaN</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>51</strong></p><p>&lt;code&gt;as number&lt;/code&gt; does not change the value; it only tells the compiler its type. The actual value is the string &lt;code&gt;&quot;5&quot;&lt;/code&gt;, so + concatenates and prints &lt;code&gt;51&lt;/code&gt;.</p></details></li><li><p><strong>Your team wants emit to stop automatically when there are type errors. Which option do you use?</strong></p><ul><li>&lt;code&gt;noEmitOnError&lt;/code&gt;</li><li>&lt;code&gt;strict&lt;/code&gt;</li><li>&lt;code&gt;noImplicitAny&lt;/code&gt;</li><li>&lt;code&gt;skipLibCheck&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;noEmitOnError&lt;/code&gt;</strong></p><p>By default &lt;code&gt;tsc&lt;/code&gt; emits even when there are errors. &lt;code&gt;noEmitOnError&lt;/code&gt; blocks emit on any error, while &lt;code&gt;strict&lt;/code&gt; only adds more checks.</p></details></li><li><p><strong>Which line fails at run time because the type does not exist there?</strong></p><ul><li>&lt;code&gt;x instanceof Date&lt;/code&gt;</li><li>&lt;code&gt;typeof x === &quot;string&quot;&lt;/code&gt;</li><li>&lt;code&gt;x instanceof Course&lt;/code&gt; where Course is an interface</li><li>&lt;code&gt;Array.isArray(x)&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;x instanceof Course&lt;/code&gt; where Course is an interface</strong></p><p>An &lt;code&gt;interface&lt;/code&gt; is erased completely, so there is no run-time value called &lt;code&gt;Course&lt;/code&gt; to be the right side of &lt;code&gt;instanceof&lt;/code&gt;; the compiler itself rejects that usage.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-1">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <nav class="lp-pager" aria-label="All lessons in this course">
+        <span></span>
+        <a rel="next" href="/en/typescript-learning/lessons/ts-02.html"><small>Next lesson</small><strong>Setting up your environment: Node, npm, VS Code and tsc</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/en/typescript-learning/lessons/index.html">All lessons in this course</a></p>
+    </main>
+  </body>
+</html>

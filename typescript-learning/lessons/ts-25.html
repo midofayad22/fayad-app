@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>TypeScript مع React — TypeScript | FAYBIT</title>
+    <meta name="description" content="أنواع الـ props والمكوّنات العامة، وuseState وuseReducer وuseRef، وأنواع الأحداث، وقواعد الـ children، وReact 19، وكيف تُنمذج الحالات بالاتحادات المميَّزة." />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-25.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-25.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-25.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-25.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="TypeScript مع React — TypeScript | FAYBIT" />
+    <meta property="og:description" content="أنواع الـ props والمكوّنات العامة، وuseState وuseReducer وuseRef، وأنواع الأحداث، وقواعد الـ children، وReact 19، وكيف تُنمذج الحالات بالاتحادات المميَّزة." />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-25.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"TypeScript مع React","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-25.html"}]},{"@type":"LearningResource","name":"TypeScript مع React","description":"أنواع الـ props والمكوّنات العامة، وuseState وuseReducer وuseRef، وأنواع الأحداث، وقواعد الـ children، وReact 19، وكيف تُنمذج الحالات بالاتحادات المميَّزة.","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-25.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-25.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 25 من 28</p>
+      <h1 class="lp-h1">TypeScript مع React</h1>
+      <p class="lp-lead">أنواع الـ props والمكوّنات العامة، وuseState وuseReducer وuseRef، وأنواع الأحداث، وقواعد الـ children، وReact 19، وكيف تُنمذج الحالات بالاتحادات المميَّزة.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-25">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>الـ props والمكوّنات</h2><p>مكوّن React دالة تأخذ <code>props</code> وتُرجع JSX، فتكتب نوع الـ props بـ <code>interface</code> أو <code>type</code> وتعلنه معاملًا: <code>function Button({ label, onClick }: ButtonProps)</code>. لا تحتاج <code>React.FC</code> اليوم (لا فائدة منها وتخفي قدرات). المحتوى الداخلي: <code>children: React.ReactNode</code>. وخصائص HTML المرمَّرة تُشتق بـ <code>React.ComponentProps&lt;"button"&gt;</code> أو <code>React.ComponentPropsWithoutRef</code>، فيرث المكوّن كل خصائص الزر. وتستخدم الاتحادات المميَّزة للـ props التي تتغير حسب متغير (variant).</p></article><article class="content-card"><h2>الـ hooks</h2><p><code>useState(0)</code> يستنتج <code>number</code>؛ وللقيم التي تبدأ فارغة اكتب النوع: <code>useState&lt;User | null&gt;(null)</code>. <code>useReducer</code> مع اتحاد مميَّز للأفعال (actions) يعطي مخفّضًا (reducer) مفحوصًا بالكامل. <code>useRef&lt;HTMLInputElement&gt;(null)</code> يعطي <code>RefObject</code> يُملأ بعد العرض فتفحص <code>ref.current</code> قبل الاستخدام. و<code>useContext</code> مع قيمة افتراضية <code>null</code> يتطلب حارسًا داخل hook مخصص يرمي إن استُخدم خارج المزوّد. والـ hooks المخصصة تُرجع tuple بـ <code>as const</code> أو كائنًا.</p></article><article class="content-card"><h2>الأحداث والمكوّنات العامة</h2><p>معالجات الأحداث لها أنواع: <code>React.ChangeEvent&lt;HTMLInputElement&gt;</code> و<code>React.MouseEvent&lt;HTMLButtonElement&gt;</code> و<code>React.FormEvent&lt;HTMLFormElement&gt;</code>، ويمكن كتابة المعالج مضمّنًا فيُستنتج النوع من العنصر. والمكوّن العام <code>function List&lt;T&gt;({ items, render }: { items: T[]; render: (item: T) =&gt; ReactNode })</code> يربط نوع العنصر بدالة العرض. وفي React 19 صار <code>ref</code> معاملًا عاديًا للمكوّنات الدالية، وهناك <code>useActionState</code> و<code>use</code>. ومع Next.js وReact Server Components فاحرص أن أنواع الـ props المنقولة من الخادم للعميل قابلة للتسلسل.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>اكتب props بنوع صريح، وحالة بالاتحاد المميَّز، وreducer بأفعال مفحوصة، ومكوّنات عامة لقوائم قابلة لإعادة الاستخدام.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>// We model React's ideas with plain functions so the types can run anywhere.
+type ReactNode = string | number | null | ReactNode[];
+interface ButtonProps {
+label: string;
+variant?: "primary" | "ghost";
+onClick?: (e: { type: "click" }) =&gt; void;
+}
+function Button({ label, variant = "primary", onClick }: ButtonProps): string {
+onClick?.({ type: "click" });
+return "&lt;button class=" + variant + "&gt;" + label + "&lt;/button&gt;";
+}
+console.log(Button({ label: "Save", onClick: (e) =&gt; console.log("event:", e.type) }));
+// @ts-expect-error variant must be "primary" | "ghost"
+Button({ label: "x", variant: "danger" });
+interface ListProps&lt;T&gt; { items: T[]; render: (item: T, index: number) =&gt; ReactNode }
+function List&lt;T&gt;({ items, render }: ListProps&lt;T&gt;): string {
+return "&lt;ul&gt;" + items.map((it, i) =&gt; "&lt;li&gt;" + String(render(it, i)) + "&lt;/li&gt;").join("") + "&lt;/ul&gt;";
+}
+console.log(List({ items: [{ name: "Sara" }, { name: "Omar" }], render: (u) =&gt; u.name.toUpperCase() }));
+type Action = { type: "add"; text: string } | { type: "toggle"; id: number } | { type: "clear" };
+interface Todo { id: number; text: string; done: boolean }
+function reducer(state: Todo[], action: Action): Todo[] {
+switch (action.type) {
+case "add": return [...state, { id: state.length + 1, text: action.text, done: false }];
+case "toggle": return state.map((t) =&gt; (t.id === action.id ? { ...t, done: !t.done } : t));
+case "clear": return [];
+}
+}
+let todos: Todo[] = [];
+for (const a of [{ type: "add", text: "learn" }, { type: "add", text: "ship" }, { type: "toggle", id: 1 }] as Action[]) {
+todos = reducer(todos, a);
+}
+console.log(todos.map((t) =&gt; (t.done ? "[x] " : "[ ] ") + t.text).join(", "));
+type Query&lt;T&gt; = { status: "loading" } | { status: "error"; message: string } | { status: "success"; data: T };
+function view(q: Query&lt;string[]&gt;): string {
+if (q.status === "loading") return "spinner";
+if (q.status === "error") return "error: " + q.message;
+return q.data.length + " items";
+}
+console.log(view({ status: "loading" }), view({ status: "success", data: ["a"] }));
+function useState&lt;S&gt;(initial: S): readonly [S, (next: S) =&gt; void] {
+let value = initial;
+return [value, (next) =&gt; { value = next; }] as const;
+}
+const [count] = useState(0);
+console.log(count + 1);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">event: click
+&lt;button class=primary&gt;Save&lt;/button&gt;
+&lt;ul&gt;&lt;li&gt;SARA&lt;/li&gt;&lt;li&gt;OMAR&lt;/li&gt;&lt;/ul&gt;
+[x] learn, [ ] ship
+spinner 1 items
+1</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p>أحاكي هنا أفكار React بدوال عادية لتعمل الأنواع في أي مكان. <code>ButtonProps</code> نوع الـ props مع variant اتحادي. <code>List&lt;T&gt;</code> مكوّن عام ينتقل نوع عنصره إلى <code>render</code> فيعرف المترجم أن <code>u.name</code> نص. <code>reducer</code> يعالج اتحاد أفعال مميَّزًا فيتحقق المترجم أن كل حالة تُرجع مصفوفة. و<code>Query&lt;T&gt;</code> يمثل حالات الطلب بلا تناقض. و<code>useState</code> المبسطة تُرجع tuple للقراءة فقط.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">أضف الفعل &lt;code&gt;{ type: "remove"; id: number }&lt;/code&gt; إلى &lt;code&gt;Action&lt;/code&gt; وعالجه في &lt;code&gt;reducer&lt;/code&gt; ثم احذف المهمة 1 واطبع عدد المتبقي.</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>props متغيرة حسب variant بالاتحاد المميَّز</h2><p>مكوّن <code>Alert</code> يحتاج <code>onRetry</code> فقط عندما يكون <code>kind="error"</code>. بدل جعله اختياريًا دائمًا، اجعل الـ props اتحادًا مميَّزًا: يُلزم المترجم بتمريره في حالة الخطأ ويمنعه في غيرها. انتبه: عند فك الـ props بالتفكيك (destructuring) في توقيع الدالة قد يضيع التضييق في إصدارات قديمة؛ مع TS 4.6 فصاعدًا يعمل للمتغيرات المفككة من نفس الاتحاد.</p><pre><code>type AlertProps =
+| { kind: "info"; text: string }
+| { kind: "error"; text: string; onRetry: () =&gt; void };
+function Alert(p: AlertProps) {
+if (p.kind === "error") p.onRetry();   // narrowed
+}</code></pre></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>أنواع React في المشاريع الحديثة</h2><p>الأنواع تأتي من <code>@types/react</code> و<code>@types/react-dom</code> (أو من الحزمة نفسها لاحقًا). في React 19 تغيّرت أمور: <code>ref</code> كـ prop، وإزالة <code>defaultProps</code> للمكوّنات الدالية، وأنواع <code>useRef</code> تتطلب وسيطًا. وللبيانات: TanStack Query وReact Hook Form مع Zod توفر أنواعًا مشتقة من المخطط. والـ Server Components تفرض أن تكون الـ props القابلة للنقل بيانات بسيطة لا دوال.</p></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">كيف تكتب نوع props لمكوّن؟</span></summary><div class="iq-a"><p><code>interface Props {...}</code> ثم <code>function C({ a }: Props)</code>.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">كيف تكتب hook مخصصًا يُرجع قيمتين؟</span></summary><div class="iq-a"><p>أُرجع tuple للقراءة فقط بـ <code>as const</code> أو أكتب نوع الإرجاع <code>readonly [T, (v: T) =&gt; void]</code> وإلا استُنتج مصفوفة اتحاد.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">ما نوع حدث تغيير input؟</span></summary><div class="iq-a"><p><code>React.ChangeEvent&lt;HTMLInputElement&gt;</code>، ويُستنتج تلقائيًا إن كُتب المعالج مضمّنًا في JSX.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">كيف تصمم مكوّنًا عامًا قابلًا لإعادة الاستخدام مثل Select؟</span></summary><div class="iq-a"><p>بمعامل نوع <code>T</code> للخيارات مع دوال <code>getLabel</code> و<code>getValue</code>، وقيمة مختارة من النوع <code>T | null</code>، و<code>onChange: (v: T) =&gt; void</code>؛ فيُستنتج النوع من البيانات ولا حاجة لتحويل نصوص.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://react.dev/learn/typescript" target="_blank" rel="noopener noreferrer"><span class="refs-src">Official docs</span><span class="refs-t" dir="auto">React: استخدام TypeScript</span></a></li><li><a href="https://react-typescript-cheatsheet.netlify.app/" target="_blank" rel="noopener noreferrer"><span class="refs-src">Official docs</span><span class="refs-t" dir="auto">React TypeScript Cheatsheet</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/jsx.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: JSX</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_basic_generics.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: Generics</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>كيف تكتب نوع حالة تبدأ فارغة في &lt;code&gt;useState&lt;/code&gt;؟</strong></p><ul><li>&lt;code&gt;useState&amp;lt;User | null&amp;gt;(null)&lt;/code&gt;</li><li>&lt;code&gt;useState(null)&lt;/code&gt; فقط</li><li>&lt;code&gt;useState&amp;lt;any&amp;gt;()&lt;/code&gt;</li><li>لا يمكن</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;useState&amp;lt;User | null&amp;gt;(null)&lt;/code&gt;</strong></p></details></li><li><p><strong>أي نوع يوصف به محتوى &lt;code&gt;children&lt;/code&gt;؟</strong></p><ul><li>&lt;code&gt;React.ReactNode&lt;/code&gt;</li><li>&lt;code&gt;string&lt;/code&gt;</li><li>&lt;code&gt;JSX&lt;/code&gt;</li><li>&lt;code&gt;HTMLElement&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;React.ReactNode&lt;/code&gt;</strong></p></details></li><li><p><strong>لماذا يناسب الاتحاد المميَّز الـ reducer؟</strong></p><ul><li>يعرف المترجم حمولة كل فعل داخل كل case</li><li>لأنه أسرع</li><li>لأنه يمنع الحالة</li><li>لأنه يخفي الأخطاء</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يعرف المترجم حمولة كل فعل داخل كل case</strong></p></details></li><li><p><strong>ما مشكلة &lt;code&gt;const ref = useRef&amp;lt;HTMLInputElement&amp;gt;(null); ref.current.focus();&lt;/code&gt;؟</strong></p><ul><li>&lt;code&gt;current&lt;/code&gt; قد يكون null قبل الربط فيجب &lt;code&gt;ref.current?.focus()&lt;/code&gt;</li><li>لا مشكلة</li><li>focus غير موجودة</li><li>useRef ممنوع</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;current&lt;/code&gt; قد يكون null قبل الربط فيجب &lt;code&gt;ref.current?.focus()&lt;/code&gt;</strong></p><p>الـ ref يُملأ بعد العرض، وفي النوع &lt;code&gt;HTMLInputElement | null&lt;/code&gt;.</p></details></li><li><p><strong>لماذا يُنصح بتجنب &lt;code&gt;React.FC&lt;/code&gt; اليوم؟</strong></p><ul><li>لا تضيف فائدة وتعقّد المكوّنات العامة وكانت تضيف children ضمنيًا قديمًا</li><li>لأنها محذوفة</li><li>لأنها بطيئة</li><li>لأنها لا تدعم props</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لا تضيف فائدة وتعقّد المكوّنات العامة وكانت تضيف children ضمنيًا قديمًا</strong></p><p>الدالة العادية بنوع props صريح أبسط وأوضح وتعمل مع generics.</p></details></li><li><p><strong>كيف تجعل مكوّنًا يقبل كل خصائص &lt;code&gt;button&lt;/code&gt; الأصلية؟</strong></p><ul><li>بتوسيع &lt;code&gt;React.ComponentProps&amp;lt;&quot;button&quot;&amp;gt;&lt;/code&gt;</li><li>بكتابتها كلها يدويًا</li><li>باستخدام any</li><li>لا يمكن</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>بتوسيع &lt;code&gt;React.ComponentProps&amp;lt;&quot;button&quot;&amp;gt;&lt;/code&gt;</strong></p><p>يرث المكوّن النوع الأصلي ويمكنك إضافة خصائصك بتقاطع أو extends.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-25">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <a rel="prev" href="/typescript-learning/lessons/ts-24.html"><small>الدرس السابق</small><strong>الأدوات وجودة الشيفرة: ESLint وPrettier وVitest وCI</strong></a>
+        <a rel="next" href="/typescript-learning/lessons/ts-26.html"><small>الدرس التالي</small><strong>TypeScript مع Vue وAngular</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>

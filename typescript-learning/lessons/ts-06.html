@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>الكائنات: type مقابل interface — TypeScript | FAYBIT</title>
+    <meta name="description" content="وصف شكل الكائن، والخصائص الاختيارية وreadonly وindex signatures، والفرق العملي بين type وinterface، والفحص الزائد للكائنات الحرفية." />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-06.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-06.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-06.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-06.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="الكائنات: type مقابل interface — TypeScript | FAYBIT" />
+    <meta property="og:description" content="وصف شكل الكائن، والخصائص الاختيارية وreadonly وindex signatures، والفرق العملي بين type وinterface، والفحص الزائد للكائنات الحرفية." />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-06.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"الكائنات: type مقابل interface","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-06.html"}]},{"@type":"LearningResource","name":"الكائنات: type مقابل interface","description":"وصف شكل الكائن، والخصائص الاختيارية وreadonly وindex signatures، والفرق العملي بين type وinterface، والفحص الزائد للكائنات الحرفية.","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-06.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-06.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 6 من 28</p>
+      <h1 class="lp-h1">الكائنات: type مقابل interface</h1>
+      <p class="lp-lead">وصف شكل الكائن، والخصائص الاختيارية وreadonly وindex signatures، والفرق العملي بين type وinterface، والفحص الزائد للكائنات الحرفية.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-6">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>وصف شكل الكائن</h2><p>تصف الكائن بقائمة خصائص وأنواعها: <code>{ id: number; name: string }</code>. الخاصية الاختيارية <code>email?: string</code> والقراءة فقط <code>readonly id: number</code>. TypeScript بنيوي (structural): يكفي أن يملك الكائن الخصائص المطلوبة ليُقبل، ولا يهم اسم النوع، وهذا يسمى duck typing على مستوى الأنواع. فلا تحتاج إلى كلاس لتطابق نوعًا.</p></article><article class="content-card"><h2>index signatures والفحص الزائد</h2><p>للقواميس بمفاتيح غير معروفة: <code>{ [key: string]: number }</code> أو الأفضل <code>Record&lt;string, number&gt;</code>. وعند تمرير <em>كائن حرفي</em> مباشرة تُفحص الخصائص الزائدة فيُرفض الخطأ الإملائي <code>nmae</code>؛ أما المتغير الوسيط فلا يُفحص بهذه الطريقة لأنه بنيوي. وتفعيل <code>noUncheckedIndexedAccess</code> يجعل قراءة المفتاح <code>T | undefined</code> وهذا صحيح للقواميس.</p></article><article class="content-card"><h2>type أم interface؟</h2><p>كلاهما يصف الكائنات. <code>interface</code> يمتد بـ <code>extends</code> ويمكن <em>دمجه</em> (declaration merging) بتكرار الاسم، وهذا مفيد لتوسيع مكتبات. <code>type</code> يصف أيضًا union وtuple وأنواعًا مشتقة ولا يُدمج. القاعدة العملية: استخدم <code>interface</code> لأشكال الكائنات والـ API العامة، و<code>type</code> لكل ما عدا ذلك، والأهم أن يتفق الفريق على قاعدة واحدة. لا فرق ملموس في الأداء في الاستخدام اليومي.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>الأنواع بنيوية: الشكل هو ما يهم. interface لأشكال الكائنات وقابل للدمج، وtype للاتحادات والمشتقات.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>interface User {
+readonly id: number;
+name: string;
+email?: string;
+}
+interface Admin extends User {
+permissions: string[];
+}
+const sara: User = { id: 1, name: "Sara" };
+// @ts-expect-error id is readonly
+sara.id = 2;
+const root: Admin = { id: 0, name: "root", permissions: ["*"] };
+function show(u: User): string {
+return u.id + ":" + u.name + (u.email ? " &lt;" + u.email + "&gt;" : "");
+}
+console.log(show(sara), show(root)); // an Admin is structurally a User
+// @ts-expect-error excess property in an object literal
+show({ id: 3, name: "Lina", nmae: "typo" });
+const prices: Record&lt;string, number&gt; = { apple: 3, pear: 5 };
+prices["kiwi"] = 7;
+console.log(Object.keys(prices).length, prices.apple);
+type Id = number | string;      // a type alias can name a union
+interface Box { value: Id }
+interface Box { label: string } // declaration merging
+const box: Box = { value: "a1", label: "first" };
+console.log(box);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">2:Sara 0:root
+3 3
+{ value: 'a1', label: 'first' }</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p><code>Admin</code> يرث <code>User</code> فيُقبل حيث يُتوقع <code>User</code> (بنيوي). تعديل <code>id</code> مرفوض لأنه <code>readonly</code>، والخاصية الزائدة <code>nmae</code> في الكائن الحرفي مرفوضة. <code>Record&lt;string, number&gt;</code> قاموس مفتوح. وأخيرًا <code>Box</code> معرّفة مرتين فتُدمج في نوع واحد يحمل الخاصيتين، وهذا ممكن مع <code>interface</code> فقط.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">عرّف &lt;code&gt;interface Product&lt;/code&gt; بالخصائص &lt;code&gt;title&lt;/code&gt; نص و&lt;code&gt;price&lt;/code&gt; رقم، واكتب دالة &lt;code&gt;label&lt;/code&gt; تُرجع &lt;code&gt;title - price&lt;/code&gt; ثم اطبع &lt;code&gt;label({ title: "Pen", price: 3 })&lt;/code&gt;.</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>البنيوية مقابل الاسمية ومشكلة الأنواع المتشابهة</h2><p>لأن الأنواع بنيوية فإن <code>UserId</code> و<code>OrderId</code> إذا كان كلاهما <code>number</code> قابلان للتبديل دون تحذير، وهذا مصدر أخطاء حقيقية. الحل المعروف هو الأنواع الموسومة (branded types) التي نراها في درس لاحق. وبالمقابل البنيوية تسهّل الاختبار: يكفيك تمرير كائن بسيط يطابق الشكل بدل محاكاة كلاس كامل.</p><pre><code>type UserId = number;
+type OrderId = number;
+const u: UserId = 1;
+const o: OrderId = u; // allowed: same structure</code></pre></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>اختر type أم interface عمليًا</h2><p>رسائل الخطأ في <code>interface</code> تعرض الاسم، وفي <code>type</code> المعقد قد تعرض البنية كاملة. <code>extends</code> يكتشف التعارض مبكرًا ويعطي خطأ عند الوراثة، بينما التقاطع <code>&amp;</code> قد يُنتج <code>never</code> بصمت. لذلك للأشكال التي تُورَّث فضّل interface، ولأي شيء يحتاج union أو mapped type فلا بديل عن type.</p></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">ما الفرق بين <code>type</code> و<code>interface</code>؟</span></summary><div class="iq-a"><p>كلاهما يصف الكائنات؛ interface قابل للدمج والوراثة بـ extends، وtype يصف union وtuple والأنواع المشتقة ولا يُدمج.</p></div></details><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">كيف أصف قاموسًا بمفاتيح غير معروفة؟</span></summary><div class="iq-a"><p><code>Record&lt;string, T&gt;</code> أو index signature <code>{ [k: string]: T }</code>.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">لماذا يقبل TypeScript كائنًا بخصائص زائدة أحيانًا ويرفضه أحيانًا؟</span></summary><div class="iq-a"><p>الفحص الزائد يعمل فقط على كائن حرفي يُسند مباشرة إلى نوع معروف، لأنه الحالة التي يغلب أن يكون فيها الزائد خطأ إملائيًا. المتغيرات تُقارن بنيويًا.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">كيف تمنع خلط معرّفين من نفس النوع الأساسي؟</span></summary><div class="iq-a"><p>باستخدام branded types: <code>type UserId = number &amp; { readonly __brand: "UserId" }</code> مع دالة إنشاء تتحقق من القيمة، فلا يُقبل رقم عادي ولا معرّف من نوع آخر.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/objects.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: أنواع الكائنات</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#differences-between-type-aliases-and-interfaces" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: type مقابل interface</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/declaration-merging.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: دمج التعريفات</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_object_types.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: أنواع الكائنات</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا تعني «البنيوية» في TypeScript؟</strong></p><ul><li>يُقبل الكائن إذا طابق الشكل المطلوب ولو لم يعلن النوع</li><li>يجب أن يرث الكائن النوع بالاسم</li><li>الأنواع تُفحص وقت التشغيل</li><li>لا يُسمح بالخصائص الإضافية أبدًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يُقبل الكائن إذا طابق الشكل المطلوب ولو لم يعلن النوع</strong></p></details></li><li><p><strong>أي بنية تدعم declaration merging؟</strong></p><ul><li>&lt;code&gt;interface&lt;/code&gt;</li><li>&lt;code&gt;type&lt;/code&gt;</li><li>tuple</li><li>&lt;code&gt;enum&lt;/code&gt; فقط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;interface&lt;/code&gt;</strong></p></details></li><li><p><strong>ما الذي يلتقط الخطأ الإملائي في كائن حرفي مباشر؟</strong></p><ul><li>فحص الخصائص الزائدة</li><li>فحص وقت التشغيل</li><li>الـ readonly</li><li>الـ any</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>فحص الخصائص الزائدة</strong></p></details></li><li><p><strong>لماذا لا يُرفض &lt;code&gt;const o = {a:1, b:2}; const x: {a:number} = o;&lt;/code&gt;؟</strong></p><ul><li>فحص الخصائص الزائدة يطبق على الكائنات الحرفية المباشرة فقط</li><li>لأن &lt;code&gt;b&lt;/code&gt; اختيارية</li><li>لأن o من النوع any</li><li>لأن TypeScript لا يفحص الكائنات</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>فحص الخصائص الزائدة يطبق على الكائنات الحرفية المباشرة فقط</strong></p><p>المتغير &lt;code&gt;o&lt;/code&gt; له شكل يحتوي &lt;code&gt;a&lt;/code&gt; فهو متوافق بنيويًا، أما الكائن الحرفي الموضوع مباشرة فيُفحص بصرامة.</p></details></li><li><p><strong>ماذا يعطي &lt;code&gt;interface A {x:1} interface A {y:2}&lt;/code&gt;؟</strong></p><ul><li>نوع واحد بالخاصيتين x وy</li><li>خطأ تكرار تعريف</li><li>النوع الثاني يستبدل الأول</li><li>نوع &lt;code&gt;never&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>نوع واحد بالخاصيتين x وy</strong></p><p>هذا هو declaration merging، ولو كانا &lt;code&gt;type&lt;/code&gt; لظهر خطأ تعريف مكرر.</p></details></li><li><p><strong>ما الذي يفعله &lt;code&gt;readonly&lt;/code&gt; وقت التشغيل؟</strong></p><ul><li>لا شيء، فهو فحص وقت الترجمة فقط</li><li>يجمّد الكائن</li><li>يرمي خطأ عند التعديل</li><li>يخفي الخاصية</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لا شيء، فهو فحص وقت الترجمة فقط</strong></p><p>الأنواع تُمحى عند الترجمة. للتجميد الفعلي استخدم &lt;code&gt;Object.freeze&lt;/code&gt;.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-6">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <a rel="prev" href="/typescript-learning/lessons/ts-05.html"><small>الدرس السابق</small><strong>الدوال: المعاملات والإرجاع والتحميل الزائد</strong></a>
+        <a rel="next" href="/typescript-learning/lessons/ts-07.html"><small>الدرس التالي</small><strong>الاتحادات والتقاطعات والاتحادات المميَّزة</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>tsconfig.json in depth — TypeScript | FAYBIT</title>
+    <meta name="description" content="The most important options: target, module, moduleResolution, strict and its family, noUncheckedIndexedAccess, verbatimModuleSyntax, skipLibCheck,…" />
+    <link rel="canonical" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-18.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-18.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-18.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-18.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="tsconfig.json in depth — TypeScript | FAYBIT" />
+    <meta property="og:description" content="The most important options: target, module, moduleResolution, strict and its family, noUncheckedIndexedAccess, verbatimModuleSyntax, skipLibCheck,…" />
+    <meta property="og:url" content="https://faybit.vercel.app/en/typescript-learning/lessons/ts-18.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"tsconfig.json in depth","item":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-18.html"}]},{"@type":"LearningResource","name":"tsconfig.json in depth","description":"The most important options: target, module, moduleResolution, strict and its family, noUncheckedIndexedAccess, verbatimModuleSyntax, skipLibCheck,…","url":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-18.html","inLanguage":"en","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">Skip to content</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/en/typescript-learning/lessons/index.html">Lessons</a><a href="/typescript-learning/lessons/ts-18.html" hreflang="ar" lang="ar">العربية</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">Lesson 18 of 28</p>
+      <h1 class="lp-h1">tsconfig.json in depth</h1>
+      <p class="lp-lead">The most important options: target, module, moduleResolution, strict and its family, noUncheckedIndexedAccess, verbatimModuleSyntax, skipLibCheck, extends, include and references, and ready setups for web and Node.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-18">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="en" dir="ltr"><article class="content-card"><h2>The core options</h2><p><code>target</code> sets the output JavaScript version (ES2022 or newer suits modern browsers and Node, with no need for old transforms). <code>module</code> is the output module system and <code>moduleResolution</code> how modules are found: <code>nodenext</code> for Node and <code>bundler</code> with Vite and webpack. <code>lib</code> chooses the available definitions (add <code>DOM</code> for the browser). <code>outDir</code> and <code>rootDir</code> are for build output, and <code>noEmit</code> for type-checking only (when another bundler does the transform). <code>include</code>/<code>exclude</code> choose the files.</p></article><article class="content-card"><h2>Strictness: strict and beyond</h2><p><code>"strict": true</code> enables a group: <code>strictNullChecks</code>, <code>noImplicitAny</code>, <code>strictFunctionTypes</code>, <code>strictBindCallApply</code>, <code>strictPropertyInitialization</code>, <code>noImplicitThis</code>, <code>useUnknownInCatchVariables</code> and <code>alwaysStrict</code>. This is what gives TypeScript its value; a new project always starts with it. Beyond the group are recommended options: <code>noUncheckedIndexedAccess</code> (indexing gives <code>| undefined</code>), <code>exactOptionalPropertyTypes</code> (the difference between absent and undefined), <code>noImplicitOverride</code>, <code>noFallthroughCasesInSwitch</code>, <code>noImplicitReturns</code>.</p></article><article class="content-card"><h2>Performance and structure: extends and references</h2><p><code>"extends": "./tsconfig.base.json"</code> shares settings between projects. <code>skipLibCheck</code> skips checking <code>.d.ts</code> files saving a lot of time. <code>isolatedModules</code> and <code>verbatimModuleSyntax</code> ensure each file can be transformed alone (a requirement of tools like esbuild, SWC and Vite). <code>incremental</code> with <code>composite</code> and <code>references</code> split a large project into parts built incrementally (monorepo). The command <code>tsc --showConfig</code> shows the final merged config and <code>tsc --init</code> creates a default file.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>Start with strict and add noUncheckedIndexedAccess, and choose module and moduleResolution by the runtime (Node or bundler).</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>Code example</span><h2>TypeScript code</h2></div>
+</div>
+<pre dir="ltr"><code>interface CompilerOptions {
+target: string;
+module: string;
+moduleResolution: "nodenext" | "bundler";
+strict: boolean;
+noUncheckedIndexedAccess?: boolean;
+skipLibCheck?: boolean;
+noEmit?: boolean;
+lib?: string[];
+}
+interface TsConfig { extends?: string; compilerOptions: CompilerOptions; include: string[] }
+const node = {
+compilerOptions: {
+target: "ES2022", module: "nodenext", moduleResolution: "nodenext",
+strict: true, noUncheckedIndexedAccess: true, skipLibCheck: true,
+},
+include: ["src"],
+} satisfies TsConfig;
+const web = {
+extends: "./tsconfig.base.json",
+compilerOptions: {
+target: "ES2022", module: "esnext", moduleResolution: "bundler",
+strict: true, noEmit: true, lib: ["ES2022", "DOM"],
+},
+include: ["src"],
+} satisfies TsConfig;
+function describe(c: TsConfig): string {
+const o = c.compilerOptions;
+const flags = [o.strict &amp;&amp; "strict", o.noUncheckedIndexedAccess &amp;&amp; "indexed", o.noEmit &amp;&amp; "noEmit"]
+.filter(Boolean);
+return o.moduleResolution + " | " + flags.join("+");
+}
+console.log(describe(node));
+console.log(describe(web));
+console.log(JSON.stringify(node.compilerOptions).length &gt; 50);
+// What strict and noUncheckedIndexedAccess protect you from:
+const names: string[] = ["Sara"];
+const second = names[1];                 // string without the flag, string | undefined with it
+console.log((second ?? "none").toUpperCase());
+function len(s: string | null): number {
+// @ts-expect-error strictNullChecks: s may be null
+return s.length;
+}
+console.log(len("abc"));</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">nodenext | strict+indexed
+bundler | strict+noEmit
+true
+NONE
+3</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>Understanding the code</h3>
+<div><p>A simplified type model of <code>tsconfig</code> lets <code>satisfies</code> validate two configs (Node and web) without widening their types. <code>describe</code> summarizes the key flags. The end of the code shows the options' value: with <code>noUncheckedIndexedAccess</code> <code>names[1]</code> becomes <code>string | undefined</code> so you need <code>??</code>, and with <code>strictNullChecks</code> <code>s.length</code> is rejected on a value that may be <code>null</code> (it actually works here because the value is a string).</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>Try it yourself</span><h2>Try it yourself</h2></div>
+</div>
+<p class="practice-description">Modify &lt;code&gt;describe&lt;/code&gt; so it adds &lt;code&gt;skipLibCheck&lt;/code&gt; to the list of flags, then print the description of the &lt;code&gt;node&lt;/code&gt; config.</p>
+<div class="practice-output">
+<span>Output</span>
+<div aria-live="polite">The result will appear here.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">Go deeper</h2><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Two jobs: TypeScript for checking and a bundler for transforming</h2><p>In most modern web apps (Vite, Next, esbuild) <code>tsc</code> does not transform the code; the bundler just erases types and <code>tsc --noEmit</code> checks separately in CI and the editor. So you set <code>noEmit: true</code> and enable <code>isolatedModules</code> so you do not use features that need to understand other files (such as <code>const enum</code> across files). The result is fast builds with full type safety.</p><pre><code>// package.json scripts
+"build": "vite build",
+"typecheck": "tsc --noEmit",
+"dev": "vite"</code></pre></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Raising strictness gradually</h2><p>An existing project cannot take <code>strict</code> all at once? Enable the flags one by one: start with <code>noImplicitAny</code> then <code>strictNullChecks</code> (the most impactful) then the rest, fixing each flag in a separate pull request. A second strict tsconfig can cover new folders only via <code>references</code> or <code>include</code>.</p></article><article class="content-card iq-card"><div class="info-label">Interview questions</div><h2>Interview questions</h2><p>Questions that keep coming up in job interviews. Answer out loud first, then open the model answer.</p><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">What is tsconfig.json?</span></summary><div class="iq-a"><p>The project configuration file that sets compiler options and the included files.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">How do you choose module and moduleResolution?</span></summary><div class="iq-a"><p>For Node directly <code>nodenext</code> for both, and for an app with a bundler <code>esnext</code> with <code>bundler</code>.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">What is the difference between <code>include</code> and <code>files</code>?</span></summary><div class="iq-a"><p><code>files</code> is an explicit list of files whereas <code>include</code> uses glob patterns covering whole folders.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">Senior</span><span class="iq-q">How do you organize tsconfig in a monorepo?</span></summary><div class="iq-a"><p>A base file <code>tsconfig.base.json</code> with shared settings, each package has a file extending it, and with <code>composite</code> and <code>references</code> the packages build in order with outputs cached via <code>tsc -b</code>.</p></div></details></article><article class="content-card refs-card"><div class="info-label">Trusted references</div><h2>Trusted references</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/tsconfig/" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">The full tsconfig reference</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/tsconfig-json.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: tsconfig.json</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/project-references.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Project References</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_config.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: TypeScript Configuration</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What does &lt;code&gt;&quot;strict&quot;: true&lt;/code&gt; do?</strong></p><ul><li>Enables a group of strict checks together</li><li>Removes errors</li><li>Makes code faster</li><li>Changes target</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Enables a group of strict checks together</strong></p></details></li><li><p><strong>When do you use &lt;code&gt;moduleResolution: bundler&lt;/code&gt;?</strong></p><ul><li>In an app bundled with Vite or webpack</li><li>In a direct Node script</li><li>It is not used</li><li>Only with Deno</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>In an app bundled with Vite or webpack</strong></p></details></li><li><p><strong>What is &lt;code&gt;noEmit&lt;/code&gt; for?</strong></p><ul><li>Type-checking without generating JavaScript files</li><li>Preventing errors</li><li>Improving run-time performance</li><li>Hiding warnings</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Type-checking without generating JavaScript files</strong></p></details></li><li><p><strong>Which option is not part of the &lt;code&gt;strict&lt;/code&gt; group?</strong></p><ul><li>&lt;code&gt;noUncheckedIndexedAccess&lt;/code&gt;</li><li>&lt;code&gt;strictNullChecks&lt;/code&gt;</li><li>&lt;code&gt;noImplicitAny&lt;/code&gt;</li><li>&lt;code&gt;useUnknownInCatchVariables&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;noUncheckedIndexedAccess&lt;/code&gt;</strong></p><p>It is an extra option enabled manually that makes indexing return &lt;code&gt;T | undefined&lt;/code&gt;.</p></details></li><li><p><strong>Why is &lt;code&gt;skipLibCheck: true&lt;/code&gt; recommended in most projects?</strong></p><ul><li>It skips checking .d.ts files, speeding compilation and avoiding library conflicts</li><li>It removes types</li><li>It disables strict</li><li>It hides errors in your code</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It skips checking .d.ts files, speeding compilation and avoiding library conflicts</strong></p><p>It does not disable checking of your own code; only the library declaration files.</p></details></li><li><p><strong>What does &lt;code&gt;verbatimModuleSyntax&lt;/code&gt; enforce?</strong></p><ul><li>That types are imported with &lt;code&gt;import type&lt;/code&gt; and other imports are kept as written</li><li>Deleting all imports</li><li>Converting modules to CommonJS</li><li>Forbidding export default</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>That types are imported with &lt;code&gt;import type&lt;/code&gt; and other imports are kept as written</strong></p><p>It makes the output predictable for transform tools that process each file alone.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-18">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <nav class="lp-pager" aria-label="All lessons in this course">
+        <a rel="prev" href="/en/typescript-learning/lessons/ts-17.html"><small>Previous lesson</small><strong>Modules, declaration files, @types and augmentation</strong></a>
+        <a rel="next" href="/en/typescript-learning/lessons/ts-19.html"><small>Next lesson</small><strong>Modern features: decorators, using, NoInfer and more</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/en/typescript-learning/lessons/index.html">All lessons in this course</a></p>
+    </main>
+  </body>
+</html>

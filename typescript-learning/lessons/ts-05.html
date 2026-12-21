@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>الدوال: المعاملات والإرجاع والتحميل الزائد — TypeScript | FAYBIT</title>
+    <meta name="description" content="أنواع المعاملات الاختيارية والافتراضية وrest، ونوع الدالة، وvoid، وthis، والـ overloads، وتضييق نوع callback." />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-05.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-05.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-05.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-05.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="الدوال: المعاملات والإرجاع والتحميل الزائد — TypeScript | FAYBIT" />
+    <meta property="og:description" content="أنواع المعاملات الاختيارية والافتراضية وrest، ونوع الدالة، وvoid، وthis، والـ overloads، وتضييق نوع callback." />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-05.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"الدوال: المعاملات والإرجاع والتحميل الزائد","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-05.html"}]},{"@type":"LearningResource","name":"الدوال: المعاملات والإرجاع والتحميل الزائد","description":"أنواع المعاملات الاختيارية والافتراضية وrest، ونوع الدالة، وvoid، وthis، والـ overloads، وتضييق نوع callback.","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-05.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-05.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 5 من 28</p>
+      <h1 class="lp-h1">الدوال: المعاملات والإرجاع والتحميل الزائد</h1>
+      <p class="lp-lead">أنواع المعاملات الاختيارية والافتراضية وrest، ونوع الدالة، وvoid، وthis، والـ overloads، وتضييق نوع callback.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-5">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>معاملات اختيارية وافتراضية وrest</h2><p>المعامل الاختياري يأخذ علامة <code>?</code> ونوعه يصبح <code>T | undefined</code>: <code>(name?: string)</code>. المعامل الافتراضي <code>(n = 10)</code> يستنتج نوعه من القيمة. معامل rest نوعه مصفوفة: <code>(...nums: number[])</code>. الاختياري يجب أن يأتي بعد المطلوب. ولا تخلط بين <code>name?: string</code> و<code>name: string | undefined</code>؛ الأول يمكن حذفه عند الاستدعاء والثاني يجب تمريره صراحة.</p></article><article class="content-card"><h2>أنواع الدوال وcallbacks وvoid</h2><p>نوع الدالة يُكتب <code>(a: number, b: number) =&gt; number</code>. يمكنك تسميته بـ <code>type</code> وتمريره كمعامل (callback). الأسماء في النوع للتوثيق فقط. وجود <code>void</code> كنوع إرجاع لـ callback يعني «تجاهل ما يرجع»: يمكن تمرير دالة ترجع قيمة إلى معامل نوعه <code>() =&gt; void</code> وهذا مقصود، فمثلًا <code>forEach</code> لا يهتم بإرجاع callback. أما الدالة المُعرّفة نفسها بـ <code>: void</code> فلا يجوز أن ترجع قيمة.</p></article><article class="content-card"><h2>التحميل الزائد وthis</h2><p>الـ overloads تعطي دالة واحدة أكثر من توقيع: تكتب التواقيع العامة أولًا ثم التنفيذ الذي لا يراه المستدعي. استخدمها عندما يرتبط نوع الإرجاع بنوع المدخل (نص يرجع مصفوفة، وأرقام ترجع رقمًا). لكن قبل ذلك جرّب union أو generics لأنها أبسط. وفي دوال تعتمد على <code>this</code> تعلن نوعه كمعامل وهمي أول <code>function f(this: Button)</code> ويُحذف عند الترجمة.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>اكتب أنواع المعاملات صراحة، وفضّل المعاملات الافتراضية على الاختيارية، وlimit الـ overloads لحالات ارتباط الإرجاع بالمدخل.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>function greet(name: string, punctuation = "!", title?: string): string {
+const who = title ? title + " " + name : name;
+return "Hello " + who + punctuation;
+}
+console.log(greet("Sara"));
+console.log(greet("Omar", "?", "Dr."));
+function sum(...nums: number[]): number {
+return nums.reduce((a, b) =&gt; a + b, 0);
+}
+console.log(sum(), sum(1, 2, 3));
+type Compare&lt;T&gt; = (a: T, b: T) =&gt; number;
+const byLength: Compare&lt;string&gt; = (a, b) =&gt; a.length - b.length;
+console.log(["ccc", "a", "bb"].sort(byLength));
+const seen: number[] = [];
+[1, 2, 3].forEach((n) =&gt; seen.push(n)); // returns number, still fine for void
+console.log(seen);
+function parse(input: string): string[];
+function parse(input: number): number;
+function parse(input: string | number): string[] | number {
+return typeof input === "string" ? input.split(",") : input * 2;
+}
+const a = parse("x,y");   // string[]
+const b = parse(21);      // number
+console.log(a, b);
+// @ts-expect-error no overload accepts a boolean
+parse(true);
+interface Counter { count: number; inc(this: Counter): void }
+const c: Counter = { count: 0, inc() { this.count++; } };
+c.inc();
+console.log(c.count);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">Hello Sara!
+Hello Dr. Omar?
+0 6
+[ 'a', 'bb', 'ccc' ]
+[ 1, 2, 3 ]
+[ 'x', 'y' ] 42
+1</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p><code>punctuation</code> له قيمة افتراضية فنوعه <code>string</code> تلقائيًا، و<code>title?</code> اختياري. <code>sum</code> تستقبل أي عدد من الأرقام. <code>Compare&lt;T&gt;</code> نوع دالة عام نستخدمه في <code>sort</code>. <code>forEach</code> قبل callback يرجع رقمًا لأن نوعه <code>void</code> يتجاهل الإرجاع. أما <code>parse</code> فتوقيعان عامان وتنفيذ واحد؛ لذلك <code>parse(true)</code> مرفوض رغم أن التنفيذ نفسه يقبل union.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">اكتب دالة &lt;code&gt;repeat&lt;/code&gt; تأخذ نصًا وعددًا افتراضيه 2 وتُرجع النص مكررًا بفاصل شرطة، ثم اطبع &lt;code&gt;repeat("ab")&lt;/code&gt;.</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>التبعية في المعاملات (parameter bivariance) وstrictFunctionTypes</h2><p>عند تعيين دالة إلى نوع دالة، يتحقق المترجم من المعاملات بالعكس (contravariance): الدالة التي تقبل نوعًا أعم يمكن استخدامها مكان دالة تقبل نوعًا أضيق، لا العكس. الخيار <code>strictFunctionTypes</code> (ضمن strict) يفرض ذلك على الدوال، بينما تبقى الطرق المكتوبة بصيغة method مرنة (bivariant) لأسباب توافق. نتيجة عملية: عرّف أحداثك بصيغة خاصية دالة <code>onClick: (e: Ev) =&gt; void</code> لتحصل على فحص أصرم.</p><pre><code>type Handler = (e: MouseEvent) =&gt; void;
+const generic: (e: Event) =&gt; void = () =&gt; {};
+const ok: Handler = generic;   // accepts wider type: fine
+// const bad: (e: Event) =&gt; void = (e: MouseEvent) =&gt; {}; // error</code></pre></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>الـ overloads: الترتيب والتنفيذ</h2><p>المترجم يجرّب التواقيع من الأعلى إلى الأسفل ويأخذ أول مطابق، فضع الأخص أولًا. توقيع التنفيذ لا يُحسب كأحد التواقيع العامة، ويجب أن يكون متوافقًا مع كلها. وإن وجدت نفسك تكتب خمسة overloads فالغالب أن generic مع conditional type أو دوال منفصلة التسمية أوضح.</p></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">كيف أجعل معاملًا اختياريًا؟</span></summary><div class="iq-a"><p>بإضافة <code>?</code> بعد اسمه، أو بإعطائه قيمة افتراضية.</p></div></details><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">ما نوع الإرجاع المستنتج لدالة بلا <code>return</code>؟</span></summary><div class="iq-a"><p><code>void</code>.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">ما الفرق بين <code>void</code> و<code>undefined</code> كنوع إرجاع؟</span></summary><div class="iq-a"><p><code>undefined</code> يعني أن الدالة يجب أن تُرجع القيمة <code>undefined</code> صراحةً، أما <code>void</code> فتعني «لا يهم ما يرجع»، ولذلك يُستخدم في callbacks.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">ما هو contravariance للمعاملات ولماذا يهم؟</span></summary><div class="iq-a"><p>الدالة المقبولة مكان نوع دالة يجب أن تتقبل كل ما يتقبله النوع المتوقع (أو أكثر). يمنع هذا تمرير معالج يتوقع نوعًا أضيق إلى مكان سيُستدعى فيه بنوع أعم فيفشل وقت التشغيل.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/functions.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: عن الدوال</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#functions" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: الدوال اليومية</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: الدوال</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_functions.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: الدوال</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما نوع &lt;code&gt;n&lt;/code&gt; في &lt;code&gt;function f(n = 10)&lt;/code&gt;؟</strong></p><ul><li>&lt;code&gt;number&lt;/code&gt;</li><li>&lt;code&gt;any&lt;/code&gt;</li><li>&lt;code&gt;10&lt;/code&gt;</li><li>&lt;code&gt;unknown&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;number&lt;/code&gt;</strong></p></details></li><li><p><strong>أين يجب أن يوضع المعامل الاختياري؟</strong></p><ul><li>بعد المعاملات المطلوبة</li><li>قبل كل شيء</li><li>بعد rest فقط</li><li>في أي مكان</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>بعد المعاملات المطلوبة</strong></p></details></li><li><p><strong>لماذا يقبل &lt;code&gt;forEach&lt;/code&gt; دالة ترجع قيمة؟</strong></p><ul><li>لأن &lt;code&gt;void&lt;/code&gt; في نوع callback يعني تجاهل الإرجاع</li><li>لأن TypeScript لا يفحص callbacks</li><li>لأن القيمة تُحذف تلقائيًا</li><li>لأنها تتحول إلى &lt;code&gt;any&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لأن &lt;code&gt;void&lt;/code&gt; في نوع callback يعني تجاهل الإرجاع</strong></p></details></li><li><p><strong>أيهما صحيح في الفرق بين &lt;code&gt;(x?: number)&lt;/code&gt; و&lt;code&gt;(x: number | undefined)&lt;/code&gt;؟</strong></p><ul><li>الأول يمكن استدعاؤه بلا وسيط والثاني يجب تمرير &lt;code&gt;undefined&lt;/code&gt; صراحة</li><li>لا فرق إطلاقًا</li><li>الثاني اختياري والأول مطلوب</li><li>الأول يمنع &lt;code&gt;undefined&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>الأول يمكن استدعاؤه بلا وسيط والثاني يجب تمرير &lt;code&gt;undefined&lt;/code&gt; صراحة</strong></p><p>علامة &lt;code&gt;?&lt;/code&gt; تجعل الوسيط قابلًا للحذف أما الـ union فيبقى المعامل مطلوبًا لكن قيمته قد تكون &lt;code&gt;undefined&lt;/code&gt;.</p></details></li><li><p><strong>ماذا يحدث مع &lt;code&gt;const f: () =&amp;gt; void = () =&amp;gt; 42;&lt;/code&gt;؟</strong></p><ul><li>مقبول لأن نوع الإرجاع void في نوع الدالة يتجاهل القيمة</li><li>خطأ لأن 42 ليست void</li><li>يحوّل 42 إلى undefined</li><li>يحذف الدالة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>مقبول لأن نوع الإرجاع void في نوع الدالة يتجاهل القيمة</strong></p><p>هذا الاستثناء مقصود كي تعمل callbacks مثل &lt;code&gt;forEach&lt;/code&gt;. لكن تعريف دالة بـ &lt;code&gt;: void&lt;/code&gt; مباشرة وإرجاعها قيمة يُرفض.</p></details></li><li><p><strong>متى تستحق الـ overloads؟</strong></p><ul><li>عندما يتغير نوع الإرجاع حسب نوع المدخل بطريقة لا يعبّر عنها union</li><li>دائمًا قبل أي حل آخر</li><li>لتسريع التنفيذ</li><li>لتفادي كتابة الأنواع</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>عندما يتغير نوع الإرجاع حسب نوع المدخل بطريقة لا يعبّر عنها union</strong></p><p>الـ overloads أثقل في القراءة فاستخدمها حين لا تكفي union أو generics.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-5">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <a rel="prev" href="/typescript-learning/lessons/ts-04.html"><small>الدرس السابق</small><strong>المصفوفات والـ tuples والـ enums</strong></a>
+        <a rel="next" href="/typescript-learning/lessons/ts-06.html"><small>الدرس التالي</small><strong>الكائنات: type مقابل interface</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>

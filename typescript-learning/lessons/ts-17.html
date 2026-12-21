@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>الوحدات وملفات التعريف و@types والتوسعة — TypeScript | FAYBIT</title>
+    <meta name="description" content="import وexport وimport type، وملفات &lt;code&gt;.d.ts&lt;/code&gt;، وحزم &lt;code&gt;@types/*&lt;/code&gt;، وdeclare وdeclare global، وتوسعة المكتبات (module augmentation) والـ…" />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-17.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-17.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-17.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-17.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="الوحدات وملفات التعريف و@types والتوسعة — TypeScript | FAYBIT" />
+    <meta property="og:description" content="import وexport وimport type، وملفات &lt;code&gt;.d.ts&lt;/code&gt;، وحزم &lt;code&gt;@types/*&lt;/code&gt;، وdeclare وdeclare global، وتوسعة المكتبات (module augmentation) والـ…" />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-17.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"الوحدات وملفات التعريف و@types والتوسعة","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-17.html"}]},{"@type":"LearningResource","name":"الوحدات وملفات التعريف و@types والتوسعة","description":"import وexport وimport type، وملفات <code>.d.ts</code>، وحزم <code>@types/*</code>، وdeclare وdeclare global، وتوسعة المكتبات (module augmentation) والـ…","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-17.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-17.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 17 من 28</p>
+      <h1 class="lp-h1">الوحدات وملفات التعريف و@types والتوسعة</h1>
+      <p class="lp-lead">import وexport وimport type، وملفات &lt;code&gt;.d.ts&lt;/code&gt;، وحزم &lt;code&gt;@types/*&lt;/code&gt;، وdeclare وdeclare global، وتوسعة المكتبات (module augmentation) والـ namespaces القديمة.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-17">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>الوحدات: ما يجعل الملف وحدة</h2><p>أي ملف فيه <code>import</code> أو <code>export</code> على المستوى الأعلى هو <em>وحدة</em> لها نطاقها الخاص، وغير ذلك هو سكربت عام تتشارك ملفاته المتغيرات. لذلك تضيف <code>export {}</code> لإجبار ملف على أن يكون وحدة. استخدم <code>import type { User } from "./user"</code> (أو <code>import { type User }</code>) لاستيراد أنواع تُمحى كليًا، وهو مطلوب مع <code>verbatimModuleSyntax</code> ويجعل نية الاستيراد واضحة للأدوات. وتفضّل التصدير المسمّى <code>export function</code> على <code>export default</code> لأنه يحافظ على الاسم ويسهل إعادة التسمية والبحث.</p></article><article class="content-card"><h2>ملفات التعريف و@types</h2><p>ملف <code>.d.ts</code> يحتوي أنواعًا فقط بلا شيفرة تنفيذ، ويصف مكتبة JavaScript. المكتبات الحديثة تشحنها بنفسها (الحقل <code>types</code> في package.json). وللمكتبات القديمة توجد حزم DefinitelyTyped باسم <code>@types/اسم-الحزمة</code> تثبتها كتبعية تطوير. وإن لم يوجد أي تعريف تعلن وحدة بسيطة <code>declare module "lib";</code> فتصبح كل عناصرها <code>any</code> (مؤقتًا). وعند <code>skipLibCheck</code> لا تُفحص ملفات التعريف نفسها لتسريع الترجمة.</p></article><article class="content-card"><h2>declare والتوسعة والـ namespaces</h2><p><code>declare</code> يعلن وجود شيء في وقت التشغيل لا يعرفه المترجم (متغير عام من سكربت خارجي مثلًا) دون توليد شيفرة. ومن داخل وحدة تستخدم <code>declare global { ... }</code> لتوسيع النطاق العام كإضافة دالة إلى <code>Array</code>، وتستخدم <code>declare module "express" { interface Request { user?: User } }</code> لتوسيع واجهة في مكتبة (module augmentation) بفضل دمج الواجهات. أما <code>namespace</code> فهو أسلوب قديم قبل وحدات ES؛ استخدمه للتعريفات الخارجية فقط ولا تكتب جديدًا بالـ namespaces.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>ملف = وحدة إن فيه import/export. import type للأنواع، و@types للمكتبات القديمة، وdeclare global للتوسعة.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>export {}; // makes this file a module so declare global is allowed
+export interface User { id: number; name: string }
+export const MAX = 3;
+export function makeUser(id: number, name: string): User {
+return { id, name };
+}
+declare global {
+interface Array&lt;T&gt; {
+last(): T | undefined;
+}
+}
+Array.prototype.last = function &lt;T&gt;(this: T[]): T | undefined {
+return this[this.length - 1];
+};
+console.log([1, 2, 3].last(), ([] as string[]).last());
+declare const __BUILD__: string; // provided at run time by a bundler
+const build: string = typeof __BUILD__ === "undefined" ? "dev" : __BUILD__;
+console.log("build:", build);
+interface Window2 { appName: string }
+interface Window2 { version: number }  // interfaces merge
+const w: Window2 = { appName: "faybit", version: 2 };
+console.log(w, makeUser(1, "Sara"), MAX);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">3 undefined
+build: dev
+{ appName: 'faybit', version: 2 } { id: 1, name: 'Sara' } 3</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p><code>export {}</code> وسائر الصادرات تجعل الملف وحدة، وهذا شرط <code>declare global</code>. التوسعة أضافت <code>last()</code> إلى <code>Array</code> نوعًا، وأضفنا التنفيذ بأنفسنا وقت التشغيل: التعريف وحده لا ينشئ الدالة. <code>declare const __BUILD__</code> يعلن متغيرًا يحقنه أداة البناء؛ ولو لم يكن موجودًا فـ <code>typeof</code> يحمي من الخطأ. وأخيرًا دمج الواجهتين <code>Window2</code>.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">أنشئ &lt;code&gt;export interface Point&lt;/code&gt; ودالة &lt;code&gt;export function dist&lt;/code&gt; تحسب المسافة من الأصل، ثم اطبع &lt;code&gt;dist({x:3,y:4})&lt;/code&gt;.</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>ماذا يحدث عند حل الوحدات؟</h2><p>عند <code>import "lib"</code> يبحث المترجم بحسب <code>moduleResolution</code>: مع <code>node16</code>/<code>nodenext</code> يتبع قواعد Node الحقيقية (حقل <code>exports</code> وامتداد الملف الإلزامي <code>.js</code> في الاستيراد النسبي)، ومع <code>bundler</code> يسمح بمرونة المُجمِّعات (بلا امتدادات). اختيار الإعداد الخاطئ هو أشهر سبب لأخطاء «Cannot find module» رغم أن الحزمة مثبتة. القاعدة: Node مباشرة → nodenext، تطبيق مع Vite/webpack → bundler.</p><pre><code>// tsconfig.json
+{ "compilerOptions": {
+"module": "nodenext",
+"moduleResolution": "nodenext",
+"verbatimModuleSyntax": true } }</code></pre></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>كتابة .d.ts لمكتبة قديمة</h2><p>أنشئ ملف <code>types/old-lib.d.ts</code> فيه <code>declare module "old-lib" { export function parse(s: string): number; }</code> وتأكد أن مجلده مدرج في <code>include</code>. ابدأ بما تستخدمه فعلًا فقط ثم وسّع. وإن كانت مفتوحة المصدر ففكّر في المساهمة في DefinitelyTyped.</p></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">ما ملف <code>.d.ts</code>؟</span></summary><div class="iq-a"><p>ملف أنواع فقط يصف شيفرة JavaScript موجودة دون تنفيذ.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">لماذا تفضّل التصدير المسمّى على default؟</span></summary><div class="iq-a"><p>الاسم ثابت عند كل استيراد فيسهل البحث وإعادة التسمية الآلية والإكمال التلقائي، أما default فكل ملف يسمّيه كما يشاء.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">ما الفرق بين <code>import type</code> والاستيراد العادي؟</span></summary><div class="iq-a"><p><code>import type</code> يضمن أنه يُمحى من الناتج ولا يحمّل الوحدة وقت التشغيل، فيتجنب الاعتماديات الدائرية ويحسّن التجميع.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">كيف توسّع نوع Request في Express لإضافة user؟</span></summary><div class="iq-a"><p>ملف <code>.d.ts</code> أو وحدة بها <code>declare module "express-serve-static-core" { interface Request { user?: User } }</code> مع <code>export {}</code>، فتُدمج الواجهة وتتاح <code>req.user</code> في كل مكان.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/modules.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: الوحدات</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: ملفات التعريف</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/declaration-merging.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: دمج التعريفات</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: وحدات JavaScript</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>متى يكون الملف وحدة (module)؟</strong></p><ul><li>عندما فيه import أو export أعلى المستوى</li><li>عندما ينتهي بـ .ts</li><li>دائمًا</li><li>عندما فيه class</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>عندما فيه import أو export أعلى المستوى</strong></p></details></li><li><p><strong>ما فائدة &lt;code&gt;import type&lt;/code&gt;؟</strong></p><ul><li>استيراد أنواع تُمحى كليًا من الناتج</li><li>استيراد دوال أسرع</li><li>استيراد ملفات JSON</li><li>منع الاستيراد</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>استيراد أنواع تُمحى كليًا من الناتج</strong></p></details></li><li><p><strong>ما وظيفة حزمة &lt;code&gt;@types/node&lt;/code&gt;؟</strong></p><ul><li>توفر تعريفات أنواع لواجهات Node</li><li>تثبّت Node</li><li>تشغّل TypeScript</li><li>تحذف الأخطاء</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>توفر تعريفات أنواع لواجهات Node</strong></p></details></li><li><p><strong>ما سبب هذا الخطأ؟ &lt;code&gt;declare global { interface Array&amp;lt;T&amp;gt; { last(): T } }&lt;/code&gt; في ملف بلا import/export</strong></p><ul><li>الملف ليس وحدة، و&lt;code&gt;declare global&lt;/code&gt; تتطلب وحدة</li><li>لأن Array لا توسَّع</li><li>بسبب T</li><li>لا يوجد خطأ</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>الملف ليس وحدة، و&lt;code&gt;declare global&lt;/code&gt; تتطلب وحدة</strong></p><p>أضف &lt;code&gt;export {}&lt;/code&gt; ليصبح الملف وحدة فتعمل التوسعة العامة.</p></details></li><li><p><strong>بعد التوسعة &lt;code&gt;declare global&lt;/code&gt; لـ &lt;code&gt;Array.last&lt;/code&gt;، ماذا يحدث وقت التشغيل دون تنفيذ؟</strong></p><ul><li>يرمي TypeError لأن الدالة غير موجودة</li><li>تُنشأ تلقائيًا</li><li>يُرجع undefined</li><li>يتجاهله المترجم</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يرمي TypeError لأن الدالة غير موجودة</strong></p><p>التعريفات تصف ولا تنفذ؛ يجب أن توفر التنفيذ فعليًا (&lt;code&gt;Array.prototype.last = ...&lt;/code&gt;).</p></details></li><li><p><strong>أي اختيار يجعل نوعًا من مكتبة بلا تعريف &lt;code&gt;any&lt;/code&gt; بسرعة؟</strong></p><ul><li>&lt;code&gt;declare module &quot;lib&quot;;&lt;/code&gt;</li><li>&lt;code&gt;import type lib&lt;/code&gt;</li><li>&lt;code&gt;export {}&lt;/code&gt;</li><li>&lt;code&gt;namespace lib&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;declare module &quot;lib&quot;;&lt;/code&gt;</strong></p><p>تعريف وحدة مجرد يجعل كل ما فيها &lt;code&gt;any&lt;/code&gt;، وهو حل مؤقت حتى تُكتب أنواع حقيقية.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-17">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <a rel="prev" href="/typescript-learning/lessons/ts-16.html"><small>الدرس السابق</small><strong>الوراثة وimplements وoverride والـ mixins</strong></a>
+        <a rel="next" href="/typescript-learning/lessons/ts-18.html"><small>الدرس التالي</small><strong>tsconfig.json بالتفصيل</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>

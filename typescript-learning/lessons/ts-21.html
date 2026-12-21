@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>معالجة الأخطاء والتحقق من البيانات — TypeScript | FAYBIT</title>
+    <meta name="description" content="catch بنوع unknown، وأخطاء مخصصة مع cause، ونمط Result بدل الاستثناءات، والتحقق من بيانات الحدود (JSON/API) ببناء مخطط يشتق النوع منه، وZod." />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-21.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-21.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-21.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-21.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="معالجة الأخطاء والتحقق من البيانات — TypeScript | FAYBIT" />
+    <meta property="og:description" content="catch بنوع unknown، وأخطاء مخصصة مع cause، ونمط Result بدل الاستثناءات، والتحقق من بيانات الحدود (JSON/API) ببناء مخطط يشتق النوع منه، وZod." />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-21.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"معالجة الأخطاء والتحقق من البيانات","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-21.html"}]},{"@type":"LearningResource","name":"معالجة الأخطاء والتحقق من البيانات","description":"catch بنوع unknown، وأخطاء مخصصة مع cause، ونمط Result بدل الاستثناءات، والتحقق من بيانات الحدود (JSON/API) ببناء مخطط يشتق النوع منه، وZod.","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-21.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-21.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 21 من 28</p>
+      <h1 class="lp-h1">معالجة الأخطاء والتحقق من البيانات</h1>
+      <p class="lp-lead">catch بنوع unknown، وأخطاء مخصصة مع cause، ونمط Result بدل الاستثناءات، والتحقق من بيانات الحدود (JSON/API) ببناء مخطط يشتق النوع منه، وZod.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-21">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>catch وunknown وأخطاء مخصصة</h2><p>في JavaScript يمكن رمي أي قيمة، لذلك نوع المتغير في <code>catch</code> هو <code>unknown</code> مع <code>useUnknownInCatchVariables</code> (ضمن strict). الصحيح: <code>if (e instanceof Error) e.message</code>. أنشئ أخطاء مخصصة بـ <code>class NotFound extends Error</code> مع حقول إضافية، واستخدم الخيار <code>cause</code> لتسلسل الأخطاء: <code>new Error("load failed", { cause: e })</code>. ويفضّل أن يحمل الخطأ <em>رمزًا</em> ثابتًا <code>code</code> تتفرع عليه الواجهة بدل مطابقة نص الرسالة.</p></article><article class="content-card"><h2>نمط Result</h2><p>الاستثناءات لا تظهر في توقيع الدالة، فلا يعلم المستدعي أنها قد تفشل. نمط <code>Result</code> يجعل الفشل جزءًا من النوع: <code>type Result&lt;T, E&gt; = { ok: true; value: T } | { ok: false; error: E }</code>. يجبرك المترجم على فحص <code>ok</code> قبل الوصول إلى القيمة. استخدمه للأخطاء <em>المتوقعة</em> (تحقق، غير موجود)، وأبقِ الاستثناءات للأخطاء <em>غير المتوقعة</em> (خلل برمجي). ولا تُفرط بحيث تغلف كل شيء.</p></article><article class="content-card"><h2>التحقق من بيانات الحدود</h2><p>الأنواع تُمحى، فلا تحمي من بيانات فاسدة قادمة من API أو localStorage أو نموذج. الحل: التحقق وقت التشغيل عند الحدود ثم الثقة بالنوع في الداخل. تعرّف <em>مخططًا</em> (schema) واحدًا يولّد النوع والفحص معًا؛ المكتبة الأشهر Zod: <code>const User = z.object({ id: z.number(), name: z.string() })</code> و<code>type User = z.infer&lt;typeof User&gt;</code> ثم <code>User.safeParse(data)</code> يُرجع Result. وفي الدرس نبني نسخة صغيرة بأنفسنا لنفهم الفكرة.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>catch يعطي unknown فتحقق منه، واجعل الأخطاء المتوقعة جزءًا من النوع، وتحقق من كل بيانات خارجية بمخطط واحد يولّد النوع.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>class AppError extends Error {
+constructor(public readonly code: "NOT_FOUND" | "INVALID", message: string, options?: ErrorOptions) {
+super(message, options);
+this.name = "AppError";
+}
+}
+function load(id: number): string {
+if (id !== 1) throw new AppError("NOT_FOUND", "no item " + id);
+return "item-1";
+}
+try {
+load(2);
+} catch (e) {                       // e is unknown
+if (e instanceof AppError) console.log(e.code, "-", e.message);
+else throw e;
+}
+try {
+try { load(9); } catch (e) { throw new Error("load failed", { cause: e }); }
+} catch (e) {
+console.log(e instanceof Error &amp;&amp; e.cause instanceof AppError ? "cause kept" : "lost");
+}
+type Result&lt;T, E = string&gt; = { ok: true; value: T } | { ok: false; error: E };
+function parseAge(input: unknown): Result&lt;number&gt; {
+if (typeof input !== "number" || !Number.isInteger(input)) return { ok: false, error: "age must be an integer" };
+if (input &lt; 0 || input &gt; 150) return { ok: false, error: "age out of range" };
+return { ok: true, value: input };
+}
+for (const raw of [30, -1, "x"]) {
+const r = parseAge(raw);
+console.log(r.ok ? "age " + r.value : "error: " + r.error);
+}
+// A tiny schema library: one definition gives the check and the type.
+type Parser&lt;T&gt; = (v: unknown) =&gt; T;
+const str: Parser&lt;string&gt; = (v) =&gt; { if (typeof v !== "string") throw new TypeError("string expected"); return v; };
+const num: Parser&lt;number&gt; = (v) =&gt; { if (typeof v !== "number") throw new TypeError("number expected"); return v; };
+function object&lt;S extends Record&lt;string, Parser&lt;unknown&gt;&gt;&gt;(shape: S): Parser&lt;{ [K in keyof S]: ReturnType&lt;S[K]&gt; }&gt; {
+return (v) =&gt; {
+if (typeof v !== "object" || v === null) throw new TypeError("object expected");
+const out: Record&lt;string, unknown&gt; = {};
+for (const key of Object.keys(shape)) out[key] = shape[key]!((v as Record&lt;string, unknown&gt;)[key]);
+return out as { [K in keyof S]: ReturnType&lt;S[K]&gt; };
+};
+}
+const User = object({ id: num, name: str });
+type User = ReturnType&lt;typeof User&gt;;          // { id: number; name: string }
+const u: User = User(JSON.parse('{"id":1,"name":"Sara","extra":true}'));
+console.log(u);
+try { User({ id: "1", name: "x" }); } catch (e) { console.log((e as Error).message); }</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">NOT_FOUND - no item 2
+cause kept
+age 30
+error: age out of range
+error: age must be an integer
+{ id: 1, name: 'Sara' }
+number expected</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p><code>AppError</code> يحمل رمزًا ثابتًا، والـ <code>catch</code> يتلقى <code>unknown</code> فنفحصه بـ <code>instanceof</code>. الخيار <code>cause</code> يحفظ الخطأ الأصلي. <code>Result</code> يُلزم المستدعي بفحص <code>ok</code>. وفي النهاية مخطط مصغّر: <code>object({ id: num, name: str })</code> يبني محلِّلًا ونوعًا مشتقًّا معًا بـ <code>ReturnType</code>، فالبيانات الإضافية <code>extra</code> تُستبعد والنوع الخاطئ يُرفض وقت التشغيل.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">أضف محلِّلًا &lt;code&gt;bool&lt;/code&gt; للمخطط الصغير وعرّف &lt;code&gt;Settings&lt;/code&gt; بحقل &lt;code&gt;dark&lt;/code&gt; منطقي، ثم حلل &lt;code&gt;{dark:true}&lt;/code&gt;.</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>Zod وبدائلها: مخطط واحد، نوع واحد</h2><p>مكتبات مثل Zod وValibot وArkType تعرّف مخططًا كقيمة وقت التشغيل ثم تشتق منه النوع، فلا ينحرف النوع عن الفحص. <code>safeParse</code> يرجع Result بدل رمي استثناء، وتضم رسائل أخطاء منظمة لكل حقل مناسبة للنماذج. استخدمها عند كل حد: استجابة API، متغيرات البيئة، ملف إعداد، محتوى localStorage، ومدخلات نموذج. وفي الخادم هي أيضًا خط دفاع أمني.</p><pre><code>import { z } from "zod";
+const User = z.object({ id: z.number(), name: z.string().min(1) });
+type User = z.infer&lt;typeof User&gt;;
+const r = User.safeParse(await res.json());
+if (!r.success) console.log(r.error.issues);</code></pre></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>هل نستخدم الاستثناءات أم Result؟</h2><p>لا إجابة واحدة. الاستثناءات تنتشر تلقائيًا عبر الطبقات وتناسب الأخطاء الاستثنائية التي لا تعالجها الدالة المباشرة. Result يناسب أخطاء متوقعة تعالجها الدالة المستدعية فورًا. المزج الجيد: طبقة النطاق ترجع Result، وحدود التطبيق (خادم HTTP، مكوّنات واجهة) تحوّل الاستثناءات غير المتوقعة إلى تسجيل ورسالة عامة. وتكلفة Result أنه يلزم فحصه في كل مكان.</p></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">كيف تتعامل مع الخطأ في catch؟</span></summary><div class="iq-a"><p>أفحصه: <code>if (e instanceof Error)</code> قبل قراءة <code>message</code>، لأنه <code>unknown</code>.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">لماذا نتحقق من بيانات API رغم وجود الأنواع؟</span></summary><div class="iq-a"><p>لأن الأنواع تُمحى وقت التشغيل والخادم قد يغيّر الشكل أو يرسل بيانات فاسدة؛ التحقق يحوّل الخلل إلى خطأ واضح عند الحدود.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">ما فائدة <code>z.infer</code>؟</span></summary><div class="iq-a"><p>يشتق نوع TypeScript من مخطط Zod فيبقى النوع والتحقق من مصدر واحد.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">كيف تصمم طبقة أخطاء لتطبيق كبير؟</span></summary><div class="iq-a"><p>فئة أساسية <code>AppError</code> برمز ثابت وسياق (<code>cause</code>)، أخطاء فرعية للنطاق، محوّل عند الحدود إلى استجابة HTTP أو رسالة واجهة مترجمة، تسجيل مركزي، وResult للأخطاء المتوقعة.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: type predicates</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/cause" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: Error.cause</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: معالجة الأخطاء</span></a></li><li><a href="https://zod.dev" target="_blank" rel="noopener noreferrer"><span class="refs-src">Official docs</span><span class="refs-t" dir="auto">توثيق Zod</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>لماذا نوع المتغير في &lt;code&gt;catch&lt;/code&gt; هو &lt;code&gt;unknown&lt;/code&gt;؟</strong></p><ul><li>لأن أي قيمة يمكن رميها</li><li>لأن الأخطاء دائمًا نصوص</li><li>لأن TypeScript لا يعرف Error</li><li>لتسريع الترجمة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لأن أي قيمة يمكن رميها</strong></p></details></li><li><p><strong>متى يناسب نمط Result؟</strong></p><ul><li>للأخطاء المتوقعة مثل التحقق وعدم الوجود</li><li>لأخطاء الذاكرة</li><li>لكل سطر كود</li><li>لا يناسب أبدًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>للأخطاء المتوقعة مثل التحقق وعدم الوجود</strong></p></details></li><li><p><strong>لماذا لا تكفي الأنواع لحماية بيانات API؟</strong></p><ul><li>لأنها تُمحى ولا تتحقق وقت التشغيل</li><li>لأن API لا يدعم الأنواع</li><li>لأن JSON ممنوع</li><li>لأنها بطيئة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لأنها تُمحى ولا تتحقق وقت التشغيل</strong></p></details></li><li><p><strong>ما الخطأ هنا؟ &lt;code&gt;const u = JSON.parse(text) as User; save(u.name.toUpperCase());&lt;/code&gt;</strong></p><ul><li>&lt;code&gt;as&lt;/code&gt; لا يتحقق: بيانات خاطئة تُسقط البرنامج وقت التشغيل</li><li>لا يترجم</li><li>JSON.parse ممنوعة</li><li>لا شيء</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;as&lt;/code&gt; لا يتحقق: بيانات خاطئة تُسقط البرنامج وقت التشغيل</strong></p><p>التأكيد وعد للمترجم لا فحص. تحقق بمخطط أو type guard ثم استخدم النتيجة.</p></details></li><li><p><strong>ما الغرض من &lt;code&gt;new Error(msg, { cause: e })&lt;/code&gt;؟</strong></p><ul><li>حفظ الخطأ الأصلي داخل الخطأ الجديد لتتبع السبب</li><li>إخفاء الخطأ الأصلي</li><li>تكرار الرسالة</li><li>تحويل الخطأ إلى نص</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>حفظ الخطأ الأصلي داخل الخطأ الجديد لتتبع السبب</strong></p><p>تظهر السلسلة كاملة في أدوات التسجيل والمتصفح.</p></details></li><li><p><strong>لماذا يُفضَّل &lt;code&gt;code&lt;/code&gt; ثابت على مطابقة نص الرسالة؟</strong></p><ul><li>لأن الرسائل تتغير وتُترجم بينما الرمز عقد ثابت</li><li>لأن النص أسرع</li><li>لأن الرمز يمنع الأخطاء</li><li>لا فرق</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لأن الرسائل تتغير وتُترجم بينما الرمز عقد ثابت</strong></p><p>الواجهة تتفرع على الرمز وتعرض رسالة مترجمة مناسبة.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-21">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <a rel="prev" href="/typescript-learning/lessons/ts-20.html"><small>الدرس السابق</small><strong>الأنواع مع الكود غير المتزامن</strong></a>
+        <a rel="next" href="/typescript-learning/lessons/ts-22.html"><small>الدرس التالي</small><strong>كتابة أنواع الـ APIs: fetch و JSON و DOM و Node</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>

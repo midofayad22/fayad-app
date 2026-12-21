@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>Modern features: decorators, using, NoInfer and more — TypeScript | FAYBIT</title>
+    <meta name="description" content="Standard (TC39) decorators instead of experimental ones, the accessor keyword, using declarations for resource management, NoInfer, const type parameters,…" />
+    <link rel="canonical" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-19.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-19.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-19.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-19.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="Modern features: decorators, using, NoInfer and more — TypeScript | FAYBIT" />
+    <meta property="og:description" content="Standard (TC39) decorators instead of experimental ones, the accessor keyword, using declarations for resource management, NoInfer, const type parameters,…" />
+    <meta property="og:url" content="https://faybit.vercel.app/en/typescript-learning/lessons/ts-19.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"Modern features: decorators, using, NoInfer and more","item":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-19.html"}]},{"@type":"LearningResource","name":"Modern features: decorators, using, NoInfer and more","description":"Standard (TC39) decorators instead of experimental ones, the accessor keyword, using declarations for resource management, NoInfer, const type parameters,…","url":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-19.html","inLanguage":"en","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">Skip to content</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/en/typescript-learning/lessons/index.html">Lessons</a><a href="/typescript-learning/lessons/ts-19.html" hreflang="ar" lang="ar">العربية</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">Lesson 19 of 28</p>
+      <h1 class="lp-h1">Modern features: decorators, using, NoInfer and more</h1>
+      <p class="lp-lead">Standard (TC39) decorators instead of experimental ones, the accessor keyword, using declarations for resource management, NoInfer, const type parameters, modern alternatives to enum, and TS 6 and TS 7.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-19">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="en" dir="ltr"><article class="content-card"><h2>Standard decorators</h2><p>Since TypeScript 5.0 the language supports decorators per the TC39 specification (stage 3) without any experimental flag, and they are <em>different</em> from the old <code>experimentalDecorators</code> that Angular used for years. A decorator is a function receiving the original element and a <code>context</code> object carrying <code>kind</code> and <code>name</code>, and returning a replacement: <code>function log(target, context: ClassMethodDecoratorContext)</code>. They are used for logging, timing, caching and validation. The <code>accessor</code> keyword creates a property with an implicit getter and setter that a decorator can control.</p></article><article class="content-card"><h2>using, resource management and NoInfer</h2><p>The declaration <code>using file = openFile()</code> (TS 5.2, from the Explicit Resource Management proposal) automatically calls <code>file[Symbol.dispose]()</code> on leaving the scope even if an exception occurs, like <code>try/finally</code> but cleaner, and <code>await using</code> for async resources. It needs a runtime supporting <code>Symbol.dispose</code> (modern Node) and a suitable <code>lib</code>. <code>NoInfer&lt;T&gt;</code> (TS 5.4) stops a given position from taking part in inferring <code>T</code>, so the default is determined by the first argument only.</p></article><article class="content-card"><h2>Where the language is going: erasable syntax and TS 6/7</h2><p>The current direction is for TypeScript types to be fully <em>erasable</em>: modern Node runs <code>.ts</code> files by just removing the types (type stripping), and the option <code>erasableSyntaxOnly</code> forbids syntax that needs code generation (enum, namespace, parameter properties). So today you prefer <code>as const</code> objects over enum. Version 6.0 is the last release built on JavaScript code, and 7.0 brings a native compiler written in Go that is much faster. This platform uses 6.0 inside the browser because 7 does not yet provide a JavaScript API for the browser.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>Use standard decorators not experimental ones, using for resource cleanup, and erasable syntax to be compatible with Node and modern tools.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>Code example</span><h2>TypeScript code</h2></div>
+</div>
+<pre dir="ltr"><code>function logged&lt;This, Args extends unknown[], R&gt;(
+method: (this: This, ...args: Args) =&gt; R,
+context: ClassMethodDecoratorContext&lt;This, (this: This, ...args: Args) =&gt; R&gt;,
+) {
+const name = String(context.name);
+return function (this: This, ...args: Args): R {
+console.log("call " + name + "(" + args.join(",") + ")");
+return method.call(this, ...args);
+};
+}
+class Calc {
+@logged
+add(a: number, b: number): number { return a + b; }
+accessor total = 0;
+}
+const c = new Calc();
+console.log(c.add(2, 3));
+c.total += 5;
+console.log(c.total);
+function pick&lt;T extends string&gt;(options: T[], fallback: NoInfer&lt;T&gt;): T {
+return options[0] ?? fallback;
+}
+console.log(pick(["small", "large"], "small"));
+// @ts-expect-error "huge" is not one of the options; NoInfer stops it widening T
+pick(["small", "large"], "huge");
+function tuple&lt;const T extends readonly unknown[]&gt;(...xs: T): T {
+return xs;
+}
+const t = tuple("a", 1, true);           // readonly ["a", 1, true]
+console.log(t, t.length);
+const Mode = { Fast: "fast", Safe: "safe" } as const;   // erasable alternative to enum
+type Mode = (typeof Mode)[keyof typeof Mode];
+const m: Mode = Mode.Safe;
+console.log(m);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">call add(2,3)
+5
+5
+small
+[ 'a', 1, true ] 3
+safe</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>Understanding the code</h3>
+<div><p><code>logged</code> is a standard method decorator: it receives the method and its context and returns a replacement function that logs the call then runs the original. <code>accessor total</code> is a property with implicit getter/setter. <code>NoInfer&lt;T&gt;</code> makes <code>fallback</code> be checked against the <code>T</code> inferred from <code>options</code> only, so T does not widen to accept <code>"huge"</code> even though at run time it would simply run. And <code>const T</code> preserves the literal tuple without <code>as const</code> at the call.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>Try it yourself</span><h2>Try it yourself</h2></div>
+</div>
+<p class="practice-description">Write a method decorator &lt;code&gt;once&lt;/code&gt; making the method run only once and return the same result afterwards (start from the &lt;code&gt;logged&lt;/code&gt; decorator).</p>
+<div class="practice-output">
+<span>Output</span>
+<div aria-live="polite">The result will appear here.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">Go deeper</h2><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>using: a cleaner try/finally</h2><p><code>using</code> ties releasing a resource to its scope: on exit (normal or by exception) <code>[Symbol.dispose]</code> is called in reverse order of declaration. It replaces nested <code>try/finally</code> blocks for files, connections and locks. It needs <code>lib: ["esnext.disposable"]</code> and a runtime supporting the symbol. There is a <code>DisposableStack</code> to gather several resources. The feature is designed so types remain erasable but it needs a compiler transform for old targets.</p><pre><code>function open(name: string) {
+return { name, [Symbol.dispose]() { console.log("closed", name); } };
+}
+{
+using a = open("a");
+using b = open("b");
+console.log("working");
+}  // closed b, then closed a</code></pre></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>What happened to enum and namespace?</h2><p>They were not removed, to protect existing code, but the language is heading toward separating "types" from "code": Node running <code>.ts</code> files directly by stripping types does not support enum and namespace (except with a transform flag). The modern pattern: <code>as const</code> for constants, ES module statements for organization, and explicit class fields instead of parameter properties.</p></article><article class="content-card iq-card"><div class="info-label">Interview questions</div><h2>Interview questions</h2><p>Questions that keep coming up in job interviews. Answer out loud first, then open the model answer.</p><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">What are decorators?</span></summary><div class="iq-a"><p>Functions applied to a class or member with <code>@</code> to modify its behaviour or attach data to it.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">What is the difference between old Angular decorators and standard ones?</span></summary><div class="iq-a"><p>Angular used <code>experimentalDecorators</code> with <code>emitDecoratorMetadata</code>; the standard TC39 ones have no metadata and use a context object; they are incompatible so a library must support one or the other.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">When do you use using?</span></summary><div class="iq-a"><p>When I have a resource that must be released (file, connection, lock) and want to guarantee release on exit whatever happens, without try/finally.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">Senior</span><span class="iq-q">How does the TypeScript 7 plan affect your project?</span></summary><div class="iq-a"><p>The native compiler is much faster for checking and the editor, but the JavaScript API that tools built on <code>typescript</code> rely on changes, so I check my tools (eslint, docs builders) are compatible, stay on 6.x where needed, and benefit from separating types from code.</p></div></details></article><article class="content-card refs-card"><div class="info-label">Trusted references</div><h2>Trusted references</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">Release notes 5.0: decorators</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">Release notes 5.2: using</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">Release notes 5.4: NoInfer</span></a></li><li><a href="https://nodejs.org/api/typescript.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">Node.js Docs</span><span class="refs-t" dir="auto">Node: Running TypeScript</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What is the difference between standard and experimental decorators?</strong></p><ul><li>Standard follow TC39 and receive a context object, experimental are older with a different signature</li><li>No difference</li><li>Standard work only in the browser</li><li>Experimental are faster</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Standard follow TC39 and receive a context object, experimental are older with a different signature</strong></p></details></li><li><p><strong>What does &lt;code&gt;using&lt;/code&gt; do?</strong></p><ul><li>Calls dispose automatically on leaving the scope</li><li>Imports a module</li><li>Defines a type</li><li>Deletes a variable</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Calls dispose automatically on leaving the scope</strong></p></details></li><li><p><strong>Why is enum advised against currently?</strong></p><ul><li>Because it is syntax needing code generation and conflicting with type stripping</li><li>Because it was removed from the language</li><li>Because it is slow</li><li>Because it does not support strings</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Because it is syntax needing code generation and conflicting with type stripping</strong></p></details></li><li><p><strong>What distinguishes &lt;code&gt;NoInfer&amp;lt;T&amp;gt;&lt;/code&gt;?</strong></p><ul><li>It stops the position from influencing T's inference</li><li>It cancels inference entirely</li><li>It turns T into any</li><li>It is used at run time</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It stops the position from influencing T's inference</strong></p><p>The position is still checked against T but contributes no candidate, so T does not widen because of it.</p></details></li><li><p><strong>Why don't old (&lt;code&gt;experimentalDecorators&lt;/code&gt;) decorators work with the standard decorator signature?</strong></p><ul><li>The old take (target, key, descriptor) and the new (value, context)</li><li>Because they were removed</li><li>Because they work the same way</li><li>Because context does not exist</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The old take (target, key, descriptor) and the new (value, context)</strong></p><p>The two signatures are incompatible; libraries such as Angular historically relied on the experimental one and are moving gradually.</p></details></li><li><p><strong>What does &lt;code&gt;const T&lt;/code&gt; guarantee in &lt;code&gt;function f&amp;lt;const T&amp;gt;(x: T)&lt;/code&gt;?</strong></p><ul><li>A literal, read-only inference as if the caller wrote as const</li><li>That T is constant at run time</li><li>Forbidding objects</li><li>Converting T to string</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>A literal, read-only inference as if the caller wrote as const</strong></p><p>Useful for functions receiving configuration or arrays whose exact values you want preserved.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-19">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <nav class="lp-pager" aria-label="All lessons in this course">
+        <a rel="prev" href="/en/typescript-learning/lessons/ts-18.html"><small>Previous lesson</small><strong>tsconfig.json in depth</strong></a>
+        <a rel="next" href="/en/typescript-learning/lessons/ts-20.html"><small>Next lesson</small><strong>Types for asynchronous code</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/en/typescript-learning/lessons/index.html">All lessons in this course</a></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>Arrays, tuples and enums — TypeScript | FAYBIT</title>
+    <meta name="description" content="Typing arrays two ways, tuples with fixed length and types, readonly, and enum versus a union of strings and &lt;code&gt;as const&lt;/code&gt;." />
+    <link rel="canonical" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-04.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-04.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-04.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-04.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="Arrays, tuples and enums — TypeScript | FAYBIT" />
+    <meta property="og:description" content="Typing arrays two ways, tuples with fixed length and types, readonly, and enum versus a union of strings and &lt;code&gt;as const&lt;/code&gt;." />
+    <meta property="og:url" content="https://faybit.vercel.app/en/typescript-learning/lessons/ts-04.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"Arrays, tuples and enums","item":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-04.html"}]},{"@type":"LearningResource","name":"Arrays, tuples and enums","description":"Typing arrays two ways, tuples with fixed length and types, readonly, and enum versus a union of strings and <code>as const</code>.","url":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-04.html","inLanguage":"en","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">Skip to content</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/en/typescript-learning/lessons/index.html">Lessons</a><a href="/typescript-learning/lessons/ts-04.html" hreflang="ar" lang="ar">العربية</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">Lesson 4 of 28</p>
+      <h1 class="lp-h1">Arrays, tuples and enums</h1>
+      <p class="lp-lead">Typing arrays two ways, tuples with fixed length and types, readonly, and enum versus a union of strings and &lt;code&gt;as const&lt;/code&gt;.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-4">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="en" dir="ltr"><article class="content-card"><h2>Arrays</h2><p>An array of numbers is written <code>number[]</code> or <code>Array&lt;number&gt;</code>; they are identical. An empty <code>[]</code> initialized without a type is inferred as <code>never[]</code> in strict mode unless you write the type, so write <code>const xs: number[] = []</code>. To protect an array from mutation use <code>readonly number[]</code> or <code>ReadonlyArray&lt;number&gt;</code>; <code>push</code> and <code>sort</code> then disappear from the type. With <code>noUncheckedIndexedAccess</code> <code>xs[0]</code> becomes <code>number | undefined</code>, which is more honest.</p></article><article class="content-card"><h2>Tuples</h2><p>A tuple is an array with a fixed length and a type per position: <code>[string, number]</code>. It suits returning two values from a function and can be labeled for documentation: <code>[name: string, age: number]</code>. It supports optional elements <code>[string, number?]</code> and rest elements <code>[string, ...number[]]</code>. Access beyond the length is rejected at compile time. React uses them in <code>useState</code>, for example.</p></article><article class="content-card"><h2>enum versus a union of strings</h2><p>An <code>enum</code> generates a real object at run time: a numeric one assigns sequential numbers automatically and supports reverse lookup, and a string one <code>enum Role { Admin = "admin" }</code> is clearer. The catch is that enum is a feature that is not part of JavaScript, some transpilers do not support <code>const enum</code>, and settings like <code>erasableSyntaxOnly</code> forbid it. The modern alternative is a plain object with <code>as const</code> and a derived type, or a union of string literals. It works with every tool and adds no foreign code.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>Use a tuple for fixed-shape multiple values, readonly for protection, and an "as const object + derived type" as the modern alternative to enum.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>Code example</span><h2>TypeScript code</h2></div>
+</div>
+<pre dir="ltr"><code>const scores: number[] = [90, 72, 85];
+const names: Array&lt;string&gt; = ["Sara", "Omar"];
+const empty: string[] = [];
+empty.push("first");
+const frozen: readonly number[] = [1, 2, 3];
+// @ts-expect-error readonly arrays have no push
+frozen.push(4);
+type Point = [x: number, y: number];
+const origin: Point = [0, 0];
+function move(p: Point, dx: number): Point {
+return [p[0] + dx, p[1]];
+}
+console.log(move(origin, 5));
+// @ts-expect-error a Point has exactly two elements
+const bad: Point = [1, 2, 3];
+enum Level { Low, Mid, High }
+console.log(Level.Mid, Level[2]);
+const Role = { Admin: "admin", Guest: "guest" } as const;
+type Role = (typeof Role)[keyof typeof Role];
+function canEdit(r: Role): boolean {
+return r === Role.Admin;
+}
+console.log(canEdit("admin"), canEdit(Role.Guest));
+const [first, ...rest] = scores;
+console.log(first, rest, names.length, empty, frozen.length, bad.length);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">[ 5, 0 ]
+1 High
+true false
+90 [ 72, 85 ] 2 [ 'first' ] 4 3</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>Understanding the code</h3>
+<div><p>The <code>Point</code> tuple rejects three elements at compile time (the line still runs because types are erased, so <code>bad.length</code> shows 3). The numeric <code>enum Level</code> starts at zero so <code>Level.Mid</code> is 1 and <code>Level[2]</code> is a reverse lookup giving <code>High</code>. The <code>Role</code> object with <code>as const</code> and its derived type gives the same benefit without an enum; notice the same name is used for a value and for a type.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>Try it yourself</span><h2>Try it yourself</h2></div>
+</div>
+<p class="practice-description">Define a tuple named &lt;code&gt;Range&lt;/code&gt; of two numbers (start and end) and write a function &lt;code&gt;size&lt;/code&gt; that returns the difference, then print &lt;code&gt;size([3, 10])&lt;/code&gt;.</p>
+<div class="practice-output">
+<span>Output</span>
+<div aria-live="polite">The result will appear here.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">Go deeper</h2><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Array elements and safe indexing</h2><p><code>xs[5]</code> on a 3-element array gives <code>undefined</code> at run time but TypeScript says <code>number</code>. Enabling <code>noUncheckedIndexedAccess</code> changes the type to <code>number | undefined</code> so you must check for existence. It is not part of <code>strict</code> but is recommended for new projects. For loops use <code>for...of</code>, which does not go through indexes.</p><pre><code>const xs = [10, 20, 30];
+const v = xs[5];        // number (without the flag)
+// with noUncheckedIndexedAccess: number | undefined
+if (v !== undefined) console.log(v + 1);</code></pre></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>as const object versus enum in detail</h2><p><code>as const</code> makes the object read-only with literal values, <code>typeof Role</code> gives the object type and <code>keyof typeof Role</code> its keys, and indexing by the keys gives the union of values. You gain: no extra code, and values are compatible with plain strings coming from an API (<code>"admin"</code> is accepted directly) whereas a string enum does not accept a plain string. You lose: enum gives one name for type and value with ease, and reverse lookup for numeric ones.</p><p>The practical takeaway: for values exchanged with the outside (JSON, a database) prefer a union or <code>as const</code>.</p></article><article class="content-card iq-card"><div class="info-label">Interview questions</div><h2>Interview questions</h2><p>Questions that keep coming up in job interviews. Answer out loud first, then open the model answer.</p><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">What is the difference between a tuple and an array type?</span></summary><div class="iq-a"><p>A tuple has a fixed length and a specific type per position, an array has an open length and one element type.</p></div></details><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">How do I prevent an array from being modified?</span></summary><div class="iq-a"><p>I write its type as <code>readonly T[]</code> or use <code>as const</code> on the literal; this is a compile-time check only and does not freeze the array at run time (use <code>Object.freeze</code> for that).</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">What are the drawbacks of numeric enums?</span></summary><div class="iq-a"><p>In older versions it accepted nearly any number, it generates a two-way lookup object, hides value meaning when printed, and is hard to reorder without breaking stored data.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">Senior</span><span class="iq-q">What is <code>erasableSyntaxOnly</code> and why did it appear?</span></summary><div class="iq-a"><p>An option that forbids syntax needing real transformation (enum, namespace, parameter properties in classes) so all TypeScript can simply be erased, which lets Node run <code>.ts</code> files by just stripping types.</p></div></details></article><article class="content-card refs-card"><div class="info-label">Trusted references</div><h2>Trusted references</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#arrays" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Arrays</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/objects.html#tuple-types" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Tuple Types</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/enums.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Enums</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_arrays.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: TypeScript Arrays</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What is the difference between &lt;code&gt;number[]&lt;/code&gt; and &lt;code&gt;[number, number]&lt;/code&gt;?</strong></p><ul><li>The second has a fixed length of two</li><li>The first is faster</li><li>There is no difference</li><li>The second does not accept numbers</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The second has a fixed length of two</strong></p></details></li><li><p><strong>What does &lt;code&gt;readonly number[]&lt;/code&gt; prevent?</strong></p><ul><li>Using mutating methods such as &lt;code&gt;push&lt;/code&gt;</li><li>Reading the elements</li><li>Using &lt;code&gt;map&lt;/code&gt;</li><li>A &lt;code&gt;for&lt;/code&gt; loop</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Using mutating methods such as &lt;code&gt;push&lt;/code&gt;</strong></p></details></li><li><p><strong>What is an alternative to &lt;code&gt;enum&lt;/code&gt; that adds no TypeScript-specific code?</strong></p><ul><li>An &lt;code&gt;as const&lt;/code&gt; object and a derived type</li><li>&lt;code&gt;any[]&lt;/code&gt;</li><li>&lt;code&gt;void&lt;/code&gt;</li><li>&lt;code&gt;namespace&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>An &lt;code&gt;as const&lt;/code&gt; object and a derived type</strong></p></details></li><li><p><strong>What is the type of &lt;code&gt;const xs = [];&lt;/code&gt; inside a function in strict mode before any &lt;code&gt;push&lt;/code&gt;?</strong></p><ul><li>It evolves with what is added (evolving array) instead of a fixed &lt;code&gt;any[]&lt;/code&gt;</li><li>Always &lt;code&gt;string[]&lt;/code&gt;</li><li>&lt;code&gt;never&lt;/code&gt;</li><li>Always an error</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It evolves with what is added (evolving array) instead of a fixed &lt;code&gt;any[]&lt;/code&gt;</strong></p><p>With &lt;code&gt;noImplicitAny&lt;/code&gt; the compiler tracks an &quot;evolving&quot; array that takes the type of added elements; in a field or exported position write the type because it becomes &lt;code&gt;never[]&lt;/code&gt; or complains.</p></details></li><li><p><strong>Which definition makes &lt;code&gt;t[2]&lt;/code&gt; a compile-time error?</strong></p><ul><li>&lt;code&gt;let t: [number, number]&lt;/code&gt;</li><li>&lt;code&gt;let t: number[]&lt;/code&gt;</li><li>&lt;code&gt;let t: Array&amp;lt;number&amp;gt;&lt;/code&gt;</li><li>&lt;code&gt;let t: any[]&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;let t: [number, number]&lt;/code&gt;</strong></p><p>A tuple has a known length so index 2 is out of range, while ordinary arrays accept any numeric index.</p></details></li><li><p><strong>Why might a team ban &lt;code&gt;enum&lt;/code&gt;?</strong></p><ul><li>Because it generates code not in JavaScript and conflicts with erase-only tooling</li><li>Because it does not support strings</li><li>Because it slows the editor</li><li>Because it is forbidden in strict mode</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Because it generates code not in JavaScript and conflicts with erase-only tooling</strong></p><p>The &lt;code&gt;erasableSyntaxOnly&lt;/code&gt; option and running TypeScript directly in Node need syntax that can simply be erased, and enum is not.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-4">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <nav class="lp-pager" aria-label="All lessons in this course">
+        <a rel="prev" href="/en/typescript-learning/lessons/ts-03.html"><small>Previous lesson</small><strong>Basic types and type inference</strong></a>
+        <a rel="next" href="/en/typescript-learning/lessons/ts-05.html"><small>Next lesson</small><strong>Functions: parameters, returns and overloads</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/en/typescript-learning/lessons/index.html">All lessons in this course</a></p>
+    </main>
+  </body>
+</html>

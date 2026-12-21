@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>أنواع القوالب النصية (Template Literal Types) — TypeScript | FAYBIT</title>
+    <meta name="description" content="بناء أنواع نصية بقالب &lt;code&gt;`on${string}`&lt;/code&gt;، وCapitalize وUppercase، وتوليد أسماء أحداث ومسارات، وتحليل النصوص بـ infer." />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-14.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-14.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-14.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-14.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="أنواع القوالب النصية (Template Literal Types) — TypeScript | FAYBIT" />
+    <meta property="og:description" content="بناء أنواع نصية بقالب &lt;code&gt;`on${string}`&lt;/code&gt;، وCapitalize وUppercase، وتوليد أسماء أحداث ومسارات، وتحليل النصوص بـ infer." />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-14.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"أنواع القوالب النصية (Template Literal Types)","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-14.html"}]},{"@type":"LearningResource","name":"أنواع القوالب النصية (Template Literal Types)","description":"بناء أنواع نصية بقالب <code>`on${string}`</code>، وCapitalize وUppercase، وتوليد أسماء أحداث ومسارات، وتحليل النصوص بـ infer.","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-14.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-14.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 14 من 28</p>
+      <h1 class="lp-h1">أنواع القوالب النصية (Template Literal Types)</h1>
+      <p class="lp-lead">بناء أنواع نصية بقالب &lt;code&gt;`on${string}`&lt;/code&gt;، وCapitalize وUppercase، وتوليد أسماء أحداث ومسارات، وتحليل النصوص بـ infer.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-14">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>القوالب النصية كأنواع</h2><p>مثل قالب JavaScript لكن على مستوى الأنواع: <code>type Greeting = `hello ${string}`</code> يقبل كل نص يبدأ بـ <code>hello </code>. وعند وضع union داخل القالب يُنتج حاصل الضرب: <code>`${"a"|"b"}-${1|2}`</code> يعطي أربع قيم <code>"a-1" | "a-2" | "b-1" | "b-2"</code>. وأنواع المعالجة <code>Uppercase</code> و<code>Lowercase</code> و<code>Capitalize</code> و<code>Uncapitalize</code> تحوّل الحرفيات.</p></article><article class="content-card"><h2>توليد الأنواع: الأحداث والمسارات</h2><p>مع mapped types وإعادة التسمية بـ <code>as</code> تولّد واجهات كاملة: لكل خاصية <code>name</code> حدث <code>onNameChange</code>. وفي أنظمة الأحداث تضمن أن اسم الحدث مكتوب بشكل صحيح ويُعطى المستمع نوع الحمولة المناسب. وتُستخدم المسارات المنمّطة مثل <code>`/users/${number}`</code> لوصف عناوين API.</p></article><article class="content-card"><h2>التحليل بـ infer</h2><p>تستطيع تفكيك نص حرفي: <code>type Id&lt;S&gt; = S extends `user_${infer N}` ? N : never</code>. وتكرارًا تقسّم نصًا على فاصل: <code>Split&lt;"a.b.c", "."&gt;</code>. هذه أقوى أداة لكنها تُستخدم بحذر؛ مكتبات التوجيه (routers) تستعملها لاستخراج أسماء معاملات المسار <code>:id</code> وتجعلها مفتاحًا في كائن النتيجة.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>القوالب النصية تحوّل قواعد التسمية إلى أنواع يفحصها المترجم، وinfer يفككها.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>type Greeting = `hello ${string}`;
+const g: Greeting = "hello world";
+// @ts-expect-error does not start with "hello "
+const bad: Greeting = "hi there";
+type Side = "top" | "bottom";
+type Axis = "left" | "right";
+type Corner = `${Side}-${Axis}`;
+const c: Corner = "top-left";
+console.log(g, c);
+type Events&lt;T&gt; = {
+[K in keyof T &amp; string as `on${Capitalize&lt;K&gt;}Change`]: (value: T[K]) =&gt; void;
+};
+type Form = { name: string; age: number };
+const handlers: Events&lt;Form&gt; = {
+onNameChange: (v) =&gt; console.log("name -&gt;", v.toUpperCase()),
+onAgeChange: (v) =&gt; console.log("age -&gt;", v + 1),
+};
+handlers.onNameChange("sara");
+handlers.onAgeChange(30);
+type Params&lt;S extends string&gt; =
+S extends `${string}:${infer P}/${infer Rest}` ? P | Params&lt;`/${Rest}`&gt;
+: S extends `${string}:${infer P}` ? P
+: never;
+type RouteParams = Params&lt;"/users/:id/posts/:postId"&gt;; // "id" | "postId"
+const p: RouteParams[] = ["id", "postId"];
+console.log(p);
+type Upper = Uppercase&lt;"get"&gt; | Lowercase&lt;"POST"&gt;;
+const methods: Upper[] = ["GET", "post"];
+console.log(methods.join(","), bad);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">hello world top-left
+name -&gt; SARA
+age -&gt; 31
+[ 'id', 'postId' ]
+GET,post hi there</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p><code>Corner</code> يولّد أربع قيم من ضرب مجموعتين. <code>Events&lt;T&gt;</code> يحوّل كل خاصية إلى معالج اسمه <code>on…Change</code> ونوع وسيطه نوع الخاصية، فيعرف المترجم أن <code>v</code> نص في <code>onNameChange</code> ورقم في <code>onAgeChange</code>. <code>Params</code> يستخرج <code>id</code> و<code>postId</code> من المسار بالتكرار. وطبع <code>bad</code> يظهر لأن الأنواع تُمحى رغم رفض المترجم.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">عرّف نوع &lt;code&gt;Getter&amp;lt;N extends string&amp;gt;&lt;/code&gt; يعطي &lt;code&gt;get${Capitalize&amp;lt;N&amp;gt;}&lt;/code&gt; واستخدمه لنوع &lt;code&gt;"get" + "Name"&lt;/code&gt; ثم اطبع قيمة من هذا النوع.</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>نمط الأحداث الآمن (typed emitter)</h2><p>بدل <code>on(name: string, fn: Function)</code> تعرّف خريطة أحداث <code>type Events = { login: {id: number}; logout: void }</code> ويكون <code>on&lt;K extends keyof Events&gt;(name: K, fn: (p: Events[K]) =&gt; void)</code>. فالاسم الخاطئ يُرفض ونوع الحمولة يُستنتج من الاسم. ويمكن توليد أسماء <code>onLogin</code> بالقالب النصي. سنبني نسخة كاملة في درس الأنماط الآمنة.</p><pre><code>type Events = { login: { id: number }; logout: undefined };
+declare function on&lt;K extends keyof Events&gt;(
+name: K, fn: (payload: Events[K]) =&gt; void): void;
+on("login", (p) =&gt; p.id);   // p is { id: number }</code></pre></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>حدود الأنواع النصية</h2><p>الأنواع النصية تفحص <em>الشكل</em> لا <em>المعنى</em>: <code>`${number}px`</code> يقبل <code>"1e3px"</code> و<code>"-5px"</code>. ولا تتحقق من وجود الملف أو صحة البريد. استعملها لحراسة الاتفاقيات (التسمية، البادئات) لا للتحقق الأمني من المدخلات؛ هذا يحتاج فحصًا وقت التشغيل.</p></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">ما الـ template literal types؟</span></summary><div class="iq-a"><p>أنواع نصية تُبنى بقالب مثل <code>`on${string}`</code> وتقبل كل النصوص المطابقة للشكل.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">كيف تولّد أسماء getters من خصائص نوع؟</span></summary><div class="iq-a"><p>mapped type مع <code>as</code>: <code>[K in keyof T as `get${Capitalize&lt;K &amp; string&gt;}`]: () =&gt; T[K]</code>.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">لماذا نكتب <code>K &amp; string</code> داخل القالب؟</span></summary><div class="iq-a"><p>لأن <code>keyof T</code> قد يشمل number وsymbol، والقالب لا يقبل إلا string وnumber وbigint وboolean، فالتقاطع مع string يضيّق المفاتيح لنصوص.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">كيف تستخرج معاملات المسار من <code>"/a/:id/b/:slug"</code> وتبني كائنًا؟</span></summary><div class="iq-a"><p>نوع تكراري Params كالمثال يعطي union أسماء المعاملات، ثم <code>Record&lt;Params&lt;S&gt;, string&gt;</code> يكوّن الكائن؛ هذا ما تفعله الراوترات الحديثة.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: Template Literal Types</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">ملاحظات 4.1</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/mapped-types.html#key-remapping-via-as" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: إعادة تسمية المفاتيح</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: Template literals</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>كم قيمة يعطي &lt;code&gt;`${&quot;a&quot;|&quot;b&quot;}${1|2}`&lt;/code&gt;؟</strong></p><ul><li>4</li><li>2</li><li>3</li><li>1</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>4</strong></p></details></li><li><p><strong>ما وظيفة &lt;code&gt;Capitalize&amp;lt;&quot;abc&quot;&amp;gt;&lt;/code&gt;؟</strong></p><ul><li>يعطي النوع &lt;code&gt;&quot;Abc&quot;&lt;/code&gt;</li><li>يحوّل الكل لكبير</li><li>يحذف الحرف الأول</li><li>يعطي string</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يعطي النوع &lt;code&gt;&quot;Abc&quot;&lt;/code&gt;</strong></p></details></li><li><p><strong>أين تُستخدم هذه الأنواع عادةً؟</strong></p><ul><li>أسماء الأحداث والمسارات ومفاتيح مولَّدة</li><li>حسابات وقت التشغيل</li><li>ربط قاعدة البيانات</li><li>الأنماط الشكلية CSS</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>أسماء الأحداث والمسارات ومفاتيح مولَّدة</strong></p></details></li><li><p><strong>ماذا يحدث مع &lt;code&gt;type T = `${string}-${string}`; const x: T = &quot;a-b-c&quot;;&lt;/code&gt;؟</strong></p><ul><li>مقبول: يكفي وجود شرطة واحدة على الأقل</li><li>مرفوض لأن فيه شرطتين</li><li>مقبول فقط بـ as</li><li>يتحول إلى never</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>مقبول: يكفي وجود شرطة واحدة على الأقل</strong></p><p>&lt;code&gt;${string}&lt;/code&gt; قد يضم شرطات أيضًا فالمطابقة مرنة.</p></details></li><li><p><strong>ما سبب بطء الترجمة عند وضع union كبير داخل قالب؟</strong></p><ul><li>حاصل الضرب ينمو بسرعة وقد يتجاوز الحد المسموح</li><li>لأن النصوص بطيئة</li><li>لأن infer ممنوع</li><li>لأن القوالب تُنفذ وقت التشغيل</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>حاصل الضرب ينمو بسرعة وقد يتجاوز الحد المسموح</strong></p><p>اتحادان من 100 عضو يعطيان 10000 حالة، وهناك حد قرابة 100 ألف عضو.</p></details></li><li><p><strong>ما ناتج &lt;code&gt;type X = &quot;user_42&quot; extends `user_${infer N}` ? N : never&lt;/code&gt;؟</strong></p><ul><li>&lt;code&gt;&quot;42&quot;&lt;/code&gt;</li><li>&lt;code&gt;42&lt;/code&gt;</li><li>&lt;code&gt;never&lt;/code&gt;</li><li>&lt;code&gt;string&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;&quot;42&quot;&lt;/code&gt;</strong></p><p>infer داخل قالب نصي يلتقط جزءًا نصيًا حرفيًا؛ للحصول على رقم استخدم &lt;code&gt;${infer N extends number}&lt;/code&gt;.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-14">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <a rel="prev" href="/typescript-learning/lessons/ts-13.html"><small>الدرس السابق</small><strong>الأنواع المساعدة المدمجة (Utility Types)</strong></a>
+        <a rel="next" href="/typescript-learning/lessons/ts-15.html"><small>الدرس التالي</small><strong>الكلاسات في TypeScript</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>Functions: parameters, returns and overloads — TypeScript | FAYBIT</title>
+    <meta name="description" content="Optional, default and rest parameters, function types, void, this, overloads, and typing callbacks." />
+    <link rel="canonical" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-05.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-05.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-05.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-05.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="Functions: parameters, returns and overloads — TypeScript | FAYBIT" />
+    <meta property="og:description" content="Optional, default and rest parameters, function types, void, this, overloads, and typing callbacks." />
+    <meta property="og:url" content="https://faybit.vercel.app/en/typescript-learning/lessons/ts-05.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"Functions: parameters, returns and overloads","item":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-05.html"}]},{"@type":"LearningResource","name":"Functions: parameters, returns and overloads","description":"Optional, default and rest parameters, function types, void, this, overloads, and typing callbacks.","url":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-05.html","inLanguage":"en","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">Skip to content</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/en/typescript-learning/lessons/index.html">Lessons</a><a href="/typescript-learning/lessons/ts-05.html" hreflang="ar" lang="ar">العربية</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">Lesson 5 of 28</p>
+      <h1 class="lp-h1">Functions: parameters, returns and overloads</h1>
+      <p class="lp-lead">Optional, default and rest parameters, function types, void, this, overloads, and typing callbacks.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-5">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="en" dir="ltr"><article class="content-card"><h2>Optional, default and rest parameters</h2><p>An optional parameter takes a <code>?</code> and its type becomes <code>T | undefined</code>: <code>(name?: string)</code>. A default parameter <code>(n = 10)</code> infers its type from the value. A rest parameter is an array type: <code>(...nums: number[])</code>. Optional parameters must come after required ones. Do not confuse <code>name?: string</code> with <code>name: string | undefined</code>; the first can be omitted in a call while the second must be passed explicitly.</p></article><article class="content-card"><h2>Function types, callbacks and void</h2><p>A function type is written <code>(a: number, b: number) =&gt; number</code>. You can name it with <code>type</code> and pass it as a parameter (callback). The names inside the type are for documentation only. A <code>void</code> return type on a callback means "ignore what is returned": a function that returns a value can be passed where <code>() =&gt; void</code> is expected, which is intentional, for example <code>forEach</code> does not care what its callback returns. But a function declared with <code>: void</code> itself must not return a value.</p></article><article class="content-card"><h2>Overloads and this</h2><p>Overloads give one function more than one signature: you write the public signatures first and then the implementation, which callers do not see. Use them when the return type depends on the input type (a string returns an array, numbers return a number). But try a union or generics first because they are simpler. For functions that rely on <code>this</code> you declare its type as a fake first parameter <code>function f(this: Button)</code>, which is erased on compilation.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>Write parameter types explicitly, prefer default over optional parameters, and limit overloads to cases where the return depends on the input.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>Code example</span><h2>TypeScript code</h2></div>
+</div>
+<pre dir="ltr"><code>function greet(name: string, punctuation = "!", title?: string): string {
+const who = title ? title + " " + name : name;
+return "Hello " + who + punctuation;
+}
+console.log(greet("Sara"));
+console.log(greet("Omar", "?", "Dr."));
+function sum(...nums: number[]): number {
+return nums.reduce((a, b) =&gt; a + b, 0);
+}
+console.log(sum(), sum(1, 2, 3));
+type Compare&lt;T&gt; = (a: T, b: T) =&gt; number;
+const byLength: Compare&lt;string&gt; = (a, b) =&gt; a.length - b.length;
+console.log(["ccc", "a", "bb"].sort(byLength));
+const seen: number[] = [];
+[1, 2, 3].forEach((n) =&gt; seen.push(n)); // returns number, still fine for void
+console.log(seen);
+function parse(input: string): string[];
+function parse(input: number): number;
+function parse(input: string | number): string[] | number {
+return typeof input === "string" ? input.split(",") : input * 2;
+}
+const a = parse("x,y");   // string[]
+const b = parse(21);      // number
+console.log(a, b);
+// @ts-expect-error no overload accepts a boolean
+parse(true);
+interface Counter { count: number; inc(this: Counter): void }
+const c: Counter = { count: 0, inc() { this.count++; } };
+c.inc();
+console.log(c.count);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">Hello Sara!
+Hello Dr. Omar?
+0 6
+[ 'a', 'bb', 'ccc' ]
+[ 1, 2, 3 ]
+[ 'x', 'y' ] 42
+1</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>Understanding the code</h3>
+<div><p><code>punctuation</code> has a default so its type is <code>string</code> automatically, and <code>title?</code> is optional. <code>sum</code> accepts any number of numbers. <code>Compare&lt;T&gt;</code> is a generic function type used in <code>sort</code>. <code>forEach</code> accepts a callback that returns a number because its <code>void</code> type ignores the return. <code>parse</code> has two public signatures and one implementation; therefore <code>parse(true)</code> is rejected even though the implementation itself accepts a union.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>Try it yourself</span><h2>Try it yourself</h2></div>
+</div>
+<p class="practice-description">Write a function &lt;code&gt;repeat&lt;/code&gt; that takes a string and a count defaulting to 2 and returns the string repeated with a dash separator, then print &lt;code&gt;repeat("ab")&lt;/code&gt;.</p>
+<div class="practice-output">
+<span>Output</span>
+<div aria-live="polite">The result will appear here.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">Go deeper</h2><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Parameter variance and strictFunctionTypes</h2><p>When assigning a function to a function type the compiler checks parameters in reverse (contravariance): a function that accepts a wider type can stand in for one that accepts a narrower type, not the other way round. The option <code>strictFunctionTypes</code> (part of strict) enforces this for functions, while members written in method syntax stay lenient (bivariant) for compatibility reasons. Practical result: declare your events as function properties <code>onClick: (e: Ev) =&gt; void</code> to get stricter checking.</p><pre><code>type Handler = (e: MouseEvent) =&gt; void;
+const generic: (e: Event) =&gt; void = () =&gt; {};
+const ok: Handler = generic;   // accepts wider type: fine
+// const bad: (e: Event) =&gt; void = (e: MouseEvent) =&gt; {}; // error</code></pre></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Overloads: order and the implementation</h2><p>The compiler tries signatures from top to bottom and takes the first match, so put the most specific first. The implementation signature does not count as a public one and must be compatible with all of them. If you find yourself writing five overloads, a generic with a conditional type or separately named functions is usually clearer.</p></article><article class="content-card iq-card"><div class="info-label">Interview questions</div><h2>Interview questions</h2><p>Questions that keep coming up in job interviews. Answer out loud first, then open the model answer.</p><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">How do I make a parameter optional?</span></summary><div class="iq-a"><p>By adding <code>?</code> after its name, or by giving it a default value.</p></div></details><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">What return type is inferred for a function with no <code>return</code>?</span></summary><div class="iq-a"><p><code>void</code>.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">What is the difference between <code>void</code> and <code>undefined</code> as a return type?</span></summary><div class="iq-a"><p><code>undefined</code> means the function must explicitly return the value <code>undefined</code>, while <code>void</code> means "what is returned does not matter", so it is used for callbacks.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">Senior</span><span class="iq-q">What is parameter contravariance and why does it matter?</span></summary><div class="iq-a"><p>A function accepted in place of a function type must accept everything the expected type accepts (or more). This prevents passing a handler that expects a narrower type to a place where it will be called with a wider one and fail at run time.</p></div></details></article><article class="content-card refs-card"><div class="info-label">Trusted references</div><h2>Trusted references</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/functions.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: More on Functions</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#functions" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Functions in Everyday Types</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: Functions</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_functions.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: TypeScript Functions</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What is the type of &lt;code&gt;n&lt;/code&gt; in &lt;code&gt;function f(n = 10)&lt;/code&gt;?</strong></p><ul><li>&lt;code&gt;number&lt;/code&gt;</li><li>&lt;code&gt;any&lt;/code&gt;</li><li>&lt;code&gt;10&lt;/code&gt;</li><li>&lt;code&gt;unknown&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;number&lt;/code&gt;</strong></p></details></li><li><p><strong>Where must an optional parameter be placed?</strong></p><ul><li>After the required parameters</li><li>Before everything</li><li>Only after rest</li><li>Anywhere</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>After the required parameters</strong></p></details></li><li><p><strong>Why does &lt;code&gt;forEach&lt;/code&gt; accept a callback that returns a value?</strong></p><ul><li>Because &lt;code&gt;void&lt;/code&gt; in a callback type means ignore the return</li><li>Because TypeScript does not check callbacks</li><li>Because the value is removed automatically</li><li>Because it turns into &lt;code&gt;any&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Because &lt;code&gt;void&lt;/code&gt; in a callback type means ignore the return</strong></p></details></li><li><p><strong>Which is correct about &lt;code&gt;(x?: number)&lt;/code&gt; versus &lt;code&gt;(x: number | undefined)&lt;/code&gt;?</strong></p><ul><li>The first can be called with no argument and the second needs an explicit &lt;code&gt;undefined&lt;/code&gt;</li><li>No difference at all</li><li>The second is optional and the first required</li><li>The first forbids &lt;code&gt;undefined&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The first can be called with no argument and the second needs an explicit &lt;code&gt;undefined&lt;/code&gt;</strong></p><p>The &lt;code&gt;?&lt;/code&gt; makes the argument omittable whereas with the union the parameter stays required but its value may be &lt;code&gt;undefined&lt;/code&gt;.</p></details></li><li><p><strong>What happens with &lt;code&gt;const f: () =&amp;gt; void = () =&amp;gt; 42;&lt;/code&gt;?</strong></p><ul><li>Accepted because a void return in a function type ignores the value</li><li>Error because 42 is not void</li><li>Converts 42 to undefined</li><li>Deletes the function</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Accepted because a void return in a function type ignores the value</strong></p><p>This exception is deliberate so callbacks such as &lt;code&gt;forEach&lt;/code&gt; work. But declaring a function directly as &lt;code&gt;: void&lt;/code&gt; and returning a value is rejected.</p></details></li><li><p><strong>When are overloads worthwhile?</strong></p><ul><li>When the return type changes with the input type in a way a union cannot express</li><li>Always before any other solution</li><li>To speed up execution</li><li>To avoid writing types</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>When the return type changes with the input type in a way a union cannot express</strong></p><p>Overloads are heavier to read so use them when a union or generics are not enough.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-5">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <nav class="lp-pager" aria-label="All lessons in this course">
+        <a rel="prev" href="/en/typescript-learning/lessons/ts-04.html"><small>Previous lesson</small><strong>Arrays, tuples and enums</strong></a>
+        <a rel="next" href="/en/typescript-learning/lessons/ts-06.html"><small>Next lesson</small><strong>Objects: type versus interface</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/en/typescript-learning/lessons/index.html">All lessons in this course</a></p>
+    </main>
+  </body>
+</html>

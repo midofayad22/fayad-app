@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>TypeScript مع Vue وAngular — TypeScript | FAYBIT</title>
+    <meta name="description" content="Vue 3: &lt;code&gt;&amp;lt;script setup lang=&quot;ts&quot;&amp;gt;&lt;/code&gt; وdefineProps وdefineEmits وref وcomputed وPinia، وAngular: الخدمات والحقن والـ signals والنماذج…" />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-26.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-26.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-26.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-26.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="TypeScript مع Vue وAngular — TypeScript | FAYBIT" />
+    <meta property="og:description" content="Vue 3: &lt;code&gt;&amp;lt;script setup lang=&quot;ts&quot;&amp;gt;&lt;/code&gt; وdefineProps وdefineEmits وref وcomputed وPinia، وAngular: الخدمات والحقن والـ signals والنماذج…" />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-26.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"TypeScript مع Vue وAngular","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-26.html"}]},{"@type":"LearningResource","name":"TypeScript مع Vue وAngular","description":"Vue 3: <code>&lt;script setup lang=\"ts\"&gt;</code> وdefineProps وdefineEmits وref وcomputed وPinia، وAngular: الخدمات والحقن والـ signals والنماذج…","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-26.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-26.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 26 من 28</p>
+      <h1 class="lp-h1">TypeScript مع Vue وAngular</h1>
+      <p class="lp-lead">Vue 3: &lt;code&gt;&amp;lt;script setup lang=&quot;ts&quot;&amp;gt;&lt;/code&gt; وdefineProps وdefineEmits وref وcomputed وPinia، وAngular: الخدمات والحقن والـ signals والنماذج المكتوبة وRxJS، وvue-tsc وng build.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-26">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>Vue 3 مع TypeScript</h2><p>تضيف <code>lang="ts"</code> إلى <code>&lt;script setup&gt;</code>. تعريف الـ props بنوع مباشر: <code>const props = defineProps&lt;{ title: string; count?: number }&gt;()</code> والأحداث <code>defineEmits&lt;{ (e: "save", id: number): void }&gt;()</code> فيُفحص اسم الحدث وحمولته. <code>ref&lt;number&gt;(0)</code> يعطي <code>Ref&lt;number&gt;</code> وتصل لقيمته بـ <code>.value</code> في السكربت، و<code>computed</code> يستنتج نوعه من الدالة. وفحص القوالب <code>&lt;template&gt;</code> يحتاج <code>vue-tsc</code> بدل <code>tsc</code> (يفهم ملفات <code>.vue</code>)، ولذلك يصبح سكربت الفحص <code>vue-tsc --noEmit</code>. وPinia stores مكتوبة بالأنواع بشكل كامل.</p></article><article class="content-card"><h2>Angular: كتابة قوية افتراضيًا</h2><p>Angular مبنية بـ TypeScript ومشروعها الجديد يبدأ بـ <code>strict</code>. الخدمات كلاسات بـ <code>@Injectable</code> وتُحقن بـ <code>inject(MyService)</code> (أو المُنشئ) فيُستنتج النوع. <strong>Signals</strong> هي أسلوب التفاعل الحديث: <code>signal&lt;number&gt;(0)</code> و<code>computed(() =&gt; ...)</code> و<code>effect</code> وكلها عامة الأنواع. النماذج المكتوبة <code>FormControl&lt;string&gt;</code> تعطي قيمًا بنوعها الصحيح. والـ <code>HttpClient.get&lt;User[]&gt;(url)</code> يأخذ معامل نوع لكنه لا يتحقق وقت التشغيل. وRxJS عمادها <code>Observable&lt;T&gt;</code> مع المشغّلات <code>map</code> و<code>switchMap</code> التي تحفظ الأنواع. والقوالب تُفحص بأنواعها بـ <code>strictTemplates</code>.</p></article><article class="content-card"><h2>ما يجمع الإطارات</h2><p>المبادئ واحدة: (1) نوع صريح عند حدود المكوّن (props/inputs/emits/outputs). (2) حالة بالاتحاد المميَّز. (3) التحقق من بيانات الخادم وقت التشغيل مهما كان معامل النوع. (4) فحص الأنواع في CI بأداة الإطار (<code>vue-tsc</code> أو <code>ng build</code>). (5) اشتق الأنواع من مصدر واحد (مخطط API أو Zod). وإن كنت تتعلم إطارًا هنا فابدأ بدورة الإطار نفسه ثم عد لتقوية الأنواع.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>الأنواع عند حدود المكوّن، وأدوات فحص الإطار في CI، والتحقق من البيانات الخارجية بغض النظر عن معامل النوع.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>// Mini reactivity primitives that mirror Vue's ref/computed and Angular's signal.
+interface Ref&lt;T&gt; { value: T }
+function ref&lt;T&gt;(initial: T): Ref&lt;T&gt; { return { value: initial }; }
+function computed&lt;T&gt;(getter: () =&gt; T): { readonly value: T } {
+return { get value() { return getter(); } };
+}
+const count = ref(1);                          // Ref&lt;number&gt;
+const double = computed(() =&gt; count.value * 2);
+count.value = 5;
+console.log(double.value);
+// @ts-expect-error count holds a number
+count.value = "five";
+// defineProps / defineEmits style: types carry the contract.
+interface Props { title: string; count?: number }
+type Emits = { save: [id: number]; cancel: [] };
+function defineEmits&lt;E extends Record&lt;string, unknown[]&gt;&gt;() {
+const log: string[] = [];
+return {
+emit&lt;K extends keyof E &amp; string&gt;(name: K, ...args: E[K]) { log.push(name + "(" + args.join(",") + ")"); },
+log,
+};
+}
+const emits = defineEmits&lt;Emits&gt;();
+emits.emit("save", 7);
+emits.emit("cancel");
+// @ts-expect-error "save" needs a number
+emits.emit("save", "7");
+const props: Props = { title: "Panel" };
+console.log(props.title, props.count ?? 0, emits.log);
+// Angular-style typed signal with an injectable service token.
+interface Signal&lt;T&gt; { (): T; set(v: T): void }
+function signal&lt;T&gt;(initial: T): Signal&lt;T&gt; {
+let v = initial;
+const s = (() =&gt; v) as Signal&lt;T&gt;;
+s.set = (next) =&gt; { v = next; };
+return s;
+}
+class Token&lt;T&gt; { constructor(readonly name: string) {} declare readonly _type?: T; }
+const registry = new Map&lt;Token&lt;unknown&gt;, unknown&gt;();
+function provide&lt;T&gt;(token: Token&lt;T&gt;, value: T): void { registry.set(token, value); }
+function inject&lt;T&gt;(token: Token&lt;T&gt;): T {
+if (!registry.has(token)) throw new Error("No provider for " + token.name);
+return registry.get(token) as T;
+}
+interface Api { users(): string[] }
+const API = new Token&lt;Api&gt;("API");
+provide(API, { users: () =&gt; ["Sara", "Omar"] });
+const users = signal&lt;string[]&gt;([]);
+users.set(inject(API).users());
+console.log(users().length, users()[0]);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">10
+Panel 0 [ 'save(7)', 'cancel()', 'save(7)' ]
+2 Sara</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p>الأجزاء الأولى تحاكي <code>ref</code> و<code>computed</code> في Vue: <code>Ref&lt;number&gt;</code> يرفض نصًا. <code>defineEmits</code> تستخدم خريطة <code>Emits</code> بمصفوفات معاملات (tuples) فيُفحص اسم الحدث وحمولته بأسلوب Vue 3.3+. والجزء الأخير بأسلوب Angular: <code>signal&lt;T&gt;</code> وحقن بـ <code>Token&lt;T&gt;</code> يربط الرمز بنوع الخدمة، فـ <code>inject(API)</code> يعطي <code>Api</code> بلا تأكيد من المستدعي.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">أضف الحدث &lt;code&gt;delete: [id: number, soft: boolean]&lt;/code&gt; إلى &lt;code&gt;Emits&lt;/code&gt; وأطلقه بقيم صحيحة ثم اطبع السجل.</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>القوالب خارج نطاق tsc</h2><p>ملفات <code>.vue</code> وقوالب Angular ليست TypeScript خالصًا، فلا يفحصها <code>tsc</code> وحده. في Vue تستخدم <code>vue-tsc</code> وفي Angular مترجم <code>ngc</code> مع <code>strictTemplates</code>. ومحرر VS Code يستخدم إضافة Vue (Volar) أو Angular Language Service لتقديم الإكمال في القوالب. إن لم تشغّل هذه الأدوات في CI فقد تمرّ أخطاء القوالب إلى الإنتاج رغم نجاح <code>tsc</code>.</p><pre><code>// package.json (Vue)
+"typecheck": "vue-tsc --noEmit"
+// package.json (Angular)
+"build": "ng build"   // strictTemplates in tsconfig angularCompilerOptions</code></pre></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>اختيار طريقة التفاعل: Signals مقابل RxJS</h2><p>Signals ممتازة للحالة المتزامنة داخل المكوّنات (قيمة حالية دائمًا، واعتماديات تلقائية). RxJS لتدفقات الزمن: أحداث متكررة، إلغاء، إعادة المحاولة، دمج مصادر. في Angular الحديثة تُستخدم معًا مع <code>toSignal</code> و<code>toObservable</code>. في Vue يؤدي <code>ref</code> دور signal، ويبقى RxJS اختياريًا.</p></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">كيف تفعّل TypeScript في مكوّن Vue؟</span></summary><div class="iq-a"><p>بإضافة <code>lang="ts"</code> إلى وسم <code>&lt;script setup&gt;</code>.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">ما الفرق بين <code>vue-tsc</code> و<code>tsc</code>؟</span></summary><div class="iq-a"><p><code>vue-tsc</code> يفهم ملفات <code>.vue</code> وقوالبها فيفحص الأنواع فيها، أما <code>tsc</code> فلا يعالجها.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">كيف تكتب خدمة Angular قابلة للاختبار؟</span></summary><div class="iq-a"><p>كلاس <code>@Injectable</code> يعتمد على واجهات أو رموز حقن لا تنفيذات مباشرة، فيمكن استبدال الاعتماديات في الاختبار بمزوّدات وهمية بالنوع نفسه.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">كيف تضمن تطابق أنواع الواجهة الأمامية مع الخادم؟</span></summary><div class="iq-a"><p>توليد الأنواع من مصدر مشترك (OpenAPI أو tRPC أو مخطط مشترك بـ Zod في monorepo) بدل كتابتها مرتين، مع التحقق وقت التشغيل عند الحدود.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://vuejs.org/guide/typescript/overview.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">Official docs</span><span class="refs-t" dir="auto">Vue: TypeScript</span></a></li><li><a href="https://vuejs.org/guide/typescript/composition-api.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">Official docs</span><span class="refs-t" dir="auto">Vue: Composition API مع TS</span></a></li><li><a href="https://angular.dev/guide/typescript-configuration" target="_blank" rel="noopener noreferrer"><span class="refs-src">Official docs</span><span class="refs-t" dir="auto">Angular: إعداد TypeScript</span></a></li><li><a href="https://angular.dev/guide/signals" target="_blank" rel="noopener noreferrer"><span class="refs-src">Official docs</span><span class="refs-t" dir="auto">Angular: Signals</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>أي أداة تفحص أنواع ملفات &lt;code&gt;.vue&lt;/code&gt;؟</strong></p><ul><li>&lt;code&gt;vue-tsc&lt;/code&gt;</li><li>&lt;code&gt;tsc&lt;/code&gt; وحده</li><li>&lt;code&gt;eslint&lt;/code&gt; فقط</li><li>&lt;code&gt;prettier&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;vue-tsc&lt;/code&gt;</strong></p></details></li><li><p><strong>ما فائدة &lt;code&gt;defineProps&amp;lt;{...}&amp;gt;()&lt;/code&gt;؟</strong></p><ul><li>تعريف الـ props بنوع يُفحص وقت الترجمة</li><li>جلب البيانات من الخادم</li><li>تحويل Vue إلى React</li><li>إنشاء حالة عامة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تعريف الـ props بنوع يُفحص وقت الترجمة</strong></p></details></li><li><p><strong>هل يتحقق &lt;code&gt;http.get&amp;lt;User[]&amp;gt;(url)&lt;/code&gt; من الرد وقت التشغيل؟</strong></p><ul><li>لا، هو معامل نوع فقط</li><li>نعم دائمًا</li><li>فقط في الوضع الصارم</li><li>فقط مع RxJS</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لا، هو معامل نوع فقط</strong></p></details></li><li><p><strong>ما الخطأ المحتمل: &lt;code&gt;const n = ref&amp;lt;number&amp;gt;(0); n = 5;&lt;/code&gt; ثم &lt;code&gt;n.value&lt;/code&gt;؟</strong></p><ul><li>n ثابت من نوع Ref: التعديل يكون بـ &lt;code&gt;n.value = 5&lt;/code&gt;</li><li>لا خطأ</li><li>ref ممنوعة</li><li>value غير موجودة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>n ثابت من نوع Ref: التعديل يكون بـ &lt;code&gt;n.value = 5&lt;/code&gt;</strong></p><p>إسناد قيمة إلى المتغير نفسه مرفوض لأنه &lt;code&gt;const&lt;/code&gt; ولأنه ليس رقمًا؛ القيمة داخل &lt;code&gt;.value&lt;/code&gt;.</p></details></li><li><p><strong>لماذا يفيد الحقن بـ &lt;code&gt;Token&amp;lt;T&amp;gt;&lt;/code&gt; مقارنة بنص اسم الخدمة؟</strong></p><ul><li>يربط الرمز بنوع الخدمة فتُرجع &lt;code&gt;inject&lt;/code&gt; النوع الصحيح دون تأكيد</li><li>أسرع وقت التشغيل</li><li>لأن النصوص ممنوعة</li><li>لا فائدة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يربط الرمز بنوع الخدمة فتُرجع &lt;code&gt;inject&lt;/code&gt; النوع الصحيح دون تأكيد</strong></p><p>النص لا يحمل معلومة نوع فيضطر المستدعي لكتابة النوع يدويًا وقد يخطئ.</p></details></li><li><p><strong>ما الذي يفحصه &lt;code&gt;strictTemplates&lt;/code&gt; في Angular؟</strong></p><ul><li>أنواع التعابير والارتباطات داخل قوالب HTML</li><li>سرعة التحميل</li><li>تنسيق الشيفرة</li><li>حجم الحزمة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>أنواع التعابير والارتباطات داخل قوالب HTML</strong></p><p>يكتشف أخطاء مثل تمرير نص إلى input رقمي أو استخدام خاصية غير موجودة.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-26">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <a rel="prev" href="/typescript-learning/lessons/ts-25.html"><small>الدرس السابق</small><strong>TypeScript مع React</strong></a>
+        <a rel="next" href="/typescript-learning/lessons/ts-27.html"><small>الدرس التالي</small><strong>ترحيل مشروع JavaScript إلى TypeScript</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>

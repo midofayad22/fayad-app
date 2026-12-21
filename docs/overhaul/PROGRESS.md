@@ -234,3 +234,7 @@ Checklist: [x] Adventure mechanics v2  [x] Zombie web-lab (supersedes the JS-onl
 - About "maker" section redesigned: identity card + stack + icon link cards (portfolio featured).
 - No-jolt loading: shell.css V10 (page fade-in, JS-filled areas reserve space + shimmer + fade), motion.js no longer blinks already-visible `.rv` content. Cross-page view transitions stay off (they would snapshot an empty navbar).
 - Profile page restyled to match the dashboard (css/profile-v4.css).
+
+## TypeScript track (Dec 21)
+- New track `ts` (28 lessons, AR+EN, `content/ts/`), stage 3 "تعمّق" after Advanced JavaScript. In-browser type-checking with vendored TypeScript 6.0.3 (`vendor/typescript-6.0.3`, `js/engine/ts-*.js`), shared checker used by tests (`tests/ts-content.test.mjs`, `tests/ts-engine.test.mjs`).
+- Registered site-wide (catalog, nav, home, about, footer, search index, sitemap, SEO, lesson pages AR/EN) and in Supabase (`0016_course_catalog_ts.sql`, applied additively).

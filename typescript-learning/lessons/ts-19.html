@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>الميزات الحديثة: decorators وusing وNoInfer وغيرها — TypeScript | FAYBIT</title>
+    <meta name="description" content="المزخرفات القياسية (TC39) بدل التجريبية، والكلمة accessor، وتصريحات using لإدارة الموارد، وNoInfer، وconst في معاملات النوع، والبدائل الحديثة للـ enum،…" />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-19.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-19.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-19.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-19.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="الميزات الحديثة: decorators وusing وNoInfer وغيرها — TypeScript | FAYBIT" />
+    <meta property="og:description" content="المزخرفات القياسية (TC39) بدل التجريبية، والكلمة accessor، وتصريحات using لإدارة الموارد، وNoInfer، وconst في معاملات النوع، والبدائل الحديثة للـ enum،…" />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-19.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"الميزات الحديثة: decorators وusing وNoInfer وغيرها","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-19.html"}]},{"@type":"LearningResource","name":"الميزات الحديثة: decorators وusing وNoInfer وغيرها","description":"المزخرفات القياسية (TC39) بدل التجريبية، والكلمة accessor، وتصريحات using لإدارة الموارد، وNoInfer، وconst في معاملات النوع، والبدائل الحديثة للـ enum،…","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-19.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-19.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 19 من 28</p>
+      <h1 class="lp-h1">الميزات الحديثة: decorators وusing وNoInfer وغيرها</h1>
+      <p class="lp-lead">المزخرفات القياسية (TC39) بدل التجريبية، والكلمة accessor، وتصريحات using لإدارة الموارد، وNoInfer، وconst في معاملات النوع، والبدائل الحديثة للـ enum، وTS 6 وTS 7.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-19">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>Decorators القياسية</h2><p>منذ TypeScript 5.0 تدعم اللغة المزخرفات وفق مواصفة TC39 (مرحلة 3) دون أي علم تجريبي، وهي <em>مختلفة</em> عن <code>experimentalDecorators</code> القديم الذي استخدمته Angular سنوات. المزخرف دالة تستقبل العنصر الأصلي وكائن سياق <code>context</code> يحمل النوع <code>kind</code> والاسم <code>name</code>، وتُرجع بديلًا: <code>function log(target, context: ClassMethodDecoratorContext)</code>. تُستخدم للتسجيل والقياس والتخزين المؤقت والتحقق. والكلمة <code>accessor</code> تُنشئ خاصية مع getter وsetter ضمنيين يمكن للمزخرف التحكم بهما.</p></article><article class="content-card"><h2>using وإدارة الموارد وNoInfer</h2><p>التصريح <code>using file = openFile()</code> (TS 5.2، من مقترح Explicit Resource Management) يستدعي <code>file[Symbol.dispose]()</code> تلقائيًا عند الخروج من النطاق ولو حدث استثناء، مثل <code>try/finally</code> لكن أنظف، و<code>await using</code> للموارد غير المتزامنة. يحتاج بيئة تشغيل تدعم <code>Symbol.dispose</code> (Node حديث) و<code>lib</code> مناسبة. أما <code>NoInfer&lt;T&gt;</code> (TS 5.4) فيمنع موضعًا معينًا من المشاركة في استنتاج <code>T</code>، فتُحدَّد القيمة الافتراضية من الوسيط الأول فقط.</p></article><article class="content-card"><h2>اتجاه اللغة: صيغة قابلة للحذف وTS 6/7</h2><p>الاتجاه الحالي أن تكون أنواع TypeScript <em>قابلة للحذف</em> كليًا: تشغّل Node الحديثة ملفات <code>.ts</code> بإزالة الأنواع فقط (type stripping)، والخيار <code>erasableSyntaxOnly</code> يمنع الصيغ التي تحتاج توليد شيفرة (enum وnamespace وخصائص الباراميتر). لذلك تفضّل اليوم الكائنات <code>as const</code> على enum. والإصدار 6.0 آخر إصدار مبني بشيفرة JavaScript، ويأتي 7.0 بمترجم أصلي مكتوب بلغة Go أسرع بكثير. موقع المنصة يستخدم 6.0 داخل المتصفح لأن 7 لا يوفّر واجهة JavaScript للمتصفح بعد.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>استخدم المزخرفات القياسية لا التجريبية، وusing لتنظيف الموارد، وصيغة قابلة للحذف لتتوافق مع Node والأدوات الحديثة.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>function logged&lt;This, Args extends unknown[], R&gt;(
+method: (this: This, ...args: Args) =&gt; R,
+context: ClassMethodDecoratorContext&lt;This, (this: This, ...args: Args) =&gt; R&gt;,
+) {
+const name = String(context.name);
+return function (this: This, ...args: Args): R {
+console.log("call " + name + "(" + args.join(",") + ")");
+return method.call(this, ...args);
+};
+}
+class Calc {
+@logged
+add(a: number, b: number): number { return a + b; }
+accessor total = 0;
+}
+const c = new Calc();
+console.log(c.add(2, 3));
+c.total += 5;
+console.log(c.total);
+function pick&lt;T extends string&gt;(options: T[], fallback: NoInfer&lt;T&gt;): T {
+return options[0] ?? fallback;
+}
+console.log(pick(["small", "large"], "small"));
+// @ts-expect-error "huge" is not one of the options; NoInfer stops it widening T
+pick(["small", "large"], "huge");
+function tuple&lt;const T extends readonly unknown[]&gt;(...xs: T): T {
+return xs;
+}
+const t = tuple("a", 1, true);           // readonly ["a", 1, true]
+console.log(t, t.length);
+const Mode = { Fast: "fast", Safe: "safe" } as const;   // erasable alternative to enum
+type Mode = (typeof Mode)[keyof typeof Mode];
+const m: Mode = Mode.Safe;
+console.log(m);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">call add(2,3)
+5
+5
+small
+[ 'a', 1, true ] 3
+safe</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p><code>logged</code> مزخرف قياسي للدوال: يستقبل الدالة وسياقها ويُرجع دالة بديلة تسجّل الاستدعاء ثم تنفذ الأصل. <code>accessor total</code> خاصية بـ getter/setter ضمنيين. <code>NoInfer&lt;T&gt;</code> يجعل <code>fallback</code> يُفحص مقابل <code>T</code> المستنتج من <code>options</code> فقط، فلا يتوسع T ليقبل <code>"huge"</code> رغم أن التنفيذ يطبعه عاديًا. و<code>const T</code> تحفظ tuple الحرفي دون <code>as const</code> عند الاستدعاء.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">اكتب مزخرف دوال &lt;code&gt;once&lt;/code&gt; يجعل الدالة تُنفذ مرة واحدة فقط ويُرجع نفس النتيجة بعدها (ابدأ من مزخرف &lt;code&gt;logged&lt;/code&gt;).</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>using: try/finally أنظف</h2><p><code>using</code> يربط تحرير المورد بنطاقه: عند الخروج (عاديًا أو باستثناء) تُستدعى <code>[Symbol.dispose]</code> بترتيب عكسي للتصريح. يغني عن كتل <code>try/finally</code> المتداخلة لملفات واتصالات وأقفال. تحتاج <code>lib: ["esnext.disposable"]</code> وبيئة تدعم الرمز. وهناك <code>DisposableStack</code> لتجميع عدة موارد. هذه الميزة مصممة لتبقى قابلة للحذف في الأنواع لكنها تحتاج تحويلًا من المترجم في الأهداف القديمة.</p><pre><code>function open(name: string) {
+return { name, [Symbol.dispose]() { console.log("closed", name); } };
+}
+{
+using a = open("a");
+using b = open("b");
+console.log("working");
+}  // closed b, then closed a</code></pre></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>ماذا حدث لـ enum وnamespace؟</h2><p>لم يُحذفا حفاظًا على الشيفرة الموجودة، لكن اللغة تتجه لفصل «الأنواع» عن «الشيفرة»: تشغيل Node لملفات <code>.ts</code> مباشرة بإزالة الأنواع لا يدعم enum وnamespace (إلا بعلم تحويل). النمط الحديث: <code>as const</code> للثوابت، وعبارات وحدات ES للتنظيم، وخصائص كلاس صريحة بدل parameter properties.</p></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">ما الـ decorators؟</span></summary><div class="iq-a"><p>دوال تُطبَّق على كلاس أو عضو بعلامة <code>@</code> لتعديل سلوكه أو إضافة بيانات عنه.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">ما الفرق بين decorators في Angular القديمة والقياسية؟</span></summary><div class="iq-a"><p>Angular استخدمت <code>experimentalDecorators</code> مع <code>emitDecoratorMetadata</code>؛ والقياسية TC39 بلا metadata وبكائن context، وهما غير متوافقتين فتحتاج المكتبة دعم أحدهما.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">متى تستخدم using؟</span></summary><div class="iq-a"><p>حين يكون لديك مورد يجب تحريره (ملف، اتصال، قفل) وأريد ضمان تحريره عند الخروج مهما حدث دون try/finally.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">كيف تؤثر خطة TypeScript 7 على مشروعك؟</span></summary><div class="iq-a"><p>المترجم الأصلي أسرع كثيرًا في الفحص والمحرر لكن واجهة JavaScript للأدوات المبنية على <code>typescript</code> تتغير، فأتحقق أن أدواتي (eslint وبناء الوثائق) متوافقة، وأبقي على 6.x حيث يلزم، وأستفيد من فصل الأنواع عن الشيفرة.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">ملاحظات 5.0: decorators</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">ملاحظات 5.2: using</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">ملاحظات 5.4: NoInfer</span></a></li><li><a href="https://nodejs.org/api/typescript.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">Node.js Docs</span><span class="refs-t" dir="auto">Node: تشغيل TypeScript</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما الفرق بين المزخرفات القياسية والتجريبية؟</strong></p><ul><li>القياسية وفق TC39 وتستقبل كائن context، والتجريبية قديمة بتوقيع مختلف</li><li>لا فرق</li><li>القياسية تعمل في المتصفح فقط</li><li>التجريبية أسرع</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>القياسية وفق TC39 وتستقبل كائن context، والتجريبية قديمة بتوقيع مختلف</strong></p></details></li><li><p><strong>ماذا يفعل &lt;code&gt;using&lt;/code&gt;؟</strong></p><ul><li>يستدعي dispose تلقائيًا عند الخروج من النطاق</li><li>يستورد وحدة</li><li>يعرّف نوعًا</li><li>يحذف متغيرًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يستدعي dispose تلقائيًا عند الخروج من النطاق</strong></p></details></li><li><p><strong>لماذا يُنصح بتجنب enum حاليًا؟</strong></p><ul><li>لأنه صيغة تحتاج توليد شيفرة وتتعارض مع type stripping</li><li>لأنه محذوف من اللغة</li><li>لأنه بطيء</li><li>لأنه لا يدعم النصوص</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لأنه صيغة تحتاج توليد شيفرة وتتعارض مع type stripping</strong></p></details></li><li><p><strong>ما الذي يميّز &lt;code&gt;NoInfer&amp;lt;T&amp;gt;&lt;/code&gt;؟</strong></p><ul><li>يمنع الموضع من التأثير في استنتاج T</li><li>يلغي الاستنتاج كليًا</li><li>يحوّل T إلى any</li><li>يُستخدم وقت التشغيل</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يمنع الموضع من التأثير في استنتاج T</strong></p><p>يبقى الموضع مفحوصًا مقابل T لكنه لا يقترح مرشحًا له، فلا يتوسع T بسببه.</p></details></li><li><p><strong>لماذا لا تعمل المزخرفات القديمة (&lt;code&gt;experimentalDecorators&lt;/code&gt;) مع توقيع المزخرفات القياسية؟</strong></p><ul><li>الأولى تستقبل (target, key, descriptor) والثانية (value, context)</li><li>لأنها محذوفة</li><li>لأنها تعمل بنفس الشكل</li><li>لأن context غير موجود</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>الأولى تستقبل (target, key, descriptor) والثانية (value, context)</strong></p><p>التوقيعان متنافيان؛ المكتبات مثل Angular قديمًا اعتمدت التجريبي وتنتقل تدريجيًا.</p></details></li><li><p><strong>ماذا يضمن &lt;code&gt;const T&lt;/code&gt; في &lt;code&gt;function f&amp;lt;const T&amp;gt;(x: T)&lt;/code&gt;؟</strong></p><ul><li>استنتاج حرفي للقراءة فقط كأن المستدعي كتب as const</li><li>أن T ثابت وقت التشغيل</li><li>منع تمرير الكائنات</li><li>تحويل T إلى string</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>استنتاج حرفي للقراءة فقط كأن المستدعي كتب as const</strong></p><p>مفيد للدوال التي تستقبل إعدادات أو مصفوفات وتريد الحفاظ على قيمها الدقيقة.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-19">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <a rel="prev" href="/typescript-learning/lessons/ts-18.html"><small>الدرس السابق</small><strong>tsconfig.json بالتفصيل</strong></a>
+        <a rel="next" href="/typescript-learning/lessons/ts-20.html"><small>الدرس التالي</small><strong>الأنواع مع الكود غير المتزامن</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>

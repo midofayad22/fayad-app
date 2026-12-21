@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>الأنواع العامة (Generics) ١: الأساسيات — TypeScript | FAYBIT</title>
+    <meta name="description" content="كتابة دوال وأنواع قابلة لإعادة الاستخدام بمعامل نوع &lt;code&gt;&amp;lt;T&amp;gt;&lt;/code&gt;، وكيف يُستنتج T، وgenerics للواجهات والمصفوفات." />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-09.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-09.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-09.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-09.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="الأنواع العامة (Generics) ١: الأساسيات — TypeScript | FAYBIT" />
+    <meta property="og:description" content="كتابة دوال وأنواع قابلة لإعادة الاستخدام بمعامل نوع &lt;code&gt;&amp;lt;T&amp;gt;&lt;/code&gt;، وكيف يُستنتج T، وgenerics للواجهات والمصفوفات." />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-09.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"الأنواع العامة (Generics) ١: الأساسيات","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-09.html"}]},{"@type":"LearningResource","name":"الأنواع العامة (Generics) ١: الأساسيات","description":"كتابة دوال وأنواع قابلة لإعادة الاستخدام بمعامل نوع <code>&lt;T&gt;</code>، وكيف يُستنتج T، وgenerics للواجهات والمصفوفات.","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-09.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-09.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 9 من 28</p>
+      <h1 class="lp-h1">الأنواع العامة (Generics) ١: الأساسيات</h1>
+      <p class="lp-lead">كتابة دوال وأنواع قابلة لإعادة الاستخدام بمعامل نوع &lt;code&gt;&amp;lt;T&amp;gt;&lt;/code&gt;، وكيف يُستنتج T، وgenerics للواجهات والمصفوفات.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-9">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>لماذا Generics؟</h2><p>دالة <code>first(xs: any[]): any</code> تُضيّع العلاقة بين المدخل والمخرج. الـ generics تحافظ عليها: <code>function first&lt;T&gt;(xs: T[]): T | undefined</code>. <code>T</code> «متغير نوع» يُحدد عند الاستدعاء، وغالبًا يستنتجه المترجم من الوسائط فلا تكتبه: <code>first([1,2])</code> يعطي <code>number | undefined</code>. هي أداة لجعل الشيفرة مرنة <em>وآمنة</em> معًا بدل الاختيار بين any والتكرار.</p></article><article class="content-card"><h2>أنواع وواجهات عامة</h2><p>يمكن للأنواع أن تأخذ معاملات: <code>interface Box&lt;T&gt; { value: T }</code> و<code>type Pair&lt;A, B&gt; = [A, B]</code>. المصفوفات نفسها عامة (<code>Array&lt;T&gt;</code>) وكذلك <code>Promise&lt;T&gt;</code> و<code>Map&lt;K, V&gt;</code>. ويمكن إعطاء معامل النوع قيمة افتراضية <code>&lt;T = string&gt;</code>. اختر أسماء واضحة عندما يكثر عددها: <code>TItem</code>، <code>TKey</code>.</p></article><article class="content-card"><h2>قاعدة: استخدم T مرتين على الأقل</h2><p>معامل النوع المفيد يربط شيئين: مدخلًا بمخرج، أو وسيطين ببعضهما. إن ظهر <code>T</code> مرة واحدة فقط فغالبًا لا حاجة له: <code>function log&lt;T&gt;(x: T): void</code> تعادل <code>(x: unknown)</code>. وتجنب الإفراط في التجريد: generics معقدة أصعب قراءة من تكرار بسيط.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>معامل النوع يربط المدخل بالمخرج. دع المترجم يستنتجه، ولا تستخدمه إن ظهر مرة واحدة.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>function first&lt;T&gt;(xs: T[]): T | undefined {
+return xs[0];
+}
+const n = first([10, 20]);        // number | undefined
+const s = first(["a", "b"]);      // string | undefined
+console.log(n, s, first([]));
+interface Box&lt;T&gt; { value: T }
+const num: Box&lt;number&gt; = { value: 42 };
+const txt: Box&lt;string&gt; = { value: "hi" };
+console.log(num.value + 1, txt.value.toUpperCase());
+function pair&lt;A, B&gt;(a: A, b: B): [A, B] {
+return [a, b];
+}
+const p = pair("age", 30);        // [string, number]
+console.log(p);
+function map&lt;T, U&gt;(xs: T[], fn: (x: T) =&gt; U): U[] {
+const out: U[] = [];
+for (const x of xs) out.push(fn(x));
+return out;
+}
+const lens = map(["aa", "b", "cccc"], (w) =&gt; w.length); // number[]
+console.log(lens);
+type Result&lt;T, E = string&gt; = { ok: true; value: T } | { ok: false; error: E };
+function safeDiv(a: number, b: number): Result&lt;number&gt; {
+return b === 0 ? { ok: false, error: "div by zero" } : { ok: true, value: a / b };
+}
+console.log(safeDiv(6, 3), safeDiv(1, 0));
+const cache = new Map&lt;string, Box&lt;number&gt;&gt;();
+cache.set("x", { value: 1 });
+console.log(cache.get("x")?.value);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">10 a undefined
+43 HI
+[ 'age', 30 ]
+[ 2, 1, 4 ]
+{ ok: true, value: 2 } { ok: false, error: 'div by zero' }
+1</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p><code>first</code> تحافظ على نوع العناصر: مصفوفة أرقام تعطي رقمًا. <code>map</code> تستخدم معاملين <code>T</code> و<code>U</code> فيُستنتج <code>U</code> من ناتج الدالة (هنا <code>number</code>). <code>Result&lt;T, E = string&gt;</code> نوع عام باتحاد مميَّز ومعامل ثانٍ افتراضي، وهو نمط شائع لإرجاع النجاح أو الخطأ بلا استثناءات. و<code>Map&lt;string, Box&lt;number&gt;&gt;</code> مثال على توليف الأنواع العامة.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">اكتب دالة عامة &lt;code&gt;last&lt;/code&gt; تُرجع آخر عنصر في مصفوفة (أو &lt;code&gt;undefined&lt;/code&gt;) ثم اطبع &lt;code&gt;last([1,2,3])&lt;/code&gt;.</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>كيف يستنتج المترجم T</h2><p>يجمع المترجم «مرشحين» لـ T من كل الوسائط ثم يختار نوعًا يناسب الجميع. إن لم يجد (رقم ونص) يأخذ أول مرشح ويشكو من الباقي. يمكنك توجيه الاستنتاج بقيد <code>extends</code> (الدرس التالي) أو بكتابة T صراحة. ويسلك الاستنتاج أيضًا من نوع إرجاع الـ callback كما في <code>map</code> فيجد <code>U</code> من الدالة المُمرَّرة.</p><pre><code>function pick&lt;T&gt;(a: T, b: T): T { return a; }
+pick(1, 2);                        // T = number
+pick&lt;string | number&gt;(1, "a");     // explicit T</code></pre></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>الـ Generics تُمحى</h2><p>الأنواع العامة لا وجود لها وقت التشغيل: لا يمكنك كتابة <code>new T()</code> ولا <code>typeof T</code> ولا <code>x instanceof T</code>. إن أردت إنشاء كائن من نوع عام فمرّر <em>الدالة المنشئة</em> كوسيط: <code>create&lt;T&gt;(ctor: new () =&gt; T): T</code>.</p></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">ما الـ generics؟</span></summary><div class="iq-a"><p>طريقة لكتابة دوال وأنواع تعمل مع أنواع مختلفة مع الحفاظ على العلاقة بينها، عبر معامل نوع مثل <code>T</code>.</p></div></details><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">لماذا لا نستخدم any بدلًا من generics؟</span></summary><div class="iq-a"><p><code>any</code> يُفقد النوع بعد الدالة، أما generics فتُبقي النوع الدقيق للمخرج وتعطي إكمالًا وفحصًا صحيحين.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">هل تبقى الأنواع العامة وقت التشغيل؟</span></summary><div class="iq-a"><p>لا، تُمحى بالكامل عند الترجمة؛ لذلك لا يمكن استخدام <code>T</code> في تعبيرات وقت التشغيل مثل <code>new T()</code>.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">متى يكون معامل النوع علامة سيئة (code smell)؟</span></summary><div class="iq-a"><p>حين يظهر مرة واحدة، أو يظهر في نوع الإرجاع فقط (تأكيد نوع مقنّع)، أو حين تتشعب القيود بحيث تصبح التواقيع أصعب قراءة من التكرار.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/generics.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: Generics</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/functions.html#generic-functions" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: الدوال العامة</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_basic_generics.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: Generics</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: Array.map</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا يفيد &lt;code&gt;&amp;lt;T&amp;gt;&lt;/code&gt; في &lt;code&gt;function id&amp;lt;T&amp;gt;(x: T): T&lt;/code&gt;؟</strong></p><ul><li>يربط نوع المخرج بنوع المدخل</li><li>يحوّل x إلى any</li><li>يجعل الدالة أسرع</li><li>يمنع الأرقام</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يربط نوع المخرج بنوع المدخل</strong></p></details></li><li><p><strong>كيف يُحدَّد T عادةً؟</strong></p><ul><li>يستنتجه المترجم من الوسائط</li><li>يجب كتابته دائمًا</li><li>يُحدد وقت التشغيل</li><li>يساوي any</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يستنتجه المترجم من الوسائط</strong></p></details></li><li><p><strong>متى لا حاجة لمعامل نوع؟</strong></p><ul><li>عندما يظهر مرة واحدة فقط</li><li>عندما تكون الدالة async</li><li>عندما تأخذ مصفوفة</li><li>أبدًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>عندما يظهر مرة واحدة فقط</strong></p></details></li><li><p><strong>ما نوع &lt;code&gt;x&lt;/code&gt;؟ &lt;code&gt;function f&amp;lt;T&amp;gt;(a: T, b: T): T { return a; } const x = f(1, &quot;a&quot;);&lt;/code&gt;</strong></p><ul><li>خطأ: لا يوجد T واحد يناسب الرقم والنص</li><li>x من النوع &lt;code&gt;string | number&lt;/code&gt;</li><li>x من النوع &lt;code&gt;any&lt;/code&gt;</li><li>يعمل دون مشاكل</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>خطأ: لا يوجد T واحد يناسب الرقم والنص</strong></p><p>المترجم يستنتج T من أول وسيط (&lt;code&gt;number&lt;/code&gt;) ثم يرفض النص. لحل ذلك اكتب &lt;code&gt;f&amp;lt;string | number&amp;gt;(1, &quot;a&quot;)&lt;/code&gt; أو استخدم معاملين.</p></details></li><li><p><strong>ما الخلل في &lt;code&gt;function parse&amp;lt;T&amp;gt;(json: string): T { return JSON.parse(json); }&lt;/code&gt;؟</strong></p><ul><li>T لا يرتبط بأي مدخل: هو تأكيد نوع مقنّع بلا تحقق</li><li>لا يترجم</li><li>بطيء</li><li>JSON.parse ممنوع</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>T لا يرتبط بأي مدخل: هو تأكيد نوع مقنّع بلا تحقق</strong></p><p>دالة تُرجع T دون أن يظهر في المعاملات تعد بنوع لا تضمنه؛ الأفضل إرجاع unknown والتحقق، أو مخطط تحقق.</p></details></li><li><p><strong>ما معنى &lt;code&gt;type Result&amp;lt;T, E = string&amp;gt;&lt;/code&gt;؟</strong></p><ul><li>E اختياري ويأخذ string إن لم يُحدد</li><li>E يجب أن يكون string دائمًا</li><li>T يساوي E</li><li>نوع ثابت بلا معاملات</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>E اختياري ويأخذ string إن لم يُحدد</strong></p><p>القيمة الافتراضية لمعامل النوع تعمل مثل الوسائط الافتراضية للدوال.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-9">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <a rel="prev" href="/typescript-learning/lessons/ts-08.html"><small>الدرس السابق</small><strong>التضييق (Narrowing) وحُرّاس الأنواع</strong></a>
+        <a rel="next" href="/typescript-learning/lessons/ts-10.html"><small>الدرس التالي</small><strong>الأنواع العامة ٢: القيود والكلاسات العامة</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>tsconfig.json بالتفصيل — TypeScript | FAYBIT</title>
+    <meta name="description" content="أهم الخيارات: target وmodule وmoduleResolution وstrict وعائلته، وnoUncheckedIndexedAccess وverbatimModuleSyntax وskipLibCheck، وextends وinclude…" />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-18.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-18.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-18.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-18.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="tsconfig.json بالتفصيل — TypeScript | FAYBIT" />
+    <meta property="og:description" content="أهم الخيارات: target وmodule وmoduleResolution وstrict وعائلته، وnoUncheckedIndexedAccess وverbatimModuleSyntax وskipLibCheck، وextends وinclude…" />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-18.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"tsconfig.json بالتفصيل","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-18.html"}]},{"@type":"LearningResource","name":"tsconfig.json بالتفصيل","description":"أهم الخيارات: target وmodule وmoduleResolution وstrict وعائلته، وnoUncheckedIndexedAccess وverbatimModuleSyntax وskipLibCheck، وextends وinclude…","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-18.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-18.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 18 من 28</p>
+      <h1 class="lp-h1">tsconfig.json بالتفصيل</h1>
+      <p class="lp-lead">أهم الخيارات: target وmodule وmoduleResolution وstrict وعائلته، وnoUncheckedIndexedAccess وverbatimModuleSyntax وskipLibCheck، وextends وinclude وreferences، وإعدادات جاهزة للويب وNode.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-18">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>الخيارات الأساسية</h2><p><code>target</code> يحدد إصدار JavaScript الناتج (ES2022 أو أحدث مناسب للمتصفحات والـ Node الحديثة، ولا حاجة لتحويلات قديمة). <code>module</code> نظام الوحدات الناتج و<code>moduleResolution</code> طريقة البحث عن الوحدات: <code>nodenext</code> لـ Node و<code>bundler</code> مع Vite وwebpack. <code>lib</code> يحدد التعريفات المتاحة (أضف <code>DOM</code> للمتصفح). <code>outDir</code> و<code>rootDir</code> لمخرجات البناء، و<code>noEmit</code> لفحص الأنواع فقط (حين يتولى مُجمّع آخر التحويل). و<code>include</code>/<code>exclude</code> يحددان الملفات.</p></article><article class="content-card"><h2>الصرامة: strict وما بعدها</h2><p><code>"strict": true</code> يفعّل مجموعة: <code>strictNullChecks</code> و<code>noImplicitAny</code> و<code>strictFunctionTypes</code> و<code>strictBindCallApply</code> و<code>strictPropertyInitialization</code> و<code>noImplicitThis</code> و<code>useUnknownInCatchVariables</code> و<code>alwaysStrict</code>. وهي ما يمنح TypeScript قيمته؛ المشروع الجديد يبدأ بها دائمًا. وخارج المجموعة خيارات ننصح بها: <code>noUncheckedIndexedAccess</code> (الفهرسة تعطي <code>| undefined</code>)، <code>exactOptionalPropertyTypes</code> (الفرق بين الغياب وundefined)، <code>noImplicitOverride</code>، <code>noFallthroughCasesInSwitch</code>، <code>noImplicitReturns</code>.</p></article><article class="content-card"><h2>الأداء والبنية: extends وreferences</h2><p><code>"extends": "./tsconfig.base.json"</code> لتشارك إعدادات بين مشاريع. و<code>skipLibCheck</code> يتخطى فحص ملفات <code>.d.ts</code> فيوفر وقتًا كبيرًا. و<code>isolatedModules</code> و<code>verbatimModuleSyntax</code> يضمنان أن كل ملف يمكن تحويله بمفرده (شرط أدوات مثل esbuild وSWC وVite). و<code>incremental</code> مع <code>composite</code> و<code>references</code> لتقسيم مشروع كبير إلى أجزاء تُبنى تدريجيًا (monorepo). والأمر <code>tsc --showConfig</code> يعرض الإعداد النهائي بعد الدمج، و<code>tsc --init</code> ينشئ ملفًا افتراضيًا.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>ابدأ بـ strict وأضف noUncheckedIndexedAccess، واختر module وmoduleResolution حسب بيئة التشغيل (Node أم مُجمِّع).</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>interface CompilerOptions {
+target: string;
+module: string;
+moduleResolution: "nodenext" | "bundler";
+strict: boolean;
+noUncheckedIndexedAccess?: boolean;
+skipLibCheck?: boolean;
+noEmit?: boolean;
+lib?: string[];
+}
+interface TsConfig { extends?: string; compilerOptions: CompilerOptions; include: string[] }
+const node = {
+compilerOptions: {
+target: "ES2022", module: "nodenext", moduleResolution: "nodenext",
+strict: true, noUncheckedIndexedAccess: true, skipLibCheck: true,
+},
+include: ["src"],
+} satisfies TsConfig;
+const web = {
+extends: "./tsconfig.base.json",
+compilerOptions: {
+target: "ES2022", module: "esnext", moduleResolution: "bundler",
+strict: true, noEmit: true, lib: ["ES2022", "DOM"],
+},
+include: ["src"],
+} satisfies TsConfig;
+function describe(c: TsConfig): string {
+const o = c.compilerOptions;
+const flags = [o.strict &amp;&amp; "strict", o.noUncheckedIndexedAccess &amp;&amp; "indexed", o.noEmit &amp;&amp; "noEmit"]
+.filter(Boolean);
+return o.moduleResolution + " | " + flags.join("+");
+}
+console.log(describe(node));
+console.log(describe(web));
+console.log(JSON.stringify(node.compilerOptions).length &gt; 50);
+// What strict and noUncheckedIndexedAccess protect you from:
+const names: string[] = ["Sara"];
+const second = names[1];                 // string without the flag, string | undefined with it
+console.log((second ?? "none").toUpperCase());
+function len(s: string | null): number {
+// @ts-expect-error strictNullChecks: s may be null
+return s.length;
+}
+console.log(len("abc"));</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">nodenext | strict+indexed
+bundler | strict+noEmit
+true
+NONE
+3</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p>نموذج نوعي مبسّط لـ <code>tsconfig</code> يتيح لـ <code>satisfies</code> التحقق من إعدادين (Node وويب) دون توسيع أنواعهما. <code>describe</code> تلخص أهم الأعلام. وآخر الشيفرة يبين فائدة الخيارات: مع <code>noUncheckedIndexedAccess</code> يصبح <code>names[1]</code> من النوع <code>string | undefined</code> فتحتاج <code>??</code>، ومع <code>strictNullChecks</code> يُرفض <code>s.length</code> على قيمة قد تكون <code>null</code> (يعمل فعليًا هنا لأن القيمة نص).</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">عدّل &lt;code&gt;describe&lt;/code&gt; بحيث تُضيف &lt;code&gt;skipLibCheck&lt;/code&gt; إلى قائمة الأعلام، ثم اطبع وصف إعداد &lt;code&gt;node&lt;/code&gt;.</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>إعدادان مختلفان: TypeScript للفحص ومُجمِّع للتحويل</h2><p>في معظم تطبيقات الويب الحديثة (Vite، Next، esbuild) لا يُحوِّل <code>tsc</code> الشيفرة؛ المُجمِّع يمحو الأنواع فقط ويفحص <code>tsc --noEmit</code> منفصلًا في CI والمحرر. لذلك تضبط <code>noEmit: true</code> وتفعّل <code>isolatedModules</code> كي لا تستخدم ميزات تحتاج فهم الملفات الأخرى (مثل <code>const enum</code> عبر الملفات). النتيجة سرعة بناء عالية مع أمان أنواع كامل.</p><pre><code>// package.json scripts
+"build": "vite build",
+"typecheck": "tsc --noEmit",
+"dev": "vite"</code></pre></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>ترقية الصرامة تدريجيًا</h2><p>مشروع قائم لا يتحمل <code>strict</code> دفعة واحدة؟ فعّل الأعلام واحدًا واحدًا: ابدأ بـ <code>noImplicitAny</code> ثم <code>strictNullChecks</code> (الأكثر تأثيرًا) ثم الباقي، وأصلح بعدها كل علم في طلب دمج مستقل. ويمكن ملف tsconfig ثانٍ صارم للمجلدات الجديدة فقط عبر <code>references</code> أو <code>include</code>.</p></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">ما هو tsconfig.json؟</span></summary><div class="iq-a"><p>ملف إعداد المشروع يحدد خيارات المترجم والملفات المشمولة.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">كيف تختار module وmoduleResolution؟</span></summary><div class="iq-a"><p>لـ Node مباشرة <code>nodenext</code> لكليهما، ولتطبيق بمُجمِّع <code>esnext</code> مع <code>bundler</code>.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">ما الفرق بين <code>include</code> و<code>files</code>؟</span></summary><div class="iq-a"><p><code>files</code> قائمة ملفات صريحة، أما <code>include</code> فأنماط glob تشمل مجلدات كاملة.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">كيف تنظم tsconfig في monorepo؟</span></summary><div class="iq-a"><p>ملف أساسي <code>tsconfig.base.json</code> بالإعدادات المشتركة، ولكل حزمة ملف يرثه بـ extends، ومع <code>composite</code> و<code>references</code> تُبنى الحزم بالترتيب وتُخزَّن مخرجاتها مؤقتًا بـ <code>tsc -b</code>.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/tsconfig/" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">مرجع tsconfig الكامل</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/tsconfig-json.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: tsconfig.json</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/project-references.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: Project References</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_config.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: tsconfig</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا يفعل &lt;code&gt;&quot;strict&quot;: true&lt;/code&gt;؟</strong></p><ul><li>يفعّل مجموعة فحوص صارمة معًا</li><li>يحذف الأخطاء</li><li>يجعل الشيفرة أسرع</li><li>يغيّر target</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يفعّل مجموعة فحوص صارمة معًا</strong></p></details></li><li><p><strong>متى تستخدم &lt;code&gt;moduleResolution: bundler&lt;/code&gt;؟</strong></p><ul><li>في تطبيق يُجمَّع بـ Vite أو webpack</li><li>في سكربت Node مباشر</li><li>لا يُستخدم</li><li>فقط مع Deno</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>في تطبيق يُجمَّع بـ Vite أو webpack</strong></p></details></li><li><p><strong>ما فائدة &lt;code&gt;noEmit&lt;/code&gt;؟</strong></p><ul><li>فحص الأنواع دون توليد ملفات JavaScript</li><li>منع الأخطاء</li><li>تحسين الأداء وقت التشغيل</li><li>إخفاء التحذيرات</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>فحص الأنواع دون توليد ملفات JavaScript</strong></p></details></li><li><p><strong>أي خيار ليس جزءًا من مجموعة &lt;code&gt;strict&lt;/code&gt;؟</strong></p><ul><li>&lt;code&gt;noUncheckedIndexedAccess&lt;/code&gt;</li><li>&lt;code&gt;strictNullChecks&lt;/code&gt;</li><li>&lt;code&gt;noImplicitAny&lt;/code&gt;</li><li>&lt;code&gt;useUnknownInCatchVariables&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;noUncheckedIndexedAccess&lt;/code&gt;</strong></p><p>هو خيار إضافي يُفعّل يدويًا ويجعل الفهرسة تُرجع &lt;code&gt;T | undefined&lt;/code&gt;.</p></details></li><li><p><strong>لماذا يوصى بـ &lt;code&gt;skipLibCheck: true&lt;/code&gt; في معظم المشاريع؟</strong></p><ul><li>يتخطى فحص ملفات .d.ts فيسرّع الترجمة ويتفادى تعارضات المكتبات</li><li>يحذف الأنواع</li><li>يعطّل strict</li><li>يخفي أخطاء شيفرتك</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يتخطى فحص ملفات .d.ts فيسرّع الترجمة ويتفادى تعارضات المكتبات</strong></p><p>هو لا يعطّل فحص شيفرتك أنت؛ فقط ملفات التعريف في المكتبات.</p></details></li><li><p><strong>ما الذي يتحقق منه &lt;code&gt;verbatimModuleSyntax&lt;/code&gt;؟</strong></p><ul><li>أن تُكتب &lt;code&gt;import type&lt;/code&gt; للأنواع ويُحتفظ بباقي الاستيراد كما هو</li><li>حذف كل الاستيرادات</li><li>تحويل الوحدات إلى CommonJS</li><li>منع export default</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>أن تُكتب &lt;code&gt;import type&lt;/code&gt; للأنواع ويُحتفظ بباقي الاستيراد كما هو</strong></p><p>يجعل الناتج متنبَّأً به لأدوات التحويل التي تعالج كل ملف منفردًا.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-18">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <a rel="prev" href="/typescript-learning/lessons/ts-17.html"><small>الدرس السابق</small><strong>الوحدات وملفات التعريف و@types والتوسعة</strong></a>
+        <a rel="next" href="/typescript-learning/lessons/ts-19.html"><small>الدرس التالي</small><strong>الميزات الحديثة: decorators وusing وNoInfer وغيرها</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>

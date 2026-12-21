@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>Mapped types, conditional types and infer — TypeScript | FAYBIT</title>
+    <meta name="description" content="Transforming one type into another by looping over keys &lt;code&gt;{[K in keyof T]: ...}&lt;/code&gt;, choosing between types with &lt;code&gt;T extends U ? X : Y&lt;/code&gt;,…" />
+    <link rel="canonical" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-12.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-12.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-12.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-12.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="Mapped types, conditional types and infer — TypeScript | FAYBIT" />
+    <meta property="og:description" content="Transforming one type into another by looping over keys &lt;code&gt;{[K in keyof T]: ...}&lt;/code&gt;, choosing between types with &lt;code&gt;T extends U ? X : Y&lt;/code&gt;,…" />
+    <meta property="og:url" content="https://faybit.vercel.app/en/typescript-learning/lessons/ts-12.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"Mapped types, conditional types and infer","item":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-12.html"}]},{"@type":"LearningResource","name":"Mapped types, conditional types and infer","description":"Transforming one type into another by looping over keys <code>{[K in keyof T]: ...}</code>, choosing between types with <code>T extends U ? X : Y</code>,…","url":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-12.html","inLanguage":"en","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">Skip to content</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/en/typescript-learning/lessons/index.html">Lessons</a><a href="/typescript-learning/lessons/ts-12.html" hreflang="ar" lang="ar">العربية</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">Lesson 12 of 28</p>
+      <h1 class="lp-h1">Mapped types, conditional types and infer</h1>
+      <p class="lp-lead">Transforming one type into another by looping over keys &lt;code&gt;{[K in keyof T]: ...}&lt;/code&gt;, choosing between types with &lt;code&gt;T extends U ? X : Y&lt;/code&gt;, and extracting inner types with &lt;code&gt;infer&lt;/code&gt;.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-12">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="en" dir="ltr"><article class="content-card"><h2>Mapped types</h2><p>You loop over a type's keys and create a new type: <code>type Flags&lt;T&gt; = { [K in keyof T]: boolean }</code>. You can add or remove modifiers with <code>+readonly</code>/<code>-readonly</code> and <code>+?</code>/<code>-?</code>, and rename keys with <code>as</code>: <code>[K in keyof T as `get${Capitalize&lt;K&amp;string&gt;}`]</code>. Most built-in utility types (Partial, Required, Readonly, Pick, Record) are built this way.</p></article><article class="content-card"><h2>Conditional types</h2><p>The form <code>T extends U ? X : Y</code> is an "if" at the type level. With a naked union the condition distributes over each member: <code>ToArray&lt;string | number&gt;</code> gives <code>string[] | number[]</code>. To disable distribution wrap the parameter in an array <code>[T] extends [U]</code>. They are used to build types that vary with the input, such as a return type depending on an argument.</p></article><article class="content-card"><h2>infer</h2><p>Inside the conditional branch you declare a type variable with <code>infer</code> to capture a part of the matched type: <code>type Elem&lt;T&gt; = T extends (infer E)[] ? E : never</code>. This is how <code>ReturnType</code>, <code>Parameters</code> and <code>Awaited</code> work. You can recurse to unpack nested types. Overuse makes types unreadable and slow to compile, so use it where it genuinely saves substantial repetition.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>Mapped = a loop over keys, Conditional = an if on types, infer = capture part of a type.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>Code example</span><h2>TypeScript code</h2></div>
+</div>
+<pre dir="ltr"><code>type Flags&lt;T&gt; = { [K in keyof T]: boolean };
+type Settings = { dark: string; lang: string };
+const enabled: Flags&lt;Settings&gt; = { dark: true, lang: false };
+console.log(enabled);
+type Mutable&lt;T&gt; = { -readonly [K in keyof T]: T[K] };
+type Locked = { readonly id: number; readonly name: string };
+const draft: Mutable&lt;Locked&gt; = { id: 1, name: "a" };
+draft.name = "b";
+console.log(draft);
+type Getters&lt;T&gt; = {
+[K in keyof T as `get${Capitalize&lt;K &amp; string&gt;}`]: () =&gt; T[K];
+};
+type UserGetters = Getters&lt;{ name: string; age: number }&gt;;
+const g: UserGetters = { getName: () =&gt; "Sara", getAge: () =&gt; 30 };
+console.log(g.getName(), g.getAge());
+type ToArray&lt;T&gt; = T extends unknown ? T[] : never;
+type A = ToArray&lt;string | number&gt;; // string[] | number[]
+const a: A = ["x"];
+console.log(a);
+type Elem&lt;T&gt; = T extends (infer E)[] ? E : never;
+const e: Elem&lt;boolean[]&gt; = true;
+type Ret&lt;T&gt; = T extends (...args: any[]) =&gt; infer R ? R : never;
+function make() { return { id: 1, ok: true }; }
+const r: Ret&lt;typeof make&gt; = { id: 2, ok: false };
+console.log(e, r);
+type IsString&lt;T&gt; = [T] extends [string] ? "yes" : "no";
+const y: IsString&lt;"a"&gt; = "yes";
+const n: IsString&lt;number&gt; = "no";
+// @ts-expect-error the type is "yes"
+const bad: IsString&lt;"a"&gt; = "no";
+console.log(y, n, bad);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">{ dark: true, lang: false }
+{ id: 1, name: 'b' }
+Sara 30
+[ 'x' ]
+true { id: 2, ok: false }
+yes no no</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>Understanding the code</h3>
+<div><p><code>Flags</code> turns every value into boolean, <code>Mutable</code> removes <code>readonly</code> with <code>-readonly</code>, and <code>Getters</code> renames keys with a template string giving <code>getName</code> and <code>getAge</code>. <code>ToArray</code> distributes over the union. <code>Elem</code> and <code>Ret</code> capture the element type and return type with <code>infer</code>. Note that <code>bad</code> prints <code>no</code> because types are erased even though the compiler rejects it.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>Try it yourself</span><h2>Try it yourself</h2></div>
+</div>
+<p class="practice-description">Write a type &lt;code&gt;Nullable&amp;lt;T&amp;gt;&lt;/code&gt; that makes every property of T of type &lt;code&gt;T[K] | null&lt;/code&gt; then create an object of it.</p>
+<div class="practice-output">
+<span>Output</span>
+<div aria-live="polite">The result will appear here.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">Go deeper</h2><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Distribution in conditional types</h2><p>When the checked parameter is naked (T alone before extends) and given a union, the condition runs on each member and the results are joined. This is the secret of <code>Exclude&lt;T, U&gt;</code> and <code>Extract</code>: <code>Exclude&lt;"a"|"b", "a"&gt;</code> checks each member giving <code>"b"</code>. And <code>never</code> is the "empty union" so a distributive condition on it always yields <code>never</code>, a source of surprises until you wrap the parameter in an array.</p><pre><code>type Exclude2&lt;T, U&gt; = T extends U ? never : T;
+type R = Exclude2&lt;"a" | "b" | "c", "a"&gt;; // "b" | "c"</code></pre></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>The cost of complex types</h2><p>Nested and recursive conditional types slow the compiler and editor and can hit the depth limit (<em>Type instantiation is excessively deep</em>). Guidelines: keep types in type files and do not repeat them, use named types rather than long expressions (they are cached), write simple type tests, and accept some repetition over a type nobody understands.</p></article><article class="content-card iq-card"><div class="info-label">Interview questions</div><h2>Interview questions</h2><p>Questions that keep coming up in job interviews. Answer out loud first, then open the model answer.</p><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">What is a mapped type?</span></summary><div class="iq-a"><p>A type built by looping over another type's keys and transforming each property, like <code>Partial</code>.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">How is <code>Partial&lt;T&gt;</code> implemented internally?</span></summary><div class="iq-a"><p><code>type Partial&lt;T&gt; = { [K in keyof T]?: T[K] }</code>, a mapped type adding <code>?</code> to each property.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">What is the difference between <code>Exclude</code> and <code>Omit</code>?</span></summary><div class="iq-a"><p><code>Exclude</code> works on union members removing some, and <code>Omit</code> works on object keys removing properties.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">Senior</span><span class="iq-q">How do you write a type converting all of an object's functions into async versions?</span></summary><div class="iq-a"><p>A mapped type with a condition: <code>{ [K in keyof T]: T[K] extends (...a: infer A) =&gt; infer R ? (...a: A) =&gt; Promise&lt;Awaited&lt;R&gt;&gt; : T[K] }</code>, capturing arguments and return with infer.</p></div></details></article><article class="content-card refs-card"><div class="info-label">Trusted references</div><h2>Trusted references</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/mapped-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Mapped Types</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/conditional-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Conditional Types</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/conditional-types.html#inferring-within-conditional-types" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Inferring Within Conditional Types</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_utility_types.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: TypeScript Utility Types</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What does &lt;code&gt;-?&lt;/code&gt; do in a mapped type?</strong></p><ul><li>Makes every property required</li><li>Makes them optional</li><li>Deletes them</li><li>Turns them into never</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Makes every property required</strong></p></details></li><li><p><strong>What does &lt;code&gt;ToArray&amp;lt;string | number&amp;gt;&lt;/code&gt; give with &lt;code&gt;T extends unknown ? T[] : never&lt;/code&gt;?</strong></p><ul><li>&lt;code&gt;string[] | number[]&lt;/code&gt;</li><li>&lt;code&gt;(string | number)[]&lt;/code&gt;</li><li>&lt;code&gt;never&lt;/code&gt;</li><li>&lt;code&gt;unknown[]&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;string[] | number[]&lt;/code&gt;</strong></p></details></li><li><p><strong>What does &lt;code&gt;infer R&lt;/code&gt; do?</strong></p><ul><li>Captures part of the matched type in a conditional branch</li><li>Runs code at run time</li><li>Defines a function</li><li>Deletes the type</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Captures part of the matched type in a conditional branch</strong></p></details></li><li><p><strong>What is the result of &lt;code&gt;type X = [string | number] extends [string] ? 1 : 2&lt;/code&gt;?</strong></p><ul><li>&lt;code&gt;2&lt;/code&gt;</li><li>&lt;code&gt;1&lt;/code&gt;</li><li>&lt;code&gt;1 | 2&lt;/code&gt;</li><li>&lt;code&gt;never&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;2&lt;/code&gt;</strong></p><p>Wrapping the parameter in an array prevents distribution so the whole union is compared with &lt;code&gt;[string]&lt;/code&gt;, and it is not a subtype.</p></details></li><li><p><strong>What does &lt;code&gt;type R = ReturnType&amp;lt;typeof f&amp;gt;&lt;/code&gt; give if &lt;code&gt;f&lt;/code&gt; is generic &lt;code&gt;&amp;lt;T&amp;gt;(x: T) =&amp;gt; T&lt;/code&gt;?</strong></p><ul><li>&lt;code&gt;unknown&lt;/code&gt;</li><li>&lt;code&gt;T&lt;/code&gt;</li><li>&lt;code&gt;any&lt;/code&gt;</li><li>&lt;code&gt;never&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;unknown&lt;/code&gt;</strong></p><p>A generic parameter cannot be resolved without an argument so it is replaced by its constraint (unknown here).</p></details></li><li><p><strong>What does &lt;code&gt;{ [K in keyof T]: T[K] }&lt;/code&gt; do with no modifiers on a plain &lt;code&gt;T&lt;/code&gt;?</strong></p><ul><li>Produces an identical (homomorphic) type preserving readonly and optionality</li><li>Makes everything optional</li><li>Removes optional properties</li><li>Throws an error</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Produces an identical (homomorphic) type preserving readonly and optionality</strong></p><p>A mapped type directly over &lt;code&gt;keyof T&lt;/code&gt; preserves the original's modifiers, which is why -readonly and -? are used explicitly to change them.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-12">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <nav class="lp-pager" aria-label="All lessons in this course">
+        <a rel="prev" href="/en/typescript-learning/lessons/ts-11.html"><small>Previous lesson</small><strong>keyof, typeof, indexed access, as const and satisfies</strong></a>
+        <a rel="next" href="/en/typescript-learning/lessons/ts-13.html"><small>Next lesson</small><strong>Built-in utility types</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/en/typescript-learning/lessons/index.html">All lessons in this course</a></p>
+    </main>
+  </body>
+</html>

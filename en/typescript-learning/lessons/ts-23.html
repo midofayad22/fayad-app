@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>Type-safe patterns: branded types, builders, state machines and events — TypeScript | FAYBIT</title>
+    <meta name="description" content="Branded types to prevent mixing ids, a builder that enforces step order, a state machine with checked transitions, and an emitter with typed events." />
+    <link rel="canonical" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-23.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-23.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-23.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-23.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="Type-safe patterns: branded types, builders, state machines and events — TypeScript | FAYBIT" />
+    <meta property="og:description" content="Branded types to prevent mixing ids, a builder that enforces step order, a state machine with checked transitions, and an emitter with typed events." />
+    <meta property="og:url" content="https://faybit.vercel.app/en/typescript-learning/lessons/ts-23.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"Type-safe patterns: branded types, builders, state machines and events","item":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-23.html"}]},{"@type":"LearningResource","name":"Type-safe patterns: branded types, builders, state machines and events","description":"Branded types to prevent mixing ids, a builder that enforces step order, a state machine with checked transitions, and an emitter with typed events.","url":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-23.html","inLanguage":"en","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">Skip to content</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/en/typescript-learning/lessons/index.html">Lessons</a><a href="/typescript-learning/lessons/ts-23.html" hreflang="ar" lang="ar">العربية</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">Lesson 23 of 28</p>
+      <h1 class="lp-h1">Type-safe patterns: branded types, builders, state machines and events</h1>
+      <p class="lp-lead">Branded types to prevent mixing ids, a builder that enforces step order, a state machine with checked transitions, and an emitter with typed events.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-23">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="en" dir="ltr"><article class="content-card"><h2>Branded types</h2><p>Because TypeScript is structural, an <code>OrderId</code> is accepted in place of a <code>UserId</code> if both are <code>number</code>. The fix is a fake <em>brand</em>: <code>type UserId = number &amp; { readonly __brand: "UserId" }</code>. No real <code>__brand</code> property exists; it only prevents wrong assignment. The value is created through a single function that validates and asserts the type <code>as UserId</code>, so every <code>UserId</code> in the system is guaranteed to have passed validation. They help with money, units (<code>Meters</code> versus <code>Feet</code>) and sanitized URLs.</p></article><article class="content-card"><h2>Builders and state machines</h2><p>Types can enforce the <em>order</em> of calls: a builder returns a new type after each step so <code>build()</code> does not appear before the required fields are set. A state machine is defined by a transitions map <code>{ idle: "loading"; loading: "ok" | "error" }</code> and a function <code>transition&lt;S extends State&gt;(from: S, to: Next[S])</code> so any disallowed transition is rejected at compile time. Business rules thus become types.</p></article><article class="content-card"><h2>An emitter with typed events</h2><p>Define an event map <code>type Events = { login: { id: number }; logout: undefined }</code> then a generic class <code>Emitter&lt;E&gt;</code> with methods <code>on&lt;K extends keyof E&gt;(name: K, fn: (p: E[K]) =&gt; void)</code> and <code>emit&lt;K extends keyof E&gt;(name: K, payload: E[K])</code>. A wrong event name or a mismatched payload type is rejected. This pattern underlies the event systems and stores of many libraries.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>Make rules part of the types: brands for ids, checked transitions for states, and an event map for listeners.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>Code example</span><h2>TypeScript code</h2></div>
+</div>
+<pre dir="ltr"><code>type Brand&lt;T, B extends string&gt; = T &amp; { readonly __brand: B };
+type UserId = Brand&lt;number, "UserId"&gt;;
+type OrderId = Brand&lt;number, "OrderId"&gt;;
+function userId(n: number): UserId {
+if (!Number.isInteger(n) || n &lt;= 0) throw new RangeError("invalid user id");
+return n as UserId;
+}
+function orderId(n: number): OrderId { return n as OrderId; }
+function loadUser(id: UserId): string { return "user#" + id; }
+console.log(loadUser(userId(7)));
+// @ts-expect-error a plain number is not a UserId
+loadUser(7);
+// @ts-expect-error an OrderId is not a UserId
+loadUser(orderId(7));
+type Next = { idle: "loading"; loading: "ok" | "error"; ok: never; error: "loading" };
+type State = keyof Next;
+function transition&lt;S extends State&gt;(from: S, to: Next[S]): Next[S] {
+console.log(from + " -&gt; " + to);
+return to;
+}
+transition("idle", "loading");
+transition("loading", "ok");
+// @ts-expect-error idle can only go to loading
+transition("idle", "ok");
+type Events = { login: { id: number }; logout: undefined };
+class Emitter&lt;E extends Record&lt;string, unknown&gt;&gt; {
+private handlers: { [K in keyof E]?: Array&lt;(p: E[K]) =&gt; void&gt; } = {};
+on&lt;K extends keyof E&gt;(name: K, fn: (p: E[K]) =&gt; void): void {
+(this.handlers[name] ??= []).push(fn);
+}
+emit&lt;K extends keyof E&gt;(name: K, payload: E[K]): void {
+this.handlers[name]?.forEach((fn) =&gt; fn(payload));
+}
+}
+const bus = new Emitter&lt;Events&gt;();
+bus.on("login", (p) =&gt; console.log("welcome", p.id));
+bus.on("logout", () =&gt; console.log("bye"));
+bus.emit("login", { id: 5 });
+bus.emit("logout", undefined);
+// @ts-expect-error payload must be { id: number }
+bus.emit("login", { name: "x" });</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">user#7
+idle -&gt; loading
+loading -&gt; ok
+idle -&gt; ok
+welcome 5
+bye
+welcome undefined</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>Understanding the code</h3>
+<div><p><code>Brand&lt;T, B&gt;</code> creates distinct types; assigning <code>7</code> or <code>orderId(7)</code> to <code>UserId</code> is rejected at compile time (it still runs because the brand is erased). <code>transition</code> accepts only transitions defined in <code>Next</code>. And <code>Emitter&lt;Events&gt;</code> infers the payload type from the event name, so <code>p.id</code> is a number in the listener.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>Try it yourself</span><h2>Try it yourself</h2></div>
+</div>
+<p class="practice-description">Define a branded type &lt;code&gt;Email&lt;/code&gt; and a function &lt;code&gt;email(s)&lt;/code&gt; that checks for an &lt;code&gt;@&lt;/code&gt; then print its result for &lt;code&gt;"a@b.com"&lt;/code&gt;.</p>
+<div class="practice-output">
+<span>Output</span>
+<div aria-live="polite">The result will appear here.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">Go deeper</h2><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>A builder that enforces order with types</h2><p>Instead of a mutable variable, each step returns a <em>new type</em> carrying what has been set. <code>build()</code> appears only when the type holds all required fields. It helps with complex setups (building an SQL query, an HTTP request) to avoid forgetting a step. The cost: longer types and complexity; use it only where a mistake is costly.</p><pre><code>class Req&lt;H extends boolean = false&gt; {
+url(u: string): Req&lt;true&gt; { return new Req&lt;true&gt;(); }
+build(this: Req&lt;true&gt;) { return "ready"; }
+}
+new Req().url("/a").build();   // ok
+// new Req().build();          // error: url() not called</code></pre></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Branded versus opaque types</h2><p>Some teams use a <code>unique symbol</code> for the brand: <code>declare const brand: unique symbol; type Id = number &amp; { [brand]: true }</code>, which is stronger since it cannot be faked with an object literal. Both are erased. Libraries such as <code>type-fest</code> provide ready <code>Tagged</code> and <code>Opaque</code>. What matters is having one place to create the value.</p></article><article class="content-card iq-card"><div class="info-label">Interview questions</div><h2>Interview questions</h2><p>Questions that keep coming up in job interviews. Answer out loud first, then open the model answer.</p><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">Why do we need branded types?</span></summary><div class="iq-a"><p>Because types are structural so they do not prevent using a user id number in place of an order id; the brand makes them two different types.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">How do you enforce step order in an API with types?</span></summary><div class="iq-a"><p>By making each method return a type carrying the new state (a generic or a different class) and defining later methods only on the suitable states.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">What is the difference between states modelled by flags and by a discriminated union?</span></summary><div class="iq-a"><p>Flags allow contradictory states (loading and error together), while a discriminated union represents only valid states.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">Senior</span><span class="iq-q">When do you stop adding strict types?</span></summary><div class="iq-a"><p>When the cost of readability and complexity exceeds the benefit of preventing the error; I invest types around money, permissions, identifiers and boundaries, and leave simple internal code to inference.</p></div></details></article><article class="content-card refs-card"><div class="info-label">Trusted references</div><h2>Trusted references</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#literal-types" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Literal Types</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/mapped-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Mapped Types</span></a></li><li><a href="https://github.com/sindresorhus/type-fest" target="_blank" rel="noopener noreferrer"><span class="refs-src">Official docs</span><span class="refs-t" dir="auto">The type-fest library</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_basic_generics.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: TypeScript Generics</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What is a branded type for?</strong></p><ul><li>Preventing mixing values of the same base type</li><li>Speeding the program</li><li>Encrypting values</li><li>Deleting the type</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Preventing mixing values of the same base type</strong></p></details></li><li><p><strong>Does the &lt;code&gt;__brand&lt;/code&gt; exist at run time?</strong></p><ul><li>No, it is for the compiler only</li><li>Yes as a property</li><li>Only in strict mode</li><li>Only for numbers</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>No, it is for the compiler only</strong></p></details></li><li><p><strong>How does a typed Emitter prevent a wrong event name?</strong></p><ul><li>With the constraint &lt;code&gt;K extends keyof Events&lt;/code&gt;</li><li>With a run-time check</li><li>With any</li><li>It does not</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>With the constraint &lt;code&gt;K extends keyof Events&lt;/code&gt;</strong></p></details></li><li><p><strong>Why should branded values be created through a single function only?</strong></p><ul><li>Because the &lt;code&gt;as&lt;/code&gt; assertion is the single place where validation happens, guaranteeing every value passed it</li><li>Because as is forbidden elsewhere</li><li>To speed up the function</li><li>No reason</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Because the &lt;code&gt;as&lt;/code&gt; assertion is the single place where validation happens, guaranteeing every value passed it</strong></p><p>If every developer writes &lt;code&gt;as UserId&lt;/code&gt; themselves the guarantee collapses.</p></details></li><li><p><strong>What is wrong with &lt;code&gt;type Ev = { [name: string]: unknown }&lt;/code&gt; as an event map?</strong></p><ul><li>It accepts any name and any payload so it protects nothing</li><li>It does not compile</li><li>It is slow</li><li>No problem</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It accepts any name and any payload so it protects nothing</strong></p><p>You need a map with specific keys so the payload type can be derived from the event name.</p></details></li><li><p><strong>How do you make the transition &lt;code&gt;ok → loading&lt;/code&gt; rejected in the state machine?</strong></p><ul><li>Make &lt;code&gt;Next[&quot;ok&quot;]&lt;/code&gt; be &lt;code&gt;never&lt;/code&gt;</li><li>Only throw a run-time error</li><li>Delete the ok state</li><li>Use any</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Make &lt;code&gt;Next[&quot;ok&quot;]&lt;/code&gt; be &lt;code&gt;never&lt;/code&gt;</strong></p><p>No value has type &lt;code&gt;never&lt;/code&gt; so no target state can be passed.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-23">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <nav class="lp-pager" aria-label="All lessons in this course">
+        <a rel="prev" href="/en/typescript-learning/lessons/ts-22.html"><small>Previous lesson</small><strong>Typing APIs: fetch, JSON, the DOM and Node</strong></a>
+        <a rel="next" href="/en/typescript-learning/lessons/ts-24.html"><small>Next lesson</small><strong>Tooling and quality: ESLint, Prettier, Vitest and CI</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/en/typescript-learning/lessons/index.html">All lessons in this course</a></p>
+    </main>
+  </body>
+</html>

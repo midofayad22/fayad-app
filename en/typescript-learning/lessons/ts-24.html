@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>Tooling and quality: ESLint, Prettier, Vitest and CI — TypeScript | FAYBIT</title>
+    <meta name="description" content="typescript-eslint and its key rules, Prettier, testing code and types with Vitest, package.json scripts, &lt;code&gt;tsc --noEmit&lt;/code&gt; in CI, and runners like…" />
+    <link rel="canonical" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-24.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-24.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-24.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-24.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="Tooling and quality: ESLint, Prettier, Vitest and CI — TypeScript | FAYBIT" />
+    <meta property="og:description" content="typescript-eslint and its key rules, Prettier, testing code and types with Vitest, package.json scripts, &lt;code&gt;tsc --noEmit&lt;/code&gt; in CI, and runners like…" />
+    <meta property="og:url" content="https://faybit.vercel.app/en/typescript-learning/lessons/ts-24.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"Tooling and quality: ESLint, Prettier, Vitest and CI","item":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-24.html"}]},{"@type":"LearningResource","name":"Tooling and quality: ESLint, Prettier, Vitest and CI","description":"typescript-eslint and its key rules, Prettier, testing code and types with Vitest, package.json scripts, <code>tsc --noEmit</code> in CI, and runners like…","url":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-24.html","inLanguage":"en","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">Skip to content</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/en/typescript-learning/lessons/index.html">Lessons</a><a href="/typescript-learning/lessons/ts-24.html" hreflang="ar" lang="ar">العربية</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">Lesson 24 of 28</p>
+      <h1 class="lp-h1">Tooling and quality: ESLint, Prettier, Vitest and CI</h1>
+      <p class="lp-lead">typescript-eslint and its key rules, Prettier, testing code and types with Vitest, package.json scripts, &lt;code&gt;tsc --noEmit&lt;/code&gt; in CI, and runners like tsx and Node.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-24">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="en" dir="ltr"><article class="content-card"><h2>ESLint and Prettier</h2><p><code>tsc</code> checks types, but <strong>typescript-eslint</strong> checks quality and logic bugs using type information: <code>no-floating-promises</code>, <code>no-misused-promises</code>, <code>no-explicit-any</code>, <code>switch-exhaustiveness-check</code> and <code>consistent-type-imports</code>. Enable the ready <code>strict</code> and <code>stylistic</code> sets. <strong>Prettier</strong> is a formatter for appearance only (spaces and commas) so you do not argue style with your team. The rule: ESLint for bugs, Prettier for format, and do not mix their jobs.</p></article><article class="content-card"><h2>Testing with Vitest</h2><p>Vitest (or Jest) runs <code>*.test.ts</code> files directly. Write tests for important logic: <code>expect(add(1,2)).toBe(3)</code>. For types themselves use <code>expectTypeOf</code> from Vitest or the <code>tsd</code> tool to test that a type is derived as you expect or that certain code does <em>not</em> compile. Mock data types are also written in the test so tests follow interface changes.</p></article><article class="content-card"><h2>Scripts, CI and running</h2><p>In <code>package.json</code>: <code>"typecheck": "tsc --noEmit"</code>, <code>"lint": "eslint ."</code> and <code>"test": "vitest run"</code>, and CI (such as GitHub Actions) runs them for every pull request so code with type errors is not merged. For quick running in development: <code>tsx file.ts</code> or modern Node directly (<code>node file.ts</code>) which only strips types without checking. Note: running a file does not type-check, so checking is always <code>tsc --noEmit</code>.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>Three gates: tsc for types, ESLint for bugs, Vitest for behaviour, all in CI before merging.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>Code example</span><h2>TypeScript code</h2></div>
+</div>
+<pre dir="ltr"><code>// Type-level tests: compile-time assertions with no run-time cost.
+type Equal&lt;A, B&gt; =
+(&lt;T&gt;() =&gt; T extends A ? 1 : 2) extends (&lt;T&gt;() =&gt; T extends B ? 1 : 2) ? true : false;
+type Expect&lt;T extends true&gt; = T;
+type Tests = [
+Expect&lt;Equal&lt;Awaited&lt;Promise&lt;string&gt;&gt;, string&gt;&gt;,
+Expect&lt;Equal&lt;Partial&lt;{ a: number }&gt;, { a?: number }&gt;&gt;,
+Expect&lt;Equal&lt;Parameters&lt;(x: string, y: number) =&gt; void&gt;, [x: string, y: number]&gt;&gt;,
+];
+// @ts-expect-error this assertion is false, so the type test fails to compile
+type Broken = Expect&lt;Equal&lt;string, number&gt;&gt;;
+// A tiny run-time test runner (Vitest gives you this with better reporting).
+const results: string[] = [];
+function test(name: string, fn: () =&gt; void): void {
+try { fn(); results.push("PASS " + name); }
+catch (e) { results.push("FAIL " + name + ": " + (e instanceof Error ? e.message : String(e))); }
+}
+function expectEqual&lt;T&gt;(actual: T, expected: T): void {
+if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+throw new Error("expected " + JSON.stringify(expected) + " got " + JSON.stringify(actual));
+}
+}
+const add = (a: number, b: number): number =&gt; a + b;
+const slug = (s: string): string =&gt; s.trim().toLowerCase().replace(/\s+/g, "-");
+test("add", () =&gt; expectEqual(add(1, 2), 3));
+test("slug", () =&gt; expectEqual(slug("  Hello TypeScript "), "hello-typescript"));
+test("broken", () =&gt; expectEqual(add(1, 1), 3));
+console.log(results.join("\n"));
+const scripts = {
+typecheck: "tsc --noEmit",
+lint: "eslint .",
+test: "vitest run",
+} as const;
+const ci = Object.values(scripts).join(" &amp;&amp; ");
+console.log(ci);
+const keep: [Tests, Broken] | undefined = undefined;
+console.log(keep);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">PASS add
+PASS slug
+FAIL broken: expected 3 got 2
+tsc --noEmit &amp;&amp; eslint . &amp;&amp; vitest run
+undefined</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>Understanding the code</h3>
+<div><p><code>Equal</code> and <code>Expect</code> form a type test: if equality does not hold, compilation fails (the <code>Broken</code> line shows it). The first three tests confirm the behaviour of <code>Awaited</code>, <code>Partial</code> and <code>Parameters</code>. Then a small test runner collects results; the third test fails on purpose to show the report. The <code>scripts</code> and <code>ci</code> represent what CI runs in order.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>Try it yourself</span><h2>Try it yourself</h2></div>
+</div>
+<p class="practice-description">Add a test named &lt;code&gt;mul&lt;/code&gt; checking that &lt;code&gt;mul(2,3)&lt;/code&gt; equals 6 then print the results.</p>
+<div class="practice-output">
+<span>Output</span>
+<div aria-live="polite">The result will appear here.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">Go deeper</h2><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>typescript-eslint: type-aware rules</h2><p>Ordinary rules only read the code, while <em>type-aware linting</em> runs the compiler to know the types of expressions, and thereby catches serious bugs: an unawaited promise, unsafe <code>any</code> use (<code>no-unsafe-assignment</code>), unnecessary comparisons and incomplete switch cases. The cost is more slowness, so set <code>projectService: true</code> and run it in CI and the editor. Start with <code>recommendedTypeChecked</code> then raise to <code>strictTypeChecked</code>.</p><pre><code>// eslint.config.js
+import tseslint from "typescript-eslint";
+export default tseslint.config(
+...tseslint.configs.strictTypeChecked,
+{ languageOptions: { parserOptions: { projectService: true } } },
+);</code></pre></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Three layers of safety</h2><p>(1) Types prevent a whole class of bugs at write time. (2) lint prevents dangerous patterns. (3) Tests prove actual behaviour. No layer replaces another: types do not know that <code>add</code> adds rather than subtracts. In CI order them from fastest (format then typecheck then lint) to slowest (tests) so it fails fast.</p></article><article class="content-card iq-card"><div class="info-label">Interview questions</div><h2>Interview questions</h2><p>Questions that keep coming up in job interviews. Answer out loud first, then open the model answer.</p><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">What is the difference between Prettier and ESLint?</span></summary><div class="iq-a"><p>Prettier formats appearance, ESLint finds bugs and bad patterns.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">Why run <code>tsc --noEmit</code> in CI?</span></summary><div class="iq-a"><p>Because fast transformers strip types without checking, so this command is what actually checks them and blocks merging type errors.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">How do you test types themselves?</span></summary><div class="iq-a"><p>With <code>expectTypeOf</code> in Vitest, <code>tsd</code> or the <code>Expect&lt;Equal&lt;A,B&gt;&gt;</code> pattern, and <code>@ts-expect-error</code> for code that must fail.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">Senior</span><span class="iq-q">How do you speed up checking in a huge project?</span></summary><div class="iq-a"><p><code>incremental</code> and references with <code>tsc -b</code>, <code>skipLibCheck</code>, splitting packages, caching output in CI, avoiding deep conditional types, and looking forward to the native compiler in TS 7.</p></div></details></article><article class="content-card refs-card"><div class="info-label">Trusted references</div><h2>Trusted references</h2><ul class="refs"><li><a href="https://typescript-eslint.io/getting-started/" target="_blank" rel="noopener noreferrer"><span class="refs-src">Official docs</span><span class="refs-t" dir="auto">typescript-eslint: Getting started</span></a></li><li><a href="https://vitest.dev/guide/testing-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">Official docs</span><span class="refs-t" dir="auto">Vitest: Testing types</span></a></li><li><a href="https://prettier.io/docs/" target="_blank" rel="noopener noreferrer"><span class="refs-src">Official docs</span><span class="refs-t" dir="auto">Prettier documentation</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html#project-references" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">Project References</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What is the difference between &lt;code&gt;tsc&lt;/code&gt; and ESLint?</strong></p><ul><li>tsc checks types and ESLint checks quality and logic bugs</li><li>No difference</li><li>ESLint formats appearance</li><li>tsc runs tests</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>tsc checks types and ESLint checks quality and logic bugs</strong></p></details></li><li><p><strong>Does &lt;code&gt;tsx file.ts&lt;/code&gt; type-check?</strong></p><ul><li>No, it runs after stripping types only</li><li>Yes always</li><li>Only with strict</li><li>Only in CI</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>No, it runs after stripping types only</strong></p></details></li><li><p><strong>What does Prettier do?</strong></p><ul><li>Automatic formatting of appearance</li><li>Detecting logic bugs</li><li>Compiling TypeScript</li><li>Running tests</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Automatic formatting of appearance</strong></p></details></li><li><p><strong>Why is passing tests not enough to guarantee type safety?</strong></p><ul><li>Because runners like Vitest strip types and do not check them, so &lt;code&gt;tsc --noEmit&lt;/code&gt; is needed</li><li>Because tests do not work with TypeScript</li><li>Because types are checked at test time</li><li>No checking is needed</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Because runners like Vitest strip types and do not check them, so &lt;code&gt;tsc --noEmit&lt;/code&gt; is needed</strong></p><p>Fast transforms by esbuild or SWC only erase types so a test can pass while the code has type errors.</p></details></li><li><p><strong>Which typescript-eslint rule detects a forgotten await?</strong></p><ul><li>&lt;code&gt;no-floating-promises&lt;/code&gt;</li><li>&lt;code&gt;no-unused-vars&lt;/code&gt;</li><li>&lt;code&gt;semi&lt;/code&gt;</li><li>&lt;code&gt;quotes&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;no-floating-promises&lt;/code&gt;</strong></p><p>It requires type information (type-aware linting) to know the expression is a promise.</p></details></li><li><p><strong>What does a type test &lt;code&gt;Expect&amp;lt;Equal&amp;lt;A, B&amp;gt;&amp;gt;&lt;/code&gt; guarantee?</strong></p><ul><li>That A and B are exactly identical or compilation fails</li><li>That the values are equal at run time</li><li>That the function is fast</li><li>That the test runs in the browser</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>That A and B are exactly identical or compilation fails</strong></p><p>It is a compile-time check with no effect on the output.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-24">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <nav class="lp-pager" aria-label="All lessons in this course">
+        <a rel="prev" href="/en/typescript-learning/lessons/ts-23.html"><small>Previous lesson</small><strong>Type-safe patterns: branded types, builders, state machines and events</strong></a>
+        <a rel="next" href="/en/typescript-learning/lessons/ts-25.html"><small>Next lesson</small><strong>TypeScript with React</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/en/typescript-learning/lessons/index.html">All lessons in this course</a></p>
+    </main>
+  </body>
+</html>

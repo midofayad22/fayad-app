@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>الأنواع الأساسية والاستنتاج — TypeScript | FAYBIT</title>
+    <meta name="description" content="string وnumber وboolean وbigint وsymbol وnull وundefined، ثم any وunknown وnever وvoid، وكيف يستنتج المترجم الأنواع فلا تكتبها دائمًا." />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-03.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-03.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-03.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-03.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="الأنواع الأساسية والاستنتاج — TypeScript | FAYBIT" />
+    <meta property="og:description" content="string وnumber وboolean وbigint وsymbol وnull وundefined، ثم any وunknown وnever وvoid، وكيف يستنتج المترجم الأنواع فلا تكتبها دائمًا." />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-03.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"الأنواع الأساسية والاستنتاج","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-03.html"}]},{"@type":"LearningResource","name":"الأنواع الأساسية والاستنتاج","description":"string وnumber وboolean وbigint وsymbol وnull وundefined، ثم any وunknown وnever وvoid، وكيف يستنتج المترجم الأنواع فلا تكتبها دائمًا.","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-03.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-03.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 3 من 28</p>
+      <h1 class="lp-h1">الأنواع الأساسية والاستنتاج</h1>
+      <p class="lp-lead">string وnumber وboolean وbigint وsymbol وnull وundefined، ثم any وunknown وnever وvoid، وكيف يستنتج المترجم الأنواع فلا تكتبها دائمًا.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-3">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>الأنواع البدائية وكتابة النوع</h2><p>الأنواع البدائية هي <code>string</code> و<code>number</code> و<code>boolean</code> و<code>bigint</code> و<code>symbol</code> و<code>null</code> و<code>undefined</code>. تكتب النوع بعد اسم المتغير: <code>let age: number = 30</code>. الأسماء بحروف صغيرة دائمًا؛ الأنواع <code>String</code> و<code>Number</code> (بحرف كبير) هي كائنات التغليف ولا تُستخدم. في الوضع الصارم <code>null</code> و<code>undefined</code> لا يدخلان في أي نوع آخر إلا إذا كتبتهما صراحةً: <code>string | null</code>، وهذا يمنع أشهر خطأ في JavaScript: قراءة خاصية من <code>null</code>.</p></article><article class="content-card"><h2>الاستنتاج: لا تكتب ما يعرفه المترجم</h2><p>عند التهيئة يستنتج المترجم النوع: <code>const n = 5</code> نوعه الحرفي <code>5</code> (لأن <code>const</code> لا يتغير)، و<code>let n = 5</code> نوعه <code>number</code> (يتوسع لأنه قابل للتغيير). الدوال: نوع الإرجاع يُستنتج من الجسم، لكن <strong>المعاملات</strong> يجب أن تُكتب أنواعها. نصيحة عملية: اكتب الأنواع عند حدود الدوال (المعاملات، وأحيانًا الإرجاع للدوال العامة) واترك المتغيرات المحلية للاستنتاج. ولا تحتاج إلى <code>const total: number = 0</code> بل <code>const total = 0</code> يكفي.</p></article><article class="content-card"><h2>any وunknown وnever وvoid</h2><p><code>any</code> يطفئ الفحص لهذه القيمة، فاستخدامه يعيدك إلى JavaScript بلا حماية. <code>unknown</code> هو البديل الآمن: يقبل أي قيمة لكنك لا تستطيع استعمالها قبل أن تضيّق نوعها بفحص (<code>typeof</code> وغيره). <code>void</code> نوع إرجاع دالة لا ترجع شيئًا مفيدًا. <code>never</code> نوع القيمة التي لا يمكن أن تحدث: دالة ترمي دائمًا أو حلقة لا تنتهي، وهو أساس الفحص الشامل (exhaustiveness) الذي نراه لاحقًا. والخيار <code>noImplicitAny</code> (ضمن <code>strict</code>) يمنع أن يصبح أي معامل <code>any</code> بصمت.</p></article><article class="content-card"><h2>أنواع حرفية وتوسيع النوع</h2><p>يمكن أن يكون النوع قيمة محددة: <code>let dir: "left" | "right"</code> لا يقبل غير هاتين القيمتين. الاستنتاج يوسّع الحرفيات في المتغيرات القابلة للتغيير، ويمكنك إيقاف التوسيع بـ <code>as const</code> أو بكتابة النوع. هذه الأنواع الحرفية هي بديل قوي للـ enums وتجعل المحرر يقترح القيم الصحيحة.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>اكتب الأنواع عند حدود الدوال ودع الاستنتاج للباقي، وفضّل unknown على any، واستخدم الأنواع الحرفية بدل النصوص الحرة.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>const title = "TypeScript";       // literal type "TypeScript" (const)
+let hours = 12;                   // widened to number (let)
+const flags = { done: false };    // { done: boolean }
+type Direction = "left" | "right";
+function turn(from: Direction): Direction {
+return from === "left" ? "right" : "left";
+}
+console.log(turn("left"));
+// @ts-expect-error "up" is not part of Direction
+console.log(turn("up"));
+// unknown forces a check before use; any would not.
+function lengthOf(value: unknown): number {
+if (typeof value === "string") return value.length;
+if (Array.isArray(value)) return value.length;
+return -1;
+}
+console.log(lengthOf("abc"), lengthOf([1, 2]), lengthOf(42));
+// never: a function that cannot return normally.
+function fail(message: string): never {
+throw new Error(message);
+}
+function parsePort(text: string): number {
+const n = Number(text);
+return Number.isInteger(n) ? n : fail("bad port: " + text);
+}
+console.log(parsePort("8080"));
+try {
+parsePort("abc");
+} catch (e) {
+console.log(e instanceof Error ? e.message : "?");
+}
+hours = hours + 0.5;
+console.log(title.length, hours, flags.done);
+const big: bigint = 10n ** 20n;
+console.log(big.toString(), typeof big);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">right
+left
+3 2 -1
+8080
+bad port: abc
+10 12.5 false
+100000000000000000000 bigint</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p><code>turn("up")</code> يُرفض وقت الترجمة (لذلك <code>@ts-expect-error</code>)، لكنه يعمل فعليًا ويطبع <code>left</code> لأن الأنواع تُمحى. <code>lengthOf</code> تقبل <code>unknown</code> وتضيّق النوع بفحوص. <code>fail</code> من النوع <code>never</code> فيستطيع الفرع الثاني من الشرط إرجاع <code>number</code> بسلام. وأخيرًا <code>bigint</code> يمثل أعدادًا أكبر من حد <code>number</code> الآمن.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">عرّف النوع &lt;code&gt;Status&lt;/code&gt; بالقيم &lt;code&gt;"idle"&lt;/code&gt; و&lt;code&gt;"busy"&lt;/code&gt; واكتب دالة &lt;code&gt;toggle&lt;/code&gt; تبدّل بينهما، ثم اطبع &lt;code&gt;toggle("idle")&lt;/code&gt;.</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>التوسيع (widening) والتضييق: لماذا يتغير النوع</h2><p>النوع المستنتج للمتغير يعتمد على إمكانية تغييره. <code>const</code> يحتفظ بالحرفية لأن القيمة ثابتة، و<code>let</code> يوسّعها إلى النوع الأعم. الكائنات تتوسع خصائصها أيضًا: <code>const o = { mode: "fast" }</code> نوع <code>mode</code> فيه <code>string</code> لا <code>"fast"</code>، فإن مررت <code>o</code> لدالة تتوقع <code>"fast" | "slow"</code> ستحصل على خطأ. الحل <code>as const</code> أو <code>satisfies</code> أو كتابة النوع.</p><pre><code>const mode = "fast";                 // "fast"
+let m2 = "fast";                     // string
+const o = { mode: "fast" };          // { mode: string }
+const p = { mode: "fast" } as const; // { readonly mode: "fast" }
+function run(m: "fast" | "slow") {}
+run(mode);   // ok
+// run(o.mode); // error: string is not assignable
+run(p.mode); // ok</code></pre></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>هل نكتب نوع الإرجاع دائمًا؟</h2><p>لا يوجد قاعدة مطلقة. الاستنتاج جيد للدوال المحلية الصغيرة. أما الدوال المُصدَّرة والواجهات العامة فكتابة نوع الإرجاع صراحةً تفيد في ثلاثة أمور: تمنع تسريب نوع غير مقصود إذا غيّرت الجسم، وتسرّع المترجم في المشاريع الكبيرة، وتجعل رسالة الخطأ تظهر في مكان التعريف لا عند المستدعي. كثير من الفرق تفرض ذلك على الدوال المُصدَّرة بقاعدة lint.</p><p>مثال: دالة تُرجع <code>user.name</code> ثم عدّلت الجسم ليُرجع <code>user</code> كاملًا؛ بدون نوع إرجاع مكتوب تنكسر كل الاستدعاءات بعيدًا عن الدالة.</p></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">ما الفرق بين <code>null</code> و<code>undefined</code> في TypeScript؟</span></summary><div class="iq-a"><p><code>undefined</code> يعني قيمة لم تُعيّن (متغير بلا قيمة أو خاصية غير موجودة)، و<code>null</code> قيمة «لا شيء» يضعها المبرمج عمدًا. في الوضع الصارم كلاهما نوع مستقل ويجب ذكره صراحةً في النوع.</p></div></details><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">متى أكتب النوع ومتى أترك الاستنتاج؟</span></summary><div class="iq-a"><p>أكتب أنواع معاملات الدوال والواجهات العامة، وأترك المتغيرات المحلية المُهيّأة للاستنتاج.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">ما الفرق بين <code>any</code> و<code>unknown</code> و<code>never</code>؟</span></summary><div class="iq-a"><p><code>any</code> يعطّل الفحص، <code>unknown</code> أعلى نوع آمن (أي قيمة تُسند إليه لكن لا يُستخدم قبل التضييق)، و<code>never</code> أدنى نوع (لا توجد قيمة له) ويُستخدم للدوال التي لا ترجع وللفحص الشامل.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">ماذا يفعل <code>noImplicitAny</code>؟</span></summary><div class="iq-a"><p>يجعل المترجم يرفض أي معامل أو متغير لا يستطيع استنتاج نوعه وسيصبح <code>any</code> ضمنيًا، ويجبرك على كتابة النوع. وهو ضمن <code>strict</code>.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">كيف تتعامل مع <code>any</code> الموروث من مكتبة أو JSON؟</span></summary><div class="iq-a"><p>أحصره عند الحدود: أستقبله كـ <code>unknown</code> وأتحقق منه بـ type guard أو مكتبة تحقق (Zod وغيرها) ثم أمرر النوع الدقيق للداخل. وأفعّل قواعد lint مثل <code>no-explicit-any</code> و<code>no-unsafe-*</code> لمنع انتشاره.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/everyday-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: الأنواع اليومية</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/types-from-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: الأنواع المشتقة من الأنواع</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/type-inference.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: الاستنتاج</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_simple_types.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: الأنواع البسيطة</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما نوع &lt;code&gt;const n = 5&lt;/code&gt; المستنتج؟</strong></p><ul><li>النوع الحرفي &lt;code&gt;5&lt;/code&gt;</li><li>&lt;code&gt;string&lt;/code&gt;</li><li>&lt;code&gt;any&lt;/code&gt;</li><li>&lt;code&gt;never&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>النوع الحرفي &lt;code&gt;5&lt;/code&gt;</strong></p></details></li><li><p><strong>أيهما أكثر أمانًا لقيمة لا تعرف نوعها؟</strong></p><ul><li>&lt;code&gt;unknown&lt;/code&gt;</li><li>&lt;code&gt;any&lt;/code&gt;</li><li>&lt;code&gt;void&lt;/code&gt;</li><li>&lt;code&gt;Object&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;unknown&lt;/code&gt;</strong></p></details></li><li><p><strong>متى يكون نوع الإرجاع &lt;code&gt;never&lt;/code&gt;؟</strong></p><ul><li>عندما لا تنتهي الدالة بشكل طبيعي (ترمي دائمًا)</li><li>عندما ترجع &lt;code&gt;undefined&lt;/code&gt;</li><li>عندما لا يكون لها معاملات</li><li>عندما تكون async</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>عندما لا تنتهي الدالة بشكل طبيعي (ترمي دائمًا)</strong></p></details></li><li><p><strong>ما ناتج الاستنتاج؟ &lt;code&gt;let x = &quot;a&quot;; x = &quot;b&quot;;&lt;/code&gt; وما نوع &lt;code&gt;x&lt;/code&gt;؟</strong></p><ul><li>&lt;code&gt;string&lt;/code&gt;</li><li>&lt;code&gt;&quot;a&quot;&lt;/code&gt;</li><li>&lt;code&gt;&quot;a&quot; | &quot;b&quot;&lt;/code&gt;</li><li>&lt;code&gt;unknown&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;string&lt;/code&gt;</strong></p><p>المتغير القابل للتغيير يوسّع الحرفية إلى &lt;code&gt;string&lt;/code&gt; كي يقبل التعديل. مع &lt;code&gt;const x = &quot;a&quot;&lt;/code&gt; كان سيبقى &lt;code&gt;&quot;a&quot;&lt;/code&gt;.</p></details></li><li><p><strong>أي سطر يُرفض في الوضع الصارم؟</strong></p><ul><li>&lt;code&gt;let s: string = null;&lt;/code&gt;</li><li>&lt;code&gt;let s: string | null = null;&lt;/code&gt;</li><li>&lt;code&gt;let u: unknown = null;&lt;/code&gt;</li><li>&lt;code&gt;let a: any = null;&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;let s: string = null;&lt;/code&gt;</strong></p><p>مع &lt;code&gt;strictNullChecks&lt;/code&gt; لا يدخل &lt;code&gt;null&lt;/code&gt; في &lt;code&gt;string&lt;/code&gt;. تحتاج &lt;code&gt;string | null&lt;/code&gt;، أما &lt;code&gt;unknown&lt;/code&gt; و&lt;code&gt;any&lt;/code&gt; فيقبلانه.</p></details></li><li><p><strong>لماذا يفضّل &lt;code&gt;unknown&lt;/code&gt; على &lt;code&gt;any&lt;/code&gt; عند قراءة &lt;code&gt;JSON.parse&lt;/code&gt;؟</strong></p><ul><li>لأنه يجبرك على التحقق من النوع قبل الاستخدام</li><li>لأنه أسرع وقت التشغيل</li><li>لأن &lt;code&gt;any&lt;/code&gt; ممنوع في TypeScript</li><li>لأنه يحوّل JSON إلى كائن تلقائيًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لأنه يجبرك على التحقق من النوع قبل الاستخدام</strong></p><p>&lt;code&gt;any&lt;/code&gt; يسمح بأي عملية دون فحص فتنتقل الأخطاء إلى وقت التشغيل، أما &lt;code&gt;unknown&lt;/code&gt; فلا يسمح بشيء قبل التضييق.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-3">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <a rel="prev" href="/typescript-learning/lessons/ts-02.html"><small>الدرس السابق</small><strong>تجهيز بيئة العمل: Node وnpm وVS Code وtsc</strong></a>
+        <a rel="next" href="/typescript-learning/lessons/ts-04.html"><small>الدرس التالي</small><strong>المصفوفات والـ tuples والـ enums</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>

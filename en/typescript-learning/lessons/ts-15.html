@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>Classes in TypeScript — TypeScript | FAYBIT</title>
+    <meta name="description" content="Access modifiers, parameter properties, #private, static members and abstract classes, and what is checked at compile time versus kept at runtime." />
+    <link rel="canonical" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-15.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-15.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-15.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-15.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="Classes in TypeScript — TypeScript | FAYBIT" />
+    <meta property="og:description" content="Access modifiers, parameter properties, #private, static members and abstract classes, and what is checked at compile time versus kept at runtime." />
+    <meta property="og:url" content="https://faybit.vercel.app/en/typescript-learning/lessons/ts-15.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"Classes in TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-15.html"}]},{"@type":"LearningResource","name":"Classes in TypeScript","description":"Access modifiers, parameter properties, #private, static members and abstract classes, and what is checked at compile time versus kept at runtime.","url":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-15.html","inLanguage":"en","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">Skip to content</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/en/typescript-learning/lessons/index.html">Lessons</a><a href="/typescript-learning/lessons/ts-15.html" hreflang="ar" lang="ar">العربية</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">Lesson 15 of 28</p>
+      <h1 class="lp-h1">Classes in TypeScript</h1>
+      <p class="lp-lead">Access modifiers, parameter properties, #private, static members and abstract classes, and what is checked at compile time versus kept at runtime.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-15">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="en" dir="ltr"><article class="content-card"><h2>Class members and modifiers</h2><p>A TypeScript class is a JavaScript class with types. Every field is declared in the body with its type, and if it is not initialized at the declaration or in the constructor, <code>strictPropertyInitialization</code> (part of <code>strict</code>) complains. There are three access modifiers: <code>public</code> (the default), <code>protected</code> (the class and its subclasses) and <code>private</code> (the class only).</p><p>The key point: these modifiers are checked <strong>at compile time only</strong> and are erased from the emitted JavaScript, so a cast through <code>as any</code> or plain JS code can still reach the field. <code>readonly</code> forbids assignment after the constructor and is also a compile-time check.</p><pre><code>class User {
+readonly id: number;        // assigned once in the constructor
+protected role = 'member';  // visible in subclasses
+private secret = 'x';       // visible only inside User
+nickname?: string;          // optional: may stay undefined
+constructor(id: number) { this.id = id; }
+}</code></pre></article><article class="content-card"><h2>Parameter properties</h2><p>The traditional constructor repeats every name three times: as a field, as a parameter and in the assignment. A <strong>parameter property</strong> shortens that: any constructor parameter prefixed with a modifier (<code>public</code>, <code>private</code>, <code>protected</code> or <code>readonly</code>) automatically becomes a field and is assigned.</p><pre><code>class Point {
+constructor(public readonly x: number, public readonly y: number) {}
+}
+// same as declaring x and y fields and assigning them by hand</code></pre><p>Two things to remember: (1) this syntax generates real code, it is not just a type, so it is <strong>rejected</strong> under <code>erasableSyntaxOnly</code>, the option that wants type erasure alone to be enough (what Node does when it strips types). (2) Teams that enable that flag write the fields by hand. The same ruling applies to <code>enum</code> and non-type-only <code>namespace</code>.</p></article><article class="content-card"><h2>#private versus private</h2><p><code>#name</code> is native JavaScript (ES2022): the privacy is <strong>real</strong> at runtime. It does not appear in <code>Object.keys</code> or <code>JSON.stringify</code> and cannot be read from outside the class by any trick; even writing the name outside the class is a syntax error. <code>private</code> is only a compile-time check and the field exists as a normal property on the object.</p><ul><li>Use <code>#</code> when you need privacy guaranteed at runtime (libraries, sensitive state).</li><li>Use <code>private</code> when tests reach in through <code>as any</code> or you want plain object serialization.</li><li>The test <code>#x in obj</code> works as a brand check and narrows the type precisely.</li></ul><p>Do not mix both on the same name, and do not put <code>#</code> on a field that subclasses must inherit: subclasses can never see it, even within the same file.</p></article><article class="content-card"><h2>static and abstract</h2><p><code>static</code> members belong to the class itself, not to instances, and can be private (<code>static #count</code>) or set up inside a <code>static { }</code> block for complex initialization. An <code>abstract</code> class cannot be created with <code>new</code> and forces subclasses to implement the methods declared <code>abstract</code>; it can still contain complete methods that call the abstract ones (the Template Method pattern).</p><p>An important interview point: <strong>abstract is a compile-time check only</strong>. The compiled code does not block <code>new</code> because the class becomes an ordinary class, and you will see the effect in the next example. If you only want to describe a contract with no code at all, use an <code>interface</code> (fully erased) instead of an abstract class.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>private/protected/readonly/abstract are compile-time checks that get erased; #private and static are runtime facts.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>Code example</span><h2>TypeScript code</h2></div>
+</div>
+<pre dir="ltr"><code>abstract class Shape {
+static #created = 0;
+constructor(public readonly name: string) {
+Shape.#created++;
+}
+abstract area(): number;
+describe(): string {
+return `${this.name} area=${this.area().toFixed(2)}`;
+}
+static get created(): number {
+return Shape.#created;
+}
+}
+class Circle extends Shape {
+constructor(private readonly radius: number) {
+super("circle");
+}
+area(): number {
+return Math.PI * this.radius ** 2;
+}
+}
+class Account {
+#balance = 0;
+protected log: string[] = [];
+constructor(readonly owner: string, public currency = "USD") {}
+deposit(amount: number): this {
+if (amount &lt;= 0) throw new RangeError("amount must be positive");
+this.#balance += amount;
+this.log.push(`+${amount}`);
+return this;
+}
+get balance(): number {
+return this.#balance;
+}
+static isAccount(x: unknown): x is Account {
+return typeof x === "object" &amp;&amp; x !== null &amp;&amp; #balance in x;
+}
+}
+// @ts-expect-error abstract classes cannot be instantiated
+new Shape("blob");
+const c = new Circle(2);
+console.log(c.describe());
+console.log(Shape.created);
+const acc = new Account("Sara").deposit(50).deposit(25);
+console.log(acc.owner, acc.balance, acc.currency);
+// @ts-expect-error owner is readonly
+acc.owner = "Omar";
+console.log(Object.keys(acc));
+// @ts-expect-error log is protected
+console.log(acc.log);
+console.log(Account.isAccount(acc), Account.isAccount({ balance: 1 }));</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">circle area=12.57
+2
+Sara 75 USD
+[ 'owner', 'currency', 'log' ]
+[ '+50', '+25' ]
+true false</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>Understanding the code</h3>
+<div><p><code>Shape</code> is an abstract class: <code>describe()</code> is complete and calls the abstract <code>area()</code> that <code>Circle</code> implements. The compiler rejects <code>new Shape</code> (the <code>@ts-expect-error</code> comment proves it) but it <strong>still runs at runtime</strong>, which is why the counter prints <code>2</code>, not <code>1</code>. <code>Object.keys(acc)</code> never shows <code>#balance</code> because a private field is not a property, while <code>log</code> (protected) and <code>owner</code> (readonly) are visible because erasure removes the modifiers. <code>isAccount</code> uses <code>#balance in x</code> as a brand check, which narrows the type.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>Try it yourself</span><h2>Try it yourself</h2></div>
+</div>
+<p class="practice-description">Complete the &lt;code&gt;Counter&lt;/code&gt; class: keep &lt;code&gt;#count&lt;/code&gt; truly private, add an &lt;code&gt;increment()&lt;/code&gt; that returns &lt;code&gt;this&lt;/code&gt; for chaining, and a getter named &lt;code&gt;value&lt;/code&gt;. Then print the counter value after three increments.</p>
+<div class="practice-output">
+<span>Output</span>
+<div aria-live="polite">The result will appear here.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">Go deeper</h2><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>What survives erasure of a class?</h2><p>The compiler erases: the modifiers <code>public/private/protected/readonly</code>, the keyword <code>abstract</code>, bare field declarations (depending on <code>useDefineForClassFields</code>) and types. What stays: <code>#fields</code>, <code>static</code>, getters/setters and the generated assignment for parameter properties.</p><pre><code>class A { private a = 1; #b = 2; static s = 3; constructor(readonly c: number) {} }
+// emitted (ES2022): fields a and #b, static s, and this.c = c in the constructor</code></pre><p>The practical conclusion: never build security on <code>private</code>. It is a design tool that prevents misuse inside a team, not a security boundary.</p></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Initialization order and the constructor-call trap</h2><p>In a class without inheritance, fields are initialized in the order written and then the constructor body runs. In a derived class the base constructor runs first, and the subclass fields are initialized after <code>super()</code> returns. So any method the base calls and the subclass overrides sees uninitialized subclass fields.</p><p>The safe pattern: constructors only set up state, and overridable behavior is triggered from a separate method (<code>start()</code>) after construction. The compiler does not warn you because the types are correct.</p></article><article class="content-card iq-card"><div class="info-label">Interview questions</div><h2>Interview questions</h2><p>Questions that keep coming up in job interviews. Answer out loud first, then open the model answer.</p><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">What is the difference between <code>private</code> and <code>#private</code>?</span></summary><div class="iq-a"><p>The first is a compile-time check that is erased, and the field stays an ordinary property. The second is a JavaScript feature giving real runtime privacy; it does not show up in keys and subclasses cannot see it.</p></div></details><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">What are parameter properties and why use them?</span></summary><div class="iq-a"><p>They are constructor parameters prefixed with a modifier, which become fields and are assigned automatically, removing boilerplate. Their drawback is that they do not work with <code>erasableSyntaxOnly</code>.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">When do you pick an <code>abstract class</code> over an <code>interface</code>?</span></summary><div class="iq-a"><p>When you want to share real code (complete methods and state) while forcing parts on subclasses, or you need a runtime <code>instanceof</code> check. An interface is erased and cannot be tested at runtime; it is best for describing shape only.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">Senior</span><span class="iq-q">An abstract class calls an abstract method from its constructor and the subclass reads its own field there: what is the problem?</span></summary><div class="iq-a"><p>Subclass fields are initialized only after <code>super()</code>, so they are read as <code>undefined</code> even though the types raise no complaint. Fix: do not call overridable methods from a constructor, pass values as parameters, or use an explicit <code>init</code> method after construction.</p></div></details></article><article class="content-card refs-card"><div class="info-label">Trusted references</div><h2>Trusted references</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/classes.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">Classes in the Handbook</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">Private elements (#) in MDN</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_classes.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">Classes in W3Schools</span></a></li><li><a href="https://www.typescriptlang.org/tsconfig/#erasableSyntaxOnly" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">The erasableSyntaxOnly option</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>Which modifier guarantees privacy at runtime too?</strong></p><ul><li>#name</li><li>private</li><li>protected</li><li>readonly</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>#name</strong></p></details></li><li><p><strong>What does constructor(public x: number) {} do?</strong></p><ul><li>It declares an x field and assigns the parameter to it automatically</li><li>It only declares an optional parameter</li><li>It makes the class abstract</li><li>It does nothing at runtime</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It declares an x field and assigns the parameter to it automatically</strong></p></details></li><li><p><strong>What is the limit of an abstract class?</strong></p><ul><li>It cannot be instantiated in type-checked code and forces subclasses to implement its abstract members</li><li>It prevents inheriting from it</li><li>It forbids complete methods inside it</li><li>It makes every member private</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It cannot be instantiated in type-checked code and forces subclasses to implement its abstract members</strong></p></details></li><li><p><strong>What does this print? class A { private x = 1; } const a = new A(); console.log(JSON.stringify(a), (a as any).x);</strong></p><ul><li>{&quot;x&quot;:1} 1</li><li>{} undefined</li><li>A runtime error at as any</li><li>{} 1</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>{&quot;x&quot;:1} 1</strong></p><p>The private modifier is erased on compile, so x is an ordinary, serializable, readable property. Real privacy needs #x.</p></details></li><li><p><strong>Why is this rejected under erasableSyntaxOnly? class P { constructor(public x: number) {} }</strong></p><ul><li>Because public is reserved for interfaces</li><li>Because the x parameter has no default</li><li>Because a parameter property generates an assignment in the output, so erasing types is not enough</li><li>Because classes are forbidden under that option</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Because a parameter property generates an assignment in the output, so erasing types is not enough</strong></p><p>erasableSyntaxOnly allows only syntax that disappears when types are stripped. Parameter properties, enum and namespace need generated code, so they are rejected.</p></details></li><li><p><strong>class Base { constructor() { this.init(); } init() {} } class Child extends Base { x = 5; init() { console.log(this.x); } } new Child(); What is printed?</strong></p><ul><li>5</li><li>undefined</li><li>A compile error</li><li>null</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>undefined</strong></p><p>Subclass fields are initialized after super() returns, so when the base constructor calls init, x does not exist yet. Do not call overridable methods from a constructor.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-15">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <nav class="lp-pager" aria-label="All lessons in this course">
+        <a rel="prev" href="/en/typescript-learning/lessons/ts-14.html"><small>Previous lesson</small><strong>Template literal types</strong></a>
+        <a rel="next" href="/en/typescript-learning/lessons/ts-16.html"><small>Next lesson</small><strong>Inheritance, implements, override and mixins</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/en/typescript-learning/lessons/index.html">All lessons in this course</a></p>
+    </main>
+  </body>
+</html>

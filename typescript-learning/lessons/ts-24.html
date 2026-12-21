@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>الأدوات وجودة الشيفرة: ESLint وPrettier وVitest وCI — TypeScript | FAYBIT</title>
+    <meta name="description" content="typescript-eslint وقواعدها المهمة، وPrettier، واختبار الشيفرة والأنواع بـ Vitest، وسكربتات package.json، وفحص &lt;code&gt;tsc --noEmit&lt;/code&gt; في CI، وأدوات…" />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-24.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-24.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-24.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-24.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="الأدوات وجودة الشيفرة: ESLint وPrettier وVitest وCI — TypeScript | FAYBIT" />
+    <meta property="og:description" content="typescript-eslint وقواعدها المهمة، وPrettier، واختبار الشيفرة والأنواع بـ Vitest، وسكربتات package.json، وفحص &lt;code&gt;tsc --noEmit&lt;/code&gt; في CI، وأدوات…" />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-24.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"الأدوات وجودة الشيفرة: ESLint وPrettier وVitest وCI","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-24.html"}]},{"@type":"LearningResource","name":"الأدوات وجودة الشيفرة: ESLint وPrettier وVitest وCI","description":"typescript-eslint وقواعدها المهمة، وPrettier، واختبار الشيفرة والأنواع بـ Vitest، وسكربتات package.json، وفحص <code>tsc --noEmit</code> في CI، وأدوات…","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-24.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-24.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 24 من 28</p>
+      <h1 class="lp-h1">الأدوات وجودة الشيفرة: ESLint وPrettier وVitest وCI</h1>
+      <p class="lp-lead">typescript-eslint وقواعدها المهمة، وPrettier، واختبار الشيفرة والأنواع بـ Vitest، وسكربتات package.json، وفحص &lt;code&gt;tsc --noEmit&lt;/code&gt; في CI، وأدوات التشغيل tsx وNode.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-24">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>ESLint وPrettier</h2><p><code>tsc</code> يفحص الأنواع، لكن <strong>typescript-eslint</strong> يفحص الجودة والأخطاء المنطقية مستعينًا بمعلومات الأنواع: <code>no-floating-promises</code> و<code>no-misused-promises</code> و<code>no-explicit-any</code> و<code>switch-exhaustiveness-check</code> و<code>consistent-type-imports</code>. تُفعّل المجموعات <code>strict</code> و<code>stylistic</code> الجاهزة. أما <strong>Prettier</strong> فمنسّق للشكل فقط (مسافات وفواصل) فلا تجادل فريقك في الأسلوب. القاعدة: ESLint للأخطاء، Prettier للشكل، ولا تخلط مهامهما.</p></article><article class="content-card"><h2>الاختبار بـ Vitest</h2><p>Vitest (أو Jest) يشغّل ملفات <code>*.test.ts</code> مباشرة. اكتب اختبارات للمنطق المهم: <code>expect(add(1,2)).toBe(3)</code>. وللأنواع نفسها استخدم <code>expectTypeOf</code> من Vitest أو الأداة <code>tsd</code> لاختبار أن نوعًا معينًا يُشتق كما تتوقع أو أن شيفرة معينة <em>لا</em> تترجم. وفي الاختبار نفسه تُكتب أنواع البيانات الوهمية (mocks) فتتأكد أن الاختبارات تتبع تغيّر الواجهات.</p></article><article class="content-card"><h2>السكربتات وCI والتشغيل</h2><p>في <code>package.json</code>: <code>"typecheck": "tsc --noEmit"</code> و<code>"lint": "eslint ."</code> و<code>"test": "vitest run"</code>، ويجمعها CI (مثل GitHub Actions) لكل طلب دمج فلا تُدمج شيفرة بأخطاء أنواع. للتشغيل السريع أثناء التطوير: <code>tsx file.ts</code> أو Node الحديثة مباشرة (<code>node file.ts</code>) التي تحذف الأنواع فقط بلا فحص. ولاحظ: تشغيل الملف لا يفحص الأنواع، فالفحص دائمًا بـ <code>tsc --noEmit</code>.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>ثلاثة بوابات: tsc للأنواع، ESLint للأخطاء، Vitest للسلوك، وكلها في CI قبل الدمج.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>// Type-level tests: compile-time assertions with no run-time cost.
+type Equal&lt;A, B&gt; =
+(&lt;T&gt;() =&gt; T extends A ? 1 : 2) extends (&lt;T&gt;() =&gt; T extends B ? 1 : 2) ? true : false;
+type Expect&lt;T extends true&gt; = T;
+type Tests = [
+Expect&lt;Equal&lt;Awaited&lt;Promise&lt;string&gt;&gt;, string&gt;&gt;,
+Expect&lt;Equal&lt;Partial&lt;{ a: number }&gt;, { a?: number }&gt;&gt;,
+Expect&lt;Equal&lt;Parameters&lt;(x: string, y: number) =&gt; void&gt;, [x: string, y: number]&gt;&gt;,
+];
+// @ts-expect-error this assertion is false, so the type test fails to compile
+type Broken = Expect&lt;Equal&lt;string, number&gt;&gt;;
+// A tiny run-time test runner (Vitest gives you this with better reporting).
+const results: string[] = [];
+function test(name: string, fn: () =&gt; void): void {
+try { fn(); results.push("PASS " + name); }
+catch (e) { results.push("FAIL " + name + ": " + (e instanceof Error ? e.message : String(e))); }
+}
+function expectEqual&lt;T&gt;(actual: T, expected: T): void {
+if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+throw new Error("expected " + JSON.stringify(expected) + " got " + JSON.stringify(actual));
+}
+}
+const add = (a: number, b: number): number =&gt; a + b;
+const slug = (s: string): string =&gt; s.trim().toLowerCase().replace(/\s+/g, "-");
+test("add", () =&gt; expectEqual(add(1, 2), 3));
+test("slug", () =&gt; expectEqual(slug("  Hello TypeScript "), "hello-typescript"));
+test("broken", () =&gt; expectEqual(add(1, 1), 3));
+console.log(results.join("\n"));
+const scripts = {
+typecheck: "tsc --noEmit",
+lint: "eslint .",
+test: "vitest run",
+} as const;
+const ci = Object.values(scripts).join(" &amp;&amp; ");
+console.log(ci);
+const keep: [Tests, Broken] | undefined = undefined;
+console.log(keep);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">PASS add
+PASS slug
+FAIL broken: expected 3 got 2
+tsc --noEmit &amp;&amp; eslint . &amp;&amp; vitest run
+undefined</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p><code>Equal</code> و<code>Expect</code> يشكّلان اختبار أنواع: إن لم تتحقق المساواة فشلت الترجمة (والسطر <code>Broken</code> يُظهر ذلك). الاختبارات الثلاثة الأولى تؤكد سلوك <code>Awaited</code> و<code>Partial</code> و<code>Parameters</code>. بعد ذلك مشغّل اختبارات صغير يجمع النتائج؛ الاختبار الثالث يفشل عمدًا ليظهر التقرير. و<code>scripts</code> ثم <code>ci</code> يمثلان ما يشغّله CI بالترتيب.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">أضف اختبارًا باسم &lt;code&gt;mul&lt;/code&gt; يتحقق أن &lt;code&gt;mul(2,3)&lt;/code&gt; يساوي 6 ثم اطبع النتائج.</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>typescript-eslint: القواعد المعتمدة على الأنواع</h2><p>القواعد العادية تقرأ الشيفرة فقط، أما <em>type-aware linting</em> فتشغّل المترجم لتعرف أنواع التعابير، وبه تكشف أخطاء كبيرة: وعد غير مُنتظَر، استخدام <code>any</code> غير آمن (<code>no-unsafe-assignment</code>)، قارنات غير ضرورية، وحالات switch ناقصة. التكلفة بطء أكبر، فاضبط <code>projectService: true</code> وشغّلها في CI وفي المحرر. ابدأ بمجموعة <code>recommendedTypeChecked</code> ثم ارفع إلى <code>strictTypeChecked</code>.</p><pre><code>// eslint.config.js
+import tseslint from "typescript-eslint";
+export default tseslint.config(
+...tseslint.configs.strictTypeChecked,
+{ languageOptions: { parserOptions: { projectService: true } } },
+);</code></pre></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>ثلاث طبقات من الأمان</h2><p>(1) الأنواع تمنع فئة كاملة من الأخطاء وقت الكتابة. (2) lint يمنع الأنماط الخطرة. (3) الاختبارات تثبت السلوك الفعلي. ولا تحل طبقة محل أخرى: الأنواع لا تعرف أن <code>add</code> تجمع ولا تطرح. وفي CI رتّبها من الأسرع (format ثم typecheck ثم lint) إلى الأبطأ (الاختبارات) لتفشل بسرعة.</p></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">ما الفرق بين Prettier وESLint؟</span></summary><div class="iq-a"><p>Prettier يُنسّق الشكل، وESLint يكتشف الأخطاء والأنماط السيئة.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">لماذا نشغّل <code>tsc --noEmit</code> في CI؟</span></summary><div class="iq-a"><p>لأن المحوّلات السريعة تحذف الأنواع دون فحص، فهذا الأمر هو الذي يفحصها فعليًا ويمنع دمج أخطاء الأنواع.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">كيف تختبر الأنواع نفسها؟</span></summary><div class="iq-a"><p>بـ <code>expectTypeOf</code> في Vitest أو <code>tsd</code> أو نمط <code>Expect&lt;Equal&lt;A,B&gt;&gt;</code>، وللشيفرة التي يجب أن تفشل <code>@ts-expect-error</code>.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">كيف تسرّع الفحص في مشروع ضخم؟</span></summary><div class="iq-a"><p><code>incremental</code> وreferences مع <code>tsc -b</code>، و<code>skipLibCheck</code>، وتقسيم الحزم، وتخزين الناتج مؤقتًا في CI، وتجنب الأنواع الشرطية العميقة، وانتظار المترجم الأصلي في TS 7.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://typescript-eslint.io/getting-started/" target="_blank" rel="noopener noreferrer"><span class="refs-src">Official docs</span><span class="refs-t" dir="auto">typescript-eslint: البدء</span></a></li><li><a href="https://vitest.dev/guide/testing-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">Official docs</span><span class="refs-t" dir="auto">Vitest: اختبار الأنواع</span></a></li><li><a href="https://prettier.io/docs/" target="_blank" rel="noopener noreferrer"><span class="refs-src">Official docs</span><span class="refs-t" dir="auto">توثيق Prettier</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html#project-references" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">Project References</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما الفرق بين &lt;code&gt;tsc&lt;/code&gt; وESLint؟</strong></p><ul><li>tsc يفحص الأنواع وESLint يفحص الجودة والأخطاء المنطقية</li><li>لا فرق</li><li>ESLint ينسّق الشكل</li><li>tsc يشغّل الاختبارات</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>tsc يفحص الأنواع وESLint يفحص الجودة والأخطاء المنطقية</strong></p></details></li><li><p><strong>هل &lt;code&gt;tsx file.ts&lt;/code&gt; يفحص الأنواع؟</strong></p><ul><li>لا، يشغّل بعد حذف الأنواع فقط</li><li>نعم دائمًا</li><li>فقط مع strict</li><li>فقط في CI</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لا، يشغّل بعد حذف الأنواع فقط</strong></p></details></li><li><p><strong>ما وظيفة Prettier؟</strong></p><ul><li>تنسيق الشكل تلقائيًا</li><li>اكتشاف الأخطاء المنطقية</li><li>ترجمة TypeScript</li><li>تشغيل الاختبارات</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تنسيق الشكل تلقائيًا</strong></p></details></li><li><p><strong>لماذا لا يكفي نجاح الاختبارات لضمان سلامة الأنواع؟</strong></p><ul><li>لأن أدوات التشغيل مثل Vitest تحذف الأنواع ولا تفحصها، فيلزم &lt;code&gt;tsc --noEmit&lt;/code&gt;</li><li>لأن الاختبارات لا تعمل مع TypeScript</li><li>لأن الأنواع تُفحص وقت الاختبار</li><li>لا حاجة للفحص</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لأن أدوات التشغيل مثل Vitest تحذف الأنواع ولا تفحصها، فيلزم &lt;code&gt;tsc --noEmit&lt;/code&gt;</strong></p><p>التحويل السريع بـ esbuild أو SWC يمحو الأنواع فقط، فيمكن أن ينجح الاختبار وفي الشيفرة أخطاء أنواع.</p></details></li><li><p><strong>ما قاعدة typescript-eslint التي تكشف نسيان await؟</strong></p><ul><li>&lt;code&gt;no-floating-promises&lt;/code&gt;</li><li>&lt;code&gt;no-unused-vars&lt;/code&gt;</li><li>&lt;code&gt;semi&lt;/code&gt;</li><li>&lt;code&gt;quotes&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;no-floating-promises&lt;/code&gt;</strong></p><p>تتطلب معلومات الأنواع (type-aware linting) لتعرف أن التعبير وعد.</p></details></li><li><p><strong>ما الذي يضمنه اختبار نوع &lt;code&gt;Expect&amp;lt;Equal&amp;lt;A, B&amp;gt;&amp;gt;&lt;/code&gt;؟</strong></p><ul><li>أن A وB متطابقان تمامًا وإلا فشلت الترجمة</li><li>أن القيم متساوية وقت التشغيل</li><li>أن الدالة سريعة</li><li>أن الاختبار يعمل في المتصفح</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>أن A وB متطابقان تمامًا وإلا فشلت الترجمة</strong></p><p>هي فحص وقت ترجمة بلا أي أثر في الناتج.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-24">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <a rel="prev" href="/typescript-learning/lessons/ts-23.html"><small>الدرس السابق</small><strong>أنماط آمنة الأنواع: Branded وBuilder وحالات وأحداث</strong></a>
+        <a rel="next" href="/typescript-learning/lessons/ts-25.html"><small>الدرس التالي</small><strong>TypeScript مع React</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>

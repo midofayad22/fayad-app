@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>تجهيز بيئة العمل: Node وnpm وVS Code وtsc — TypeScript | FAYBIT</title>
+    <meta name="description" content="من تثبيت Node إلى أول ملف .ts يُترجم ويعمل: الأوامر والملفات والإعدادات التي ستستخدمها كل يوم." />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-02.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-02.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-02.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-02.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="تجهيز بيئة العمل: Node وnpm وVS Code وtsc — TypeScript | FAYBIT" />
+    <meta property="og:description" content="من تثبيت Node إلى أول ملف .ts يُترجم ويعمل: الأوامر والملفات والإعدادات التي ستستخدمها كل يوم." />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-02.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"تجهيز بيئة العمل: Node وnpm وVS Code وtsc","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-02.html"}]},{"@type":"LearningResource","name":"تجهيز بيئة العمل: Node وnpm وVS Code وtsc","description":"من تثبيت Node إلى أول ملف .ts يُترجم ويعمل: الأوامر والملفات والإعدادات التي ستستخدمها كل يوم.","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-02.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-02.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 2 من 28</p>
+      <h1 class="lp-h1">تجهيز بيئة العمل: Node وnpm وVS Code وtsc</h1>
+      <p class="lp-lead">من تثبيت Node إلى أول ملف .ts يُترجم ويعمل: الأوامر والملفات والإعدادات التي ستستخدمها كل يوم.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-2">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>الأدوات الثلاث وفحص التثبيت</h2><p>تحتاج ثلاثة أشياء: <strong>Node.js</strong> (يشغّل JavaScript خارج المتصفح ويأتي معه <code>npm</code>)، ومحرر <strong>VS Code</strong>، ومترجم <strong>TypeScript</strong> نفسه. بعد تثبيت Node افتح الطرفية (Terminal) وتأكد:</p><pre><code>node -v    # e.g. v22.x or newer
+npm -v</code></pre><p>VS Code يأتي مع دعم TypeScript مدمج: الإكمال التلقائي والأخطاء الحمراء وإعادة التسمية الآمنة (<kbd>F2</kbd>) والانتقال للتعريف (<kbd>F12</kbd>) بلا أي إضافة. الإضافات المفيدة لاحقًا: <strong>ESLint</strong> و<strong>Prettier</strong>.</p></article><article class="content-card"><h2>مشروع جديد خطوة بخطوة</h2><p>أنشئ مجلدًا وثبّت المترجم <strong>محليًا داخل المشروع</strong> (وليس عالميًا) حتى يستعمل كل مشروع الإصدار الذي يناسبه:</p><pre><code>mkdir ts-lab &amp;&amp; cd ts-lab
+npm init -y
+npm i -D typescript
+npx tsc --init
+mkdir src
+# write src/index.ts, then:
+npx tsc          # compile using tsconfig.json
+npx tsc --watch  # recompile on every save
+node dist/index.js</code></pre><p>الأمر <code>npx tsc --init</code> ينشئ <code>tsconfig.json</code>. الخيارات التي ستعدلها أولًا: <code>rootDir</code> (<code>src</code>) و<code>outDir</code> (<code>dist</code>) و<code>strict</code> (اتركه <code>true</code>). وفي <code>package.json</code> أضف سكربتات: <code>"build": "tsc"</code> و<code>"typecheck": "tsc --noEmit"</code>.</p></article><article class="content-card"><h2>تشغيل TypeScript مباشرة: tsx وNode</h2><p>للتجارب السريعة لا تحتاج خطوة بناء. الأداة <code>tsx</code> تشغّل الملف مباشرة: <code>npx tsx src/index.ts</code> (ومع <code>--watch</code> تعيد التشغيل عند الحفظ). كما أن <strong>Node نفسه</strong> في الإصدارات الحديثة يشغّل ملفات <code>.ts</code> مباشرة عبر <strong>type stripping</strong>: <code>node src/index.ts</code>، لكنه يحذف الأنواع فقط ولا يفحصها، ولا يدعم الصياغة التي تحتاج توليد كود مثل <code>enum</code> و<code>namespace</code> و parameter properties (لذلك خيار <code>erasableSyntaxOnly</code> في tsconfig يمنعها).</p><p>القاعدة العملية: <code>tsx</code> أو Node للتشغيل السريع، و<code>tsc --noEmit</code> (أو المحرر) للفحص الحقيقي، وأداة بناء مثل Vite أو esbuild للتطبيقات.</p></article><article class="content-card"><h2>هيكل المشروع وإعدادات VS Code</h2><p>هيكل بسيط ومعتاد: <code>src/</code> للكود، <code>dist/</code> للناتج (ضعه في <code>.gitignore</code>)، <code>tsconfig.json</code> و<code>package.json</code> في الجذر. في VS Code اختر <strong>Use Workspace Version</strong> للـ TypeScript (من الأمر <kbd>TypeScript: Select TypeScript Version</kbd>) كي يطابق المحرر الإصدار المثبت في المشروع، وفعّل <code>"editor.formatOnSave": true</code>. عند ظهور خطأ مبهم مرّر الفأرة فوقه لقراءة الرسالة كاملة، وجرّب <kbd>Ctrl</kbd>+<kbd>.</kbd> لاقتراحات الإصلاح السريع.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>ثبّت TypeScript محليًا في كل مشروع، واستخدم tsc --noEmit للفحص وtsx أو Node للتشغيل السريع، وVS Code يفحص أثناء الكتابة.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>// What `npx tsc --init` gives you, as a typed object. `satisfies` checks the shape
+// without widening the literal types of the values.
+type CompilerOptions = {
+target: "ES2022" | "ES2020" | "ESNext";
+module: "NodeNext" | "ESNext" | "CommonJS";
+strict: boolean;
+outDir: string;
+rootDir: string;
+noEmit?: boolean;
+};
+type TsConfig = { compilerOptions: CompilerOptions; include: string[] };
+const config = {
+compilerOptions: { target: "ES2022", module: "NodeNext", strict: true, outDir: "dist", rootDir: "src" },
+include: ["src"],
+} satisfies TsConfig;
+// The literal "ES2022" is kept (not widened to string):
+const target: "ES2022" = config.compilerOptions.target;
+const scripts = {
+build: "tsc",
+typecheck: "tsc --noEmit",
+dev: "tsx --watch src/index.ts",
+} as const;
+console.log("target:", target);
+console.log("strict:", config.compilerOptions.strict);
+for (const [name, cmd] of Object.entries(scripts)) {
+console.log(`npm run ${name} -&gt; ${cmd}`);
+}
+// A typo in an option value is caught at compile time:
+const bad = {
+// @ts-expect-error "ES2099" is not a valid target
+compilerOptions: { target: "ES2099", module: "NodeNext", strict: true, outDir: "dist", rootDir: "src" },
+include: ["src"],
+} satisfies TsConfig;
+console.log("bad config still exists at runtime:", bad.include.length);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">target: ES2022
+strict: true
+npm run build -&gt; tsc
+npm run typecheck -&gt; tsc --noEmit
+npm run dev -&gt; tsx --watch src/index.ts
+bad config still exists at runtime: 1</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p>هذا ما يشبه <code>tsconfig.json</code> الحقيقي لكن ككائن مكتوب الأنواع. <code>satisfies</code> يتحقق من الشكل دون تعريض القيم لتصبح <code>string</code>، فيبقى <code>"ES2022"</code> حرفيًا. <code>as const</code> يجعل كائن السكربتات للقراءة فقط بقيم حرفية. السطر الأخير يوضح فكرة الدرس الأول: الخطأ يظهر في المحرر وفي <code>tsc</code>، لكن JavaScript الناتج يعمل.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">أضف سكربتًا اسمه &lt;code&gt;lint&lt;/code&gt; بقيمة &lt;code&gt;eslint .&lt;/code&gt; إلى كائن &lt;code&gt;scripts&lt;/code&gt; ثم اطبع كل الأوامر كما في المثال.</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>ماذا يحدث عندما تكتب <code>npx tsc</code></h2><p>يبحث <code>tsc</code> عن <code>tsconfig.json</code> صعودًا من المجلد الحالي، فيقرأ <code>include</code> و<code>files</code> ليعرف الملفات، ثم يطبق <code>compilerOptions</code>. الأمر <code>npx</code> يشغّل النسخة الموجودة في <code>node_modules/.bin</code> فتضمن أن الجميع يستخدمون الإصدار المثبت في <code>package.json</code>. إن مرّرت اسم ملف مباشرة (<code>tsc file.ts</code>) يتجاهل <code>tsconfig.json</code> تمامًا، وهذا مصدر ارتباك شائع.</p><pre><code>npx tsc            # uses tsconfig.json
+npx tsc file.ts    # IGNORES tsconfig.json (defaults apply)
+npx tsc -p tsconfig.build.json   # a specific config
+npx tsc --showConfig             # print the resolved configuration</code></pre></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>أي طريقة تشغيل تختار</h2><p>هناك ثلاث طرق متكاملة لا متنافسة: (1) <strong>tsc</strong> للفحص والبناء الكامل وتوليد ملفات <code>.d.ts</code>؛ (2) <strong>tsx</strong> أو <strong>Node</strong> لتشغيل ملف دون بناء أثناء التطوير؛ (3) <strong>Vite أو esbuild أو الحزم</strong> لتطبيقات الويب، وهي تحذف الأنواع فقط وتترك الفحص لـ <code>tsc --noEmit</code> في السكربت وCI. قاعدة جيدة: اجعل <code>npm run typecheck</code> إلزاميًا قبل الدمج، ولا تعتمد على أن التطبيق «يعمل».</p><pre><code>{
+"scripts": {
+"dev": "tsx --watch src/index.ts",
+"typecheck": "tsc --noEmit",
+"build": "tsc",
+"test": "vitest run"
+}
+}</code></pre></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">كيف تبدأ مشروع TypeScript من الصفر؟</span></summary><div class="iq-a"><p><code>npm init -y</code> ثم <code>npm i -D typescript</code> ثم <code>npx tsc --init</code>، وتنشئ مجلد <code>src</code>، وتضبط <code>rootDir</code> و<code>outDir</code>، وتشغل <code>npx tsc</code> أو <code>--watch</code>.</p></div></details><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">ما وظيفة <code>tsconfig.json</code>؟</span></summary><div class="iq-a"><p>يحدد جذر المشروع والملفات المضمّنة وخيارات المترجم (الهدف والوحدات والصرامة والمسارات). وجوده يجعل <code>tsc</code> والمحرر يتعاملان مع المجلد كمشروع واحد.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">لماذا لا يكفي أن «يعمل» التطبيق بعد التشغيل عبر tsx أو Vite؟</span></summary><div class="iq-a"><p>لأن هذه الأدوات تحذف الأنواع ولا تفحصها. قد يعمل الكود وفيه أخطاء أنواع. الفحص الحقيقي يتم بـ <code>tsc --noEmit</code> أو بالمحرر، ويجب أن يكون في CI.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">ما الفرق بين <code>tsc --init</code> و<code>tsc --showConfig</code>؟</span></summary><div class="iq-a"><p><code>--init</code> ينشئ ملف <code>tsconfig.json</code> جديدًا بقيم افتراضية معلّقة، أما <code>--showConfig</code> فيطبع الإعدادات النهائية بعد دمج <code>extends</code> دون كتابة أي ملف، وهو مفيد لتشخيص ما يُطبَّق فعلًا.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">كيف تضبط مستودعًا يحتوي عدة حزم TypeScript؟</span></summary><div class="iq-a"><p>ملف <code>tsconfig.base.json</code> مشترك تمتد منه ملفات كل حزمة بـ <code>extends</code>، ومع <code>references</code> و<code>composite</code> للبناء التدريجي، وسكربت <code>tsc -b</code> في الجذر، ويفضّل أن تحدد الحزم نقاط دخولها في <code>exports</code> بملفات <code>.d.ts</code>.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/tsconfig-json.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: ما هو ملف tsconfig.json</span></a></li><li><a href="https://www.typescriptlang.org/docs/tsconfig/" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">مرجع خيارات المترجم</span></a></li><li><a href="https://nodejs.org/api/typescript.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">Node.js Docs</span><span class="refs-t" dir="auto">Node.js: تشغيل TypeScript (type stripping)</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_getstarted.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: البدء مع TypeScript</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>أي أمر يفحص الأنواع دون إنتاج ملفات؟</strong></p><ul><li>&lt;code&gt;npx tsc --noEmit&lt;/code&gt;</li><li>&lt;code&gt;npx tsc --init&lt;/code&gt;</li><li>&lt;code&gt;npm init -y&lt;/code&gt;</li><li>&lt;code&gt;node -v&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;npx tsc --noEmit&lt;/code&gt;</strong></p></details></li><li><p><strong>ماذا يفعل &lt;code&gt;node file.ts&lt;/code&gt; في Node الحديث؟</strong></p><ul><li>يحذف الأنواع ويشغّل الملف دون فحصها</li><li>يفحص الأنواع بصرامة ثم يشغل الملف</li><li>يرفض أي ملف ينتهي بـ ts</li><li>يحوّله إلى ملف &lt;code&gt;.d.ts&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يحذف الأنواع ويشغّل الملف دون فحصها</strong></p></details></li><li><p><strong>لماذا يُثبَّت TypeScript محليًا في المشروع بدل العالمي؟</strong></p><ul><li>ليستخدم كل مشروع الإصدار المناسب له ويتطابق مع الفريق وCI</li><li>لأن التثبيت العالمي لا يعمل على Windows</li><li>لأن tsc لا يعمل إلا داخل node_modules</li><li>لتشغيل الأنواع وقت التنفيذ</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>ليستخدم كل مشروع الإصدار المناسب له ويتطابق مع الفريق وCI</strong></p></details></li><li><p><strong>تريد أن يفشل البناء في CI عند وجود أي خطأ أنواع دون كتابة ملفات. ما أنسب سكربت؟</strong></p><ul><li>&lt;code&gt;&quot;typecheck&quot;: &quot;tsc --noEmit&quot;&lt;/code&gt;</li><li>&lt;code&gt;&quot;typecheck&quot;: &quot;node src/index.ts&quot;&lt;/code&gt;</li><li>&lt;code&gt;&quot;typecheck&quot;: &quot;tsx src/index.ts&quot;&lt;/code&gt;</li><li>&lt;code&gt;&quot;typecheck&quot;: &quot;npm i -D typescript&quot;&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;&quot;typecheck&quot;: &quot;tsc --noEmit&quot;&lt;/code&gt;</strong></p><p>&lt;code&gt;tsc --noEmit&lt;/code&gt; يفحص ويخرج برمز خطأ عند وجود مشاكل دون كتابة ملفات. أما &lt;code&gt;tsx&lt;/code&gt; وNode فيحذفان الأنواع فقط ولا يفحصانها.</p></details></li><li><p><strong>أي مما يلي لا يعمل مع &lt;code&gt;node file.ts&lt;/code&gt; (type stripping) ويحتاج خطوة تحويل حقيقية؟</strong></p><ul><li>&lt;code&gt;enum Color { Red }&lt;/code&gt;</li><li>&lt;code&gt;type A = string&lt;/code&gt;</li><li>&lt;code&gt;const x: number = 1&lt;/code&gt;</li><li>&lt;code&gt;interface I { a: 1 }&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;enum Color { Red }&lt;/code&gt;</strong></p><p>الـ &lt;code&gt;enum&lt;/code&gt; يولّد كائنًا وقت التشغيل، فلا يكفي حذف الأنواع. الباقي أنواع بحتة تُحذف. لذلك يمنعه الخيار &lt;code&gt;erasableSyntaxOnly&lt;/code&gt;.</p></details></li><li><p><strong>ما فائدة &lt;code&gt;satisfies&lt;/code&gt; في كائن إعدادات مقارنة بالتصريح &lt;code&gt;const c: TsConfig = …&lt;/code&gt;؟</strong></p><ul><li>يتحقق من الشكل ويحتفظ بأنواع القيم الدقيقة مثل &lt;code&gt;&quot;ES2022&quot;&lt;/code&gt;</li><li>يحذف الخصائص الزائدة وقت التشغيل</li><li>يجعل الكائن غير قابل للتعديل</li><li>يلغي فحص الأنواع للكائن</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يتحقق من الشكل ويحتفظ بأنواع القيم الدقيقة مثل &lt;code&gt;&quot;ES2022&quot;&lt;/code&gt;</strong></p><p>التصريح بنوع يوسّع النوع إلى النوع المعلن، أما &lt;code&gt;satisfies&lt;/code&gt; فيفحص التوافق ويبقي النوع المستنتج الأضيق.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-2">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <a rel="prev" href="/typescript-learning/lessons/ts-01.html"><small>الدرس السابق</small><strong>ما هو TypeScript ولماذا نستخدمه</strong></a>
+        <a rel="next" href="/typescript-learning/lessons/ts-03.html"><small>الدرس التالي</small><strong>الأنواع الأساسية والاستنتاج</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>

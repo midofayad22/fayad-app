@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>Built-in utility types — TypeScript | FAYBIT</title>
+    <meta name="description" content="Partial, Required, Readonly, Pick, Omit, Record, Exclude, Extract, NonNullable, ReturnType, Parameters and Awaited, and when to use each." />
+    <link rel="canonical" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-13.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-13.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-13.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-13.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="Built-in utility types — TypeScript | FAYBIT" />
+    <meta property="og:description" content="Partial, Required, Readonly, Pick, Omit, Record, Exclude, Extract, NonNullable, ReturnType, Parameters and Awaited, and when to use each." />
+    <meta property="og:url" content="https://faybit.vercel.app/en/typescript-learning/lessons/ts-13.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"Built-in utility types","item":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-13.html"}]},{"@type":"LearningResource","name":"Built-in utility types","description":"Partial, Required, Readonly, Pick, Omit, Record, Exclude, Extract, NonNullable, ReturnType, Parameters and Awaited, and when to use each.","url":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-13.html","inLanguage":"en","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">Skip to content</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/en/typescript-learning/lessons/index.html">Lessons</a><a href="/typescript-learning/lessons/ts-13.html" hreflang="ar" lang="ar">العربية</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">Lesson 13 of 28</p>
+      <h1 class="lp-h1">Built-in utility types</h1>
+      <p class="lp-lead">Partial, Required, Readonly, Pick, Omit, Record, Exclude, Extract, NonNullable, ReturnType, Parameters and Awaited, and when to use each.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-13">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="en" dir="ltr"><article class="content-card"><h2>Transforming object shapes</h2><p><code>Partial&lt;T&gt;</code> makes every property optional (good for partial updates), <code>Required&lt;T&gt;</code> the opposite, <code>Readonly&lt;T&gt;</code> read-only, <code>Pick&lt;T, K&gt;</code> chooses keys, <code>Omit&lt;T, K&gt;</code> removes keys, <code>Record&lt;K, V&gt;</code> builds an object with keys K and values V. They compose: <code>Partial&lt;Omit&lt;User, "id"&gt;&gt;</code> is a user-update type that cannot change the id.</p></article><article class="content-card"><h2>Transforming unions and functions</h2><p><code>Exclude&lt;U, X&gt;</code> removes members from a union, <code>Extract&lt;U, X&gt;</code> keeps the matching ones, and <code>NonNullable&lt;T&gt;</code> removes <code>null</code> and <code>undefined</code>. For functions: <code>ReturnType&lt;F&gt;</code> is the return type, <code>Parameters&lt;F&gt;</code> the tuple of parameters, <code>Awaited&lt;P&gt;</code> unwraps a Promise. They are useful for deriving types from library functions instead of rewriting them.</p></article><article class="content-card"><h2>Usage notes</h2><p>(1) <code>Omit</code> does not check that the key exists (it accepts any string) unlike <code>Pick</code>; beware of typos. (2) <code>Readonly</code> and <code>Partial</code> are shallow and do not descend into nested objects. (3) <code>Record&lt;string, T&gt;</code> accepts any key; for specific keys use a union: <code>Record&lt;"a" | "b", T&gt;</code> to force all keys to exist. (4) Name long composed types instead of repeating them.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>Derive your types from the base with Pick/Omit/Partial instead of copying, and remember they are shallow and Omit does not validate keys.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>Code example</span><h2>TypeScript code</h2></div>
+</div>
+<pre dir="ltr"><code>interface User {
+id: number;
+name: string;
+email: string;
+role: "admin" | "user";
+}
+type UserPreview = Pick&lt;User, "id" | "name"&gt;;
+type NewUser = Omit&lt;User, "id"&gt;;
+type UserPatch = Partial&lt;Omit&lt;User, "id"&gt;&gt;;
+const preview: UserPreview = { id: 1, name: "Sara" };
+const created: NewUser = { name: "Omar", email: "o@x.com", role: "user" };
+function update(u: User, patch: UserPatch): User {
+return { ...u, ...patch };
+}
+const full: User = { id: 1, name: "Sara", email: "s@x.com", role: "admin" };
+console.log(update(full, { name: "Sarah" }).name, preview, created.role);
+// @ts-expect-error id cannot be patched
+update(full, { id: 9 });
+const limits: Record&lt;User["role"], number&gt; = { admin: 100, user: 10 };
+console.log(limits.admin + limits.user);
+type Status = "idle" | "loading" | "done" | "failed";
+type Finished = Extract&lt;Status, "done" | "failed"&gt;;
+type Active = Exclude&lt;Status, "idle"&gt;;
+const f: Finished = "done";
+const a: Active = "loading";
+console.log(f, a);
+function makeUser(name: string, admin = false) {
+return { name, admin, created: 1 };
+}
+type Made = ReturnType&lt;typeof makeUser&gt;;
+type Args = Parameters&lt;typeof makeUser&gt;;
+const args: Args = ["Lina", true];
+const made: Made = makeUser(...args);
+console.log(made);
+async function load() { return [1, 2, 3]; }
+type Loaded = Awaited&lt;ReturnType&lt;typeof load&gt;&gt;;
+const l: Loaded = [4];
+const clean: NonNullable&lt;string | null | undefined&gt; = "ok";
+console.log(l, clean);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">Sarah { id: 1, name: 'Sara' } user
+110
+done loading
+{ name: 'Lina', admin: true, created: 1 }
+[ 4 ] ok</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>Understanding the code</h3>
+<div><p><code>Pick</code>, <code>Omit</code> and <code>Partial</code> create three derived types from <code>User</code> so if a field is added to <code>User</code> it appears automatically. The <code>UserPatch</code> type prevents changing <code>id</code>. <code>Record&lt;User["role"], number&gt;</code> forces defining every role. <code>ReturnType</code>, <code>Parameters</code> and <code>Awaited</code> derive from an existing function so there is no duplicate definition.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>Try it yourself</span><h2>Try it yourself</h2></div>
+</div>
+<p class="practice-description">Write a type &lt;code&gt;PublicUser&lt;/code&gt; that removes &lt;code&gt;email&lt;/code&gt; from &lt;code&gt;User&lt;/code&gt; and a function &lt;code&gt;toPublic&lt;/code&gt; that converts the full user to it, then print its result.</p>
+<div class="practice-output">
+<span>Output</span>
+<div aria-live="polite">The result will appear here.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">Go deeper</h2><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>How Pick, Omit and Record work internally</h2><p>They are all short mapped types. Understanding them removes the mystery and lets you write custom versions (such as <code>DeepPartial</code> and <code>StrictOmit</code>). <code>StrictOmit</code> solves the typo problem by constraining K.</p><pre><code>type Pick2&lt;T, K extends keyof T&gt; = { [P in K]: T[P] };
+type Record2&lt;K extends keyof any, V&gt; = { [P in K]: V };
+type Omit2&lt;T, K extends keyof any&gt; = Pick2&lt;T, Exclude&lt;keyof T, K&gt;&gt;;
+type StrictOmit&lt;T, K extends keyof T&gt; = Omit&lt;T, K&gt;;</code></pre></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>DTO types derived from one model</h2><p>In a real app you have one model (<code>User</code>) and need types for creation, update and public display. Derive them from the original: <code>CreateUser = Omit&lt;User, "id" | "createdAt"&gt;</code>, <code>UpdateUser = Partial&lt;CreateUser&gt;</code> and <code>PublicUser = Omit&lt;User, "passwordHash"&gt;</code>. No type drifts from the original, but note that a new secret field added to the original would leak through an <code>Omit</code>; for stronger safety choose what may be shown with <code>Pick</code> (an allow-list) instead of what is removed.</p></article><article class="content-card iq-card"><div class="info-label">Interview questions</div><h2>Interview questions</h2><p>Questions that keep coming up in job interviews. Answer out loud first, then open the model answer.</p><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">What is <code>Partial</code> used for?</span></summary><div class="iq-a"><p>It makes all properties of a type optional, suitable for partial update data.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">What is the difference between <code>Record&lt;string, T&gt;</code> and <code>{ [k: string]: T }</code>?</span></summary><div class="iq-a"><p>Practically identical for string. <code>Record</code> also accepts a specific key union giving an object with exact keys, whereas an index signature is for open keys only.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">How does <code>ReturnType</code> work?</span></summary><div class="iq-a"><p>A conditional type <code>T extends (...args: any) =&gt; infer R ? R : any</code> capturing the return type with infer.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">Senior</span><span class="iq-q">Why prefer an allow-list (Pick) over removal (Omit) for public data?</span></summary><div class="iq-a"><p>Because a new sensitive field leaks automatically with Omit until you remember to remove it, whereas Pick exposes only what you explicitly chose, so it is safe by default.</p></div></details></article><article class="content-card refs-card"><div class="info-label">Trusted references</div><h2>Trusted references</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/utility-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">Reference: Utility Types</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/mapped-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Mapped Types</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_utility_types.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: TypeScript Utility Types</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Shallow_copy" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: Shallow copy</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>Which type fits partial-update data for an object?</strong></p><ul><li>&lt;code&gt;Partial&amp;lt;T&amp;gt;&lt;/code&gt;</li><li>&lt;code&gt;Required&amp;lt;T&amp;gt;&lt;/code&gt;</li><li>&lt;code&gt;Readonly&amp;lt;T&amp;gt;&lt;/code&gt;</li><li>&lt;code&gt;NonNullable&amp;lt;T&amp;gt;&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;Partial&amp;lt;T&amp;gt;&lt;/code&gt;</strong></p></details></li><li><p><strong>What is the key difference between &lt;code&gt;Pick&lt;/code&gt; and &lt;code&gt;Omit&lt;/code&gt;?</strong></p><ul><li>Pick selects keys and Omit removes them</li><li>No difference</li><li>Omit works with functions</li><li>Pick gives any</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Pick selects keys and Omit removes them</strong></p></details></li><li><p><strong>Is &lt;code&gt;Readonly&amp;lt;T&amp;gt;&lt;/code&gt; deep?</strong></p><ul><li>No, shallow only</li><li>Yes</li><li>Only for arrays</li><li>Depends on strict</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>No, shallow only</strong></p></details></li><li><p><strong>What is the likely problem with &lt;code&gt;Omit&amp;lt;User, &quot;emial&quot;&amp;gt;&lt;/code&gt;?</strong></p><ul><li>It is not rejected: Omit does not check the key exists so email remains</li><li>Always rejected</li><li>Removes all keys</li><li>Becomes never</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It is not rejected: Omit does not check the key exists so email remains</strong></p><p>&lt;code&gt;Omit&lt;/code&gt; is defined with &lt;code&gt;Exclude&amp;lt;keyof T, K&amp;gt;&lt;/code&gt; where K is any &lt;code&gt;string | number | symbol&lt;/code&gt;, so typos can pass; use &lt;code&gt;Pick&lt;/code&gt; or a constrained type.</p></details></li><li><p><strong>What is the type of &lt;code&gt;Parameters&amp;lt;(a: string, b?: number) =&amp;gt; void&amp;gt;&lt;/code&gt;?</strong></p><ul><li>&lt;code&gt;[a: string, b?: number]&lt;/code&gt;</li><li>&lt;code&gt;string | number&lt;/code&gt;</li><li>&lt;code&gt;(string | number)[]&lt;/code&gt;</li><li>&lt;code&gt;void&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;[a: string, b?: number]&lt;/code&gt;</strong></p><p>It gives a tuple preserving names, optionality and order.</p></details></li><li><p><strong>How do you make sure a &lt;code&gt;Record&lt;/code&gt; covers all members of a union?</strong></p><ul><li>&lt;code&gt;Record&amp;lt;Union, V&amp;gt;&lt;/code&gt; forces every key to exist</li><li>&lt;code&gt;Record&amp;lt;string, V&amp;gt;&lt;/code&gt;</li><li>&lt;code&gt;Partial&amp;lt;Record&amp;lt;Union, V&amp;gt;&amp;gt;&lt;/code&gt;</li><li>&lt;code&gt;any&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;Record&amp;lt;Union, V&amp;gt;&lt;/code&gt; forces every key to exist</strong></p><p>A literal-union key makes every member a required property, so adding a new member causes an error until you define it.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-13">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <nav class="lp-pager" aria-label="All lessons in this course">
+        <a rel="prev" href="/en/typescript-learning/lessons/ts-12.html"><small>Previous lesson</small><strong>Mapped types, conditional types and infer</strong></a>
+        <a rel="next" href="/en/typescript-learning/lessons/ts-14.html"><small>Next lesson</small><strong>Template literal types</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/en/typescript-learning/lessons/index.html">All lessons in this course</a></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>keyof, typeof, indexed access, as const and satisfies — TypeScript | FAYBIT</title>
+    <meta name="description" content="Deriving types from values and other types: keys, value types, freezing literals, and checking without widening with &lt;code&gt;satisfies&lt;/code&gt;." />
+    <link rel="canonical" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-11.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-11.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-11.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-11.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="keyof, typeof, indexed access, as const and satisfies — TypeScript | FAYBIT" />
+    <meta property="og:description" content="Deriving types from values and other types: keys, value types, freezing literals, and checking without widening with &lt;code&gt;satisfies&lt;/code&gt;." />
+    <meta property="og:url" content="https://faybit.vercel.app/en/typescript-learning/lessons/ts-11.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"keyof, typeof, indexed access, as const and satisfies","item":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-11.html"}]},{"@type":"LearningResource","name":"keyof, typeof, indexed access, as const and satisfies","description":"Deriving types from values and other types: keys, value types, freezing literals, and checking without widening with <code>satisfies</code>.","url":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-11.html","inLanguage":"en","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">Skip to content</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/en/typescript-learning/lessons/index.html">Lessons</a><a href="/typescript-learning/lessons/ts-11.html" hreflang="ar" lang="ar">العربية</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">Lesson 11 of 28</p>
+      <h1 class="lp-h1">keyof, typeof, indexed access, as const and satisfies</h1>
+      <p class="lp-lead">Deriving types from values and other types: keys, value types, freezing literals, and checking without widening with &lt;code&gt;satisfies&lt;/code&gt;.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-11">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="en" dir="ltr"><article class="content-card"><h2>keyof and typeof</h2><p><code>keyof T</code> gives the union of a type's key names: <code>keyof {a: 1, b: 2}</code> is <code>"a" | "b"</code>. And <code>typeof value</code> <em>in a type position</em> takes the type of an existing value (different from the run-time <code>typeof</code>). Combining them <code>keyof typeof obj</code> gives the keys of a value object. This way the value stays the source of truth and the type follows it instead of duplicating the definition.</p></article><article class="content-card"><h2>Indexed access T[K]</h2><p>You extract a property's type: <code>User["name"]</code>. You can use a union of keys <code>User["name" | "age"]</code> or <code>number</code> for array elements: <code>Items[number]</code> is the type of one element. Tuple elements are extracted with a numeric index. This lets you define a type once and derive from it.</p></article><article class="content-card"><h2>as const and satisfies</h2><p><code>as const</code> freezes a literal value: <code>readonly</code> properties, literal values and read-only tuple arrays. <code>satisfies</code> (since 4.9) checks that a value matches a type <em>without widening it</em> to that type: you get error checking while keeping the most precise inferred type. The difference from the annotation <code>const x: T = ...</code> is that the annotation widens to T and loses details (for example which keys actually exist).</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>Derive types from values with typeof and as const, and validate them with satisfies instead of widening by annotation.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>Code example</span><h2>TypeScript code</h2></div>
+</div>
+<pre dir="ltr"><code>const routes = {
+home: "/",
+profile: "/me",
+settings: "/settings",
+} as const;
+type RouteName = keyof typeof routes;          // "home" | "profile" | "settings"
+type RoutePath = (typeof routes)[RouteName];   // "/" | "/me" | "/settings"
+function go(name: RouteName): RoutePath {
+return routes[name];
+}
+console.log(go("profile"));
+const colors = ["red", "green", "blue"] as const;
+type Color = (typeof colors)[number];          // "red" | "green" | "blue"
+function isColor(v: string): v is Color {
+return (colors as readonly string[]).includes(v);
+}
+console.log(isColor("green"), isColor("pink"));
+interface User { id: number; name: string; tags: string[] }
+type UserName = User["name"];                  // string
+type Tag = User["tags"][number];               // string
+const who: UserName = "Sara";
+const t: Tag = "admin";
+console.log(who, t);
+type Palette = Record&lt;string, string | number[]&gt;;
+const theme = {
+primary: "#3178c6",
+rgb: [49, 120, 198],
+} satisfies Palette;
+console.log(theme.primary.toUpperCase(), theme.rgb.map((n) =&gt; n + 1));
+// with ": Palette" both lines above would fail: the values would be widened
+// @ts-expect-error unknown route name
+go("admin");</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">/me
+true false
+Sara admin
+#3178C6 [ 50, 121, 199 ]</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>Understanding the code</h3>
+<div><p><code>routes</code> with <code>as const</code> keeps the literal values, from which we derive <code>RouteName</code> and <code>RoutePath</code> without repeating the list. <code>colors</code> is a read-only array and <code>(typeof colors)[number]</code> gives the union of its elements. Writing <code>theme</code> with <code>satisfies Palette</code> checks the shape but keeps <code>theme.primary</code> a string and <code>theme.rgb</code> an array of numbers; with <code>: Palette</code> each would be <code>string | number[]</code> and <code>toUpperCase</code> could not be called directly.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>Try it yourself</span><h2>Try it yourself</h2></div>
+</div>
+<p class="practice-description">Define a &lt;code&gt;sizes&lt;/code&gt; object with &lt;code&gt;as const&lt;/code&gt; with keys sm, md and lg, derive a &lt;code&gt;Size&lt;/code&gt; type from its keys, then write a function that returns the size value.</p>
+<div class="practice-output">
+<span>Output</span>
+<div aria-live="polite">The result will appear here.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">Go deeper</h2><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>One source of truth: value first</h2><p>The practical pattern: define constants (list of roles, routes, error codes) as an <code>as const</code> value then derive the types from it. You add one element in one place and the type, option lists and validation all update. By contrast, defining the type first and a separate list leads to drift between them over time.</p><pre><code>const ROLES = ["admin", "editor", "viewer"] as const;
+type Role = (typeof ROLES)[number];
+// add "owner" to ROLES and Role updates by itself</code></pre></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>satisfies versus as versus annotation</h2><p>The annotation <code>: T</code> widens and checks. <code>as T</code> forces the type without real checking (it may lie). <code>satisfies T</code> checks and does not widen. The rule: start with <code>satisfies</code> for constant objects, use annotations at public boundaries, and avoid <code>as</code> unless you know what the compiler cannot.</p></article><article class="content-card iq-card"><div class="info-label">Interview questions</div><h2>Interview questions</h2><p>Questions that keep coming up in job interviews. Answer out loud first, then open the model answer.</p><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">What is <code>keyof</code> used for?</span></summary><div class="iq-a"><p>It gives the union of the key names of a type.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">What does <code>as const</code> do?</span></summary><div class="iq-a"><p>It makes the literal value read-only with precise literal types so types can be derived from it.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">When do you use <code>satisfies</code> instead of an annotation?</span></summary><div class="iq-a"><p>When I want to verify a value matches a type but need to keep its precise type, as in configuration and route tables.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">Senior</span><span class="iq-q">How do you derive the element type from a function returning a Promise of an array?</span></summary><div class="iq-a"><p><code>type Item = Awaited&lt;ReturnType&lt;typeof load&gt;&gt;[number]</code>: <code>ReturnType</code> takes the return type, <code>Awaited</code> unwraps the Promise, and the <code>[number]</code> index gives the element type.</p></div></details></article><article class="content-card refs-card"><div class="info-label">Trusted references</div><h2>Trusted references</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/keyof-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: keyof</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/typeof-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: typeof</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/indexed-access-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Indexed Access Types</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html#the-satisfies-operator" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">Release notes 4.9: satisfies</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What does &lt;code&gt;keyof { a: 1; b: 2 }&lt;/code&gt; give?</strong></p><ul><li>&lt;code&gt;&quot;a&quot; | &quot;b&quot;&lt;/code&gt;</li><li>&lt;code&gt;1 | 2&lt;/code&gt;</li><li>&lt;code&gt;string&lt;/code&gt;</li><li>&lt;code&gt;never&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;&quot;a&quot; | &quot;b&quot;&lt;/code&gt;</strong></p></details></li><li><p><strong>What is &lt;code&gt;satisfies&lt;/code&gt; for?</strong></p><ul><li>Checking the shape while keeping the precise inferred type</li><li>Converting the type at run time</li><li>Removing properties</li><li>Making the value any</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Checking the shape while keeping the precise inferred type</strong></p></details></li><li><p><strong>What is &lt;code&gt;(typeof arr)[number]&lt;/code&gt; for an &lt;code&gt;as const&lt;/code&gt; array?</strong></p><ul><li>The union of its literal elements</li><li>&lt;code&gt;number&lt;/code&gt;</li><li>&lt;code&gt;string[]&lt;/code&gt;</li><li>&lt;code&gt;never&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The union of its literal elements</strong></p></details></li><li><p><strong>Why does &lt;code&gt;const o: Record&amp;lt;string, string | number&amp;gt; = {a: &quot;x&quot;}; o.a.toUpperCase();&lt;/code&gt; fail?</strong></p><ul><li>The annotation widened a to &lt;code&gt;string | number&lt;/code&gt;</li><li>Because Record is forbidden</li><li>Because toUpperCase does not exist</li><li>Because it does not fail</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The annotation widened a to &lt;code&gt;string | number&lt;/code&gt;</strong></p><p>With &lt;code&gt;satisfies&lt;/code&gt; &lt;code&gt;a&lt;/code&gt; stays &lt;code&gt;string&lt;/code&gt; so the method works.</p></details></li><li><p><strong>What is the difference between &lt;code&gt;typeof x&lt;/code&gt; in a type position and at run time?</strong></p><ul><li>In a type position it gives the value's type and is erased; at run time it gives a string like &lt;code&gt;&quot;string&quot;&lt;/code&gt;</li><li>No difference</li><li>The first works for functions only</li><li>The second does not exist</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>In a type position it gives the value's type and is erased; at run time it gives a string like &lt;code&gt;&quot;string&quot;&lt;/code&gt;</strong></p><p>Context decides: after &lt;code&gt;type X =&lt;/code&gt; or in a type annotation it is a type operator, otherwise it is the JavaScript operator.</p></details></li><li><p><strong>What does &lt;code&gt;as const&lt;/code&gt; give on &lt;code&gt;[1, 2]&lt;/code&gt;?</strong></p><ul><li>&lt;code&gt;readonly [1, 2]&lt;/code&gt;</li><li>&lt;code&gt;number[]&lt;/code&gt;</li><li>&lt;code&gt;[number, number]&lt;/code&gt;</li><li>&lt;code&gt;any[]&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;readonly [1, 2]&lt;/code&gt;</strong></p><p>It becomes a read-only tuple of literal values.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-11">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <nav class="lp-pager" aria-label="All lessons in this course">
+        <a rel="prev" href="/en/typescript-learning/lessons/ts-10.html"><small>Previous lesson</small><strong>Generics II: constraints and generic classes</strong></a>
+        <a rel="next" href="/en/typescript-learning/lessons/ts-12.html"><small>Next lesson</small><strong>Mapped types, conditional types and infer</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/en/typescript-learning/lessons/index.html">All lessons in this course</a></p>
+    </main>
+  </body>
+</html>

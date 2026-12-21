@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>ترحيل مشروع JavaScript إلى TypeScript — TypeScript | FAYBIT</title>
+    <meta name="description" content="خطة تدريجية: allowJs وcheckJs وJSDoc، وإعادة تسمية الملفات واحدًا واحدًا، ومعالجة any الموروث، ورفع الصرامة، وأدوات مساعدة، وأخطاء الترحيل الشائعة." />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-27.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-27.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-27.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-27.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="ترحيل مشروع JavaScript إلى TypeScript — TypeScript | FAYBIT" />
+    <meta property="og:description" content="خطة تدريجية: allowJs وcheckJs وJSDoc، وإعادة تسمية الملفات واحدًا واحدًا، ومعالجة any الموروث، ورفع الصرامة، وأدوات مساعدة، وأخطاء الترحيل الشائعة." />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-27.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"ترحيل مشروع JavaScript إلى TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-27.html"}]},{"@type":"LearningResource","name":"ترحيل مشروع JavaScript إلى TypeScript","description":"خطة تدريجية: allowJs وcheckJs وJSDoc، وإعادة تسمية الملفات واحدًا واحدًا، ومعالجة any الموروث، ورفع الصرامة، وأدوات مساعدة، وأخطاء الترحيل الشائعة.","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-27.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-27.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 27 من 28</p>
+      <h1 class="lp-h1">ترحيل مشروع JavaScript إلى TypeScript</h1>
+      <p class="lp-lead">خطة تدريجية: allowJs وcheckJs وJSDoc، وإعادة تسمية الملفات واحدًا واحدًا، ومعالجة any الموروث، ورفع الصرامة، وأدوات مساعدة، وأخطاء الترحيل الشائعة.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-27">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>لا تُعد الكتابة دفعة واحدة</h2><p>الترحيل الناجح تدريجي ويبقي المنتج يعمل طوال الوقت. الخطوات: (1) أضف <code>tsconfig.json</code> مع <code>allowJs: true</code> و<code>checkJs: false</code> و<code>noEmit: true</code> وثبّت <code>typescript</code>. (2) شغّل الفحص ليتأكد أن الأدوات تعمل. (3) أضف <code>@types/*</code> للمكتبات. (4) حوّل الملفات واحدًا واحدًا من <code>.js</code> إلى <code>.ts</code> بدءًا من الوحدات الطرفية (utils والنماذج) صعودًا نحو الأعلى. (5) في كل خطوة تبقى الاختبارات خضراء ويُدمج التغيير الصغير بسرعة.</p></article><article class="content-card"><h2>JSDoc وcheckJs: فحص بلا إعادة تسمية</h2><p>مع <code>checkJs: true</code> أو التعليق <code>// @ts-check</code> في أعلى الملف يفحص المترجم ملفات JavaScript مستعينًا بتعليقات JSDoc: <code>/** @param {string} name */</code> و<code>/** @type {import("./types").User} */</code>. طريقة ممتازة لبدء الفائدة قبل التحويل الكامل، وبعض المشاريع تبقى بها دائمًا. ويمكن استيراد الأنواع من ملفات <code>.d.ts</code> إلى JSDoc بـ <code>@typedef</code>.</p></article><article class="content-card"><h2>الأخطاء الشائعة ورفع الصرامة</h2><p>(1) تحويل الكل بـ <code>any</code> ثم نسيانه: استخدم <code>unknown</code> للمجهول وسجّل المتبقي بـ <code>// TODO(types)</code>، وتتبّع عدد <code>any</code> بقاعدة lint. (2) إسكات الأخطاء بـ <code>@ts-ignore</code>: فضّل <code>@ts-expect-error</code> مع شرح لأنه يفشل حين يُصلح الخطأ. (3) البدء بـ strict كاملًا في مشروع ضخم فيغرق الفريق: ابدأ بـ <code>noImplicitAny</code> أو فعّل strict لكل مجلد جديد فقط. (4) كتابة أنواع تخالف الواقع: تحقق من البيانات القادمة من الخارج. (5) مقاومة الفريق: درّبهم وابدأ بنجاح صغير. والهدف النهائي: كل الملفات <code>.ts</code> و<code>strict: true</code> و<code>allowJs: false</code>.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>رحّل تدريجيًا: allowJs ثم الملفات الطرفية أولًا، واستخدم @ts-expect-error وunknown، وارفع الصرامة على مراحل.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>// BEFORE (JavaScript): function total(items) { return items.reduce((s, i) =&gt; s + i.price * i.qty, 0); }
+// AFTER (TypeScript): the same logic with types at the boundary.
+interface LineItem { price: number; qty: number }
+function total(items: LineItem[]): number {
+return items.reduce((s, i) =&gt; s + i.price * i.qty, 0);
+}
+console.log(total([{ price: 5, qty: 2 }, { price: 3, qty: 1 }]));
+// Data from outside (like an old JS module) arrives as unknown and is validated:
+function isLineItem(v: unknown): v is LineItem {
+return typeof v === "object" &amp;&amp; v !== null &amp;&amp;
+typeof (v as LineItem).price === "number" &amp;&amp; typeof (v as LineItem).qty === "number";
+}
+function parseCart(raw: unknown): LineItem[] {
+if (!Array.isArray(raw)) throw new TypeError("cart must be an array");
+return raw.filter(isLineItem);
+}
+const legacy: unknown = JSON.parse('[{"price":10,"qty":1},{"price":"x","qty":2},{"price":4,"qty":3}]');
+console.log(total(parseCart(legacy)));
+// A legacy module typed loosely during migration:
+const legacyApi = { format: (n: unknown) =&gt; "$" + Number(n).toFixed(2) } as const;
+console.log(legacyApi.format(total(parseCart(legacy))));
+// @ts-expect-error TODO(types): legacy callers still pass strings; remove when fixed
+console.log(total([{ price: "9", qty: 1 }]));
+type Migration = { file: string; status: "js" | "checked" | "ts" };
+const plan: Migration[] = [
+{ file: "utils.js", status: "ts" },
+{ file: "cart.js", status: "checked" },
+{ file: "app.js", status: "js" },
+];
+const done = plan.filter((m) =&gt; m.status === "ts").length;
+console.log(done + "/" + plan.length + " converted");</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">13
+22
+$22.00
+9
+1/3 converted</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p>الدالة <code>total</code> انتقلت من JavaScript بنفس المنطق مع نوع <code>LineItem</code> عند الحد. البيانات القديمة تدخل كـ <code>unknown</code> وتمر بـ <code>isLineItem</code> فيُستبعد العنصر الفاسد (<code>price</code> نص). السطر المعلَّم <code>@ts-expect-error</code> هو دين تقني موثّق: يعمل وقت التشغيل لأن الأنواع تُمحى (الضرب يحوّل النص <code>"9"</code> إلى رقم فيُطبع <code>9</code>)، ومتى أُصلح المستدعي ظهر خطأ يطالب بحذف التعليق. وآخر القطعة يقيس تقدم الترحيل.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">حوّل هذه الدالة الـ JavaScript إلى TypeScript بنوع صريح: &lt;code&gt;function avg(xs) { return xs.reduce((a,b)=&gt;a+b,0)/xs.length; }&lt;/code&gt; ثم اطبع &lt;code&gt;avg([2,4])&lt;/code&gt;.</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>JSDoc: أنواع بلا تحويل</h2><p>بعض الفرق تبقى على JavaScript وتستفيد من TypeScript عبر JSDoc، فلا تحتاج خطوة بناء. <code>@param {string} a</code>، <code>@returns {number}</code>، <code>@typedef {{ id: number }} User</code>، <code>@template T</code> للعامة، و<code>@type {const}</code>. المترجم يفهم معظم أنواع TypeScript داخل التعليقات. العيوب: تعليقات أطول وأقل راحة للأنواع المعقدة. وهو مناسب لمكتبات صغيرة وسكربتات وبدايات الترحيل.</p><pre><code>// @ts-check
+/**
+* @param {number[]} xs
+* @returns {number}
+*/
+export function avg(xs) { return xs.reduce((a, b) =&gt; a + b, 0) / xs.length; }</code></pre></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>قياس تقدم الترحيل</h2><p>اجعل التقدم مرئيًا: نسبة ملفات <code>.ts</code> إلى الكل، وعدد <code>any</code> الصريحة (قاعدة <code>no-explicit-any</code> بتحذير)، وعدد تعليقات <code>@ts-expect-error</code>. ضعها في لوحة CI أو تقرير أسبوعي. وضع قاعدة «لا يُسمح بملفات JavaScript جديدة» يمنع التراجع أثناء الترحيل.</p></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">كيف تبدأ ترحيل مشروع؟</span></summary><div class="iq-a"><p>أضيف tsconfig مع <code>allowJs</code> وأحوّل ملفات صغيرة تدريجيًا مع إبقاء الاختبارات تعمل.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">ما الفرق بين <code>allowJs</code> و<code>checkJs</code>؟</span></summary><div class="iq-a"><p><code>allowJs</code> يسمح بوجود ملفات JavaScript في المشروع، و<code>checkJs</code> يفحص أنواعها أيضًا.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">كيف تتعامل مع مكتبة بلا أنواع أثناء الترحيل؟</span></summary><div class="iq-a"><p>أثبّت <code>@types/…</code> إن وجدت، وإلا أكتب <code>declare module</code> مؤقتًا ثم تعريفًا صغيرًا لما أستخدمه فعلًا.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">كيف تقنع الفريق بالترحيل وتقيس العائد؟</span></summary><div class="iq-a"><p>أبدأ بوحدة تتكرر فيها الأخطاء وأقيس أخطاء الإنتاج قبل/بعد وزمن مراجعة الشيفرة وإكمال المحرر، وأعرض نجاحًا صغيرًا، وأُبقي الترحيل تدريجيًا بلا توقف عن التطوير.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/migrating-from-javascript.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: الترحيل من JavaScript</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/type-checking-javascript-files.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: فحص ملفات JS</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: أنواع JSDoc المدعومة</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_definitely_typed.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: DefinitelyTyped</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما أفضل بداية لترحيل مشروع كبير؟</strong></p><ul><li>allowJs وتحويل الملفات الطرفية تدريجيًا</li><li>إعادة كتابة كل شيء دفعة واحدة</li><li>إيقاف التطوير</li><li>تفعيل كل الأعلام فورًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>allowJs وتحويل الملفات الطرفية تدريجيًا</strong></p></details></li><li><p><strong>لماذا &lt;code&gt;@ts-expect-error&lt;/code&gt; أفضل من &lt;code&gt;@ts-ignore&lt;/code&gt;؟</strong></p><ul><li>يفشل عندما لا يعود الخطأ موجودًا فيُذكّرك بحذفه</li><li>أسرع</li><li>يخفي أكثر</li><li>لا فرق</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يفشل عندما لا يعود الخطأ موجودًا فيُذكّرك بحذفه</strong></p></details></li><li><p><strong>ما فائدة &lt;code&gt;// @ts-check&lt;/code&gt;؟</strong></p><ul><li>فحص ملف JavaScript بدون إعادة تسميته</li><li>حذف الأنواع</li><li>تشغيل الاختبارات</li><li>ضغط الملف</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>فحص ملف JavaScript بدون إعادة تسميته</strong></p></details></li><li><p><strong>ماذا يحدث لـ &lt;code&gt;@ts-expect-error&lt;/code&gt; إذا أُصلح الخطأ تحته؟</strong></p><ul><li>يُبلغ المترجم بخطأ «Unused @ts-expect-error»</li><li>لا شيء</li><li>يُحذف تلقائيًا</li><li>يمنع الترجمة للأبد</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يُبلغ المترجم بخطأ «Unused @ts-expect-error»</strong></p><p>هذا ما يجعله أنسب للديون المؤقتة من &lt;code&gt;@ts-ignore&lt;/code&gt; الصامت.</p></details></li><li><p><strong>لماذا يفضّل البدء من الملفات الطرفية (leaf) عند الترحيل؟</strong></p><ul><li>لأنها لا تعتمد على ملفات غير محوّلة فتُكتب أنواعها بلا انتظار</li><li>لأنها الأصعب</li><li>لأنها الأكبر</li><li>لا فرق</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لأنها لا تعتمد على ملفات غير محوّلة فتُكتب أنواعها بلا انتظار</strong></p><p>ثم تعتمد الملفات الأعلى على أنواع جاهزة وتتحسن دقة الاستنتاج صعودًا.</p></details></li><li><p><strong>ما خطر تحويل الكل إلى &lt;code&gt;any&lt;/code&gt; لإسكات الأخطاء؟</strong></p><ul><li>تفقد الفائدة وتظهر أخطاء وقت التشغيل التي كان يمكن منعها</li><li>لا خطر</li><li>يبطئ الترجمة</li><li>يمنع التشغيل</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تفقد الفائدة وتظهر أخطاء وقت التشغيل التي كان يمكن منعها</strong></p><p>استخدم &lt;code&gt;unknown&lt;/code&gt; ثم ضيّق، وراقب انتشار any بقواعد lint.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-27">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <a rel="prev" href="/typescript-learning/lessons/ts-26.html"><small>الدرس السابق</small><strong>TypeScript مع Vue وAngular</strong></a>
+        <a rel="next" href="/typescript-learning/lessons/ts-28.html"><small>الدرس التالي</small><strong>التحضير للمقابلات والمشروع الختامي</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>
