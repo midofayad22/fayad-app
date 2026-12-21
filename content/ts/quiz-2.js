@@ -72,4 +72,18 @@ export const EXTRA = {
       "الـ mapped type على <code>keyof T</code> مباشرة يحافظ على معدّلات الأصل، لذلك يُستخدم -readonly و-? صراحة للتغيير.",
       "A mapped type directly over <code>keyof T</code> preserves the original's modifiers, which is why -readonly and -? are used explicitly to change them."),
   ],
+  "ts-13": [
+    Q("ما الخطأ المحتمل في <code>Omit&lt;User, \"emial\"&gt;</code>؟", "What is the likely problem with <code>Omit&lt;User, \"emial\"&gt;</code>?",
+      [["لا يُرفض: لا يتحقق Omit أن المفتاح موجود فيبقى email", "It is not rejected: Omit does not check the key exists so email remains"], ["يُرفض دائمًا", "Always rejected"], ["يحذف كل المفاتيح", "Removes all keys"], ["يتحول إلى never", "Becomes never"]], 0,
+      "<code>Omit</code> معرّف بـ <code>Exclude&lt;keyof T, K&gt;</code> مع K من <code>string | number | symbol</code>، لذلك قد تمر الأخطاء الإملائية؛ استخدم <code>Pick</code> أو نوعًا مقيدًا.",
+      "<code>Omit</code> is defined with <code>Exclude&lt;keyof T, K&gt;</code> where K is any <code>string | number | symbol</code>, so typos can pass; use <code>Pick</code> or a constrained type."),
+    Q("ما نوع <code>Parameters&lt;(a: string, b?: number) =&gt; void&gt;</code>؟", "What is the type of <code>Parameters&lt;(a: string, b?: number) =&gt; void&gt;</code>?",
+      [["<code>[a: string, b?: number]</code>", "<code>[a: string, b?: number]</code>"], ["<code>string | number</code>", "<code>string | number</code>"], ["<code>(string | number)[]</code>", "<code>(string | number)[]</code>"], ["<code>void</code>", "<code>void</code>"]], 0,
+      "يعطي tuple يحفظ الأسماء والاختيارية والترتيب.",
+      "It gives a tuple preserving names, optionality and order."),
+    Q("كيف تضمن أن <code>Record</code> يغطي كل أعضاء union؟", "How do you make sure a <code>Record</code> covers all members of a union?",
+      [["<code>Record&lt;Union, V&gt;</code> يفرض وجود كل المفاتيح", "<code>Record&lt;Union, V&gt;</code> forces every key to exist"], ["<code>Record&lt;string, V&gt;</code>", "<code>Record&lt;string, V&gt;</code>"], ["<code>Partial&lt;Record&lt;Union, V&gt;&gt;</code>", "<code>Partial&lt;Record&lt;Union, V&gt;&gt;</code>"], ["<code>any</code>", "<code>any</code>"]], 0,
+      "المفتاح من union حرفي يجعل كل عضو خاصية مطلوبة، فإذا أضفت عضوًا جديدًا يظهر خطأ حتى تعرّفه.",
+      "A literal-union key makes every member a required property, so adding a new member causes an error until you define it."),
+  ],
 };

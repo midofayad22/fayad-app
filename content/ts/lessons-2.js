@@ -347,4 +347,86 @@ console.log(u);`,
       [["ما وظيفة <code>infer R</code>؟", "What does <code>infer R</code> do?"], [["يلتقط جزءًا من النوع المطابق في فرع شرطي", "Captures part of the matched type in a conditional branch"], ["ينفذ كودًا وقت التشغيل", "Runs code at run time"], ["يعرّف دالة", "Defines a function"], ["يحذف النوع", "Deletes the type"]], 0],
     ],
   },
+  {
+    t: ["الأنواع المساعدة المدمجة (Utility Types)", "Built-in utility types"],
+    d: ["Partial وRequired وReadonly وPick وOmit وRecord وExclude وExtract وNonNullable وReturnType وParameters وAwaited، ومتى تستخدم كلًا منها.", "Partial, Required, Readonly, Pick, Omit, Record, Exclude, Extract, NonNullable, ReturnType, Parameters and Awaited, and when to use each."],
+    s: [
+      [["تحويل شكل الكائن", "Transforming object shapes"], [
+        "<p><code>Partial&lt;T&gt;</code> يجعل كل الخصائص اختيارية (مناسب للتحديثات الجزئية)، <code>Required&lt;T&gt;</code> العكس، <code>Readonly&lt;T&gt;</code> للقراءة فقط، <code>Pick&lt;T, K&gt;</code> يختار مفاتيح، <code>Omit&lt;T, K&gt;</code> يحذف مفاتيح، <code>Record&lt;K, V&gt;</code> يبني كائنًا بمفاتيح K وقيم V. تتركب معًا: <code>Partial&lt;Omit&lt;User, \"id\"&gt;&gt;</code> هو نوع تحديث مستخدم لا يغيّر المعرّف.</p>",
+        "<p><code>Partial&lt;T&gt;</code> makes every property optional (good for partial updates), <code>Required&lt;T&gt;</code> the opposite, <code>Readonly&lt;T&gt;</code> read-only, <code>Pick&lt;T, K&gt;</code> chooses keys, <code>Omit&lt;T, K&gt;</code> removes keys, <code>Record&lt;K, V&gt;</code> builds an object with keys K and values V. They compose: <code>Partial&lt;Omit&lt;User, \"id\"&gt;&gt;</code> is a user-update type that cannot change the id.</p>"]],
+      [["تحويل الاتحادات والدوال", "Transforming unions and functions"], [
+        "<p><code>Exclude&lt;U, X&gt;</code> يحذف أعضاء من union و<code>Extract&lt;U, X&gt;</code> يبقي المطابقين و<code>NonNullable&lt;T&gt;</code> يزيل <code>null</code> و<code>undefined</code>. وللدوال: <code>ReturnType&lt;F&gt;</code> نوع الإرجاع، <code>Parameters&lt;F&gt;</code> tuple المعاملات، <code>Awaited&lt;P&gt;</code> يفك Promise. وهي مفيدة لاشتقاق الأنواع من دوال المكتبات بدل إعادة كتابتها.</p>",
+        "<p><code>Exclude&lt;U, X&gt;</code> removes members from a union, <code>Extract&lt;U, X&gt;</code> keeps the matching ones, and <code>NonNullable&lt;T&gt;</code> removes <code>null</code> and <code>undefined</code>. For functions: <code>ReturnType&lt;F&gt;</code> is the return type, <code>Parameters&lt;F&gt;</code> the tuple of parameters, <code>Awaited&lt;P&gt;</code> unwraps a Promise. They are useful for deriving types from library functions instead of rewriting them.</p>"]],
+      [["ملاحظات الاستخدام", "Usage notes"], [
+        "<p>(1) <code>Omit</code> لا يتحقق أن المفتاح موجود (يقبل أي نص) بخلاف <code>Pick</code>؛ احذر الأخطاء الإملائية. (2) <code>Readonly</code> و<code>Partial</code> سطحيتان (shallow) لا تنزلان للكائنات المتداخلة. (3) <code>Record&lt;string, T&gt;</code> يقبل أي مفتاح؛ لمفاتيح محددة استعمل union: <code>Record&lt;\"a\" | \"b\", T&gt;</code> ليُجبر على وجود كل المفاتيح. (4) سمِّ الأنواع المركبة الطويلة بدل تكرارها.</p>",
+        "<p>(1) <code>Omit</code> does not check that the key exists (it accepts any string) unlike <code>Pick</code>; beware of typos. (2) <code>Readonly</code> and <code>Partial</code> are shallow and do not descend into nested objects. (3) <code>Record&lt;string, T&gt;</code> accepts any key; for specific keys use a union: <code>Record&lt;\"a\" | \"b\", T&gt;</code> to force all keys to exist. (4) Name long composed types instead of repeating them.</p>"]],
+    ],
+    key: ["اشتق أنواعك من الأساس بـ Pick/Omit/Partial بدل نسخها، وتذكر أنها سطحية وأن Omit لا يتحقق من المفاتيح.", "Derive your types from the base with Pick/Omit/Partial instead of copying, and remember they are shallow and Omit does not validate keys."],
+    code: `interface User {
+  id: number;
+  name: string;
+  email: string;
+  role: "admin" | "user";
+}
+
+type UserPreview = Pick<User, "id" | "name">;
+type NewUser = Omit<User, "id">;
+type UserPatch = Partial<Omit<User, "id">>;
+
+const preview: UserPreview = { id: 1, name: "Sara" };
+const created: NewUser = { name: "Omar", email: "o@x.com", role: "user" };
+
+function update(u: User, patch: UserPatch): User {
+  return { ...u, ...patch };
+}
+const full: User = { id: 1, name: "Sara", email: "s@x.com", role: "admin" };
+console.log(update(full, { name: "Sarah" }).name, preview, created.role);
+// @ts-expect-error id cannot be patched
+update(full, { id: 9 });
+
+const limits: Record<User["role"], number> = { admin: 100, user: 10 };
+console.log(limits.admin + limits.user);
+
+type Status = "idle" | "loading" | "done" | "failed";
+type Finished = Extract<Status, "done" | "failed">;
+type Active = Exclude<Status, "idle">;
+const f: Finished = "done";
+const a: Active = "loading";
+console.log(f, a);
+
+function makeUser(name: string, admin = false) {
+  return { name, admin, created: 1 };
+}
+type Made = ReturnType<typeof makeUser>;
+type Args = Parameters<typeof makeUser>;
+const args: Args = ["Lina", true];
+const made: Made = makeUser(...args);
+console.log(made);
+
+async function load() { return [1, 2, 3]; }
+type Loaded = Awaited<ReturnType<typeof load>>;
+const l: Loaded = [4];
+const clean: NonNullable<string | null | undefined> = "ok";
+console.log(l, clean);`,
+    out: "Sarah { id: 1, name: 'Sara' } user\n110\ndone loading\n{ name: 'Lina', admin: true, created: 1 }\n[ 4 ] ok",
+    exp: [
+      "<p><code>Pick</code> و<code>Omit</code> و<code>Partial</code> تُنشئ من <code>User</code> ثلاثة أنواع مشتقة فإذا أضيف حقل إلى <code>User</code> ظهر تلقائيًا. نوع <code>UserPatch</code> يمنع تعديل <code>id</code>. <code>Record&lt;User[\"role\"], number&gt;</code> تُجبر على تعريف كل دور. <code>ReturnType</code> و<code>Parameters</code> و<code>Awaited</code> تشتق من دالة موجودة، فلا يوجد تعريف مكرر.</p>",
+      "<p><code>Pick</code>, <code>Omit</code> and <code>Partial</code> create three derived types from <code>User</code> so if a field is added to <code>User</code> it appears automatically. The <code>UserPatch</code> type prevents changing <code>id</code>. <code>Record&lt;User[\"role\"], number&gt;</code> forces defining every role. <code>ReturnType</code>, <code>Parameters</code> and <code>Awaited</code> derive from an existing function so there is no duplicate definition.</p>",
+    ],
+    prompt: ["اكتب نوع <code>PublicUser</code> يحذف <code>email</code> من <code>User</code>، ودالة <code>toPublic</code> تحوّل المستخدم الكامل إليه، ثم اطبع نتيجتها.", "Write a type <code>PublicUser</code> that removes <code>email</code> from <code>User</code> and a function <code>toPublic</code> that converts the full user to it, then print its result."],
+    starter: `interface User { id: number; name: string; email: string }
+type PublicUser = Omit<User, "email">;
+
+function toPublic(u: User): PublicUser {
+  const { email, ...rest } = u;
+  return rest;
+}
+
+console.log(toPublic({ id: 1, name: "Sara", email: "s@x.com" }));`,
+    q: [
+      [["أي نوع يناسب بيانات تحديث جزئي لكائن؟", "Which type fits partial-update data for an object?"], [["<code>Partial&lt;T&gt;</code>", "<code>Partial&lt;T&gt;</code>"], ["<code>Required&lt;T&gt;</code>", "<code>Required&lt;T&gt;</code>"], ["<code>Readonly&lt;T&gt;</code>", "<code>Readonly&lt;T&gt;</code>"], ["<code>NonNullable&lt;T&gt;</code>", "<code>NonNullable&lt;T&gt;</code>"]], 0],
+      [["ما الفرق الأساسي بين <code>Pick</code> و<code>Omit</code>؟", "What is the key difference between <code>Pick</code> and <code>Omit</code>?"], [["Pick يختار مفاتيح وOmit يحذفها", "Pick selects keys and Omit removes them"], ["لا فرق", "No difference"], ["Omit يعمل مع الدوال", "Omit works with functions"], ["Pick يعطي any", "Pick gives any"]], 0],
+      [["هل <code>Readonly&lt;T&gt;</code> عميق؟", "Is <code>Readonly&lt;T&gt;</code> deep?"], [["لا، سطحي فقط", "No, shallow only"], ["نعم", "Yes"], ["فقط للمصفوفات", "Only for arrays"], ["يعتمد على strict", "Depends on strict"]], 0],
+    ],
+  },
 ];

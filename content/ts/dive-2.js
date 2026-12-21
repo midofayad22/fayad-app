@@ -164,4 +164,35 @@ type R = Exclude2<"a" | "b" | "c", "a">; // "b" | "c"`)]),
       ts("handbook/2/conditional-types.html", "الدليل: Conditional Types", "TypeScript Handbook: Conditional Types"),
       ts("handbook/2/conditional-types.html#inferring-within-conditional-types", "الدليل: infer", "TypeScript Handbook: Inferring Within Conditional Types"),
       w3("typescript_utility_types.php", "W3Schools: Utility Types", "W3Schools: TypeScript Utility Types")]),
+  "ts-13": E(
+    [dp("كيف تعمل Pick وOmit وRecord داخليًا", "How Pick, Omit and Record work internally",
+      ["كلها mapped types قصيرة. فهمها يزيل الغموض ويسمح لك بكتابة نسخ مخصصة (مثل <code>DeepPartial</code> و<code>StrictOmit</code>). <code>StrictOmit</code> تحل مشكلة الأخطاء الإملائية بتقييد K.",
+        pre(`type Pick2<T, K extends keyof T> = { [P in K]: T[P] };
+type Record2<K extends keyof any, V> = { [P in K]: V };
+type Omit2<T, K extends keyof any> = Pick2<T, Exclude<keyof T, K>>;
+type StrictOmit<T, K extends keyof T> = Omit<T, K>;`)],
+      ["They are all short mapped types. Understanding them removes the mystery and lets you write custom versions (such as <code>DeepPartial</code> and <code>StrictOmit</code>). <code>StrictOmit</code> solves the typo problem by constraining K.",
+        pre(`type Pick2<T, K extends keyof T> = { [P in K]: T[P] };
+type Record2<K extends keyof any, V> = { [P in K]: V };
+type Omit2<T, K extends keyof any> = Pick2<T, Exclude<keyof T, K>>;
+type StrictOmit<T, K extends keyof T> = Omit<T, K>;`)]),
+     dp("أنواع DTO مشتقة من نموذج واحد", "DTO types derived from one model",
+      ["في تطبيق حقيقي لديك نموذج واحد (<code>User</code>) وتحتاج أنواعًا للإنشاء والتحديث والعرض العام. اشتقها من الأصل: <code>CreateUser = Omit&lt;User, \"id\" | \"createdAt\"&gt;</code> و<code>UpdateUser = Partial&lt;CreateUser&gt;</code> و<code>PublicUser = Omit&lt;User, \"passwordHash\"&gt;</code>. فلا ينحرف أي نوع عن الأصل، وإضافة حقل سري إلى الأصل لن تتسرب لأن PublicUser تحدد ما يُحذف…، وللأمان الأقوى اختر ما يُسمح بعرضه بـ <code>Pick</code> بدل ما يُحذف."],
+      ["In a real app you have one model (<code>User</code>) and need types for creation, update and public display. Derive them from the original: <code>CreateUser = Omit&lt;User, \"id\" | \"createdAt\"&gt;</code>, <code>UpdateUser = Partial&lt;CreateUser&gt;</code> and <code>PublicUser = Omit&lt;User, \"passwordHash\"&gt;</code>. No type drifts from the original, but note that a new secret field added to the original would leak through an <code>Omit</code>; for stronger safety choose what may be shown with <code>Pick</code> (an allow-list) instead of what is removed."])],
+    [iq("junior", "ما استخدام <code>Partial</code>؟", "What is <code>Partial</code> used for?",
+        "يجعل كل خصائص النوع اختيارية، مناسب لبيانات التحديث الجزئي.",
+        "It makes all properties of a type optional, suitable for partial update data."),
+      iq("mid", "الفرق بين <code>Record&lt;string, T&gt;</code> و<code>{ [k: string]: T }</code>؟", "What is the difference between <code>Record&lt;string, T&gt;</code> and <code>{ [k: string]: T }</code>?",
+        "عمليًا متطابقان لـ string. <code>Record</code> يقبل union مفاتيح محددة أيضًا فيعطي كائنًا بمفاتيح محددة، أما index signature فلمفاتيح مفتوحة فقط.",
+        "Practically identical for string. <code>Record</code> also accepts a specific key union giving an object with exact keys, whereas an index signature is for open keys only."),
+      iq("mid", "كيف تعمل <code>ReturnType</code>؟", "How does <code>ReturnType</code> work?",
+        "نوع شرطي <code>T extends (...args: any) =&gt; infer R ? R : any</code> يلتقط نوع الإرجاع بـ infer.",
+        "A conditional type <code>T extends (...args: any) =&gt; infer R ? R : any</code> capturing the return type with infer."),
+      iq("senior", "لماذا تفضّل قائمة السماح (Pick) على الحذف (Omit) للبيانات العامة؟", "Why prefer an allow-list (Pick) over removal (Omit) for public data?",
+        "لأن الحقل الجديد الحساس يتسرب تلقائيًا مع Omit حتى تتذكر حذفه، أما Pick فلا يعرض إلا ما اخترته صراحة، فهو آمن افتراضيًا.",
+        "Because a new sensitive field leaks automatically with Omit until you remember to remove it, whereas Pick exposes only what you explicitly chose, so it is safe by default.")],
+    [ts("utility-types.html", "مرجع: Utility Types", "Reference: Utility Types"),
+      ts("handbook/2/mapped-types.html", "الدليل: Mapped Types", "TypeScript Handbook: Mapped Types"),
+      w3("typescript_utility_types.php", "W3Schools: Utility Types", "W3Schools: TypeScript Utility Types"),
+      mdn("Glossary/Shallow_copy", "MDN: النسخ السطحي", "MDN: Shallow copy")]),
 };
