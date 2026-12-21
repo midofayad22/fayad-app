@@ -206,4 +206,76 @@ console.log(pluck(users, "name"));`,
       [["هل يمكن لعضو static استخدام <code>T</code> من <code>class Stack&lt;T&gt;</code>؟", "Can a static member use <code>T</code> from <code>class Stack&lt;T&gt;</code>?"], [["لا، لأنه ينتمي للكلاس لا للنسخ", "No, because it belongs to the class not instances"], ["نعم دائمًا", "Yes always"], ["فقط للدوال", "Only for methods"], ["فقط مع any", "Only with any"]], 0],
     ],
   },
+  {
+    t: ["keyof وtypeof والوصول بالفهرس وas const وsatisfies", "keyof, typeof, indexed access, as const and satisfies"],
+    d: ["اشتقاق الأنواع من القيم والأنواع الأخرى: مفاتيح، أنواع القيم، تثبيت الحرفيات، والتحقق دون توسيع بـ <code>satisfies</code>.", "Deriving types from values and other types: keys, value types, freezing literals, and checking without widening with <code>satisfies</code>."],
+    s: [
+      [["keyof وtypeof", "keyof and typeof"], [
+        "<p><code>keyof T</code> يعطي اتحاد أسماء مفاتيح النوع: <code>keyof {a: 1, b: 2}</code> هو <code>\"a\" | \"b\"</code>. و<code>typeof value</code> <em>في موضع النوع</em> يأخذ نوع قيمة موجودة (غير <code>typeof</code> وقت التشغيل). جمعهما <code>keyof typeof obj</code> يعطي مفاتيح كائن قيمة. هكذا تبقى القيمة مصدر الحقيقة والنوع يتبعها بدل تكرار التعريف.</p>",
+        "<p><code>keyof T</code> gives the union of a type's key names: <code>keyof {a: 1, b: 2}</code> is <code>\"a\" | \"b\"</code>. And <code>typeof value</code> <em>in a type position</em> takes the type of an existing value (different from the run-time <code>typeof</code>). Combining them <code>keyof typeof obj</code> gives the keys of a value object. This way the value stays the source of truth and the type follows it instead of duplicating the definition.</p>"]],
+      [["الوصول بالفهرس T[K]", "Indexed access T[K]"], [
+        "<p>تستخرج نوع خاصية: <code>User[\"name\"]</code>. ويمكن استخدام union من المفاتيح <code>User[\"name\" | \"age\"]</code> أو <code>number</code> لعناصر مصفوفة: <code>Items[number]</code> نوع عنصر واحد. واستخراج عناصر tuple بفهرس رقمي. وهو ما يمكّنك من تعريف نوع مرة واحدة والاشتقاق منه.</p>",
+        "<p>You extract a property's type: <code>User[\"name\"]</code>. You can use a union of keys <code>User[\"name\" | \"age\"]</code> or <code>number</code> for array elements: <code>Items[number]</code> is the type of one element. Tuple elements are extracted with a numeric index. This lets you define a type once and derive from it.</p>"]],
+      [["as const وsatisfies", "as const and satisfies"], [
+        "<p><code>as const</code> يجمّد القيمة الحرفية: خصائص <code>readonly</code> وقيم حرفية ومصفوفات tuples للقراءة فقط. <code>satisfies</code> (من 4.9) يتحقق أن القيمة تطابق نوعًا <em>دون توسيعها</em> إليه: تحصل على فحص الأخطاء مع الاحتفاظ بأدق نوع مستنتج. الفرق عن الإسناد <code>const x: T = ...</code> أن الإسناد يوسّع إلى T ويفقد التفاصيل (مثلًا أي المفاتيح موجودة فعلًا).</p>",
+        "<p><code>as const</code> freezes a literal value: <code>readonly</code> properties, literal values and read-only tuple arrays. <code>satisfies</code> (since 4.9) checks that a value matches a type <em>without widening it</em> to that type: you get error checking while keeping the most precise inferred type. The difference from the annotation <code>const x: T = ...</code> is that the annotation widens to T and loses details (for example which keys actually exist).</p>"]],
+    ],
+    key: ["اشتق الأنواع من القيم بـ typeof وas const، وتحقق منها بـ satisfies بدل التوسيع بالتصريح.", "Derive types from values with typeof and as const, and validate them with satisfies instead of widening by annotation."],
+    code: `const routes = {
+  home: "/",
+  profile: "/me",
+  settings: "/settings",
+} as const;
+
+type RouteName = keyof typeof routes;          // "home" | "profile" | "settings"
+type RoutePath = (typeof routes)[RouteName];   // "/" | "/me" | "/settings"
+
+function go(name: RouteName): RoutePath {
+  return routes[name];
+}
+console.log(go("profile"));
+
+const colors = ["red", "green", "blue"] as const;
+type Color = (typeof colors)[number];          // "red" | "green" | "blue"
+function isColor(v: string): v is Color {
+  return (colors as readonly string[]).includes(v);
+}
+console.log(isColor("green"), isColor("pink"));
+
+interface User { id: number; name: string; tags: string[] }
+type UserName = User["name"];                  // string
+type Tag = User["tags"][number];               // string
+const who: UserName = "Sara";
+const t: Tag = "admin";
+console.log(who, t);
+
+type Palette = Record<string, string | number[]>;
+const theme = {
+  primary: "#3178c6",
+  rgb: [49, 120, 198],
+} satisfies Palette;
+console.log(theme.primary.toUpperCase(), theme.rgb.map((n) => n + 1));
+// with ": Palette" both lines above would fail: the values would be widened
+// @ts-expect-error unknown route name
+go("admin");`,
+    out: "/me\ntrue false\nSara admin\n#3178C6 [ 50, 121, 199 ]",
+    exp: [
+      "<p><code>routes</code> بـ <code>as const</code> تحفظ القيم الحرفية، ومنها نشتق <code>RouteName</code> و<code>RoutePath</code> فلا نكرر القائمة. <code>colors</code> مصفوفة للقراءة فقط و<code>(typeof colors)[number]</code> يعطي اتحاد عناصرها. وكتابة <code>theme</code> بـ <code>satisfies Palette</code> تتحقق من الشكل لكنها تُبقي <code>theme.primary</code> نصًا و<code>theme.rgb</code> مصفوفة أرقام؛ لو كتبنا <code>: Palette</code> لأصبح كل منهما <code>string | number[]</code> ولا يمكن استدعاء <code>toUpperCase</code> مباشرة.</p>",
+      "<p><code>routes</code> with <code>as const</code> keeps the literal values, from which we derive <code>RouteName</code> and <code>RoutePath</code> without repeating the list. <code>colors</code> is a read-only array and <code>(typeof colors)[number]</code> gives the union of its elements. Writing <code>theme</code> with <code>satisfies Palette</code> checks the shape but keeps <code>theme.primary</code> a string and <code>theme.rgb</code> an array of numbers; with <code>: Palette</code> each would be <code>string | number[]</code> and <code>toUpperCase</code> could not be called directly.</p>",
+    ],
+    prompt: ["عرّف كائن <code>sizes</code> بـ <code>as const</code> بالمفاتيح sm وmd وlg، واشتق نوع <code>Size</code> من مفاتيحه، ثم اكتب دالة تُرجع قيمة الحجم.", "Define a <code>sizes</code> object with <code>as const</code> with keys sm, md and lg, derive a <code>Size</code> type from its keys, then write a function that returns the size value."],
+    starter: `const sizes = { sm: 8, md: 16, lg: 24 } as const;
+type Size = keyof typeof sizes;
+
+function px(s: Size): number {
+  return sizes[s];
+}
+
+console.log(px("md"));`,
+    q: [
+      [["ماذا يعطي <code>keyof { a: 1; b: 2 }</code>؟", "What does <code>keyof { a: 1; b: 2 }</code> give?"], [["<code>\"a\" | \"b\"</code>", "<code>\"a\" | \"b\"</code>"], ["<code>1 | 2</code>", "<code>1 | 2</code>"], ["<code>string</code>", "<code>string</code>"], ["<code>never</code>", "<code>never</code>"]], 0],
+      [["ما فائدة <code>satisfies</code>؟", "What is <code>satisfies</code> for?"], [["التحقق من الشكل مع إبقاء النوع المستنتج الدقيق", "Checking the shape while keeping the precise inferred type"], ["تحويل النوع وقت التشغيل", "Converting the type at run time"], ["حذف الخصائص", "Removing properties"], ["جعل القيمة any", "Making the value any"]], 0],
+      [["ما نوع <code>(typeof arr)[number]</code> لمصفوفة <code>as const</code>؟", "What is <code>(typeof arr)[number]</code> for an <code>as const</code> array?"], [["اتحاد عناصرها الحرفية", "The union of its literal elements"], ["<code>number</code>", "<code>number</code>"], ["<code>string[]</code>", "<code>string[]</code>"], ["<code>never</code>", "<code>never</code>"]], 0],
+    ],
+  },
 ];

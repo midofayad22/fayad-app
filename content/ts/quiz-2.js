@@ -44,4 +44,18 @@ export const EXTRA = {
       "لأن K يُستنتج حرفيًا <code>\"age\"</code> فيُحسب <code>T[\"age\"]</code> بدقة.",
       "Because K is inferred literally as <code>\"age\"</code> so <code>T[\"age\"]</code> is computed precisely."),
   ],
+  "ts-11": [
+    Q("لماذا يفشل <code>const o: Record&lt;string, string | number&gt; = {a: \"x\"}; o.a.toUpperCase();</code>؟", "Why does <code>const o: Record&lt;string, string | number&gt; = {a: \"x\"}; o.a.toUpperCase();</code> fail?",
+      [["الإسناد بالتصريح وسّع a إلى <code>string | number</code>", "The annotation widened a to <code>string | number</code>"], ["لأن Record ممنوع", "Because Record is forbidden"], ["لأن toUpperCase غير موجودة", "Because toUpperCase does not exist"], ["لأنه لا يفشل", "Because it does not fail"]], 0,
+      "مع <code>satisfies</code> يبقى <code>a</code> من النوع <code>string</code> فتعمل الدالة.",
+      "With <code>satisfies</code> <code>a</code> stays <code>string</code> so the method works."),
+    Q("ما الفرق بين <code>typeof x</code> في النوع وفي وقت التشغيل؟", "What is the difference between <code>typeof x</code> in a type position and at run time?",
+      [["في النوع يعطي نوع القيمة ويُمحى، وفي التشغيل يعطي نصًا مثل <code>\"string\"</code>", "In a type position it gives the value's type and is erased; at run time it gives a string like <code>\"string\"</code>"], ["لا فرق", "No difference"], ["الأول يعمل مع الدوال فقط", "The first works for functions only"], ["الثاني لا يوجد", "The second does not exist"]], 0,
+      "السياق يحدد المعنى: بعد <code>type X =</code> أو علامة نوع هو عامل نوع، وإلا فهو عامل JavaScript.",
+      "Context decides: after <code>type X =</code> or in a type annotation it is a type operator, otherwise it is the JavaScript operator."),
+    Q("ماذا يعطي <code>as const</code> على <code>[1, 2]</code>؟", "What does <code>as const</code> give on <code>[1, 2]</code>?",
+      [["<code>readonly [1, 2]</code>", "<code>readonly [1, 2]</code>"], ["<code>number[]</code>", "<code>number[]</code>"], ["<code>[number, number]</code>", "<code>[number, number]</code>"], ["<code>any[]</code>", "<code>any[]</code>"]], 0,
+      "يصبح tuple للقراءة فقط بقيم حرفية.",
+      "It becomes a read-only tuple of literal values."),
+  ],
 };

@@ -108,4 +108,33 @@ b("hi").toUpperCase; // ok: T = "hi"`)]),
       ts("handbook/2/generics.html#generic-classes", "الدليل: الكلاسات العامة", "TypeScript Handbook: Generic Classes"),
       ts("handbook/2/keyof-types.html", "الدليل: keyof", "TypeScript Handbook: Keyof Type Operator"),
       w3("typescript_keyof.php", "W3Schools: keyof", "W3Schools: TypeScript Keyof")]),
+  "ts-11": E(
+    [dp("مصدر حقيقة واحد: القيمة أولًا", "One source of truth: value first",
+      ["النمط العملي: عرّف الثوابت (قائمة أدوار، مسارات، رموز أخطاء) كقيمة <code>as const</code> ثم اشتق الأنواع منها. بذلك تضيف عنصرًا واحدًا في مكان واحد فيتحدث النوع وقوائم الاختيار والتحقق. على العكس: تعريف النوع أولًا ثم قائمة منفصلة يؤدي إلى انحراف بينهما مع الوقت.",
+        pre(`const ROLES = ["admin", "editor", "viewer"] as const;
+type Role = (typeof ROLES)[number];
+// add "owner" to ROLES and Role updates by itself`)],
+      ["The practical pattern: define constants (list of roles, routes, error codes) as an <code>as const</code> value then derive the types from it. You add one element in one place and the type, option lists and validation all update. By contrast, defining the type first and a separate list leads to drift between them over time.",
+        pre(`const ROLES = ["admin", "editor", "viewer"] as const;
+type Role = (typeof ROLES)[number];
+// add "owner" to ROLES and Role updates by itself`)]),
+     dp("satisfies مقابل as مقابل التصريح", "satisfies versus as versus annotation",
+      ["التصريح <code>: T</code> يوسّع ويفحص. <code>as T</code> يفرض النوع بلا فحص حقيقي (قد يكذب). <code>satisfies T</code> يفحص ولا يوسّع. القاعدة: ابدأ بـ <code>satisfies</code> للكائنات الثابتة، واستخدم التصريح عند الحدود العامة، وتجنب <code>as</code> إلا حين تعلم ما لا يعلمه المترجم."],
+      ["The annotation <code>: T</code> widens and checks. <code>as T</code> forces the type without real checking (it may lie). <code>satisfies T</code> checks and does not widen. The rule: start with <code>satisfies</code> for constant objects, use annotations at public boundaries, and avoid <code>as</code> unless you know what the compiler cannot."])],
+    [iq("junior", "ما استخدام <code>keyof</code>؟", "What is <code>keyof</code> used for?",
+        "يعطي اتحاد أسماء مفاتيح نوع ما.",
+        "It gives the union of the key names of a type."),
+      iq("mid", "ماذا يفعل <code>as const</code>؟", "What does <code>as const</code> do?",
+        "يجعل القيمة الحرفية للقراءة فقط مع أنواع حرفية دقيقة، فيمكن الاشتقاق منها.",
+        "It makes the literal value read-only with precise literal types so types can be derived from it."),
+      iq("mid", "متى تستخدم <code>satisfies</code> بدل التصريح؟", "When do you use <code>satisfies</code> instead of an annotation?",
+        "حين أريد التحقق من أن القيمة تطابق نوعًا لكن أحتاج الاحتفاظ بنوعها الدقيق، كإعدادات وجداول مسارات.",
+        "When I want to verify a value matches a type but need to keep its precise type, as in configuration and route tables."),
+      iq("senior", "كيف تشتق نوع عنصر من دالة ترجع Promise لمصفوفة؟", "How do you derive the element type from a function returning a Promise of an array?",
+        "<code>type Item = Awaited&lt;ReturnType&lt;typeof load&gt;&gt;[number]</code>: <code>ReturnType</code> يأخذ نوع الإرجاع، <code>Awaited</code> يفك الـ Promise، والفهرس <code>[number]</code> يعطي نوع العنصر.",
+        "<code>type Item = Awaited&lt;ReturnType&lt;typeof load&gt;&gt;[number]</code>: <code>ReturnType</code> takes the return type, <code>Awaited</code> unwraps the Promise, and the <code>[number]</code> index gives the element type.")],
+    [ts("handbook/2/keyof-types.html", "الدليل: keyof", "TypeScript Handbook: keyof"),
+      ts("handbook/2/typeof-types.html", "الدليل: typeof", "TypeScript Handbook: typeof"),
+      ts("handbook/2/indexed-access-types.html", "الدليل: Indexed Access", "TypeScript Handbook: Indexed Access Types"),
+      ts("release-notes/typescript-4-9.html#the-satisfies-operator", "ملاحظات 4.9: satisfies", "Release notes 4.9: satisfies")]),
 };
