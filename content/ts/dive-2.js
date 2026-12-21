@@ -75,7 +75,7 @@ pick<string | number>(1, "a");     // explicit T`)]),
         "When it appears once, or only in the return type (a disguised type assertion), or when constraints branch so much that signatures are harder to read than duplication.")],
     [ts("handbook/2/generics.html", "الدليل: Generics", "TypeScript Handbook: Generics"),
       ts("handbook/2/functions.html#generic-functions", "الدليل: الدوال العامة", "TypeScript Handbook: Generic Functions"),
-      w3("typescript_generics.php", "W3Schools: Generics", "W3Schools: TypeScript Generics"),
+      w3("typescript_basic_generics.php", "W3Schools: Generics", "W3Schools: TypeScript Generics"),
       mdn("Web/JavaScript/Reference/Global_Objects/Array/map", "MDN: Array.map", "MDN: Array.prototype.map")]),
   "ts-10": E(
     [dp("القيد ليس نوعًا للمخرج", "A constraint is not the output type",

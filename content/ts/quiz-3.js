@@ -44,4 +44,18 @@ export const EXTRA = {
       "تعريف وحدة مجرد يجعل كل ما فيها <code>any</code>، وهو حل مؤقت حتى تُكتب أنواع حقيقية.",
       "A bare module declaration makes everything in it <code>any</code>, a temporary fix until real types are written."),
   ],
+  "ts-18": [
+    Q("أي خيار ليس جزءًا من مجموعة <code>strict</code>؟", "Which option is not part of the <code>strict</code> group?",
+      [["<code>noUncheckedIndexedAccess</code>", "<code>noUncheckedIndexedAccess</code>"], ["<code>strictNullChecks</code>", "<code>strictNullChecks</code>"], ["<code>noImplicitAny</code>", "<code>noImplicitAny</code>"], ["<code>useUnknownInCatchVariables</code>", "<code>useUnknownInCatchVariables</code>"]], 0,
+      "هو خيار إضافي يُفعّل يدويًا ويجعل الفهرسة تُرجع <code>T | undefined</code>.",
+      "It is an extra option enabled manually that makes indexing return <code>T | undefined</code>."),
+    Q("لماذا يوصى بـ <code>skipLibCheck: true</code> في معظم المشاريع؟", "Why is <code>skipLibCheck: true</code> recommended in most projects?",
+      [["يتخطى فحص ملفات .d.ts فيسرّع الترجمة ويتفادى تعارضات المكتبات", "It skips checking .d.ts files, speeding compilation and avoiding library conflicts"], ["يحذف الأنواع", "It removes types"], ["يعطّل strict", "It disables strict"], ["يخفي أخطاء شيفرتك", "It hides errors in your code"]], 0,
+      "هو لا يعطّل فحص شيفرتك أنت؛ فقط ملفات التعريف في المكتبات.",
+      "It does not disable checking of your own code; only the library declaration files."),
+    Q("ما الذي يتحقق منه <code>verbatimModuleSyntax</code>؟", "What does <code>verbatimModuleSyntax</code> enforce?",
+      [["أن تُكتب <code>import type</code> للأنواع ويُحتفظ بباقي الاستيراد كما هو", "That types are imported with <code>import type</code> and other imports are kept as written"], ["حذف كل الاستيرادات", "Deleting all imports"], ["تحويل الوحدات إلى CommonJS", "Converting modules to CommonJS"], ["منع export default", "Forbidding export default"]], 0,
+      "يجعل الناتج متنبَّأً به لأدوات التحويل التي تعالج كل ملف منفردًا.",
+      "It makes the output predictable for transform tools that process each file alone."),
+  ],
 };

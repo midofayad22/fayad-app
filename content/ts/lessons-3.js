@@ -224,4 +224,90 @@ console.log(dist({ x: 3, y: 4 }));`,
       [["ما وظيفة حزمة <code>@types/node</code>؟", "What does the <code>@types/node</code> package do?"], [["توفر تعريفات أنواع لواجهات Node", "Provides type definitions for Node's APIs"], ["تثبّت Node", "Installs Node"], ["تشغّل TypeScript", "Runs TypeScript"], ["تحذف الأخطاء", "Removes errors"]], 0],
     ],
   },
+  {
+    t: ["tsconfig.json بالتفصيل", "tsconfig.json in depth"],
+    d: ["أهم الخيارات: target وmodule وmoduleResolution وstrict وعائلته، وnoUncheckedIndexedAccess وverbatimModuleSyntax وskipLibCheck، وextends وinclude وreferences، وإعدادات جاهزة للويب وNode.", "The most important options: target, module, moduleResolution, strict and its family, noUncheckedIndexedAccess, verbatimModuleSyntax, skipLibCheck, extends, include and references, and ready setups for web and Node."],
+    s: [
+      [["الخيارات الأساسية", "The core options"], [
+        "<p><code>target</code> يحدد إصدار JavaScript الناتج (ES2022 أو أحدث مناسب للمتصفحات والـ Node الحديثة، ولا حاجة لتحويلات قديمة). <code>module</code> نظام الوحدات الناتج و<code>moduleResolution</code> طريقة البحث عن الوحدات: <code>nodenext</code> لـ Node و<code>bundler</code> مع Vite وwebpack. <code>lib</code> يحدد التعريفات المتاحة (أضف <code>DOM</code> للمتصفح). <code>outDir</code> و<code>rootDir</code> لمخرجات البناء، و<code>noEmit</code> لفحص الأنواع فقط (حين يتولى مُجمّع آخر التحويل). و<code>include</code>/<code>exclude</code> يحددان الملفات.</p>",
+        "<p><code>target</code> sets the output JavaScript version (ES2022 or newer suits modern browsers and Node, with no need for old transforms). <code>module</code> is the output module system and <code>moduleResolution</code> how modules are found: <code>nodenext</code> for Node and <code>bundler</code> with Vite and webpack. <code>lib</code> chooses the available definitions (add <code>DOM</code> for the browser). <code>outDir</code> and <code>rootDir</code> are for build output, and <code>noEmit</code> for type-checking only (when another bundler does the transform). <code>include</code>/<code>exclude</code> choose the files.</p>"]],
+      [["الصرامة: strict وما بعدها", "Strictness: strict and beyond"], [
+        "<p><code>\"strict\": true</code> يفعّل مجموعة: <code>strictNullChecks</code> و<code>noImplicitAny</code> و<code>strictFunctionTypes</code> و<code>strictBindCallApply</code> و<code>strictPropertyInitialization</code> و<code>noImplicitThis</code> و<code>useUnknownInCatchVariables</code> و<code>alwaysStrict</code>. وهي ما يمنح TypeScript قيمته؛ المشروع الجديد يبدأ بها دائمًا. وخارج المجموعة خيارات ننصح بها: <code>noUncheckedIndexedAccess</code> (الفهرسة تعطي <code>| undefined</code>)، <code>exactOptionalPropertyTypes</code> (الفرق بين الغياب وundefined)، <code>noImplicitOverride</code>، <code>noFallthroughCasesInSwitch</code>، <code>noImplicitReturns</code>.</p>",
+        "<p><code>\"strict\": true</code> enables a group: <code>strictNullChecks</code>, <code>noImplicitAny</code>, <code>strictFunctionTypes</code>, <code>strictBindCallApply</code>, <code>strictPropertyInitialization</code>, <code>noImplicitThis</code>, <code>useUnknownInCatchVariables</code> and <code>alwaysStrict</code>. This is what gives TypeScript its value; a new project always starts with it. Beyond the group are recommended options: <code>noUncheckedIndexedAccess</code> (indexing gives <code>| undefined</code>), <code>exactOptionalPropertyTypes</code> (the difference between absent and undefined), <code>noImplicitOverride</code>, <code>noFallthroughCasesInSwitch</code>, <code>noImplicitReturns</code>.</p>"]],
+      [["الأداء والبنية: extends وreferences", "Performance and structure: extends and references"], [
+        "<p><code>\"extends\": \"./tsconfig.base.json\"</code> لتشارك إعدادات بين مشاريع. و<code>skipLibCheck</code> يتخطى فحص ملفات <code>.d.ts</code> فيوفر وقتًا كبيرًا. و<code>isolatedModules</code> و<code>verbatimModuleSyntax</code> يضمنان أن كل ملف يمكن تحويله بمفرده (شرط أدوات مثل esbuild وSWC وVite). و<code>incremental</code> مع <code>composite</code> و<code>references</code> لتقسيم مشروع كبير إلى أجزاء تُبنى تدريجيًا (monorepo). والأمر <code>tsc --showConfig</code> يعرض الإعداد النهائي بعد الدمج، و<code>tsc --init</code> ينشئ ملفًا افتراضيًا.</p>",
+        "<p><code>\"extends\": \"./tsconfig.base.json\"</code> shares settings between projects. <code>skipLibCheck</code> skips checking <code>.d.ts</code> files saving a lot of time. <code>isolatedModules</code> and <code>verbatimModuleSyntax</code> ensure each file can be transformed alone (a requirement of tools like esbuild, SWC and Vite). <code>incremental</code> with <code>composite</code> and <code>references</code> split a large project into parts built incrementally (monorepo). The command <code>tsc --showConfig</code> shows the final merged config and <code>tsc --init</code> creates a default file.</p>"]],
+    ],
+    key: ["ابدأ بـ strict وأضف noUncheckedIndexedAccess، واختر module وmoduleResolution حسب بيئة التشغيل (Node أم مُجمِّع).", "Start with strict and add noUncheckedIndexedAccess, and choose module and moduleResolution by the runtime (Node or bundler)."],
+    code: `interface CompilerOptions {
+  target: string;
+  module: string;
+  moduleResolution: "nodenext" | "bundler";
+  strict: boolean;
+  noUncheckedIndexedAccess?: boolean;
+  skipLibCheck?: boolean;
+  noEmit?: boolean;
+  lib?: string[];
+}
+interface TsConfig { extends?: string; compilerOptions: CompilerOptions; include: string[] }
+
+const node = {
+  compilerOptions: {
+    target: "ES2022", module: "nodenext", moduleResolution: "nodenext",
+    strict: true, noUncheckedIndexedAccess: true, skipLibCheck: true,
+  },
+  include: ["src"],
+} satisfies TsConfig;
+
+const web = {
+  extends: "./tsconfig.base.json",
+  compilerOptions: {
+    target: "ES2022", module: "esnext", moduleResolution: "bundler",
+    strict: true, noEmit: true, lib: ["ES2022", "DOM"],
+  },
+  include: ["src"],
+} satisfies TsConfig;
+
+function describe(c: TsConfig): string {
+  const o = c.compilerOptions;
+  const flags = [o.strict && "strict", o.noUncheckedIndexedAccess && "indexed", o.noEmit && "noEmit"]
+    .filter(Boolean);
+  return o.moduleResolution + " | " + flags.join("+");
+}
+console.log(describe(node));
+console.log(describe(web));
+console.log(JSON.stringify(node.compilerOptions).length > 50);
+
+// What strict and noUncheckedIndexedAccess protect you from:
+const names: string[] = ["Sara"];
+const second = names[1];                 // string without the flag, string | undefined with it
+console.log((second ?? "none").toUpperCase());
+function len(s: string | null): number {
+  // @ts-expect-error strictNullChecks: s may be null
+  return s.length;
+}
+console.log(len("abc"));`,
+    out: "nodenext | strict+indexed\nbundler | strict+noEmit\ntrue\nNONE\n3",
+    exp: [
+      "<p>نموذج نوعي مبسّط لـ <code>tsconfig</code> يتيح لـ <code>satisfies</code> التحقق من إعدادين (Node وويب) دون توسيع أنواعهما. <code>describe</code> تلخص أهم الأعلام. وآخر الشيفرة يبين فائدة الخيارات: مع <code>noUncheckedIndexedAccess</code> يصبح <code>names[1]</code> من النوع <code>string | undefined</code> فتحتاج <code>??</code>، ومع <code>strictNullChecks</code> يُرفض <code>s.length</code> على قيمة قد تكون <code>null</code> (يعمل فعليًا هنا لأن القيمة نص).</p>",
+      "<p>A simplified type model of <code>tsconfig</code> lets <code>satisfies</code> validate two configs (Node and web) without widening their types. <code>describe</code> summarizes the key flags. The end of the code shows the options' value: with <code>noUncheckedIndexedAccess</code> <code>names[1]</code> becomes <code>string | undefined</code> so you need <code>??</code>, and with <code>strictNullChecks</code> <code>s.length</code> is rejected on a value that may be <code>null</code> (it actually works here because the value is a string).</p>",
+    ],
+    prompt: ["عدّل <code>describe</code> بحيث تُضيف <code>skipLibCheck</code> إلى قائمة الأعلام، ثم اطبع وصف إعداد <code>node</code>.", "Modify <code>describe</code> so it adds <code>skipLibCheck</code> to the list of flags, then print the description of the <code>node</code> config."],
+    starter: `interface Opts { strict: boolean; skipLibCheck?: boolean; noEmit?: boolean }
+
+function flags(o: Opts): string[] {
+  const out: string[] = [];
+  if (o.strict) out.push("strict");
+  if (o.skipLibCheck) out.push("skipLibCheck");
+  if (o.noEmit) out.push("noEmit");
+  return out;
+}
+
+console.log(flags({ strict: true, skipLibCheck: true }).join("+"));`,
+    q: [
+      [["ماذا يفعل <code>\"strict\": true</code>؟", "What does <code>\"strict\": true</code> do?"], [["يفعّل مجموعة فحوص صارمة معًا", "Enables a group of strict checks together"], ["يحذف الأخطاء", "Removes errors"], ["يجعل الشيفرة أسرع", "Makes code faster"], ["يغيّر target", "Changes target"]], 0],
+      [["متى تستخدم <code>moduleResolution: bundler</code>؟", "When do you use <code>moduleResolution: bundler</code>?"], [["في تطبيق يُجمَّع بـ Vite أو webpack", "In an app bundled with Vite or webpack"], ["في سكربت Node مباشر", "In a direct Node script"], ["لا يُستخدم", "It is not used"], ["فقط مع Deno", "Only with Deno"]], 0],
+      [["ما فائدة <code>noEmit</code>؟", "What is <code>noEmit</code> for?"], [["فحص الأنواع دون توليد ملفات JavaScript", "Type-checking without generating JavaScript files"], ["منع الأخطاء", "Preventing errors"], ["تحسين الأداء وقت التشغيل", "Improving run-time performance"], ["إخفاء التحذيرات", "Hiding warnings"]], 0],
+    ],
+  },
 ];
