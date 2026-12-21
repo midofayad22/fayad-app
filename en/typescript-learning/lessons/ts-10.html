@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>Generics II: constraints and generic classes — TypeScript | FAYBIT</title>
+    <meta name="description" content="Constraining T with &lt;code&gt;extends&lt;/code&gt;, tying keys to values with &lt;code&gt;K extends keyof T&lt;/code&gt;, generic classes and interfaces, and default parameters." />
+    <link rel="canonical" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-10.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-10.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-10.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-10.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="Generics II: constraints and generic classes — TypeScript | FAYBIT" />
+    <meta property="og:description" content="Constraining T with &lt;code&gt;extends&lt;/code&gt;, tying keys to values with &lt;code&gt;K extends keyof T&lt;/code&gt;, generic classes and interfaces, and default parameters." />
+    <meta property="og:url" content="https://faybit.vercel.app/en/typescript-learning/lessons/ts-10.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"Generics II: constraints and generic classes","item":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-10.html"}]},{"@type":"LearningResource","name":"Generics II: constraints and generic classes","description":"Constraining T with <code>extends</code>, tying keys to values with <code>K extends keyof T</code>, generic classes and interfaces, and default parameters.","url":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-10.html","inLanguage":"en","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">Skip to content</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/en/typescript-learning/lessons/index.html">Lessons</a><a href="/typescript-learning/lessons/ts-10.html" hreflang="ar" lang="ar">العربية</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">Lesson 10 of 28</p>
+      <h1 class="lp-h1">Generics II: constraints and generic classes</h1>
+      <p class="lp-lead">Constraining T with &lt;code&gt;extends&lt;/code&gt;, tying keys to values with &lt;code&gt;K extends keyof T&lt;/code&gt;, generic classes and interfaces, and default parameters.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-10">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="en" dir="ltr"><article class="content-card"><h2>Constraints with extends</h2><p>Sometimes <code>T</code> must have something specific: <code>function longest&lt;T extends { length: number }&gt;(a: T, b: T): T</code>. It accepts strings and arrays because both have <code>length</code>, and rejects numbers. The constraint does not widen the returned type: <code>T</code> itself comes back (a string stays a string), which is what distinguishes it from writing the constraint type directly.</p></article><article class="content-card"><h2>Tying keys to values</h2><p>The classic pattern: <code>function get&lt;T, K extends keyof T&gt;(obj: T, key: K): T[K]</code>. Here <code>K</code> must be the name of a property that exists in <code>T</code>, and the result type is exactly that property's type. A typo in the key name is rejected and autocomplete suggests keys. We detail <code>keyof</code> and <code>T[K]</code> in a later lesson.</p></article><article class="content-card"><h2>Generic classes and interfaces</h2><p>A class can be generic: <code>class Stack&lt;T&gt; { private items: T[] = []; push(x: T) {...} pop(): T | undefined {...} }</code>. The parameter spreads to all members and is fixed at creation <code>new Stack&lt;number&gt;()</code>. Static members cannot use the class's type parameter. A default and a constraint can be combined: <code>&lt;T extends object = {}&gt;</code>.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>Constrain T to just what you need, keep the original type in the output, and tie keys to values with K extends keyof T.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>Code example</span><h2>TypeScript code</h2></div>
+</div>
+<pre dir="ltr"><code>function longest&lt;T extends { length: number }&gt;(a: T, b: T): T {
+return a.length &gt;= b.length ? a : b;
+}
+console.log(longest("abc", "de"), longest([1, 2], [3]));
+// @ts-expect-error numbers have no length
+longest(10, 20);
+function get&lt;T, K extends keyof T&gt;(obj: T, key: K): T[K] {
+return obj[key];
+}
+const user = { name: "Sara", age: 30 };
+const nm = get(user, "name"); // string
+const ag = get(user, "age");  // number
+console.log(nm, ag + 1);
+// @ts-expect-error "email" is not a key of user
+get(user, "email");
+class Stack&lt;T&gt; {
+private items: T[] = [];
+push(x: T): this { this.items.push(x); return this; }
+pop(): T | undefined { return this.items.pop(); }
+get size(): number { return this.items.length; }
+}
+const st = new Stack&lt;number&gt;().push(1).push(2);
+console.log(st.pop(), st.size);
+interface Repo&lt;T extends { id: number }&gt; {
+find(id: number): T | undefined;
+add(item: T): void;
+}
+class MemoryRepo&lt;T extends { id: number }&gt; implements Repo&lt;T&gt; {
+private data = new Map&lt;number, T&gt;();
+find(id: number) { return this.data.get(id); }
+add(item: T) { this.data.set(item.id, item); }
+}
+const repo = new MemoryRepo&lt;{ id: number; title: string }&gt;();
+repo.add({ id: 1, title: "first" });
+console.log(repo.find(1)?.title, repo.find(2));</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">abc [ 1, 2 ]
+Sara 31
+2 1
+first undefined</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>Understanding the code</h3>
+<div><p><code>longest</code> accepts anything with a <code>length</code> and returns the same type as the input. <code>get</code> guarantees the key exists, and the result type follows the property. <code>Stack&lt;T&gt;</code> returns <code>this</code> from <code>push</code> for chaining. <code>MemoryRepo</code> is a realistic example: the constraint <code>T extends {id: number}</code> allows using <code>item.id</code> inside the class.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>Try it yourself</span><h2>Try it yourself</h2></div>
+</div>
+<p class="practice-description">Write a generic function &lt;code&gt;pluck&lt;/code&gt; that takes an array of objects and a key &lt;code&gt;K extends keyof T&lt;/code&gt; and returns an array of that key's values, then try it on user names.</p>
+<div class="practice-output">
+<span>Output</span>
+<div aria-live="polite">The result will appear here.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">Go deeper</h2><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>A constraint is not the output type</h2><p>A common mistake: <code>function id(x: { length: number }): { length: number }</code> loses the original type: you pass a string and get <code>{length:number}</code> so you cannot call <code>toUpperCase</code>. But <code>&lt;T extends {length:number}&gt;(x: T): T</code> keeps it. This is the core value of constraints: "accept something with a minimum while keeping the full type".</p><pre><code>function a(x: { length: number }) { return x; }
+function b&lt;T extends { length: number }&gt;(x: T) { return x; }
+a("hi").toUpperCase; // error: not on { length }
+b("hi").toUpperCase; // ok: T = "hi"</code></pre></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>const type parameters</h2><p>Since TypeScript 5.0 you can write <code>function f&lt;const T&gt;(x: T)</code> so the compiler infers the literal, read-only type as if you wrote <code>as const</code> at the call. Useful for functions taking configuration or routes where you want to keep exact values without the caller having to write <code>as const</code>.</p></article><article class="content-card iq-card"><div class="info-label">Interview questions</div><h2>Interview questions</h2><p>Questions that keep coming up in job interviews. Answer out loud first, then open the model answer.</p><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">What does <code>extends</code> mean in a type parameter?</span></summary><div class="iq-a"><p>A constraint: T must be a subtype of the stated type, i.e. have at least its properties.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">Why write <code>K extends keyof T</code> instead of <code>string</code>?</span></summary><div class="iq-a"><p>To guarantee the key actually exists, to compute the value type <code>T[K]</code> precisely, and to get autocomplete for keys.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">What is the difference between a constrained generic function and one taking the constraint type directly?</span></summary><div class="iq-a"><p>The constrained generic preserves the specific passed type in the output, whereas the direct one returns the wider type and loses information.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">Senior</span><span class="iq-q">How would you design a safe generic repository in TypeScript?</span></summary><div class="iq-a"><p>An interface <code>Repo&lt;T extends {id: ID}, ID = T["id"]&gt;</code> with find/add/update, a separate creation type <code>Omit&lt;T, "id"&gt;</code>, and several implementations (memory, API) honoring the same contract, which makes testing easy.</p></div></details></article><article class="content-card refs-card"><div class="info-label">Trusted references</div><h2>Trusted references</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/generics.html#generic-constraints" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Generic Constraints</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/generics.html#generic-classes" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Generic Classes</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/keyof-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Keyof Type Operator</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_keyof.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: TypeScript Keyof</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What does &lt;code&gt;T extends { id: number }&lt;/code&gt; do?</strong></p><ul><li>Requires T to have a numeric id property</li><li>Makes T exactly equal that object</li><li>Forbids other properties</li><li>Turns T into a class</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Requires T to have a numeric id property</strong></p></details></li><li><p><strong>What does &lt;code&gt;K extends keyof T&lt;/code&gt; mean?</strong></p><ul><li>K is the name of a property existing in T</li><li>K is a value of T</li><li>K equals T</li><li>K is an array</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>K is the name of a property existing in T</strong></p></details></li><li><p><strong>Can a static member use &lt;code&gt;T&lt;/code&gt; from &lt;code&gt;class Stack&amp;lt;T&amp;gt;&lt;/code&gt;?</strong></p><ul><li>No, because it belongs to the class not instances</li><li>Yes always</li><li>Only for methods</li><li>Only with any</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>No, because it belongs to the class not instances</strong></p></details></li><li><p><strong>What is the difference between &lt;code&gt;function f&amp;lt;T extends string&amp;gt;(x: T): T&lt;/code&gt; and &lt;code&gt;function f(x: string): string&lt;/code&gt; for &lt;code&gt;f(&quot;a&quot;)&lt;/code&gt;?</strong></p><ul><li>The first returns the literal type &lt;code&gt;&quot;a&quot;&lt;/code&gt; and the second &lt;code&gt;string&lt;/code&gt;</li><li>No difference</li><li>The first does not compile</li><li>The second is more precise</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The first returns the literal type &lt;code&gt;&quot;a&quot;&lt;/code&gt; and the second &lt;code&gt;string&lt;/code&gt;</strong></p><p>When T is constrained to a primitive it keeps the inferred literal, useful for constant keys and values.</p></details></li><li><p><strong>Why does &lt;code&gt;function get&amp;lt;T&amp;gt;(o: T, k: string): T[k]&lt;/code&gt; fail?</strong></p><ul><li>Nothing guarantees k is a key of T; it needs &lt;code&gt;K extends keyof T&lt;/code&gt;</li><li>Because T can never be indexed</li><li>Because strings are forbidden</li><li>It does not fail</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Nothing guarantees k is a key of T; it needs &lt;code&gt;K extends keyof T&lt;/code&gt;</strong></p><p>For the indexed access &lt;code&gt;T[K]&lt;/code&gt;, K must be one of T's keys.</p></details></li><li><p><strong>What is the type of &lt;code&gt;pluck(users, &quot;age&quot;)&lt;/code&gt; if &lt;code&gt;pluck&amp;lt;T, K extends keyof T&amp;gt;(i: T[], k: K): T[K][]&lt;/code&gt;?</strong></p><ul><li>&lt;code&gt;number[]&lt;/code&gt; if age is a number</li><li>&lt;code&gt;any[]&lt;/code&gt;</li><li>Always &lt;code&gt;(string | number)[]&lt;/code&gt;</li><li>&lt;code&gt;unknown&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;number[]&lt;/code&gt; if age is a number</strong></p><p>Because K is inferred literally as &lt;code&gt;&quot;age&quot;&lt;/code&gt; so &lt;code&gt;T[&quot;age&quot;]&lt;/code&gt; is computed precisely.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-10">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <nav class="lp-pager" aria-label="All lessons in this course">
+        <a rel="prev" href="/en/typescript-learning/lessons/ts-09.html"><small>Previous lesson</small><strong>Generics I: the basics</strong></a>
+        <a rel="next" href="/en/typescript-learning/lessons/ts-11.html"><small>Next lesson</small><strong>keyof, typeof, indexed access, as const and satisfies</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/en/typescript-learning/lessons/index.html">All lessons in this course</a></p>
+    </main>
+  </body>
+</html>

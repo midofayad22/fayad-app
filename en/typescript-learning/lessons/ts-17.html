@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>Modules, declaration files, @types and augmentation — TypeScript | FAYBIT</title>
+    <meta name="description" content="import, export and import type, &lt;code&gt;.d.ts&lt;/code&gt; files, &lt;code&gt;@types/*&lt;/code&gt; packages, declare and declare global, module augmentation, and legacy…" />
+    <link rel="canonical" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-17.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-17.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-17.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-17.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="Modules, declaration files, @types and augmentation — TypeScript | FAYBIT" />
+    <meta property="og:description" content="import, export and import type, &lt;code&gt;.d.ts&lt;/code&gt; files, &lt;code&gt;@types/*&lt;/code&gt; packages, declare and declare global, module augmentation, and legacy…" />
+    <meta property="og:url" content="https://faybit.vercel.app/en/typescript-learning/lessons/ts-17.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"Modules, declaration files, @types and augmentation","item":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-17.html"}]},{"@type":"LearningResource","name":"Modules, declaration files, @types and augmentation","description":"import, export and import type, <code>.d.ts</code> files, <code>@types/*</code> packages, declare and declare global, module augmentation, and legacy…","url":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-17.html","inLanguage":"en","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">Skip to content</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/en/typescript-learning/lessons/index.html">Lessons</a><a href="/typescript-learning/lessons/ts-17.html" hreflang="ar" lang="ar">العربية</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">Lesson 17 of 28</p>
+      <h1 class="lp-h1">Modules, declaration files, @types and augmentation</h1>
+      <p class="lp-lead">import, export and import type, &lt;code&gt;.d.ts&lt;/code&gt; files, &lt;code&gt;@types/*&lt;/code&gt; packages, declare and declare global, module augmentation, and legacy namespaces.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-17">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="en" dir="ltr"><article class="content-card"><h2>Modules: what makes a file a module</h2><p>Any file with a top-level <code>import</code> or <code>export</code> is a <em>module</em> with its own scope; otherwise it is a global script whose files share variables. So you add <code>export {}</code> to force a file to be a module. Use <code>import type { User } from "./user"</code> (or <code>import { type User }</code>) to import types that are erased entirely; it is required with <code>verbatimModuleSyntax</code> and makes the import intent clear to tooling. Prefer a named export <code>export function</code> over <code>export default</code> since it keeps the name and eases renaming and searching.</p></article><article class="content-card"><h2>Declaration files and @types</h2><p>A <code>.d.ts</code> file contains types only, with no implementation code, and describes a JavaScript library. Modern libraries ship their own (the <code>types</code> field in package.json). For older libraries there are DefinitelyTyped packages named <code>@types/package-name</code> that you install as a dev dependency. If no definition exists you declare a bare module <code>declare module "lib";</code> and all its members become <code>any</code> (temporarily). With <code>skipLibCheck</code> the declaration files themselves are not checked, speeding up compilation.</p></article><article class="content-card"><h2>declare, augmentation and namespaces</h2><p><code>declare</code> announces that something exists at run time that the compiler does not know (a global variable from an external script, say) without generating code. From inside a module you use <code>declare global { ... }</code> to extend the global scope, such as adding a method to <code>Array</code>, and <code>declare module "express" { interface Request { user?: User } }</code> to extend a library's interface (module augmentation) thanks to interface merging. A <code>namespace</code> is an old style predating ES modules; use it for external declarations only and do not write new code with namespaces.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>A file is a module if it has import/export. import type for types, @types for old libraries, declare global for augmentation.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>Code example</span><h2>TypeScript code</h2></div>
+</div>
+<pre dir="ltr"><code>export {}; // makes this file a module so declare global is allowed
+export interface User { id: number; name: string }
+export const MAX = 3;
+export function makeUser(id: number, name: string): User {
+return { id, name };
+}
+declare global {
+interface Array&lt;T&gt; {
+last(): T | undefined;
+}
+}
+Array.prototype.last = function &lt;T&gt;(this: T[]): T | undefined {
+return this[this.length - 1];
+};
+console.log([1, 2, 3].last(), ([] as string[]).last());
+declare const __BUILD__: string; // provided at run time by a bundler
+const build: string = typeof __BUILD__ === "undefined" ? "dev" : __BUILD__;
+console.log("build:", build);
+interface Window2 { appName: string }
+interface Window2 { version: number }  // interfaces merge
+const w: Window2 = { appName: "faybit", version: 2 };
+console.log(w, makeUser(1, "Sara"), MAX);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">3 undefined
+build: dev
+{ appName: 'faybit', version: 2 } { id: 1, name: 'Sara' } 3</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>Understanding the code</h3>
+<div><p><code>export {}</code> and the other exports make the file a module, a requirement of <code>declare global</code>. The augmentation added <code>last()</code> to <code>Array</code> as a type, and we supplied the implementation ourselves at run time: a declaration alone does not create the function. <code>declare const __BUILD__</code> announces a variable injected by a build tool; if it is missing, <code>typeof</code> guards against an error. Finally the two <code>Window2</code> interfaces merge.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>Try it yourself</span><h2>Try it yourself</h2></div>
+</div>
+<p class="practice-description">Create an &lt;code&gt;export interface Point&lt;/code&gt; and an &lt;code&gt;export function dist&lt;/code&gt; computing the distance from the origin, then print &lt;code&gt;dist({x:3,y:4})&lt;/code&gt;.</p>
+<div class="practice-output">
+<span>Output</span>
+<div aria-live="polite">The result will appear here.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">Go deeper</h2><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>What happens during module resolution?</h2><p>On <code>import "lib"</code> the compiler searches according to <code>moduleResolution</code>: with <code>node16</code>/<code>nodenext</code> it follows Node's real rules (the <code>exports</code> field and the mandatory <code>.js</code> extension on relative imports), while <code>bundler</code> allows bundler flexibility (no extensions). Picking the wrong setting is the most common reason for "Cannot find module" errors even though the package is installed. Rule: Node directly → nodenext, an app with Vite/webpack → bundler.</p><pre><code>// tsconfig.json
+{ "compilerOptions": {
+"module": "nodenext",
+"moduleResolution": "nodenext",
+"verbatimModuleSyntax": true } }</code></pre></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Writing a .d.ts for an old library</h2><p>Create a file <code>types/old-lib.d.ts</code> with <code>declare module "old-lib" { export function parse(s: string): number; }</code> and make sure its folder is in <code>include</code>. Start with only what you actually use then expand. If it is open source consider contributing to DefinitelyTyped.</p></article><article class="content-card iq-card"><div class="info-label">Interview questions</div><h2>Interview questions</h2><p>Questions that keep coming up in job interviews. Answer out loud first, then open the model answer.</p><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">What is a <code>.d.ts</code> file?</span></summary><div class="iq-a"><p>A types-only file describing existing JavaScript code without implementation.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">Why prefer named exports over default?</span></summary><div class="iq-a"><p>The name is fixed at every import which eases search, automated renaming and autocomplete, whereas with default every file names it as it likes.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">What is the difference between <code>import type</code> and a regular import?</span></summary><div class="iq-a"><p><code>import type</code> is guaranteed to be erased from the output and not load the module at run time, avoiding circular dependencies and improving bundling.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">Senior</span><span class="iq-q">How do you extend Express's Request type to add user?</span></summary><div class="iq-a"><p>A <code>.d.ts</code> file or a module with <code>declare module "express-serve-static-core" { interface Request { user?: User } }</code> plus <code>export {}</code>, so the interface merges and <code>req.user</code> is available everywhere.</p></div></details></article><article class="content-card refs-card"><div class="info-label">Trusted references</div><h2>Trusted references</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/modules.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Modules</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Declaration Files</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/declaration-merging.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Declaration Merging</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: JavaScript modules</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>When is a file a module?</strong></p><ul><li>When it has a top-level import or export</li><li>When it ends in .ts</li><li>Always</li><li>When it has a class</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>When it has a top-level import or export</strong></p></details></li><li><p><strong>What is &lt;code&gt;import type&lt;/code&gt; for?</strong></p><ul><li>Importing types that are fully erased from the output</li><li>Importing functions faster</li><li>Importing JSON files</li><li>Preventing imports</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Importing types that are fully erased from the output</strong></p></details></li><li><p><strong>What does the &lt;code&gt;@types/node&lt;/code&gt; package do?</strong></p><ul><li>Provides type definitions for Node's APIs</li><li>Installs Node</li><li>Runs TypeScript</li><li>Removes errors</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Provides type definitions for Node's APIs</strong></p></details></li><li><p><strong>What causes this error? &lt;code&gt;declare global { interface Array&amp;lt;T&amp;gt; { last(): T } }&lt;/code&gt; in a file with no import/export</strong></p><ul><li>The file is not a module and &lt;code&gt;declare global&lt;/code&gt; requires a module</li><li>Because Array cannot be extended</li><li>Because of T</li><li>There is no error</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The file is not a module and &lt;code&gt;declare global&lt;/code&gt; requires a module</strong></p><p>Add &lt;code&gt;export {}&lt;/code&gt; so the file becomes a module and the global augmentation works.</p></details></li><li><p><strong>After a &lt;code&gt;declare global&lt;/code&gt; augmentation for &lt;code&gt;Array.last&lt;/code&gt;, what happens at run time with no implementation?</strong></p><ul><li>It throws a TypeError because the function does not exist</li><li>It is created automatically</li><li>It returns undefined</li><li>The compiler ignores it</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It throws a TypeError because the function does not exist</strong></p><p>Declarations describe but do not implement; you must actually provide the implementation (&lt;code&gt;Array.prototype.last = ...&lt;/code&gt;).</p></details></li><li><p><strong>Which choice quickly makes a type from a library with no definition &lt;code&gt;any&lt;/code&gt;?</strong></p><ul><li>&lt;code&gt;declare module &quot;lib&quot;;&lt;/code&gt;</li><li>&lt;code&gt;import type lib&lt;/code&gt;</li><li>&lt;code&gt;export {}&lt;/code&gt;</li><li>&lt;code&gt;namespace lib&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;declare module &quot;lib&quot;;&lt;/code&gt;</strong></p><p>A bare module declaration makes everything in it &lt;code&gt;any&lt;/code&gt;, a temporary fix until real types are written.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-17">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <nav class="lp-pager" aria-label="All lessons in this course">
+        <a rel="prev" href="/en/typescript-learning/lessons/ts-16.html"><small>Previous lesson</small><strong>Inheritance, implements, override and mixins</strong></a>
+        <a rel="next" href="/en/typescript-learning/lessons/ts-18.html"><small>Next lesson</small><strong>tsconfig.json in depth</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/en/typescript-learning/lessons/index.html">All lessons in this course</a></p>
+    </main>
+  </body>
+</html>

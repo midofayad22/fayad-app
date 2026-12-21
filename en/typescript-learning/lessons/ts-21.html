@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>Error handling and data validation — TypeScript | FAYBIT</title>
+    <meta name="description" content="catch with unknown, custom errors with cause, the Result pattern instead of exceptions, validating boundary data (JSON/API) with a schema that derives the…" />
+    <link rel="canonical" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-21.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-21.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-21.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-21.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="Error handling and data validation — TypeScript | FAYBIT" />
+    <meta property="og:description" content="catch with unknown, custom errors with cause, the Result pattern instead of exceptions, validating boundary data (JSON/API) with a schema that derives the…" />
+    <meta property="og:url" content="https://faybit.vercel.app/en/typescript-learning/lessons/ts-21.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"Error handling and data validation","item":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-21.html"}]},{"@type":"LearningResource","name":"Error handling and data validation","description":"catch with unknown, custom errors with cause, the Result pattern instead of exceptions, validating boundary data (JSON/API) with a schema that derives the…","url":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-21.html","inLanguage":"en","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">Skip to content</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/en/typescript-learning/lessons/index.html">Lessons</a><a href="/typescript-learning/lessons/ts-21.html" hreflang="ar" lang="ar">العربية</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">Lesson 21 of 28</p>
+      <h1 class="lp-h1">Error handling and data validation</h1>
+      <p class="lp-lead">catch with unknown, custom errors with cause, the Result pattern instead of exceptions, validating boundary data (JSON/API) with a schema that derives the type, and Zod.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-21">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="en" dir="ltr"><article class="content-card"><h2>catch, unknown and custom errors</h2><p>In JavaScript any value can be thrown, so the type of the <code>catch</code> variable is <code>unknown</code> with <code>useUnknownInCatchVariables</code> (part of strict). The correct way: <code>if (e instanceof Error) e.message</code>. Create custom errors with <code>class NotFound extends Error</code> adding fields, and use the <code>cause</code> option to chain errors: <code>new Error("load failed", { cause: e })</code>. Prefer the error to carry a stable <em>code</em> <code>code</code> that the UI branches on instead of matching message text.</p></article><article class="content-card"><h2>The Result pattern</h2><p>Exceptions do not appear in a function's signature, so the caller does not know it may fail. The <code>Result</code> pattern makes failure part of the type: <code>type Result&lt;T, E&gt; = { ok: true; value: T } | { ok: false; error: E }</code>. The compiler forces you to check <code>ok</code> before accessing the value. Use it for <em>expected</em> errors (validation, not found), and keep exceptions for <em>unexpected</em> errors (programming bugs). Do not overdo it by wrapping everything.</p></article><article class="content-card"><h2>Validating boundary data</h2><p>Types are erased, so they do not protect against corrupt data from an API, localStorage or a form. The solution: validate at run time at the boundary then trust the type inside. You define one <em>schema</em> that generates the type and the check together; the most popular library is Zod: <code>const User = z.object({ id: z.number(), name: z.string() })</code> and <code>type User = z.infer&lt;typeof User&gt;</code> then <code>User.safeParse(data)</code> returns a Result. In the lesson we build a small version ourselves to understand the idea.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>catch gives unknown so check it, make expected errors part of the type, and validate all external data with one schema that generates the type.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>Code example</span><h2>TypeScript code</h2></div>
+</div>
+<pre dir="ltr"><code>class AppError extends Error {
+constructor(public readonly code: "NOT_FOUND" | "INVALID", message: string, options?: ErrorOptions) {
+super(message, options);
+this.name = "AppError";
+}
+}
+function load(id: number): string {
+if (id !== 1) throw new AppError("NOT_FOUND", "no item " + id);
+return "item-1";
+}
+try {
+load(2);
+} catch (e) {                       // e is unknown
+if (e instanceof AppError) console.log(e.code, "-", e.message);
+else throw e;
+}
+try {
+try { load(9); } catch (e) { throw new Error("load failed", { cause: e }); }
+} catch (e) {
+console.log(e instanceof Error &amp;&amp; e.cause instanceof AppError ? "cause kept" : "lost");
+}
+type Result&lt;T, E = string&gt; = { ok: true; value: T } | { ok: false; error: E };
+function parseAge(input: unknown): Result&lt;number&gt; {
+if (typeof input !== "number" || !Number.isInteger(input)) return { ok: false, error: "age must be an integer" };
+if (input &lt; 0 || input &gt; 150) return { ok: false, error: "age out of range" };
+return { ok: true, value: input };
+}
+for (const raw of [30, -1, "x"]) {
+const r = parseAge(raw);
+console.log(r.ok ? "age " + r.value : "error: " + r.error);
+}
+// A tiny schema library: one definition gives the check and the type.
+type Parser&lt;T&gt; = (v: unknown) =&gt; T;
+const str: Parser&lt;string&gt; = (v) =&gt; { if (typeof v !== "string") throw new TypeError("string expected"); return v; };
+const num: Parser&lt;number&gt; = (v) =&gt; { if (typeof v !== "number") throw new TypeError("number expected"); return v; };
+function object&lt;S extends Record&lt;string, Parser&lt;unknown&gt;&gt;&gt;(shape: S): Parser&lt;{ [K in keyof S]: ReturnType&lt;S[K]&gt; }&gt; {
+return (v) =&gt; {
+if (typeof v !== "object" || v === null) throw new TypeError("object expected");
+const out: Record&lt;string, unknown&gt; = {};
+for (const key of Object.keys(shape)) out[key] = shape[key]!((v as Record&lt;string, unknown&gt;)[key]);
+return out as { [K in keyof S]: ReturnType&lt;S[K]&gt; };
+};
+}
+const User = object({ id: num, name: str });
+type User = ReturnType&lt;typeof User&gt;;          // { id: number; name: string }
+const u: User = User(JSON.parse('{"id":1,"name":"Sara","extra":true}'));
+console.log(u);
+try { User({ id: "1", name: "x" }); } catch (e) { console.log((e as Error).message); }</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">NOT_FOUND - no item 2
+cause kept
+age 30
+error: age out of range
+error: age must be an integer
+{ id: 1, name: 'Sara' }
+number expected</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>Understanding the code</h3>
+<div><p><code>AppError</code> carries a stable code, and <code>catch</code> receives <code>unknown</code> so we check with <code>instanceof</code>. The <code>cause</code> option keeps the original error. <code>Result</code> obliges the caller to check <code>ok</code>. Finally a mini schema: <code>object({ id: num, name: str })</code> builds a parser and a derived type together using <code>ReturnType</code>, so the extra data <code>extra</code> is dropped and the wrong type is rejected at run time.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>Try it yourself</span><h2>Try it yourself</h2></div>
+</div>
+<p class="practice-description">Add a &lt;code&gt;bool&lt;/code&gt; parser to the mini schema and define &lt;code&gt;Settings&lt;/code&gt; with a boolean &lt;code&gt;dark&lt;/code&gt; field, then parse &lt;code&gt;{dark:true}&lt;/code&gt;.</p>
+<div class="practice-output">
+<span>Output</span>
+<div aria-live="polite">The result will appear here.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">Go deeper</h2><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Zod and alternatives: one schema, one type</h2><p>Libraries such as Zod, Valibot and ArkType define a schema as a run-time value then derive the type from it, so the type cannot drift from the check. <code>safeParse</code> returns a Result instead of throwing and includes structured error messages per field suitable for forms. Use them at every boundary: API response, environment variables, a config file, localStorage content and form input. On a server they are also a security line of defence.</p><pre><code>import { z } from "zod";
+const User = z.object({ id: z.number(), name: z.string().min(1) });
+type User = z.infer&lt;typeof User&gt;;
+const r = User.safeParse(await res.json());
+if (!r.success) console.log(r.error.issues);</code></pre></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Exceptions or Result?</h2><p>There is no single answer. Exceptions propagate automatically across layers and suit exceptional errors the direct function does not handle. Result suits expected errors the calling function handles immediately. A good mix: the domain layer returns Result, and the app boundaries (HTTP server, UI components) turn unexpected exceptions into logging and a generic message. The cost of Result is that it must be checked everywhere.</p></article><article class="content-card iq-card"><div class="info-label">Interview questions</div><h2>Interview questions</h2><p>Questions that keep coming up in job interviews. Answer out loud first, then open the model answer.</p><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">How do you handle the error in catch?</span></summary><div class="iq-a"><p>I check it: <code>if (e instanceof Error)</code> before reading <code>message</code>, since it is <code>unknown</code>.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">Why validate API data despite having types?</span></summary><div class="iq-a"><p>Because types are erased at run time and the server may change shape or send bad data; validation turns the failure into a clear error at the boundary.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">What is <code>z.infer</code> for?</span></summary><div class="iq-a"><p>It derives a TypeScript type from a Zod schema so the type and validation have one source.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">Senior</span><span class="iq-q">How do you design an error layer for a large app?</span></summary><div class="iq-a"><p>A base <code>AppError</code> class with a stable code and context (<code>cause</code>), domain subclasses, a converter at the boundary into an HTTP response or translated UI message, central logging, and Result for expected errors.</p></div></details></article><article class="content-card refs-card"><div class="info-label">Trusted references</div><h2>Trusted references</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Type Predicates</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/cause" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: Error cause</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: Error handling</span></a></li><li><a href="https://zod.dev" target="_blank" rel="noopener noreferrer"><span class="refs-src">Official docs</span><span class="refs-t" dir="auto">Zod documentation</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>Why is the &lt;code&gt;catch&lt;/code&gt; variable &lt;code&gt;unknown&lt;/code&gt;?</strong></p><ul><li>Because any value can be thrown</li><li>Because errors are always strings</li><li>Because TypeScript does not know Error</li><li>To speed compilation</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Because any value can be thrown</strong></p></details></li><li><p><strong>When does the Result pattern fit?</strong></p><ul><li>For expected errors such as validation and not found</li><li>For memory errors</li><li>For every line of code</li><li>It never fits</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>For expected errors such as validation and not found</strong></p></details></li><li><p><strong>Why are types not enough to protect API data?</strong></p><ul><li>Because they are erased and do not check at run time</li><li>Because the API does not support types</li><li>Because JSON is forbidden</li><li>Because they are slow</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Because they are erased and do not check at run time</strong></p></details></li><li><p><strong>What is wrong here? &lt;code&gt;const u = JSON.parse(text) as User; save(u.name.toUpperCase());&lt;/code&gt;</strong></p><ul><li>&lt;code&gt;as&lt;/code&gt; does not validate: wrong data crashes the program at run time</li><li>It does not compile</li><li>JSON.parse is forbidden</li><li>Nothing</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;as&lt;/code&gt; does not validate: wrong data crashes the program at run time</strong></p><p>An assertion is a promise to the compiler, not a check. Validate with a schema or type guard then use the result.</p></details></li><li><p><strong>What is &lt;code&gt;new Error(msg, { cause: e })&lt;/code&gt; for?</strong></p><ul><li>Keeping the original error inside the new one to trace the cause</li><li>Hiding the original error</li><li>Repeating the message</li><li>Converting the error to a string</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Keeping the original error inside the new one to trace the cause</strong></p><p>The full chain appears in logging tools and the browser.</p></details></li><li><p><strong>Why is a stable &lt;code&gt;code&lt;/code&gt; preferred over matching the message text?</strong></p><ul><li>Because messages change and get translated while the code is a stable contract</li><li>Because text is faster</li><li>Because the code prevents errors</li><li>No difference</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Because messages change and get translated while the code is a stable contract</strong></p><p>The UI branches on the code and shows an appropriate translated message.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-21">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <nav class="lp-pager" aria-label="All lessons in this course">
+        <a rel="prev" href="/en/typescript-learning/lessons/ts-20.html"><small>Previous lesson</small><strong>Types for asynchronous code</strong></a>
+        <a rel="next" href="/en/typescript-learning/lessons/ts-22.html"><small>Next lesson</small><strong>Typing APIs: fetch, JSON, the DOM and Node</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/en/typescript-learning/lessons/index.html">All lessons in this course</a></p>
+    </main>
+  </body>
+</html>

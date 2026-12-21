@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>الاتحادات والتقاطعات والاتحادات المميَّزة — TypeScript | FAYBIT</title>
+    <meta name="description" content="نوع يقبل عدة أشكال بـ &lt;code&gt;|&lt;/code&gt;، ودمج الأنواع بـ &lt;code&gt;&amp;&lt;/code&gt;، والاتحاد المميَّز بحقل &lt;code&gt;kind&lt;/code&gt; الذي يجعل الحالات آمنة بالكامل." />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-07.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-07.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-07.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-07.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="الاتحادات والتقاطعات والاتحادات المميَّزة — TypeScript | FAYBIT" />
+    <meta property="og:description" content="نوع يقبل عدة أشكال بـ &lt;code&gt;|&lt;/code&gt;، ودمج الأنواع بـ &lt;code&gt;&amp;&lt;/code&gt;، والاتحاد المميَّز بحقل &lt;code&gt;kind&lt;/code&gt; الذي يجعل الحالات آمنة بالكامل." />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-07.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"الاتحادات والتقاطعات والاتحادات المميَّزة","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-07.html"}]},{"@type":"LearningResource","name":"الاتحادات والتقاطعات والاتحادات المميَّزة","description":"نوع يقبل عدة أشكال بـ <code>|</code>، ودمج الأنواع بـ <code>&</code>، والاتحاد المميَّز بحقل <code>kind</code> الذي يجعل الحالات آمنة بالكامل.","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-07.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-07.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 7 من 28</p>
+      <h1 class="lp-h1">الاتحادات والتقاطعات والاتحادات المميَّزة</h1>
+      <p class="lp-lead">نوع يقبل عدة أشكال بـ &lt;code&gt;|&lt;/code&gt;، ودمج الأنواع بـ &lt;code&gt;&amp;&lt;/code&gt;، والاتحاد المميَّز بحقل &lt;code&gt;kind&lt;/code&gt; الذي يجعل الحالات آمنة بالكامل.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-7">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>الاتحاد |</h2><p><code>string | number</code> يعني قيمة من أحد النوعين. لا تستطيع استخدام إلا ما هو مشترك بين الأنواع حتى تضيّق: <code>x.toFixed()</code> غير مسموح على <code>string | number</code>. الاتحاد الحرفي <code>"get" | "post"</code> يصف مجموعة قيم مسموحة. ويمكن أن يكون الاتحاد من كائنات مختلفة.</p></article><article class="content-card"><h2>التقاطع &amp;</h2><p><code>A &amp; B</code> نوع يملك كل خصائص A وB معًا. يُستخدم لدمج أشكال: <code>type Saved = Draft &amp; { id: number }</code>. حذار: تقاطع نوعين بخاصية واحدة متعارضة (<code>{a: string} &amp; {a: number}</code>) يجعل <code>a</code> من النوع <code>never</code> فلا يمكن إنشاء قيمة.</p></article><article class="content-card"><h2>الاتحاد المميَّز والفحص الشامل</h2><p>تعطي كل حالة حقلًا حرفيًا مشتركًا (عادةً <code>kind</code> أو <code>type</code>): <code>{ kind: "circle"; r: number } | { kind: "rect"; w: number; h: number }</code>. وفي <code>switch (s.kind)</code> يعرف المترجم الحالة داخل كل <code>case</code> ويتيح لك خصائصها فقط. وفي <code>default</code> إن أسندت القيمة إلى متغير من النوع <code>never</code> فسيفشل الترجمة إذا أضفت حالة جديدة ونسيت معالجتها، وهذا هو الفحص الشامل. هذا النمط أساس نمذجة الحالات (loading/success/error) في التطبيقات.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>الاتحاد المميَّز + switch + never = حالات لا يمكن نسيان أي منها.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>type Shape =
+| { kind: "circle"; r: number }
+| { kind: "rect"; w: number; h: number };
+function assertNever(x: never): never {
+throw new Error("unhandled: " + JSON.stringify(x));
+}
+function area(s: Shape): number {
+switch (s.kind) {
+case "circle": return Math.round(Math.PI * s.r ** 2);
+case "rect": return s.w * s.h;
+default: return assertNever(s);
+}
+}
+console.log(area({ kind: "circle", r: 2 }), area({ kind: "rect", w: 3, h: 4 }));
+type Draft = { title: string };
+type Saved = Draft &amp; { id: number };
+const post: Saved = { title: "Hi", id: 7 };
+console.log(post);
+function format(v: string | number): string {
+// v.toFixed(1) would not compile here: string has no toFixed
+return typeof v === "number" ? v.toFixed(1) : v.toUpperCase();
+}
+console.log(format(3), format("abc"));
+type Fetch =
+| { state: "loading" }
+| { state: "ok"; data: string[] }
+| { state: "error"; message: string };
+function describe(f: Fetch): string {
+if (f.state === "ok") return f.data.length + " items";
+if (f.state === "error") return "failed: " + f.message;
+return "loading...";
+}
+console.log(describe({ state: "ok", data: ["a", "b"] }), describe({ state: "loading" }));</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">13 12
+{ title: 'Hi', id: 7 }
+3.0 ABC
+2 items loading...</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p>داخل <code>case "circle"</code> يعرف المترجم أن <code>s</code> دائرة فيسمح بـ <code>s.r</code> فقط. في <code>default</code> يصبح نوع <code>s</code> هو <code>never</code> لأن كل الحالات عولجت؛ ولو أضفت <code>triangle</code> إلى <code>Shape</code> دون معالجتها لظهر خطأ ترجمة في <code>assertNever(s)</code>. مثال <code>Fetch</code> يضيّق بـ <code>if</code> على الحقل <code>state</code> أيضًا.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">أضف الحالة &lt;code&gt;{ kind: "square"; side: number }&lt;/code&gt; إلى &lt;code&gt;Shape&lt;/code&gt; وعالجها في &lt;code&gt;area&lt;/code&gt;، ثم اطبع مساحة مربع ضلعه 5.</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>نمذجة الحالات المستحيلة: اجعلها غير قابلة للتمثيل</h2><p>بدل <code>{ loading: boolean; data?: T; error?: string }</code> الذي يسمح بـ loading وerror معًا، استخدم اتحادًا مميَّزًا لا يمكن فيه وجود حالة متناقضة. يقل عدد الفحوص <code>if</code> في الواجهة وتختفي أخطاء «عرض البيانات القديمة مع الخطأ». هذا ما يسمى make illegal states unrepresentable.</p><pre><code>type State&lt;T&gt; =
+| { status: "idle" }
+| { status: "loading" }
+| { status: "success"; data: T }
+| { status: "error"; error: string };</code></pre></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>التضييق بـ in وبعدة طرق</h2><p>إن لم يوجد حقل مميِّز، يمكن التضييق بعامل <code>in</code> (<code>"r" in s</code>) أو بدالة type guard مخصصة. لكن الحقل الحرفي أوضح وأسرع وأقل عرضة للخطأ عندما تتحكم في تعريف الأنواع.</p></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">ما الاتحاد في TypeScript؟</span></summary><div class="iq-a"><p>نوع يقبل قيمة من عدة أنواع مكتوبة بـ <code>|</code>.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">ما الاتحاد المميَّز وفائدته؟</span></summary><div class="iq-a"><p>اتحاد من كائنات يشترك كلٌّ منها في حقل حرفي يعرّف حالته، فيضيّق المترجم النوع تلقائيًا عند فحص الحقل، ويتيح فحصًا شاملًا لكل الحالات.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">ما الفرق بين الاتحاد والتقاطع؟</span></summary><div class="iq-a"><p>الاتحاد «أو»: القيمة من نوع واحد فقط من الأنواع. التقاطع «و»: القيمة تحقق كل الأنواع معًا.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">كيف تضمن أن إضافة حالة جديدة لا تُنسى في كل الأماكن؟</span></summary><div class="iq-a"><p>بالفحص الشامل: في default أسند القيمة إلى <code>never</code> (أو دالة <code>assertNever</code>)، أو بقاعدة typescript-eslint <code>switch-exhaustiveness-check</code>، فيفشل البناء عند أي حالة غير معالجة.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: الاتحادات</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/narrowing.html#discriminated-unions" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: الاتحادات المميَّزة</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/objects.html#intersection-types" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: التقاطعات</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_union_types.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: الاتحادات</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا تفعل &lt;code&gt;A &amp;amp; B&lt;/code&gt;؟</strong></p><ul><li>تنتج نوعًا يملك خصائص النوعين</li><li>تقبل أحد النوعين</li><li>تحذف الخصائص المشتركة</li><li>تنشئ مصفوفة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تنتج نوعًا يملك خصائص النوعين</strong></p></details></li><li><p><strong>ما الذي يجعل الاتحاد «مميَّزًا»؟</strong></p><ul><li>حقل حرفي مشترك يحدد الحالة</li><li>استخدام &lt;code&gt;any&lt;/code&gt;</li><li>وجود أكثر من ثلاثة أعضاء</li><li>كتابة &lt;code&gt;enum&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>حقل حرفي مشترك يحدد الحالة</strong></p></details></li><li><p><strong>لماذا نسند القيمة إلى &lt;code&gt;never&lt;/code&gt; في &lt;code&gt;default&lt;/code&gt;؟</strong></p><ul><li>ليفشل الترجمة عند نسيان حالة جديدة</li><li>لتسريع الدالة</li><li>لإخفاء الأخطاء</li><li>لأن switch يتطلب ذلك</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>ليفشل الترجمة عند نسيان حالة جديدة</strong></p></details></li><li><p><strong>ما نوع &lt;code&gt;a&lt;/code&gt; في &lt;code&gt;type T = {a: string} &amp;amp; {a: number}&lt;/code&gt;؟</strong></p><ul><li>&lt;code&gt;never&lt;/code&gt;</li><li>&lt;code&gt;string | number&lt;/code&gt;</li><li>&lt;code&gt;any&lt;/code&gt;</li><li>&lt;code&gt;unknown&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;never&lt;/code&gt;</strong></p><p>الخاصية يجب أن تحقق النوعين معًا ولا قيمة تكون نصًا ورقمًا في آن واحد.</p></details></li><li><p><strong>أي شرط لا يضيّق اتحادًا مميَّزًا بحقل &lt;code&gt;kind&lt;/code&gt;؟</strong></p><ul><li>&lt;code&gt;if (s.kind)&lt;/code&gt;</li><li>&lt;code&gt;if (s.kind === &quot;rect&quot;)&lt;/code&gt;</li><li>&lt;code&gt;switch (s.kind)&lt;/code&gt;</li><li>&lt;code&gt;s.kind !== &quot;circle&quot;&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;if (s.kind)&lt;/code&gt;</strong></p><p>التضييق يتطلب مقارنة بقيمة حرفية محددة، أما فحص الصدق فلا يميّز بين الحالات.</p></details></li><li><p><strong>ما الذي يمنع &lt;code&gt;x.toFixed()&lt;/code&gt; على &lt;code&gt;string | number&lt;/code&gt;؟</strong></p><ul><li>الدالة غير موجودة في كل أعضاء الاتحاد</li><li>لأن number لا يملكها</li><li>لأنها قديمة</li><li>لا شيء، فهي مسموحة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>الدالة غير موجودة في كل أعضاء الاتحاد</strong></p><p>في الاتحاد لا يُسمح إلا بالأعضاء المشتركة بين كل الأنواع قبل التضييق.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-7">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <a rel="prev" href="/typescript-learning/lessons/ts-06.html"><small>الدرس السابق</small><strong>الكائنات: type مقابل interface</strong></a>
+        <a rel="next" href="/typescript-learning/lessons/ts-08.html"><small>الدرس التالي</small><strong>التضييق (Narrowing) وحُرّاس الأنواع</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>

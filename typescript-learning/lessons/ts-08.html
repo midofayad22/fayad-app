@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>التضييق (Narrowing) وحُرّاس الأنواع — TypeScript | FAYBIT</title>
+    <meta name="description" content="كيف يضيّق المترجم النوع بـ typeof وinstanceof وin وفحص الصدق، وكتابة type guards مخصصة بـ &lt;code&gt;is&lt;/code&gt; ودوال assertion." />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-08.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-08.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-08.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-08.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="التضييق (Narrowing) وحُرّاس الأنواع — TypeScript | FAYBIT" />
+    <meta property="og:description" content="كيف يضيّق المترجم النوع بـ typeof وinstanceof وin وفحص الصدق، وكتابة type guards مخصصة بـ &lt;code&gt;is&lt;/code&gt; ودوال assertion." />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-08.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"التضييق (Narrowing) وحُرّاس الأنواع","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-08.html"}]},{"@type":"LearningResource","name":"التضييق (Narrowing) وحُرّاس الأنواع","description":"كيف يضيّق المترجم النوع بـ typeof وinstanceof وin وفحص الصدق، وكتابة type guards مخصصة بـ <code>is</code> ودوال assertion.","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-08.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-08.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 8 من 28</p>
+      <h1 class="lp-h1">التضييق (Narrowing) وحُرّاس الأنواع</h1>
+      <p class="lp-lead">كيف يضيّق المترجم النوع بـ typeof وinstanceof وin وفحص الصدق، وكتابة type guards مخصصة بـ &lt;code&gt;is&lt;/code&gt; ودوال assertion.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-8">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>التضييق المدمج</h2><p>التضييق هو أن يعرف المترجم نوعًا أدق داخل فرع من الشيفرة. الأدوات: <code>typeof x === "string"</code> للبدائيات، <code>x instanceof Date</code> للكلاسات، <code>"swim" in animal</code> لوجود خاصية، المقارنة بقيمة حرفية، فحص الصدق <code>if (x)</code> الذي يستبعد <code>null</code> و<code>undefined</code>، و<code>Array.isArray</code>. يتتبع المترجم مسار التحكم (control flow) فيفهم <code>return</code> المبكر: بعد <code>if (!x) return;</code> يصبح <code>x</code> غير فارغ.</p></article><article class="content-card"><h2>حرّاس الأنواع المخصصة</h2><p>عندما لا يكفي الفحص المدمج تكتب دالة نوع إرجاعها «محمول نوع» <code>(x: unknown): x is User</code>. إذا رجعت <code>true</code> يضيّق المترجم المتغير إلى <code>User</code> في المستدعي. أنت مسؤول عن صحة الفحص داخلها؛ المترجم يصدّقك، فدالة تُرجع <code>true</code> دائمًا ستكذب على الأنواع. وهناك دوال التوكيد <code>asserts x is User</code> التي ترمي خطأ إن فشل الفحص وتضيّق بعدها السطر التالي.</p></article><article class="content-card"><h2>أخطاء شائعة</h2><p>(1) فحص الصدق يستبعد <code>0</code> و<code>""</code> أيضًا فلا تستخدمه للأرقام؛ استعمل <code>!== undefined</code>. (2) التضييق يضيع داخل callbacks للمتغيرات القابلة للتغيير <code>let</code>، فاستعمل <code>const</code>. (3) <code>typeof null</code> يعطي <code>"object"</code> فافحص <code>null</code> منفصلًا. (4) type guard خاطئ أخطر من <code>as</code> لأنه يبدو آمنًا.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>ضيّق قبل الاستخدام، واكتب type guards دقيقة، وتذكّر أن المترجم يصدّق ما تعلنه.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>function size(x: string | string[] | null): number {
+if (x === null) return 0;
+if (typeof x === "string") return x.length;
+return x.length; // here x is string[]
+}
+console.log(size(null), size("abc"), size(["a", "b"]));
+class Cat { meow() { return "meow"; } }
+class Dog { bark() { return "woof"; } }
+function speak(a: Cat | Dog): string {
+return a instanceof Cat ? a.meow() : a.bark();
+}
+console.log(speak(new Cat()), speak(new Dog()));
+interface User { name: string; age: number }
+function isUser(v: unknown): v is User {
+return typeof v === "object" &amp;&amp; v !== null &amp;&amp;
+typeof (v as User).name === "string" &amp;&amp;
+typeof (v as User).age === "number";
+}
+const raw: unknown = JSON.parse('{"name":"Sara","age":30}');
+if (isUser(raw)) console.log(raw.name.toUpperCase(), raw.age + 1);
+else console.log("not a user");
+function assertString(v: unknown): asserts v is string {
+if (typeof v !== "string") throw new TypeError("expected string");
+}
+const maybe: unknown = "typed";
+assertString(maybe);
+console.log(maybe.length);
+const count: number | undefined = 0;
+console.log(count ? "truthy" : "falsy", count !== undefined ? "defined" : "missing");</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">0 3 2
+meow woof
+SARA 31
+5
+falsy defined</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p><code>size</code> تضيّق على ثلاث مراحل: <code>null</code> أولًا ثم <code>typeof</code> فيتبقى <code>string[]</code>. <code>instanceof</code> يضيّق للكلاس. <code>isUser</code> تحوّل <code>unknown</code> إلى <code>User</code> بعد فحص حقيقي لكل خاصية. <code>assertString</code> ترمي إن لم يكن نصًا ويصبح <code>maybe</code> نصًا بعدها. وآخر سطرين يوضحان أن الصدق يعتبر <code>0</code> خطأ بينما <code>!== undefined</code> يعرف أنه معرّف.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">اكتب type guard باسم &lt;code&gt;isNumberArray&lt;/code&gt; يتحقق أن القيمة مصفوفة كل عناصرها أرقام، ثم جرّبه على &lt;code&gt;[1,2]&lt;/code&gt;.</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>تحليل التدفق (control flow analysis)</h2><p>لا يكتفي المترجم بفحص الفروع المباشرة؛ بل يبني مخطط تدفق لكل دالة ويحسب نوع كل متغير عند كل نقطة. لذلك يفهم <code>return</code> وthrow وcontinue و<code>||</code> و<code>&amp;&amp;</code> و<code>??</code>. وهذا يفسّر لماذا يضيع التضييق بعد استدعاء دالة قد تعدّل المتغير في حالة <code>let</code> المشتركة.</p><pre><code>function f(x: string | number | null) {
+if (x == null) return;        // removes null and undefined
+if (typeof x === "number") return x.toFixed();
+return x.toUpperCase();       // string here
+}</code></pre></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>التحقق من البيانات الخارجية: type guard أم مكتبة؟</h2><p>كتابة type guard يدوي لكائن كبير مملة وعرضة للخطأ. المكتبات مثل Zod وValibot تعرّف مخططًا واحدًا تستنتج منه النوع (<code>z.infer</code>) وتتحقق من البيانات وقت التشغيل فلا يتفرق التعريف والفحص. تُستخدم على حدود النظام: استجابات API وملفات الإعداد ومدخلات النماذج. وسنعود لهذا في درس معالجة الأخطاء.</p></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">ما هو type narrowing؟</span></summary><div class="iq-a"><p>أن يستنتج المترجم نوعًا أدق لمتغير داخل فرع بعد فحص مثل <code>typeof</code>.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">متى تكتب type guard مخصصًا؟</span></summary><div class="iq-a"><p>عندما لا تكفي الفحوص المدمجة، كالتحقق من شكل كائن قادم من الخارج، فأعيد <code>v is T</code> وأتحقق فعليًا من الخصائص.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">ما الفرق بين <code>x is T</code> و<code>asserts x is T</code>؟</span></summary><div class="iq-a"><p>الأول يرجع boolean ويضيّق داخل الشرط، والثاني لا يرجع قيمة بل يرمي خطأ إن فشل ويضيّق كل ما بعده.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">لماذا قد يكون <code>as</code> أفضل أحيانًا من type guard ضعيف؟</span></summary><div class="iq-a"><p>كلاهما غير آمن، لكن <code>as</code> واضح للمراجع أنه افتراض، أما guard يُرجع true دون فحص حقيقي فيعطي إحساسًا زائفًا بالأمان. الأفضل التحقق الحقيقي بمكتبة مخططات.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/narrowing.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: Narrowing</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/functions.html#assertion-functions" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: دوال التوكيد</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: typeof</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_casting.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: التحويل</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما الذي يستبعده &lt;code&gt;if (x)&lt;/code&gt; عند &lt;code&gt;x: number | undefined&lt;/code&gt;؟</strong></p><ul><li>&lt;code&gt;undefined&lt;/code&gt; وأيضًا &lt;code&gt;0&lt;/code&gt;</li><li>&lt;code&gt;undefined&lt;/code&gt; فقط</li><li>لا شيء</li><li>الأرقام كلها</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;undefined&lt;/code&gt; وأيضًا &lt;code&gt;0&lt;/code&gt;</strong></p></details></li><li><p><strong>ماذا تعني &lt;code&gt;v is User&lt;/code&gt; في نوع الإرجاع؟</strong></p><ul><li>إذا رجعت true فـ v من النوع User</li><li>الدالة ترجع كائن User</li><li>تحوّل v إلى User وقت التشغيل</li><li>تمنع null</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>إذا رجعت true فـ v من النوع User</strong></p></details></li><li><p><strong>ما حدود &lt;code&gt;typeof x === &quot;object&quot;&lt;/code&gt;؟</strong></p><ul><li>يشمل &lt;code&gt;null&lt;/code&gt; والمصفوفات أيضًا</li><li>لا يعمل مع الكائنات</li><li>يرمي خطأ</li><li>يعمل للدوال فقط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يشمل &lt;code&gt;null&lt;/code&gt; والمصفوفات أيضًا</strong></p></details></li><li><p><strong>ما الخطأ في هذا الـ type guard؟ &lt;code&gt;function isStr(v: unknown): v is string { return true; }&lt;/code&gt;</strong></p><ul><li>يكذب على المترجم: يضيّق كل قيمة إلى string دون فحص</li><li>لا يترجم</li><li>يبطئ البرنامج</li><li>لا شيء، هو صحيح</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يكذب على المترجم: يضيّق كل قيمة إلى string دون فحص</strong></p><p>المترجم لا يتحقق من جسم الدالة المحمولة، فأنت تتحمل صحة الفحص؛ هنا ستعامل قيمًا غير نصية كنصوص وقت التشغيل.</p></details></li><li><p><strong>لماذا قد يضيع التضييق داخل callback؟</strong></p><ul><li>لأن المتغير &lt;code&gt;let&lt;/code&gt; قد يتغير قبل تنفيذ الـ callback</li><li>لأن callbacks لا تدعم الأنواع</li><li>لأن TypeScript يعطّل التضييق في الدوال</li><li>لأن const يمنع التضييق</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لأن المتغير &lt;code&gt;let&lt;/code&gt; قد يتغير قبل تنفيذ الـ callback</strong></p><p>مع &lt;code&gt;const&lt;/code&gt; يبقى التضييق لأن القيمة لا تتغير؛ مع &lt;code&gt;let&lt;/code&gt; قد يعيد المترجم النوع الأعم احتياطًا.</p></details></li><li><p><strong>ما نوع &lt;code&gt;x&lt;/code&gt; بعد &lt;code&gt;if (typeof x === &quot;string&quot;) return;&lt;/code&gt; عندما &lt;code&gt;x: string | number&lt;/code&gt;؟</strong></p><ul><li>&lt;code&gt;number&lt;/code&gt;</li><li>&lt;code&gt;string&lt;/code&gt;</li><li>&lt;code&gt;never&lt;/code&gt;</li><li>&lt;code&gt;string | number&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;number&lt;/code&gt;</strong></p><p>الـ return المبكر يستبعد string من المسار المتبقي فيفهم المترجم ذلك عبر تحليل التدفق.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-8">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <a rel="prev" href="/typescript-learning/lessons/ts-07.html"><small>الدرس السابق</small><strong>الاتحادات والتقاطعات والاتحادات المميَّزة</strong></a>
+        <a rel="next" href="/typescript-learning/lessons/ts-09.html"><small>الدرس التالي</small><strong>الأنواع العامة (Generics) ١: الأساسيات</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>Setting up your environment: Node, npm, VS Code and tsc — TypeScript | FAYBIT</title>
+    <meta name="description" content="From installing Node to a first .ts file that compiles and runs: the commands, files and settings you will use every day." />
+    <link rel="canonical" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-02.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-02.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-02.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-02.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="Setting up your environment: Node, npm, VS Code and tsc — TypeScript | FAYBIT" />
+    <meta property="og:description" content="From installing Node to a first .ts file that compiles and runs: the commands, files and settings you will use every day." />
+    <meta property="og:url" content="https://faybit.vercel.app/en/typescript-learning/lessons/ts-02.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"Setting up your environment: Node, npm, VS Code and tsc","item":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-02.html"}]},{"@type":"LearningResource","name":"Setting up your environment: Node, npm, VS Code and tsc","description":"From installing Node to a first .ts file that compiles and runs: the commands, files and settings you will use every day.","url":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-02.html","inLanguage":"en","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">Skip to content</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/en/typescript-learning/lessons/index.html">Lessons</a><a href="/typescript-learning/lessons/ts-02.html" hreflang="ar" lang="ar">العربية</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">Lesson 2 of 28</p>
+      <h1 class="lp-h1">Setting up your environment: Node, npm, VS Code and tsc</h1>
+      <p class="lp-lead">From installing Node to a first .ts file that compiles and runs: the commands, files and settings you will use every day.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-2">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="en" dir="ltr"><article class="content-card"><h2>The three tools and checking the install</h2><p>You need three things: <strong>Node.js</strong> (runs JavaScript outside the browser and ships with <code>npm</code>), the <strong>VS Code</strong> editor, and the <strong>TypeScript</strong> compiler itself. After installing Node open a terminal and check:</p><pre><code>node -v    # e.g. v22.x or newer
+npm -v</code></pre><p>VS Code has TypeScript support built in: autocomplete, red squiggles, safe rename (<kbd>F2</kbd>) and go to definition (<kbd>F12</kbd>) with no extension. Useful extensions later: <strong>ESLint</strong> and <strong>Prettier</strong>.</p></article><article class="content-card"><h2>A new project, step by step</h2><p>Create a folder and install the compiler <strong>locally inside the project</strong> (not globally) so every project uses the version it needs:</p><pre><code>mkdir ts-lab &amp;&amp; cd ts-lab
+npm init -y
+npm i -D typescript
+npx tsc --init
+mkdir src
+# write src/index.ts, then:
+npx tsc          # compile using tsconfig.json
+npx tsc --watch  # recompile on every save
+node dist/index.js</code></pre><p><code>npx tsc --init</code> creates <code>tsconfig.json</code>. The options you edit first are <code>rootDir</code> (<code>src</code>), <code>outDir</code> (<code>dist</code>) and <code>strict</code> (leave it <code>true</code>). In <code>package.json</code> add scripts: <code>"build": "tsc"</code> and <code>"typecheck": "tsc --noEmit"</code>.</p></article><article class="content-card"><h2>Running TypeScript directly: tsx and Node</h2><p>For quick experiments you do not need a build step. The <code>tsx</code> tool runs a file directly: <code>npx tsx src/index.ts</code> (with <code>--watch</code> it reruns on save). Modern <strong>Node itself</strong> can also run <code>.ts</code> files through <strong>type stripping</strong>: <code>node src/index.ts</code>, but it only deletes types and never checks them, and it does not support syntax that needs code generation such as <code>enum</code>, <code>namespace</code> and parameter properties (which is why the tsconfig option <code>erasableSyntaxOnly</code> forbids them).</p><p>The practical rule: <code>tsx</code> or Node for fast runs, <code>tsc --noEmit</code> (or your editor) for the real check, and a build tool such as Vite or esbuild for applications.</p></article><article class="content-card"><h2>Project layout and VS Code settings</h2><p>A simple, common layout: <code>src/</code> for code, <code>dist/</code> for output (put it in <code>.gitignore</code>), and <code>tsconfig.json</code> plus <code>package.json</code> at the root. In VS Code choose <strong>Use Workspace Version</strong> for TypeScript (command <kbd>TypeScript: Select TypeScript Version</kbd>) so the editor matches the version pinned in the project, and enable <code>"editor.formatOnSave": true</code>. When an error is cryptic, hover over it to read the whole message, and try <kbd>Ctrl</kbd>+<kbd>.</kbd> for quick fixes.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>Install TypeScript locally per project, use tsc --noEmit for checking and tsx or Node for quick runs; VS Code checks as you type.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>Code example</span><h2>TypeScript code</h2></div>
+</div>
+<pre dir="ltr"><code>// What `npx tsc --init` gives you, as a typed object. `satisfies` checks the shape
+// without widening the literal types of the values.
+type CompilerOptions = {
+target: "ES2022" | "ES2020" | "ESNext";
+module: "NodeNext" | "ESNext" | "CommonJS";
+strict: boolean;
+outDir: string;
+rootDir: string;
+noEmit?: boolean;
+};
+type TsConfig = { compilerOptions: CompilerOptions; include: string[] };
+const config = {
+compilerOptions: { target: "ES2022", module: "NodeNext", strict: true, outDir: "dist", rootDir: "src" },
+include: ["src"],
+} satisfies TsConfig;
+// The literal "ES2022" is kept (not widened to string):
+const target: "ES2022" = config.compilerOptions.target;
+const scripts = {
+build: "tsc",
+typecheck: "tsc --noEmit",
+dev: "tsx --watch src/index.ts",
+} as const;
+console.log("target:", target);
+console.log("strict:", config.compilerOptions.strict);
+for (const [name, cmd] of Object.entries(scripts)) {
+console.log(`npm run ${name} -&gt; ${cmd}`);
+}
+// A typo in an option value is caught at compile time:
+const bad = {
+// @ts-expect-error "ES2099" is not a valid target
+compilerOptions: { target: "ES2099", module: "NodeNext", strict: true, outDir: "dist", rootDir: "src" },
+include: ["src"],
+} satisfies TsConfig;
+console.log("bad config still exists at runtime:", bad.include.length);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">target: ES2022
+strict: true
+npm run build -&gt; tsc
+npm run typecheck -&gt; tsc --noEmit
+npm run dev -&gt; tsx --watch src/index.ts
+bad config still exists at runtime: 1</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>Understanding the code</h3>
+<div><p>This looks like a real <code>tsconfig.json</code> but as a typed object. <code>satisfies</code> checks the shape without widening values to <code>string</code>, so <code>"ES2022"</code> stays literal. <code>as const</code> makes the scripts object read-only with literal values. The last line repeats the idea of lesson one: the error shows in the editor and in <code>tsc</code>, yet the emitted JavaScript still runs.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>Try it yourself</span><h2>Try it yourself</h2></div>
+</div>
+<p class="practice-description">Add a script named &lt;code&gt;lint&lt;/code&gt; with the value &lt;code&gt;eslint .&lt;/code&gt; to the &lt;code&gt;scripts&lt;/code&gt; object, then print every command as in the example.</p>
+<div class="practice-output">
+<span>Output</span>
+<div aria-live="polite">The result will appear here.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">Go deeper</h2><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>What happens when you run <code>npx tsc</code></h2><p><code>tsc</code> looks for <code>tsconfig.json</code> upward from the current folder, reads <code>include</code> and <code>files</code> to find the sources, then applies <code>compilerOptions</code>. <code>npx</code> runs the copy in <code>node_modules/.bin</code>, so everyone uses the version pinned in <code>package.json</code>. If you pass a file name directly (<code>tsc file.ts</code>) it ignores <code>tsconfig.json</code> entirely, a common source of confusion.</p><pre><code>npx tsc            # uses tsconfig.json
+npx tsc file.ts    # IGNORES tsconfig.json (defaults apply)
+npx tsc -p tsconfig.build.json   # a specific config
+npx tsc --showConfig             # print the resolved configuration</code></pre></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Which way of running to choose</h2><p>There are three complementary ways, not competing ones: (1) <strong>tsc</strong> for checking, full builds and generating <code>.d.ts</code> files; (2) <strong>tsx</strong> or <strong>Node</strong> to run a file without a build during development; (3) <strong>Vite, esbuild or bundlers</strong> for web apps, which only strip types and leave checking to <code>tsc --noEmit</code> in a script and in CI. A good rule: make <code>npm run typecheck</code> mandatory before merging, and never rely on the app merely "working".</p><pre><code>{
+"scripts": {
+"dev": "tsx --watch src/index.ts",
+"typecheck": "tsc --noEmit",
+"build": "tsc",
+"test": "vitest run"
+}
+}</code></pre></article><article class="content-card iq-card"><div class="info-label">Interview questions</div><h2>Interview questions</h2><p>Questions that keep coming up in job interviews. Answer out loud first, then open the model answer.</p><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">How do you start a TypeScript project from scratch?</span></summary><div class="iq-a"><p><code>npm init -y</code>, then <code>npm i -D typescript</code>, then <code>npx tsc --init</code>; create a <code>src</code> folder, set <code>rootDir</code> and <code>outDir</code>, and run <code>npx tsc</code> or <code>--watch</code>.</p></div></details><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">What does <code>tsconfig.json</code> do?</span></summary><div class="iq-a"><p>It marks the project root, the included files and the compiler options (target, modules, strictness, paths). Its presence makes <code>tsc</code> and the editor treat the folder as one project.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">Why is it not enough that the app "works" when run via tsx or Vite?</span></summary><div class="iq-a"><p>Because these tools only strip types and never check them. Code can run while containing type errors. The real check is <code>tsc --noEmit</code> or the editor, and it must be part of CI.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">What is the difference between <code>tsc --init</code> and <code>tsc --showConfig</code>?</span></summary><div class="iq-a"><p><code>--init</code> creates a new <code>tsconfig.json</code> with commented defaults, while <code>--showConfig</code> prints the final configuration after resolving <code>extends</code> without writing anything, which is useful to diagnose what actually applies.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">Senior</span><span class="iq-q">How would you set up a repository with several TypeScript packages?</span></summary><div class="iq-a"><p>A shared <code>tsconfig.base.json</code> that each package extends with <code>extends</code>, plus <code>references</code> and <code>composite</code> for incremental builds, a root <code>tsc -b</code> script, and packages that declare their entry points in <code>exports</code> with <code>.d.ts</code> files.</p></div></details></article><article class="content-card refs-card"><div class="info-label">Trusted references</div><h2>Trusted references</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/tsconfig-json.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: What is a tsconfig.json</span></a></li><li><a href="https://www.typescriptlang.org/docs/tsconfig/" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TSConfig reference</span></a></li><li><a href="https://nodejs.org/api/typescript.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">Node.js Docs</span><span class="refs-t" dir="auto">Node.js: Running TypeScript natively</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_getstarted.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: TypeScript Getting Started</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>Which command checks types without producing files?</strong></p><ul><li>&lt;code&gt;npx tsc --noEmit&lt;/code&gt;</li><li>&lt;code&gt;npx tsc --init&lt;/code&gt;</li><li>&lt;code&gt;npm init -y&lt;/code&gt;</li><li>&lt;code&gt;node -v&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;npx tsc --noEmit&lt;/code&gt;</strong></p></details></li><li><p><strong>What does &lt;code&gt;node file.ts&lt;/code&gt; do in modern Node?</strong></p><ul><li>It strips the types and runs the file without checking them</li><li>It strictly type-checks then runs the file</li><li>It rejects any file ending in ts</li><li>It converts it to a &lt;code&gt;.d.ts&lt;/code&gt; file</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It strips the types and runs the file without checking them</strong></p></details></li><li><p><strong>Why install TypeScript locally in the project instead of globally?</strong></p><ul><li>So each project uses the version it needs, matching the team and CI</li><li>Because global install does not work on Windows</li><li>Because tsc only works inside node_modules</li><li>To run types at run time</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>So each project uses the version it needs, matching the team and CI</strong></p></details></li><li><p><strong>You want CI to fail on any type error without writing files. What is the best script?</strong></p><ul><li>&lt;code&gt;&quot;typecheck&quot;: &quot;tsc --noEmit&quot;&lt;/code&gt;</li><li>&lt;code&gt;&quot;typecheck&quot;: &quot;node src/index.ts&quot;&lt;/code&gt;</li><li>&lt;code&gt;&quot;typecheck&quot;: &quot;tsx src/index.ts&quot;&lt;/code&gt;</li><li>&lt;code&gt;&quot;typecheck&quot;: &quot;npm i -D typescript&quot;&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;&quot;typecheck&quot;: &quot;tsc --noEmit&quot;&lt;/code&gt;</strong></p><p>&lt;code&gt;tsc --noEmit&lt;/code&gt; checks and exits with a failure code when there are problems, without writing files. &lt;code&gt;tsx&lt;/code&gt; and Node only strip types and never check them.</p></details></li><li><p><strong>Which of these does NOT work with &lt;code&gt;node file.ts&lt;/code&gt; (type stripping) and needs a real transform step?</strong></p><ul><li>&lt;code&gt;enum Color { Red }&lt;/code&gt;</li><li>&lt;code&gt;type A = string&lt;/code&gt;</li><li>&lt;code&gt;const x: number = 1&lt;/code&gt;</li><li>&lt;code&gt;interface I { a: 1 }&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;enum Color { Red }&lt;/code&gt;</strong></p><p>An &lt;code&gt;enum&lt;/code&gt; generates a run-time object, so deleting types is not enough. The rest are pure types that can be erased. That is why the option &lt;code&gt;erasableSyntaxOnly&lt;/code&gt; forbids it.</p></details></li><li><p><strong>What is the benefit of &lt;code&gt;satisfies&lt;/code&gt; on a config object compared with &lt;code&gt;const c: TsConfig = …&lt;/code&gt;?</strong></p><ul><li>It checks the shape and keeps the precise value types such as &lt;code&gt;&quot;ES2022&quot;&lt;/code&gt;</li><li>It removes extra properties at run time</li><li>It makes the object immutable</li><li>It disables type checking for the object</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It checks the shape and keeps the precise value types such as &lt;code&gt;&quot;ES2022&quot;&lt;/code&gt;</strong></p><p>A type annotation widens to the declared type, while &lt;code&gt;satisfies&lt;/code&gt; checks compatibility and keeps the narrower inferred type.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-2">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <nav class="lp-pager" aria-label="All lessons in this course">
+        <a rel="prev" href="/en/typescript-learning/lessons/ts-01.html"><small>Previous lesson</small><strong>What TypeScript is and why we use it</strong></a>
+        <a rel="next" href="/en/typescript-learning/lessons/ts-03.html"><small>Next lesson</small><strong>Basic types and type inference</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/en/typescript-learning/lessons/index.html">All lessons in this course</a></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>Objects: type versus interface — TypeScript | FAYBIT</title>
+    <meta name="description" content="Describing object shapes, optional and readonly properties, index signatures, the practical difference between type and interface, and excess property checks." />
+    <link rel="canonical" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-06.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-06.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-06.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-06.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="Objects: type versus interface — TypeScript | FAYBIT" />
+    <meta property="og:description" content="Describing object shapes, optional and readonly properties, index signatures, the practical difference between type and interface, and excess property checks." />
+    <meta property="og:url" content="https://faybit.vercel.app/en/typescript-learning/lessons/ts-06.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"Objects: type versus interface","item":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-06.html"}]},{"@type":"LearningResource","name":"Objects: type versus interface","description":"Describing object shapes, optional and readonly properties, index signatures, the practical difference between type and interface, and excess property checks.","url":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-06.html","inLanguage":"en","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">Skip to content</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/en/typescript-learning/lessons/index.html">Lessons</a><a href="/typescript-learning/lessons/ts-06.html" hreflang="ar" lang="ar">العربية</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">Lesson 6 of 28</p>
+      <h1 class="lp-h1">Objects: type versus interface</h1>
+      <p class="lp-lead">Describing object shapes, optional and readonly properties, index signatures, the practical difference between type and interface, and excess property checks.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-6">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="en" dir="ltr"><article class="content-card"><h2>Describing an object shape</h2><p>You describe an object with a list of properties and their types: <code>{ id: number; name: string }</code>. An optional property is <code>email?: string</code> and a read-only one <code>readonly id: number</code>. TypeScript is structural: an object is accepted if it has the required properties, whatever the name of its type, which is duck typing at the type level. So you do not need a class to match a type.</p></article><article class="content-card"><h2>Index signatures and excess property checks</h2><p>For dictionaries with unknown keys: <code>{ [key: string]: number }</code> or better <code>Record&lt;string, number&gt;</code>. When you pass an <em>object literal</em> directly, excess properties are checked so a typo like <code>nmae</code> is rejected; an intermediate variable is not checked this way because typing is structural. Enabling <code>noUncheckedIndexedAccess</code> makes reading a key <code>T | undefined</code>, which is correct for dictionaries.</p></article><article class="content-card"><h2>type or interface?</h2><p>Both describe objects. An <code>interface</code> extends with <code>extends</code> and can be <em>merged</em> (declaration merging) by repeating the name, which is useful for augmenting libraries. A <code>type</code> also describes unions, tuples and derived types and does not merge. A practical rule: use <code>interface</code> for object shapes and public APIs and <code>type</code> for everything else; above all, agree on one rule as a team. There is no noticeable performance difference in everyday use.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>Types are structural: shape is what matters. Interface for object shapes (mergeable), type for unions and derived types.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>Code example</span><h2>TypeScript code</h2></div>
+</div>
+<pre dir="ltr"><code>interface User {
+readonly id: number;
+name: string;
+email?: string;
+}
+interface Admin extends User {
+permissions: string[];
+}
+const sara: User = { id: 1, name: "Sara" };
+// @ts-expect-error id is readonly
+sara.id = 2;
+const root: Admin = { id: 0, name: "root", permissions: ["*"] };
+function show(u: User): string {
+return u.id + ":" + u.name + (u.email ? " &lt;" + u.email + "&gt;" : "");
+}
+console.log(show(sara), show(root)); // an Admin is structurally a User
+// @ts-expect-error excess property in an object literal
+show({ id: 3, name: "Lina", nmae: "typo" });
+const prices: Record&lt;string, number&gt; = { apple: 3, pear: 5 };
+prices["kiwi"] = 7;
+console.log(Object.keys(prices).length, prices.apple);
+type Id = number | string;      // a type alias can name a union
+interface Box { value: Id }
+interface Box { label: string } // declaration merging
+const box: Box = { value: "a1", label: "first" };
+console.log(box);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">2:Sara 0:root
+3 3
+{ value: 'a1', label: 'first' }</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>Understanding the code</h3>
+<div><p><code>Admin</code> extends <code>User</code>, so it is accepted wherever <code>User</code> is expected (structural). Changing <code>id</code> is rejected because it is <code>readonly</code>, and the excess <code>nmae</code> property in the object literal is rejected. <code>Record&lt;string, number&gt;</code> is an open dictionary. Finally <code>Box</code> is declared twice and merged into one type carrying both properties, which works with <code>interface</code> only.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>Try it yourself</span><h2>Try it yourself</h2></div>
+</div>
+<p class="practice-description">Define &lt;code&gt;interface Product&lt;/code&gt; with &lt;code&gt;title&lt;/code&gt; (string) and &lt;code&gt;price&lt;/code&gt; (number), write a function &lt;code&gt;label&lt;/code&gt; that returns &lt;code&gt;title - price&lt;/code&gt;, then print &lt;code&gt;label({ title: "Pen", price: 3 })&lt;/code&gt;.</p>
+<div class="practice-output">
+<span>Output</span>
+<div aria-live="polite">The result will appear here.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">Go deeper</h2><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Structural versus nominal typing and look-alike types</h2><p>Because types are structural, <code>UserId</code> and <code>OrderId</code>, if both are <code>number</code>, are interchangeable without a warning, which is a real source of bugs. The known fix is branded types, which we see in a later lesson. On the other hand structural typing makes testing easier: you just pass a plain object matching the shape instead of mocking a whole class.</p><pre><code>type UserId = number;
+type OrderId = number;
+const u: UserId = 1;
+const o: OrderId = u; // allowed: same structure</code></pre></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Choosing type or interface in practice</h2><p>Error messages show the name for an <code>interface</code>, while for a complex <code>type</code> they may print the whole structure. <code>extends</code> detects conflicts early and errors on inheritance, whereas an intersection <code>&amp;</code> may silently produce <code>never</code>. So for shapes that get extended prefer interface, and for anything needing a union or a mapped type there is no alternative to type.</p></article><article class="content-card iq-card"><div class="info-label">Interview questions</div><h2>Interview questions</h2><p>Questions that keep coming up in job interviews. Answer out loud first, then open the model answer.</p><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">What is the difference between <code>type</code> and <code>interface</code>?</span></summary><div class="iq-a"><p>Both describe objects; interface can be merged and extended with extends, type describes unions, tuples and derived types and cannot merge.</p></div></details><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">How do I describe a dictionary with unknown keys?</span></summary><div class="iq-a"><p><code>Record&lt;string, T&gt;</code> or an index signature <code>{ [k: string]: T }</code>.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">Why does TypeScript sometimes accept an object with extra properties and sometimes reject it?</span></summary><div class="iq-a"><p>The excess check works only on an object literal assigned directly to a known type, since that is where extras are most likely typos. Variables are compared structurally.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">Senior</span><span class="iq-q">How do you stop two identifiers of the same base type being mixed up?</span></summary><div class="iq-a"><p>With branded types: <code>type UserId = number &amp; { readonly __brand: "UserId" }</code> plus a constructor function that validates the value, so neither a plain number nor another id type is accepted.</p></div></details></article><article class="content-card refs-card"><div class="info-label">Trusted references</div><h2>Trusted references</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/objects.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Object Types</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#differences-between-type-aliases-and-interfaces" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Type Aliases and Interfaces</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/declaration-merging.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Declaration Merging</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_object_types.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: TypeScript Object Types</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What does &quot;structural typing&quot; mean in TypeScript?</strong></p><ul><li>An object is accepted if it matches the required shape even without declaring the type</li><li>The object must inherit the type by name</li><li>Types are checked at run time</li><li>Extra properties are never allowed</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>An object is accepted if it matches the required shape even without declaring the type</strong></p></details></li><li><p><strong>Which construct supports declaration merging?</strong></p><ul><li>&lt;code&gt;interface&lt;/code&gt;</li><li>&lt;code&gt;type&lt;/code&gt;</li><li>tuple</li><li>&lt;code&gt;enum&lt;/code&gt; only</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;interface&lt;/code&gt;</strong></p></details></li><li><p><strong>What catches a typo in a direct object literal?</strong></p><ul><li>The excess property check</li><li>A run-time check</li><li>readonly</li><li>any</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The excess property check</strong></p></details></li><li><p><strong>Why is &lt;code&gt;const o = {a:1, b:2}; const x: {a:number} = o;&lt;/code&gt; not rejected?</strong></p><ul><li>Excess property checks apply only to direct object literals</li><li>Because &lt;code&gt;b&lt;/code&gt; is optional</li><li>Because o is of type any</li><li>Because TypeScript does not check objects</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Excess property checks apply only to direct object literals</strong></p><p>The variable &lt;code&gt;o&lt;/code&gt; has a shape containing &lt;code&gt;a&lt;/code&gt; so it is structurally compatible, while a literal placed directly is checked strictly.</p></details></li><li><p><strong>What does &lt;code&gt;interface A {x:1} interface A {y:2}&lt;/code&gt; produce?</strong></p><ul><li>One type with both x and y</li><li>A duplicate definition error</li><li>The second replaces the first</li><li>The type &lt;code&gt;never&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>One type with both x and y</strong></p><p>This is declaration merging; with &lt;code&gt;type&lt;/code&gt; you would get a duplicate identifier error.</p></details></li><li><p><strong>What does &lt;code&gt;readonly&lt;/code&gt; do at run time?</strong></p><ul><li>Nothing, it is a compile-time check only</li><li>It freezes the object</li><li>It throws on modification</li><li>It hides the property</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Nothing, it is a compile-time check only</strong></p><p>Types are erased on compilation. For real freezing use &lt;code&gt;Object.freeze&lt;/code&gt;.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-6">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <nav class="lp-pager" aria-label="All lessons in this course">
+        <a rel="prev" href="/en/typescript-learning/lessons/ts-05.html"><small>Previous lesson</small><strong>Functions: parameters, returns and overloads</strong></a>
+        <a rel="next" href="/en/typescript-learning/lessons/ts-07.html"><small>Next lesson</small><strong>Unions, intersections and discriminated unions</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/en/typescript-learning/lessons/index.html">All lessons in this course</a></p>
+    </main>
+  </body>
+</html>

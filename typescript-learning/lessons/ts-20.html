@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>الأنواع مع الكود غير المتزامن — TypeScript | FAYBIT</title>
+    <meta name="description" content="Promise&amp;lt;T&amp;gt; وasync/await وAwaited وPromise.all وallSettled وtuples، وأنواع callbacks، والإلغاء بـ AbortController، وتدفقات async iterators." />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-20.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-20.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-20.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-20.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="الأنواع مع الكود غير المتزامن — TypeScript | FAYBIT" />
+    <meta property="og:description" content="Promise&amp;lt;T&amp;gt; وasync/await وAwaited وPromise.all وallSettled وtuples، وأنواع callbacks، والإلغاء بـ AbortController، وتدفقات async iterators." />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-20.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"الأنواع مع الكود غير المتزامن","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-20.html"}]},{"@type":"LearningResource","name":"الأنواع مع الكود غير المتزامن","description":"Promise&lt;T&gt; وasync/await وAwaited وPromise.all وallSettled وtuples، وأنواع callbacks، والإلغاء بـ AbortController، وتدفقات async iterators.","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-20.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-20.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 20 من 28</p>
+      <h1 class="lp-h1">الأنواع مع الكود غير المتزامن</h1>
+      <p class="lp-lead">Promise&amp;lt;T&amp;gt; وasync/await وAwaited وPromise.all وallSettled وtuples، وأنواع callbacks، والإلغاء بـ AbortController، وتدفقات async iterators.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-20">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>Promise وasync/await</h2><p>الدالة <code>async</code> تُرجع دائمًا <code>Promise</code> حتى لو كتبت <code>return 5</code>: نوعها <code>Promise&lt;number&gt;</code>، ولا تكتب <code>Promise</code> يدويًا في نوع الإرجاع إلا للتوضيح. و<code>await</code> يفك الوعد: <code>await p</code> من نوع <code>T</code>. والنوع المساعد <code>Awaited&lt;T&gt;</code> يفك الوعود المتداخلة. تجنّب الخلط: دالة تُرجع <code>Promise&lt;Promise&lt;T&gt;&gt;</code> لا وجود لها فعليًا لأن الوعود تُسطَّح.</p></article><article class="content-card"><h2>Promise.all وallSettled</h2><p>مع <code>Promise.all([a, b])</code> يحافظ TypeScript على ترتيب الأنواع كأنها tuple: إن كان <code>a: Promise&lt;number&gt;</code> و<code>b: Promise&lt;string&gt;</code> فالناتج <code>[number, string]</code>. فشل أحدها يرفض الكل. و<code>Promise.allSettled</code> يعطي مصفوفة نتائج كل منها <code>{status: "fulfilled", value}</code> أو <code>{status: "rejected", reason}</code> وهو اتحاد مميَّز تضيّقه بـ <code>status</code>. و<code>reason</code> من نوع <code>any</code> فتعامله كـ <code>unknown</code>.</p></article><article class="content-card"><h2>الإلغاء والتدفقات</h2><p>الوعد لا يُلغى بذاته؛ تمرّر <code>AbortSignal</code> إلى الدالة ومنها إلى <code>fetch</code>، وعند الإلغاء يُرمى <code>DOMException</code> باسم <code>AbortError</code>. للتدفقات استخدم <code>AsyncGenerator&lt;T&gt;</code> مع <code>for await (const x of gen())</code>. ونصيحة: غلّف الـ callbacks القديمة بوعود (<code>new Promise&lt;T&gt;((resolve, reject) =&gt; ...)</code>) ليمكن استخدام await وأنواع واضحة. ولا تنسَ أن أخطاء الوعود غير محددة النوع (<code>unknown</code>) وهو موضوع الدرس التالي.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>async ترجع Promise دائمًا، وPromise.all تحفظ tuple الأنواع، وallSettled اتحاد مميَّز، والإلغاء بـ AbortSignal.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>const delay = (ms: number) =&gt; new Promise&lt;void&gt;((r) =&gt; setTimeout(r, ms));
+async function getNumber(): Promise&lt;number&gt; {
+await delay(1);
+return 42;
+}
+async function getName() {           // inferred: Promise&lt;string&gt;
+await delay(1);
+return "Sara";
+}
+async function main() {
+const n = await getNumber();       // number
+const [a, b] = await Promise.all([getNumber(), getName()]); // [number, string]
+console.log(n, a, b.toUpperCase());
+const results = await Promise.allSettled([
+getNumber(),
+Promise.reject(new Error("boom")),
+]);
+for (const r of results) {
+if (r.status === "fulfilled") console.log("ok", r.value);
+else console.log("failed", (r.reason as Error).message);
+}
+type Deep = Awaited&lt;Promise&lt;Promise&lt;string[]&gt;&gt;&gt;;   // string[]
+const deep: Deep = ["x"];
+console.log(deep);
+async function* countdown(from: number): AsyncGenerator&lt;number&gt; {
+for (let i = from; i &gt; 0; i--) { await delay(1); yield i; }
+}
+const seen: number[] = [];
+for await (const v of countdown(3)) seen.push(v);
+console.log(seen);
+const ctrl = new AbortController();
+const slow = new Promise&lt;string&gt;((resolve, reject) =&gt; {
+ctrl.signal.addEventListener("abort", () =&gt; reject(new Error("aborted")));
+setTimeout(() =&gt; resolve("done"), 50);
+});
+ctrl.abort();
+try { await slow; } catch (e) { console.log(e instanceof Error ? e.message : "?"); }
+}
+main();</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">42 42 SARA
+ok 42
+failed boom
+[ 'x' ]
+[ 3, 2, 1 ]
+aborted</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p><code>getName</code> دالة async لم نكتب نوع إرجاعها فاستنتج المترجم <code>Promise&lt;string&gt;</code>. <code>Promise.all</code> أعطت tuple فـ <code>b</code> نص بدقة. <code>allSettled</code> أعطت اتحادًا مميَّزًا بالحقل <code>status</code>. <code>Awaited</code> فكّ وعدين متداخلين. المولّد <code>AsyncGenerator&lt;number&gt;</code> يُستهلك بـ <code>for await</code>. وأخيرًا الإلغاء بـ <code>AbortController</code> رفض الوعد قبل انتهاء المؤقّت.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">اكتب دالة &lt;code&gt;timeout&amp;lt;T&amp;gt;(p: Promise&amp;lt;T&amp;gt;, ms: number): Promise&amp;lt;T&amp;gt;&lt;/code&gt; ترفض إن تأخر الوعد، وجرّبها مع وعد سريع.</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>التسلسل مقابل التوازي</h2><p><code>await a(); await b();</code> يُنفّذ بالتتابع ويجمع الزمنين. للعمليات المستقلة ابدأها معًا ثم انتظرها: <code>const [x, y] = await Promise.all([a(), b()])</code>. لكن التوازي غير المحدود على قائمة كبيرة قد يغرق الخادم أو الواجهة؛ استخدم حدًا للتزامن (مكتبة <code>p-limit</code> أو معالجة دفعات). والأخطاء: <code>Promise.all</code> يرفض عند أول فشل بينما تستمر بقية الوعود بالعمل في الخلفية.</p><pre><code>const t0 = Date.now();
+await Promise.all([wait(50), wait(50)]);  // ~50ms, not 100ms</code></pre></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>الوعود العائمة (floating promises)</h2><p>استدعاء دالة async دون await أو catch يترك الخطأ بلا معالجة ويظهر كـ unhandled rejection قد يسقط عملية Node. قاعدة typescript-eslint <code>no-floating-promises</code> تكتشفها، وكذلك <code>no-misused-promises</code> لتمرير async في مكان ينتظر دالة عادية (مثل <code>forEach</code> أو معالج حدث). فعّلها في كل مشروع.</p></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">ماذا ترجع دالة async؟</span></summary><div class="iq-a"><p>دائمًا <code>Promise</code> يحوي القيمة المُرجَعة.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">الفرق بين <code>Promise.all</code> و<code>allSettled</code>؟</span></summary><div class="iq-a"><p><code>all</code> يرفض عند أول فشل ويعطي القيم، و<code>allSettled</code> ينتظر الجميع ويعطي حالة كل وعد.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">ما نوع الخطأ في catch ولماذا؟</span></summary><div class="iq-a"><p><code>unknown</code> مع <code>useUnknownInCatchVariables</code> لأن أي قيمة يمكن أن تُرمى، فيجب فحصها قبل الاستخدام.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">كيف تحدّ التزامن عند معالجة ألف طلب؟</span></summary><div class="iq-a"><p>بمجمّع عمّال: أنشئ N عاملًا كلٌ يسحب من طابور مشترك حتى ينتهي، أو أعالج دفعات بحجم ثابت بـ <code>Promise.all</code>، أو مكتبة <code>p-limit</code>.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html#the-awaited-type-and-promise-improvements" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">ملاحظات 4.5: Awaited</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: Promise</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortController" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: AbortController</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: async function</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما نوع &lt;code&gt;async function f() { return 1; }&lt;/code&gt;؟</strong></p><ul><li>&lt;code&gt;() =&amp;gt; Promise&amp;lt;number&amp;gt;&lt;/code&gt;</li><li>&lt;code&gt;() =&amp;gt; number&lt;/code&gt;</li><li>&lt;code&gt;() =&amp;gt; void&lt;/code&gt;</li><li>&lt;code&gt;() =&amp;gt; any&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;() =&amp;gt; Promise&amp;lt;number&amp;gt;&lt;/code&gt;</strong></p></details></li><li><p><strong>ما نوع ناتج &lt;code&gt;Promise.all([p1, p2])&lt;/code&gt; مع number وstring؟</strong></p><ul><li>&lt;code&gt;[number, string]&lt;/code&gt;</li><li>&lt;code&gt;(number | string)[]&lt;/code&gt;</li><li>&lt;code&gt;any[]&lt;/code&gt;</li><li>&lt;code&gt;Promise&amp;lt;never&amp;gt;&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;[number, string]&lt;/code&gt;</strong></p></details></li><li><p><strong>كيف تُلغى عملية fetch؟</strong></p><ul><li>بتمرير &lt;code&gt;AbortSignal&lt;/code&gt; من &lt;code&gt;AbortController&lt;/code&gt;</li><li>بحذف الوعد</li><li>بـ &lt;code&gt;promise.cancel()&lt;/code&gt;</li><li>لا يمكن</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>بتمرير &lt;code&gt;AbortSignal&lt;/code&gt; من &lt;code&gt;AbortController&lt;/code&gt;</strong></p></details></li><li><p><strong>ما الخطأ المنطقي هنا؟ &lt;code&gt;items.forEach(async (x) =&amp;gt; { await save(x); }); console.log(&quot;done&quot;);&lt;/code&gt;</strong></p><ul><li>forEach لا ينتظر الوعود فيُطبع done قبل انتهاء الحفظ</li><li>لا خطأ</li><li>save لا تعمل داخل forEach</li><li>async ممنوعة في الدوال السهمية</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>forEach لا ينتظر الوعود فيُطبع done قبل انتهاء الحفظ</strong></p><p>نوع callback هو &lt;code&gt;void&lt;/code&gt; فيتجاهل الوعد المُرجَع. استخدم &lt;code&gt;for...of&lt;/code&gt; مع await أو &lt;code&gt;await Promise.all(items.map(save))&lt;/code&gt;.</p></details></li><li><p><strong>ما نوع &lt;code&gt;r&lt;/code&gt; في &lt;code&gt;const [r] = await Promise.allSettled([p])&lt;/code&gt; قبل التضييق؟</strong></p><ul><li>&lt;code&gt;PromiseSettledResult&amp;lt;T&amp;gt;&lt;/code&gt; اتحاد fulfilled وrejected</li><li>&lt;code&gt;T&lt;/code&gt;</li><li>&lt;code&gt;Error&lt;/code&gt;</li><li>&lt;code&gt;never&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;PromiseSettledResult&amp;lt;T&amp;gt;&lt;/code&gt; اتحاد fulfilled وrejected</strong></p><p>تضيّقه بفحص &lt;code&gt;r.status&lt;/code&gt; قبل الوصول إلى &lt;code&gt;value&lt;/code&gt; أو &lt;code&gt;reason&lt;/code&gt;.</p></details></li><li><p><strong>ما الذي يضمنه &lt;code&gt;Awaited&amp;lt;Promise&amp;lt;Promise&amp;lt;number&amp;gt;&amp;gt;&amp;gt;&lt;/code&gt;؟</strong></p><ul><li>&lt;code&gt;number&lt;/code&gt;</li><li>&lt;code&gt;Promise&amp;lt;number&amp;gt;&lt;/code&gt;</li><li>&lt;code&gt;unknown&lt;/code&gt;</li><li>&lt;code&gt;never&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;number&lt;/code&gt;</strong></p><p>يفك كل المستويات تكراريًا مثل ما يفعل await فعليًا.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-20">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <a rel="prev" href="/typescript-learning/lessons/ts-19.html"><small>الدرس السابق</small><strong>الميزات الحديثة: decorators وusing وNoInfer وغيرها</strong></a>
+        <a rel="next" href="/typescript-learning/lessons/ts-21.html"><small>الدرس التالي</small><strong>معالجة الأخطاء والتحقق من البيانات</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>TypeScript with Vue and Angular — TypeScript | FAYBIT</title>
+    <meta name="description" content="Vue 3: &lt;code&gt;&amp;lt;script setup lang=&quot;ts&quot;&amp;gt;&lt;/code&gt;, defineProps, defineEmits, ref, computed and Pinia, and Angular: services, injection, signals, typed…" />
+    <link rel="canonical" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-26.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-26.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-26.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-26.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="TypeScript with Vue and Angular — TypeScript | FAYBIT" />
+    <meta property="og:description" content="Vue 3: &lt;code&gt;&amp;lt;script setup lang=&quot;ts&quot;&amp;gt;&lt;/code&gt;, defineProps, defineEmits, ref, computed and Pinia, and Angular: services, injection, signals, typed…" />
+    <meta property="og:url" content="https://faybit.vercel.app/en/typescript-learning/lessons/ts-26.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"TypeScript with Vue and Angular","item":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-26.html"}]},{"@type":"LearningResource","name":"TypeScript with Vue and Angular","description":"Vue 3: <code>&lt;script setup lang=\"ts\"&gt;</code>, defineProps, defineEmits, ref, computed and Pinia, and Angular: services, injection, signals, typed…","url":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-26.html","inLanguage":"en","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">Skip to content</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/en/typescript-learning/lessons/index.html">Lessons</a><a href="/typescript-learning/lessons/ts-26.html" hreflang="ar" lang="ar">العربية</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">Lesson 26 of 28</p>
+      <h1 class="lp-h1">TypeScript with Vue and Angular</h1>
+      <p class="lp-lead">Vue 3: &lt;code&gt;&amp;lt;script setup lang=&quot;ts&quot;&amp;gt;&lt;/code&gt;, defineProps, defineEmits, ref, computed and Pinia, and Angular: services, injection, signals, typed forms and RxJS, plus vue-tsc and ng build.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-26">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="en" dir="ltr"><article class="content-card"><h2>Vue 3 with TypeScript</h2><p>You add <code>lang="ts"</code> to <code>&lt;script setup&gt;</code>. Define props with a direct type: <code>const props = defineProps&lt;{ title: string; count?: number }&gt;()</code> and events <code>defineEmits&lt;{ (e: "save", id: number): void }&gt;()</code> so the event name and payload are checked. <code>ref&lt;number&gt;(0)</code> gives <code>Ref&lt;number&gt;</code> and you reach its value with <code>.value</code> in the script, and <code>computed</code> infers its type from the function. Checking <code>&lt;template&gt;</code> needs <code>vue-tsc</code> instead of <code>tsc</code> (it understands <code>.vue</code> files), so the check script becomes <code>vue-tsc --noEmit</code>. Pinia stores are fully typed.</p></article><article class="content-card"><h2>Angular: strongly typed by default</h2><p>Angular is built with TypeScript and a new project starts with <code>strict</code>. Services are classes with <code>@Injectable</code> injected with <code>inject(MyService)</code> (or the constructor) so the type is inferred. <strong>Signals</strong> are the modern reactivity style: <code>signal&lt;number&gt;(0)</code>, <code>computed(() =&gt; ...)</code> and <code>effect</code>, all generic. Typed forms <code>FormControl&lt;string&gt;</code> give values with their correct type. <code>HttpClient.get&lt;User[]&gt;(url)</code> takes a type parameter but does not validate at run time. RxJS is built on <code>Observable&lt;T&gt;</code> with operators <code>map</code> and <code>switchMap</code> that preserve types. Templates are type-checked with <code>strictTemplates</code>.</p></article><article class="content-card"><h2>What the frameworks share</h2><p>The principles are the same: (1) an explicit type at the component boundary (props/inputs/emits/outputs). (2) State as a discriminated union. (3) Validate server data at run time whatever the type parameter. (4) Type-check in CI with the framework's tool (<code>vue-tsc</code> or <code>ng build</code>). (5) Derive types from one source (an API schema or Zod). If you are learning a framework here, start with that framework's own course then come back to strengthen types.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>Types at the component boundary, the framework's checker in CI, and validating external data regardless of a type parameter.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>Code example</span><h2>TypeScript code</h2></div>
+</div>
+<pre dir="ltr"><code>// Mini reactivity primitives that mirror Vue's ref/computed and Angular's signal.
+interface Ref&lt;T&gt; { value: T }
+function ref&lt;T&gt;(initial: T): Ref&lt;T&gt; { return { value: initial }; }
+function computed&lt;T&gt;(getter: () =&gt; T): { readonly value: T } {
+return { get value() { return getter(); } };
+}
+const count = ref(1);                          // Ref&lt;number&gt;
+const double = computed(() =&gt; count.value * 2);
+count.value = 5;
+console.log(double.value);
+// @ts-expect-error count holds a number
+count.value = "five";
+// defineProps / defineEmits style: types carry the contract.
+interface Props { title: string; count?: number }
+type Emits = { save: [id: number]; cancel: [] };
+function defineEmits&lt;E extends Record&lt;string, unknown[]&gt;&gt;() {
+const log: string[] = [];
+return {
+emit&lt;K extends keyof E &amp; string&gt;(name: K, ...args: E[K]) { log.push(name + "(" + args.join(",") + ")"); },
+log,
+};
+}
+const emits = defineEmits&lt;Emits&gt;();
+emits.emit("save", 7);
+emits.emit("cancel");
+// @ts-expect-error "save" needs a number
+emits.emit("save", "7");
+const props: Props = { title: "Panel" };
+console.log(props.title, props.count ?? 0, emits.log);
+// Angular-style typed signal with an injectable service token.
+interface Signal&lt;T&gt; { (): T; set(v: T): void }
+function signal&lt;T&gt;(initial: T): Signal&lt;T&gt; {
+let v = initial;
+const s = (() =&gt; v) as Signal&lt;T&gt;;
+s.set = (next) =&gt; { v = next; };
+return s;
+}
+class Token&lt;T&gt; { constructor(readonly name: string) {} declare readonly _type?: T; }
+const registry = new Map&lt;Token&lt;unknown&gt;, unknown&gt;();
+function provide&lt;T&gt;(token: Token&lt;T&gt;, value: T): void { registry.set(token, value); }
+function inject&lt;T&gt;(token: Token&lt;T&gt;): T {
+if (!registry.has(token)) throw new Error("No provider for " + token.name);
+return registry.get(token) as T;
+}
+interface Api { users(): string[] }
+const API = new Token&lt;Api&gt;("API");
+provide(API, { users: () =&gt; ["Sara", "Omar"] });
+const users = signal&lt;string[]&gt;([]);
+users.set(inject(API).users());
+console.log(users().length, users()[0]);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">10
+Panel 0 [ 'save(7)', 'cancel()', 'save(7)' ]
+2 Sara</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>Understanding the code</h3>
+<div><p>The first parts mimic Vue's <code>ref</code> and <code>computed</code>: <code>Ref&lt;number&gt;</code> rejects a string. <code>defineEmits</code> uses the <code>Emits</code> map with parameter tuples so the event name and payload are checked, in the Vue 3.3+ style. The last part is Angular style: <code>signal&lt;T&gt;</code> and injection with <code>Token&lt;T&gt;</code> linking the token to the service type, so <code>inject(API)</code> gives <code>Api</code> without an assertion from the caller.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>Try it yourself</span><h2>Try it yourself</h2></div>
+</div>
+<p class="practice-description">Add the event &lt;code&gt;delete: [id: number, soft: boolean]&lt;/code&gt; to &lt;code&gt;Emits&lt;/code&gt; and emit it with valid values then print the log.</p>
+<div class="practice-output">
+<span>Output</span>
+<div aria-live="polite">The result will appear here.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">Go deeper</h2><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Templates are outside tsc's scope</h2><p><code>.vue</code> files and Angular templates are not pure TypeScript, so <code>tsc</code> alone does not check them. In Vue you use <code>vue-tsc</code> and in Angular the <code>ngc</code> compiler with <code>strictTemplates</code>. The VS Code editor uses the Vue extension (Volar) or the Angular Language Service for template completion. If you do not run these tools in CI, template errors may reach production even though <code>tsc</code> passes.</p><pre><code>// package.json (Vue)
+"typecheck": "vue-tsc --noEmit"
+// package.json (Angular)
+"build": "ng build"   // strictTemplates in tsconfig angularCompilerOptions</code></pre></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Choosing reactivity: Signals versus RxJS</h2><p>Signals are excellent for synchronous state inside components (always a current value, automatic dependencies). RxJS is for streams over time: repeated events, cancellation, retries, merging sources. In modern Angular they are used together with <code>toSignal</code> and <code>toObservable</code>. In Vue <code>ref</code> plays the role of a signal and RxJS stays optional.</p></article><article class="content-card iq-card"><div class="info-label">Interview questions</div><h2>Interview questions</h2><p>Questions that keep coming up in job interviews. Answer out loud first, then open the model answer.</p><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">How do you enable TypeScript in a Vue component?</span></summary><div class="iq-a"><p>By adding <code>lang="ts"</code> to the <code>&lt;script setup&gt;</code> tag.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">What is the difference between <code>vue-tsc</code> and <code>tsc</code>?</span></summary><div class="iq-a"><p><code>vue-tsc</code> understands <code>.vue</code> files and their templates so it checks types in them, while <code>tsc</code> does not process them.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">How do you write a testable Angular service?</span></summary><div class="iq-a"><p>An <code>@Injectable</code> class depending on interfaces or injection tokens not direct implementations, so dependencies can be replaced in tests by fake providers of the same type.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">Senior</span><span class="iq-q">How do you ensure front-end types match the server?</span></summary><div class="iq-a"><p>Generating types from a shared source (OpenAPI, tRPC or a shared Zod schema in a monorepo) instead of writing them twice, with run-time validation at the boundary.</p></div></details></article><article class="content-card refs-card"><div class="info-label">Trusted references</div><h2>Trusted references</h2><ul class="refs"><li><a href="https://vuejs.org/guide/typescript/overview.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">Official docs</span><span class="refs-t" dir="auto">Vue: TypeScript with Vue</span></a></li><li><a href="https://vuejs.org/guide/typescript/composition-api.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">Official docs</span><span class="refs-t" dir="auto">Vue: TS with Composition API</span></a></li><li><a href="https://angular.dev/guide/typescript-configuration" target="_blank" rel="noopener noreferrer"><span class="refs-src">Official docs</span><span class="refs-t" dir="auto">Angular: TypeScript configuration</span></a></li><li><a href="https://angular.dev/guide/signals" target="_blank" rel="noopener noreferrer"><span class="refs-src">Official docs</span><span class="refs-t" dir="auto">Angular: Signals</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>Which tool type-checks &lt;code&gt;.vue&lt;/code&gt; files?</strong></p><ul><li>&lt;code&gt;vue-tsc&lt;/code&gt;</li><li>&lt;code&gt;tsc&lt;/code&gt; alone</li><li>&lt;code&gt;eslint&lt;/code&gt; only</li><li>&lt;code&gt;prettier&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;vue-tsc&lt;/code&gt;</strong></p></details></li><li><p><strong>What is &lt;code&gt;defineProps&amp;lt;{...}&amp;gt;()&lt;/code&gt; for?</strong></p><ul><li>Defining props with a type checked at compile time</li><li>Fetching data from the server</li><li>Converting Vue to React</li><li>Creating global state</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Defining props with a type checked at compile time</strong></p></details></li><li><p><strong>Does &lt;code&gt;http.get&amp;lt;User[]&amp;gt;(url)&lt;/code&gt; validate the response at run time?</strong></p><ul><li>No, it is only a type parameter</li><li>Yes always</li><li>Only in strict mode</li><li>Only with RxJS</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>No, it is only a type parameter</strong></p></details></li><li><p><strong>What is the likely mistake: &lt;code&gt;const n = ref&amp;lt;number&amp;gt;(0); n = 5;&lt;/code&gt; then &lt;code&gt;n.value&lt;/code&gt;?</strong></p><ul><li>n is a const of type Ref: modification is via &lt;code&gt;n.value = 5&lt;/code&gt;</li><li>No mistake</li><li>ref is forbidden</li><li>value does not exist</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>n is a const of type Ref: modification is via &lt;code&gt;n.value = 5&lt;/code&gt;</strong></p><p>Assigning to the variable itself is rejected because it is &lt;code&gt;const&lt;/code&gt; and not a number; the value lives in &lt;code&gt;.value&lt;/code&gt;.</p></details></li><li><p><strong>Why is injection with &lt;code&gt;Token&amp;lt;T&amp;gt;&lt;/code&gt; better than a service-name string?</strong></p><ul><li>It ties the token to the service type so &lt;code&gt;inject&lt;/code&gt; returns the right type without an assertion</li><li>Faster at run time</li><li>Because strings are forbidden</li><li>No benefit</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It ties the token to the service type so &lt;code&gt;inject&lt;/code&gt; returns the right type without an assertion</strong></p><p>A string carries no type information so the caller must write the type manually and may be wrong.</p></details></li><li><p><strong>What does &lt;code&gt;strictTemplates&lt;/code&gt; check in Angular?</strong></p><ul><li>The types of expressions and bindings inside HTML templates</li><li>Loading speed</li><li>Code formatting</li><li>Bundle size</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The types of expressions and bindings inside HTML templates</strong></p><p>It finds errors such as passing a string to a numeric input or using a missing property.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-26">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <nav class="lp-pager" aria-label="All lessons in this course">
+        <a rel="prev" href="/en/typescript-learning/lessons/ts-25.html"><small>Previous lesson</small><strong>TypeScript with React</strong></a>
+        <a rel="next" href="/en/typescript-learning/lessons/ts-27.html"><small>Next lesson</small><strong>Migrating a JavaScript project to TypeScript</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/en/typescript-learning/lessons/index.html">All lessons in this course</a></p>
+    </main>
+  </body>
+</html>

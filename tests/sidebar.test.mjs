@@ -24,7 +24,7 @@ test("structure: compact list, expandable courses with real progress, every link
   assert.equal(await page.locator(".nd-h").count(), 0);                       // compact drawer: no group headings, so it fits without scrolling
   assert.equal(await page.locator("#nd-courses-btn").getAttribute("aria-expanded"), "false");
   await page.click("#nd-courses-btn"); assert.equal(await page.locator("#nd-courses-btn").getAttribute("aria-expanded"), "true");
-  assert.equal(await page.locator(".nd-course").count(), 11);
+  assert.equal(await page.locator(".nd-course").count(), 12);
   assert.match(await page.locator('.nd-course[href*="html-learning"] .nd-count').innerText(), /^3\/30$/);
   assert.equal(await page.locator(".nd-item:visible").evaluateAll((n) => n.every((a) => a.querySelector("svg.nd-ico"))), true);
   const hrefs = await page.locator(".nd a[href]").evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute("href")))]);

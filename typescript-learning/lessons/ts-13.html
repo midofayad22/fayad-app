@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>الأنواع المساعدة المدمجة (Utility Types) — TypeScript | FAYBIT</title>
+    <meta name="description" content="Partial وRequired وReadonly وPick وOmit وRecord وExclude وExtract وNonNullable وReturnType وParameters وAwaited، ومتى تستخدم كلًا منها." />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-13.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-13.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-13.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-13.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="الأنواع المساعدة المدمجة (Utility Types) — TypeScript | FAYBIT" />
+    <meta property="og:description" content="Partial وRequired وReadonly وPick وOmit وRecord وExclude وExtract وNonNullable وReturnType وParameters وAwaited، ومتى تستخدم كلًا منها." />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-13.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"الأنواع المساعدة المدمجة (Utility Types)","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-13.html"}]},{"@type":"LearningResource","name":"الأنواع المساعدة المدمجة (Utility Types)","description":"Partial وRequired وReadonly وPick وOmit وRecord وExclude وExtract وNonNullable وReturnType وParameters وAwaited، ومتى تستخدم كلًا منها.","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-13.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-13.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 13 من 28</p>
+      <h1 class="lp-h1">الأنواع المساعدة المدمجة (Utility Types)</h1>
+      <p class="lp-lead">Partial وRequired وReadonly وPick وOmit وRecord وExclude وExtract وNonNullable وReturnType وParameters وAwaited، ومتى تستخدم كلًا منها.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-13">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>تحويل شكل الكائن</h2><p><code>Partial&lt;T&gt;</code> يجعل كل الخصائص اختيارية (مناسب للتحديثات الجزئية)، <code>Required&lt;T&gt;</code> العكس، <code>Readonly&lt;T&gt;</code> للقراءة فقط، <code>Pick&lt;T, K&gt;</code> يختار مفاتيح، <code>Omit&lt;T, K&gt;</code> يحذف مفاتيح، <code>Record&lt;K, V&gt;</code> يبني كائنًا بمفاتيح K وقيم V. تتركب معًا: <code>Partial&lt;Omit&lt;User, "id"&gt;&gt;</code> هو نوع تحديث مستخدم لا يغيّر المعرّف.</p></article><article class="content-card"><h2>تحويل الاتحادات والدوال</h2><p><code>Exclude&lt;U, X&gt;</code> يحذف أعضاء من union و<code>Extract&lt;U, X&gt;</code> يبقي المطابقين و<code>NonNullable&lt;T&gt;</code> يزيل <code>null</code> و<code>undefined</code>. وللدوال: <code>ReturnType&lt;F&gt;</code> نوع الإرجاع، <code>Parameters&lt;F&gt;</code> tuple المعاملات، <code>Awaited&lt;P&gt;</code> يفك Promise. وهي مفيدة لاشتقاق الأنواع من دوال المكتبات بدل إعادة كتابتها.</p></article><article class="content-card"><h2>ملاحظات الاستخدام</h2><p>(1) <code>Omit</code> لا يتحقق أن المفتاح موجود (يقبل أي نص) بخلاف <code>Pick</code>؛ احذر الأخطاء الإملائية. (2) <code>Readonly</code> و<code>Partial</code> سطحيتان (shallow) لا تنزلان للكائنات المتداخلة. (3) <code>Record&lt;string, T&gt;</code> يقبل أي مفتاح؛ لمفاتيح محددة استعمل union: <code>Record&lt;"a" | "b", T&gt;</code> ليُجبر على وجود كل المفاتيح. (4) سمِّ الأنواع المركبة الطويلة بدل تكرارها.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>اشتق أنواعك من الأساس بـ Pick/Omit/Partial بدل نسخها، وتذكر أنها سطحية وأن Omit لا يتحقق من المفاتيح.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>interface User {
+id: number;
+name: string;
+email: string;
+role: "admin" | "user";
+}
+type UserPreview = Pick&lt;User, "id" | "name"&gt;;
+type NewUser = Omit&lt;User, "id"&gt;;
+type UserPatch = Partial&lt;Omit&lt;User, "id"&gt;&gt;;
+const preview: UserPreview = { id: 1, name: "Sara" };
+const created: NewUser = { name: "Omar", email: "o@x.com", role: "user" };
+function update(u: User, patch: UserPatch): User {
+return { ...u, ...patch };
+}
+const full: User = { id: 1, name: "Sara", email: "s@x.com", role: "admin" };
+console.log(update(full, { name: "Sarah" }).name, preview, created.role);
+// @ts-expect-error id cannot be patched
+update(full, { id: 9 });
+const limits: Record&lt;User["role"], number&gt; = { admin: 100, user: 10 };
+console.log(limits.admin + limits.user);
+type Status = "idle" | "loading" | "done" | "failed";
+type Finished = Extract&lt;Status, "done" | "failed"&gt;;
+type Active = Exclude&lt;Status, "idle"&gt;;
+const f: Finished = "done";
+const a: Active = "loading";
+console.log(f, a);
+function makeUser(name: string, admin = false) {
+return { name, admin, created: 1 };
+}
+type Made = ReturnType&lt;typeof makeUser&gt;;
+type Args = Parameters&lt;typeof makeUser&gt;;
+const args: Args = ["Lina", true];
+const made: Made = makeUser(...args);
+console.log(made);
+async function load() { return [1, 2, 3]; }
+type Loaded = Awaited&lt;ReturnType&lt;typeof load&gt;&gt;;
+const l: Loaded = [4];
+const clean: NonNullable&lt;string | null | undefined&gt; = "ok";
+console.log(l, clean);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">Sarah { id: 1, name: 'Sara' } user
+110
+done loading
+{ name: 'Lina', admin: true, created: 1 }
+[ 4 ] ok</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p><code>Pick</code> و<code>Omit</code> و<code>Partial</code> تُنشئ من <code>User</code> ثلاثة أنواع مشتقة فإذا أضيف حقل إلى <code>User</code> ظهر تلقائيًا. نوع <code>UserPatch</code> يمنع تعديل <code>id</code>. <code>Record&lt;User["role"], number&gt;</code> تُجبر على تعريف كل دور. <code>ReturnType</code> و<code>Parameters</code> و<code>Awaited</code> تشتق من دالة موجودة، فلا يوجد تعريف مكرر.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">اكتب نوع &lt;code&gt;PublicUser&lt;/code&gt; يحذف &lt;code&gt;email&lt;/code&gt; من &lt;code&gt;User&lt;/code&gt;، ودالة &lt;code&gt;toPublic&lt;/code&gt; تحوّل المستخدم الكامل إليه، ثم اطبع نتيجتها.</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>كيف تعمل Pick وOmit وRecord داخليًا</h2><p>كلها mapped types قصيرة. فهمها يزيل الغموض ويسمح لك بكتابة نسخ مخصصة (مثل <code>DeepPartial</code> و<code>StrictOmit</code>). <code>StrictOmit</code> تحل مشكلة الأخطاء الإملائية بتقييد K.</p><pre><code>type Pick2&lt;T, K extends keyof T&gt; = { [P in K]: T[P] };
+type Record2&lt;K extends keyof any, V&gt; = { [P in K]: V };
+type Omit2&lt;T, K extends keyof any&gt; = Pick2&lt;T, Exclude&lt;keyof T, K&gt;&gt;;
+type StrictOmit&lt;T, K extends keyof T&gt; = Omit&lt;T, K&gt;;</code></pre></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>أنواع DTO مشتقة من نموذج واحد</h2><p>في تطبيق حقيقي لديك نموذج واحد (<code>User</code>) وتحتاج أنواعًا للإنشاء والتحديث والعرض العام. اشتقها من الأصل: <code>CreateUser = Omit&lt;User, "id" | "createdAt"&gt;</code> و<code>UpdateUser = Partial&lt;CreateUser&gt;</code> و<code>PublicUser = Omit&lt;User, "passwordHash"&gt;</code>. فلا ينحرف أي نوع عن الأصل، وإضافة حقل سري إلى الأصل لن تتسرب لأن PublicUser تحدد ما يُحذف…، وللأمان الأقوى اختر ما يُسمح بعرضه بـ <code>Pick</code> بدل ما يُحذف.</p></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">ما استخدام <code>Partial</code>؟</span></summary><div class="iq-a"><p>يجعل كل خصائص النوع اختيارية، مناسب لبيانات التحديث الجزئي.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">الفرق بين <code>Record&lt;string, T&gt;</code> و<code>{ [k: string]: T }</code>؟</span></summary><div class="iq-a"><p>عمليًا متطابقان لـ string. <code>Record</code> يقبل union مفاتيح محددة أيضًا فيعطي كائنًا بمفاتيح محددة، أما index signature فلمفاتيح مفتوحة فقط.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">كيف تعمل <code>ReturnType</code>؟</span></summary><div class="iq-a"><p>نوع شرطي <code>T extends (...args: any) =&gt; infer R ? R : any</code> يلتقط نوع الإرجاع بـ infer.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">لماذا تفضّل قائمة السماح (Pick) على الحذف (Omit) للبيانات العامة؟</span></summary><div class="iq-a"><p>لأن الحقل الجديد الحساس يتسرب تلقائيًا مع Omit حتى تتذكر حذفه، أما Pick فلا يعرض إلا ما اخترته صراحة، فهو آمن افتراضيًا.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/utility-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">مرجع: Utility Types</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/mapped-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: Mapped Types</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_utility_types.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: Utility Types</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Shallow_copy" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: النسخ السطحي</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>أي نوع يناسب بيانات تحديث جزئي لكائن؟</strong></p><ul><li>&lt;code&gt;Partial&amp;lt;T&amp;gt;&lt;/code&gt;</li><li>&lt;code&gt;Required&amp;lt;T&amp;gt;&lt;/code&gt;</li><li>&lt;code&gt;Readonly&amp;lt;T&amp;gt;&lt;/code&gt;</li><li>&lt;code&gt;NonNullable&amp;lt;T&amp;gt;&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;Partial&amp;lt;T&amp;gt;&lt;/code&gt;</strong></p></details></li><li><p><strong>ما الفرق الأساسي بين &lt;code&gt;Pick&lt;/code&gt; و&lt;code&gt;Omit&lt;/code&gt;؟</strong></p><ul><li>Pick يختار مفاتيح وOmit يحذفها</li><li>لا فرق</li><li>Omit يعمل مع الدوال</li><li>Pick يعطي any</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>Pick يختار مفاتيح وOmit يحذفها</strong></p></details></li><li><p><strong>هل &lt;code&gt;Readonly&amp;lt;T&amp;gt;&lt;/code&gt; عميق؟</strong></p><ul><li>لا، سطحي فقط</li><li>نعم</li><li>فقط للمصفوفات</li><li>يعتمد على strict</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لا، سطحي فقط</strong></p></details></li><li><p><strong>ما الخطأ المحتمل في &lt;code&gt;Omit&amp;lt;User, &quot;emial&quot;&amp;gt;&lt;/code&gt;؟</strong></p><ul><li>لا يُرفض: لا يتحقق Omit أن المفتاح موجود فيبقى email</li><li>يُرفض دائمًا</li><li>يحذف كل المفاتيح</li><li>يتحول إلى never</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لا يُرفض: لا يتحقق Omit أن المفتاح موجود فيبقى email</strong></p><p>&lt;code&gt;Omit&lt;/code&gt; معرّف بـ &lt;code&gt;Exclude&amp;lt;keyof T, K&amp;gt;&lt;/code&gt; مع K من &lt;code&gt;string | number | symbol&lt;/code&gt;، لذلك قد تمر الأخطاء الإملائية؛ استخدم &lt;code&gt;Pick&lt;/code&gt; أو نوعًا مقيدًا.</p></details></li><li><p><strong>ما نوع &lt;code&gt;Parameters&amp;lt;(a: string, b?: number) =&amp;gt; void&amp;gt;&lt;/code&gt;؟</strong></p><ul><li>&lt;code&gt;[a: string, b?: number]&lt;/code&gt;</li><li>&lt;code&gt;string | number&lt;/code&gt;</li><li>&lt;code&gt;(string | number)[]&lt;/code&gt;</li><li>&lt;code&gt;void&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;[a: string, b?: number]&lt;/code&gt;</strong></p><p>يعطي tuple يحفظ الأسماء والاختيارية والترتيب.</p></details></li><li><p><strong>كيف تضمن أن &lt;code&gt;Record&lt;/code&gt; يغطي كل أعضاء union؟</strong></p><ul><li>&lt;code&gt;Record&amp;lt;Union, V&amp;gt;&lt;/code&gt; يفرض وجود كل المفاتيح</li><li>&lt;code&gt;Record&amp;lt;string, V&amp;gt;&lt;/code&gt;</li><li>&lt;code&gt;Partial&amp;lt;Record&amp;lt;Union, V&amp;gt;&amp;gt;&lt;/code&gt;</li><li>&lt;code&gt;any&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;Record&amp;lt;Union, V&amp;gt;&lt;/code&gt; يفرض وجود كل المفاتيح</strong></p><p>المفتاح من union حرفي يجعل كل عضو خاصية مطلوبة، فإذا أضفت عضوًا جديدًا يظهر خطأ حتى تعرّفه.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-13">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <a rel="prev" href="/typescript-learning/lessons/ts-12.html"><small>الدرس السابق</small><strong>الأنواع المُعيَّنة والشرطية وinfer</strong></a>
+        <a rel="next" href="/typescript-learning/lessons/ts-14.html"><small>الدرس التالي</small><strong>أنواع القوالب النصية (Template Literal Types)</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>

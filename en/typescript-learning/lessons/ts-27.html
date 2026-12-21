@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>Migrating a JavaScript project to TypeScript — TypeScript | FAYBIT</title>
+    <meta name="description" content="A gradual plan: allowJs, checkJs and JSDoc, renaming files one at a time, handling inherited any, raising strictness, helper tools, and common migration…" />
+    <link rel="canonical" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-27.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-27.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-27.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-27.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="Migrating a JavaScript project to TypeScript — TypeScript | FAYBIT" />
+    <meta property="og:description" content="A gradual plan: allowJs, checkJs and JSDoc, renaming files one at a time, handling inherited any, raising strictness, helper tools, and common migration…" />
+    <meta property="og:url" content="https://faybit.vercel.app/en/typescript-learning/lessons/ts-27.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"Migrating a JavaScript project to TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-27.html"}]},{"@type":"LearningResource","name":"Migrating a JavaScript project to TypeScript","description":"A gradual plan: allowJs, checkJs and JSDoc, renaming files one at a time, handling inherited any, raising strictness, helper tools, and common migration…","url":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-27.html","inLanguage":"en","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">Skip to content</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/en/typescript-learning/lessons/index.html">Lessons</a><a href="/typescript-learning/lessons/ts-27.html" hreflang="ar" lang="ar">العربية</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">Lesson 27 of 28</p>
+      <h1 class="lp-h1">Migrating a JavaScript project to TypeScript</h1>
+      <p class="lp-lead">A gradual plan: allowJs, checkJs and JSDoc, renaming files one at a time, handling inherited any, raising strictness, helper tools, and common migration mistakes.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-27">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="en" dir="ltr"><article class="content-card"><h2>Do not rewrite everything at once</h2><p>A successful migration is gradual and keeps the product working all the time. The steps: (1) add <code>tsconfig.json</code> with <code>allowJs: true</code>, <code>checkJs: false</code> and <code>noEmit: true</code> and install <code>typescript</code>. (2) run the check to make sure the tooling works. (3) add <code>@types/*</code> for libraries. (4) convert files one at a time from <code>.js</code> to <code>.ts</code> starting from leaf modules (utils and models) working upward. (5) at each step tests stay green and the small change is merged quickly.</p></article><article class="content-card"><h2>JSDoc and checkJs: checking without renaming</h2><p>With <code>checkJs: true</code> or the comment <code>// @ts-check</code> at the top of a file the compiler checks JavaScript files using JSDoc comments: <code>/** @param {string} name */</code> and <code>/** @type {import("./types").User} */</code>. An excellent way to get value before full conversion, and some projects stay with it permanently. Types can be imported from <code>.d.ts</code> files into JSDoc with <code>@typedef</code>.</p></article><article class="content-card"><h2>Common pitfalls and raising strictness</h2><p>(1) Converting everything with <code>any</code> then forgetting it: use <code>unknown</code> for the unknown and record what is left with <code>// TODO(types)</code>, and track the count of <code>any</code> with a lint rule. (2) Silencing errors with <code>@ts-ignore</code>: prefer <code>@ts-expect-error</code> with an explanation since it fails when the error is fixed. (3) Starting with full strict on a huge project and overwhelming the team: start with <code>noImplicitAny</code> or enable strict for new folders only. (4) Writing types that contradict reality: validate data coming from outside. (5) Team resistance: train them and start with a small success. The end goal: all files <code>.ts</code>, <code>strict: true</code> and <code>allowJs: false</code>.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>Migrate gradually: allowJs then leaf files first, use @ts-expect-error and unknown, and raise strictness in stages.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>Code example</span><h2>TypeScript code</h2></div>
+</div>
+<pre dir="ltr"><code>// BEFORE (JavaScript): function total(items) { return items.reduce((s, i) =&gt; s + i.price * i.qty, 0); }
+// AFTER (TypeScript): the same logic with types at the boundary.
+interface LineItem { price: number; qty: number }
+function total(items: LineItem[]): number {
+return items.reduce((s, i) =&gt; s + i.price * i.qty, 0);
+}
+console.log(total([{ price: 5, qty: 2 }, { price: 3, qty: 1 }]));
+// Data from outside (like an old JS module) arrives as unknown and is validated:
+function isLineItem(v: unknown): v is LineItem {
+return typeof v === "object" &amp;&amp; v !== null &amp;&amp;
+typeof (v as LineItem).price === "number" &amp;&amp; typeof (v as LineItem).qty === "number";
+}
+function parseCart(raw: unknown): LineItem[] {
+if (!Array.isArray(raw)) throw new TypeError("cart must be an array");
+return raw.filter(isLineItem);
+}
+const legacy: unknown = JSON.parse('[{"price":10,"qty":1},{"price":"x","qty":2},{"price":4,"qty":3}]');
+console.log(total(parseCart(legacy)));
+// A legacy module typed loosely during migration:
+const legacyApi = { format: (n: unknown) =&gt; "$" + Number(n).toFixed(2) } as const;
+console.log(legacyApi.format(total(parseCart(legacy))));
+// @ts-expect-error TODO(types): legacy callers still pass strings; remove when fixed
+console.log(total([{ price: "9", qty: 1 }]));
+type Migration = { file: string; status: "js" | "checked" | "ts" };
+const plan: Migration[] = [
+{ file: "utils.js", status: "ts" },
+{ file: "cart.js", status: "checked" },
+{ file: "app.js", status: "js" },
+];
+const done = plan.filter((m) =&gt; m.status === "ts").length;
+console.log(done + "/" + plan.length + " converted");</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">13
+22
+$22.00
+9
+1/3 converted</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>Understanding the code</h3>
+<div><p>The <code>total</code> function moved from JavaScript with the same logic and a <code>LineItem</code> type at the boundary. Legacy data enters as <code>unknown</code> and passes through <code>isLineItem</code> so the corrupt item (<code>price</code> a string) is dropped. The line marked <code>@ts-expect-error</code> is documented technical debt: it runs at run time because types are erased (multiplication converts the string <code>"9"</code> to a number so <code>9</code> is printed), and once the caller is fixed an error appears asking you to remove the comment. The last part measures migration progress.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>Try it yourself</span><h2>Try it yourself</h2></div>
+</div>
+<p class="practice-description">Convert this JavaScript function to TypeScript with explicit types: &lt;code&gt;function avg(xs) { return xs.reduce((a,b)=&gt;a+b,0)/xs.length; }&lt;/code&gt; then print &lt;code&gt;avg([2,4])&lt;/code&gt;.</p>
+<div class="practice-output">
+<span>Output</span>
+<div aria-live="polite">The result will appear here.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">Go deeper</h2><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>JSDoc: types without conversion</h2><p>Some teams stay with JavaScript and benefit from TypeScript through JSDoc, with no build step needed. <code>@param {string} a</code>, <code>@returns {number}</code>, <code>@typedef {{ id: number }} User</code>, <code>@template T</code> for generics, and <code>@type {const}</code>. The compiler understands most TypeScript types inside comments. The drawbacks: longer comments and less comfort for complex types. It suits small libraries, scripts and migration starts.</p><pre><code>// @ts-check
+/**
+* @param {number[]} xs
+* @returns {number}
+*/
+export function avg(xs) { return xs.reduce((a, b) =&gt; a + b, 0) / xs.length; }</code></pre></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Measuring migration progress</h2><p>Make progress visible: the ratio of <code>.ts</code> files to all, the count of explicit <code>any</code> (the <code>no-explicit-any</code> rule as a warning), and the number of <code>@ts-expect-error</code> comments. Put them on a CI dashboard or weekly report. A rule "no new JavaScript files allowed" prevents regression during the migration.</p></article><article class="content-card iq-card"><div class="info-label">Interview questions</div><h2>Interview questions</h2><p>Questions that keep coming up in job interviews. Answer out loud first, then open the model answer.</p><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">How do you start migrating a project?</span></summary><div class="iq-a"><p>I add a tsconfig with <code>allowJs</code> and convert small files gradually while keeping tests running.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">What is the difference between <code>allowJs</code> and <code>checkJs</code>?</span></summary><div class="iq-a"><p><code>allowJs</code> allows JavaScript files in the project, and <code>checkJs</code> also checks their types.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">How do you handle a library without types during migration?</span></summary><div class="iq-a"><p>I install <code>@types/…</code> if it exists, otherwise write a temporary <code>declare module</code> then a small declaration for what I actually use.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">Senior</span><span class="iq-q">How do you convince the team to migrate and measure the return?</span></summary><div class="iq-a"><p>I start with a module where bugs recur and measure production errors before/after, code review time and editor completion, show a small win, and keep the migration gradual without stopping development.</p></div></details></article><article class="content-card refs-card"><div class="info-label">Trusted references</div><h2>Trusted references</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/migrating-from-javascript.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Migrating from JavaScript</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/type-checking-javascript-files.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Type Checking JavaScript Files</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: JSDoc Reference</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_definitely_typed.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: TypeScript Definitely Typed</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What is the best start for migrating a large project?</strong></p><ul><li>allowJs and converting leaf files gradually</li><li>Rewriting everything at once</li><li>Stopping development</li><li>Enabling every flag immediately</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>allowJs and converting leaf files gradually</strong></p></details></li><li><p><strong>Why is &lt;code&gt;@ts-expect-error&lt;/code&gt; better than &lt;code&gt;@ts-ignore&lt;/code&gt;?</strong></p><ul><li>It fails when the error no longer exists, reminding you to remove it</li><li>Faster</li><li>Hides more</li><li>No difference</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It fails when the error no longer exists, reminding you to remove it</strong></p></details></li><li><p><strong>What is &lt;code&gt;// @ts-check&lt;/code&gt; for?</strong></p><ul><li>Checking a JavaScript file without renaming it</li><li>Removing types</li><li>Running tests</li><li>Minifying the file</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Checking a JavaScript file without renaming it</strong></p></details></li><li><p><strong>What happens to &lt;code&gt;@ts-expect-error&lt;/code&gt; if the error below it is fixed?</strong></p><ul><li>The compiler reports an &quot;Unused @ts-expect-error&quot; error</li><li>Nothing</li><li>It is removed automatically</li><li>It blocks compilation forever</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The compiler reports an &quot;Unused @ts-expect-error&quot; error</strong></p><p>This is what makes it better for temporary debt than the silent &lt;code&gt;@ts-ignore&lt;/code&gt;.</p></details></li><li><p><strong>Why start with leaf files when migrating?</strong></p><ul><li>Because they do not depend on unconverted files so their types are written without waiting</li><li>Because they are the hardest</li><li>Because they are the largest</li><li>No difference</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Because they do not depend on unconverted files so their types are written without waiting</strong></p><p>Then higher files rely on ready types and inference accuracy improves upward.</p></details></li><li><p><strong>What is the risk of turning everything to &lt;code&gt;any&lt;/code&gt; to silence errors?</strong></p><ul><li>You lose the benefit and run-time errors that could have been prevented appear</li><li>No risk</li><li>It slows compilation</li><li>It prevents running</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>You lose the benefit and run-time errors that could have been prevented appear</strong></p><p>Use &lt;code&gt;unknown&lt;/code&gt; then narrow, and watch any spreading with lint rules.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-27">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <nav class="lp-pager" aria-label="All lessons in this course">
+        <a rel="prev" href="/en/typescript-learning/lessons/ts-26.html"><small>Previous lesson</small><strong>TypeScript with Vue and Angular</strong></a>
+        <a rel="next" href="/en/typescript-learning/lessons/ts-28.html"><small>Next lesson</small><strong>Interview preparation and the capstone</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/en/typescript-learning/lessons/index.html">All lessons in this course</a></p>
+    </main>
+  </body>
+</html>

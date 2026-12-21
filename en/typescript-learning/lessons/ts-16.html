@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>Inheritance, implements, override and mixins — TypeScript | FAYBIT</title>
+    <meta name="description" content="extends, super, override and abstract classes, implements to follow a contract, composition over inheritance, and the mixin pattern." />
+    <link rel="canonical" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-16.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-16.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-16.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-16.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="Inheritance, implements, override and mixins — TypeScript | FAYBIT" />
+    <meta property="og:description" content="extends, super, override and abstract classes, implements to follow a contract, composition over inheritance, and the mixin pattern." />
+    <meta property="og:url" content="https://faybit.vercel.app/en/typescript-learning/lessons/ts-16.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"Inheritance, implements, override and mixins","item":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-16.html"}]},{"@type":"LearningResource","name":"Inheritance, implements, override and mixins","description":"extends, super, override and abstract classes, implements to follow a contract, composition over inheritance, and the mixin pattern.","url":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-16.html","inLanguage":"en","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">Skip to content</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/en/typescript-learning/lessons/index.html">Lessons</a><a href="/typescript-learning/lessons/ts-16.html" hreflang="ar" lang="ar">العربية</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">Lesson 16 of 28</p>
+      <h1 class="lp-h1">Inheritance, implements, override and mixins</h1>
+      <p class="lp-lead">extends, super, override and abstract classes, implements to follow a contract, composition over inheritance, and the mixin pattern.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-16">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="en" dir="ltr"><article class="content-card"><h2>extends, super and override</h2><p>A subclass inherits members and redefines them. The <code>override</code> keyword (since 4.3) tells the compiler you mean to redefine: if the parent removes or renames that method the class is rejected instead of the redefinition silently becoming a new method. The option <code>noImplicitOverride</code> makes it mandatory. In a constructor you must call <code>super(...)</code> before using <code>this</code>. An <code>abstract</code> class cannot be instantiated and forces subclasses to implement its abstract members.</p></article><article class="content-card"><h2>implements: a contract without inheritance</h2><p><code>class Dog implements Animal</code> checks that the class provides every member of the interface, but it transfers nothing: it is only a check and is erased. You can implement several interfaces <code>implements A, B</code> whereas inheritance is from one class only. An interface is a contract that eases testing and swapping (dependency injection): code depends on <code>Logger</code> not <code>ConsoleLogger</code>.</p></article><article class="content-card"><h2>Composition and mixins</h2><p>Deep inheritance produces a brittle hierarchy. The guidance: prefer <em>composition</em> (an object holding another object) over inheritance except for a clear "is a kind of" relation. When you need to combine behaviours from several sources the mixin pattern is used: a function taking a class and returning an extended class, typed <code>new (...args: any[]) =&gt; object</code>. It helps add capabilities such as <code>Timestamped</code> and <code>Serializable</code> to several classes.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>Use override to protect redefinitions, implements for contracts, and prefer composition over deep inheritance.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>Code example</span><h2>TypeScript code</h2></div>
+</div>
+<pre dir="ltr"><code>abstract class Shape {
+constructor(public readonly name: string) {}
+abstract area(): number;
+describe(): string {
+return this.name + " area=" + this.area().toFixed(1);
+}
+}
+class Circle extends Shape {
+constructor(private r: number) { super("circle"); }
+area(): number { return Math.PI * this.r ** 2; }
+}
+class Square extends Shape {
+constructor(private s: number) { super("square"); }
+area(): number { return this.s ** 2; }
+override describe(): string { return "[" + super.describe() + "]"; }
+}
+// @ts-expect-error abstract classes cannot be instantiated
+new Shape("x");
+for (const s of [new Circle(1), new Square(2)]) console.log(s.describe());
+interface Logger { log(msg: string): void }
+class ConsoleLogger implements Logger {
+log(msg: string) { console.log("LOG:", msg); }
+}
+class Service {
+constructor(private logger: Logger) {}
+run() { this.logger.log("running"); }
+}
+new Service(new ConsoleLogger()).run();
+type Ctor&lt;T = object&gt; = new (...args: any[]) =&gt; T;
+function Timestamped&lt;B extends Ctor&gt;(Base: B) {
+return class extends Base {
+createdAt = 1700000000000;
+};
+}
+class Note { constructor(public text: string) {} }
+const TimedNote = Timestamped(Note);
+const note = new TimedNote("hello");
+console.log(note.text, note.createdAt);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">circle area=3.1
+[square area=4.0]
+LOG: running
+hello 1700000000000</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>Understanding the code</h3>
+<div><p><code>Shape</code> is abstract: it forces <code>area()</code> and provides <code>describe()</code>. <code>Square</code> redefines <code>describe</code> with <code>override</code> and calls <code>super</code>. <code>Service</code> depends on the <code>Logger</code> interface not the implementation, so a test logger can be passed. Finally <code>Timestamped</code> is a mixin returning an extended class of <code>Note</code> carrying both properties.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>Try it yourself</span><h2>Try it yourself</h2></div>
+</div>
+<p class="practice-description">Define an interface &lt;code&gt;Greeter&lt;/code&gt; with a method &lt;code&gt;greet(): string&lt;/code&gt; and a class &lt;code&gt;English&lt;/code&gt; implementing it that returns &lt;code&gt;"Hello"&lt;/code&gt;, then print the result.</p>
+<div class="practice-output">
+<span>Output</span>
+<div aria-live="polite">The result will appear here.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">Go deeper</h2><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Initialization order in inheritance</h2><p>Execution order: the parent's fields then the parent's constructor, then the subclass fields after <code>super()</code> returns, then the rest of the subclass constructor. So if the parent constructor calls a method overridden in the subclass, it sees the subclass fields not yet initialized. Avoid calling overridable methods inside a constructor.</p><pre><code>class Base { constructor() { this.init(); } init() {} }
+class Child extends Base {
+value = 42;
+override init() { console.log(this.value); } // prints undefined
+}
+new Child();</code></pre></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Mixin or composition?</h2><p>Mixins work but make type tracking and error messages harder, and member names can collide silently. In many cases composition is enough: <code>class Note { stamp = new Timestamp() }</code>. Use a mixin when you really need the capability to appear on the same object as if part of it (such as UI components).</p></article><article class="content-card iq-card"><div class="info-label">Interview questions</div><h2>Interview questions</h2><p>Questions that keep coming up in job interviews. Answer out loud first, then open the model answer.</p><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">What is the difference between <code>extends</code> and <code>implements</code>?</span></summary><div class="iq-a"><p><code>extends</code> inherits code from one class, <code>implements</code> only checks that the class matches an interface and transfers nothing.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">When do you use an abstract class instead of an interface?</span></summary><div class="iq-a"><p>When I want to share partial implementation and state between subclasses while forcing certain members; an interface carries no code and is erased.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">Why must super be called before this?</span></summary><div class="iq-a"><p>Because the subclass object is created by the parent's constructor; before that there is no <code>this</code> yet.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">Senior</span><span class="iq-q">What are the risks of deep inheritance and how do you address them?</span></summary><div class="iq-a"><p>A change in the base breaks subclasses (the fragile base class problem) and hides where behaviour comes from. I limit depth, prefer composition and interfaces, and use override so I learn when the base changes.</p></div></details></article><article class="content-card refs-card"><div class="info-label">Trusted references</div><h2>Trusted references</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/classes.html#inheritance-implements" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Classes and Inheritance</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/mixins.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Mixins</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: extends</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_classes.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: TypeScript Classes</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What does the keyword &lt;code&gt;override&lt;/code&gt; do?</strong></p><ul><li>Verifies the member really exists in the parent</li><li>Deletes the parent's member</li><li>Makes the member private</li><li>Changes the value at run time</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Verifies the member really exists in the parent</strong></p></details></li><li><p><strong>Does &lt;code&gt;implements&lt;/code&gt; transfer code from the interface?</strong></p><ul><li>No, it is only a check</li><li>Yes, it copies the methods</li><li>Only for properties</li><li>Only in strict mode</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>No, it is only a check</strong></p></details></li><li><p><strong>When do you prefer composition over inheritance?</strong></p><ul><li>When the relation is &quot;has a&quot; not &quot;is a kind of&quot;</li><li>Inheritance is always better</li><li>Only with generics</li><li>Only for functions</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>When the relation is &quot;has a&quot; not &quot;is a kind of&quot;</strong></p></details></li><li><p><strong>What happens? &lt;code&gt;class A { constructor() { this.x = 1; } x: number; }  class B extends A { constructor() { this.y = 2; super(); } y = 0; }&lt;/code&gt;</strong></p><ul><li>Error: this cannot be used before super()</li><li>Works normally</li><li>y becomes undefined</li><li>Ignores super</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Error: this cannot be used before super()</strong></p><p>In a subclass there is no &lt;code&gt;this&lt;/code&gt; until &lt;code&gt;super()&lt;/code&gt; returns; TypeScript rejects it at compile time and JavaScript would throw a ReferenceError.</p></details></li><li><p><strong>Why is &lt;code&gt;noImplicitOverride&lt;/code&gt; useful when renaming a method in the parent?</strong></p><ul><li>It reveals subclasses that no longer override anything</li><li>It speeds up execution</li><li>It deletes the method from subclasses</li><li>It forbids inheritance</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It reveals subclasses that no longer override anything</strong></p><p>With &lt;code&gt;override&lt;/code&gt; the compiler rejects a member with no counterpart in the parent, so no orphan method remains that everyone thinks is called.</p></details></li><li><p><strong>Which of the following can a class do?</strong></p><ul><li>&lt;code&gt;implements A, B&lt;/code&gt; for two interfaces</li><li>&lt;code&gt;extends A, B&lt;/code&gt; for two classes</li><li>&lt;code&gt;implements&lt;/code&gt; an abstract class without its members</li><li>&lt;code&gt;extends&lt;/code&gt; an interface</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;implements A, B&lt;/code&gt; for two interfaces</strong></p><p>Inheritance is from one class only, whereas any number of interfaces can be implemented.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-16">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <nav class="lp-pager" aria-label="All lessons in this course">
+        <a rel="prev" href="/en/typescript-learning/lessons/ts-15.html"><small>Previous lesson</small><strong>Classes in TypeScript</strong></a>
+        <a rel="next" href="/en/typescript-learning/lessons/ts-17.html"><small>Next lesson</small><strong>Modules, declaration files, @types and augmentation</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/en/typescript-learning/lessons/index.html">All lessons in this course</a></p>
+    </main>
+  </body>
+</html>

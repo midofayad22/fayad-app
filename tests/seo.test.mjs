@@ -76,7 +76,7 @@ test("lesson pages: every lesson id of every track has an AR and EN page; hrefla
       if (!thin) indexed++;
     }
   }
-  assert.equal(total, 292); assert.ok(indexed >= 100, `indexed lessons ${indexed}`);
+  assert.equal(total, 320); assert.ok(indexed >= 100, `indexed lessons ${indexed}`);
 });
 test("lesson pages keep prev/next chain and link to the interactive lesson with the same number", async () => {
   const { lessons } = await import("../content/react/index.js");

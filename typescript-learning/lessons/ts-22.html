@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>كتابة أنواع الـ APIs: fetch و JSON و DOM و Node — TypeScript | FAYBIT</title>
+    <meta name="description" content="كيف تتعامل مع البيانات القادمة من خارج برنامجك بأمان: استجابات الشبكة، عناصر الصفحة، وبيئة Node، مع type guards للبيانات غير الموثوقة." />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-22.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-22.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-22.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-22.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="كتابة أنواع الـ APIs: fetch و JSON و DOM و Node — TypeScript | FAYBIT" />
+    <meta property="og:description" content="كيف تتعامل مع البيانات القادمة من خارج برنامجك بأمان: استجابات الشبكة، عناصر الصفحة، وبيئة Node، مع type guards للبيانات غير الموثوقة." />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-22.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"كتابة أنواع الـ APIs: fetch و JSON و DOM و Node","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-22.html"}]},{"@type":"LearningResource","name":"كتابة أنواع الـ APIs: fetch و JSON و DOM و Node","description":"كيف تتعامل مع البيانات القادمة من خارج برنامجك بأمان: استجابات الشبكة، عناصر الصفحة، وبيئة Node، مع type guards للبيانات غير الموثوقة.","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-22.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-22.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 22 من 28</p>
+      <h1 class="lp-h1">كتابة أنواع الـ APIs: fetch و JSON و DOM و Node</h1>
+      <p class="lp-lead">كيف تتعامل مع البيانات القادمة من خارج برنامجك بأمان: استجابات الشبكة، عناصر الصفحة، وبيئة Node، مع type guards للبيانات غير الموثوقة.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-22">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>حدود النظام: أين ينتهي ما يعرفه المترجم</h2><p>الـ <code>TypeScript</code> يفحص الكود الذي كتبته أنت، لكنه لا يستطيع رؤية ما سيصل من الشبكة أو من ملف أو من <code>localStorage</code> وقت التشغيل. هذه البيانات تعبر "حدود النظام" وهناك تفقد الأنواع ضمانها. الدالة <code>res.json()</code> في <code>lib.dom</code> ترجع <code>Promise&lt;any&gt;</code>، و <code>JSON.parse</code> ترجع <code>any</code>، و <code>any</code> يطفئ الفحص في كل مكان يصله.</p><p>القاعدة العملية: أول سطر بعد القراءة يعطي القيمة النوع <code>unknown</code>، ثم تُضيّقه بفحص حقيقي وقت التشغيل. أما كتابة <code>as User</code> فهي وعد منك للمترجم لا فحص، فإن تغيّر شكل الاستجابة ستنهار الأخطاء بعيدًا عن مصدرها.</p><pre><code>const data: unknown = await res.json(); // not any
+if (!isUser(data)) throw new TypeError("bad shape");
+data.name; // string, proven at run time</code></pre></article><article class="content-card"><h2>Type guards لبيانات غير موثوقة</h2><p>الـ type guard دالة ترجع <code>v is T</code>، وجسمها هو الذي يتحقق فعلًا. ابدأ بحارس صغير <code>isRecord</code> يؤكد أن القيمة كائن غير <code>null</code> وغير مصفوفة، ثم ابنِ عليه حراس الكائنات الأكبر. بعد <code>isRecord(v)</code> تصبح الخصائص من النوع <code>unknown</code> فتفحص كل واحدة بـ <code>typeof</code>.</p><ul><li>الحارس الكاذب (يرجع <code>true</code> بدون فحص) أخطر من عدم وجود حارس.</li><li>الدالة العامة <code>getJson&lt;T&gt;(url, guard)</code> تربط النوع الناتج بحارس فعلي بدل <code>as</code>.</li><li>للأشكال الكبيرة استخدم مكتبة تحقق مثل <code>Zod</code> أو <code>Valibot</code>: تعرّف المخطط مرة واحدة فتحصل على المحقق والنوع معًا (<code>z.infer</code>).</li><li>دوال التأكيد <code>asserts v is T</code> مناسبة حين تريد الرمي بدل إرجاع <code>boolean</code>.</li></ul></article><article class="content-card"><h2>كتابة أنواع الـ DOM</h2><p>الأنواع الخاصة بالمتصفح تأتي من <code>lib.dom.d.ts</code>، فتأكد أن <code>lib</code> في <code>tsconfig</code> تتضمن <code>"DOM"</code> في مشاريع الواجهة. دوال البحث صريحة بأنها قد لا تجد شيئًا: <code>querySelector</code> ترجع <code>Element | null</code>، لذلك لا تستعمل نتيجتها قبل فحص <code>null</code>.</p><ul><li>مع اسم وسم مثل <code>"input"</code> تعرف <code>querySelector</code> النوع <code>HTMLInputElement</code> تلقائيًا.</li><li>مع محدد CSS عام مرّر نوعًا: <code>querySelector&lt;HTMLCanvasElement&gt;("#c")</code>. هذا تأكيد منك، فاتبعه بفحص.</li><li><code>event.target</code> نوعه <code>EventTarget | null</code>؛ ضيّقه بـ <code>instanceof HTMLInputElement</code>، أو استخدم <code>event.currentTarget</code> لأنه مطابق للعنصر المسجَّل عليه المستمع.</li><li>تجنب <code>!</code> إلا حين يضمن الـ HTML وجود العنصر فعلًا.</li></ul><pre><code>const input = document.querySelector("input[name=q]");
+if (input instanceof HTMLInputElement) {
+console.log(input.value); // string
+}
+button.addEventListener("click", (e) =&gt; e.currentTarget);</code></pre></article><article class="content-card"><h2>كتابة أنواع Node</h2><p>أنواع Node لا تأتي مع اللغة بل من الحزمة <code>@types/node</code>: ثبّتها كـ <code>devDependency</code> ورقم إصدارها يجب أن يطابق نسخة Node التي تشغّل بها. في <code>TypeScript 6</code> لم تعد حزم <code>@types</code> تُحمَّل كلها تلقائيًا، فاكتب <code>"types": ["node"]</code> في <code>tsconfig</code> صراحة. اجعل <code>lib</code> بدون <code>DOM</code> في مشاريع الخادم حتى لا تظهر <code>window</code> و <code>document</code> كأنهما متاحتان.</p><ul><li><code>process.env.X</code> نوعه <code>string | undefined</code>؛ اقرأه عبر دالة تتحقق وترمي خطأ واضحًا عند غيابه.</li><li>استورد بالبادئة <code>node:</code> مثل <code>import { readFile } from "node:fs/promises"</code>.</li><li><code>readFile(path, "utf8")</code> ترجع <code>string</code> بينما بدون الترميز ترجع <code>Buffer</code>، وهذا يتم عبر overloads.</li><li>الـ <code>fetch</code> العامة في Node 18+ موصوفة في <code>@types/node</code>، فتعمل نفس قواعد <code>unknown</code> السابقة.</li></ul></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>ما يصل من خارج البرنامج هو unknown حتى تثبت فحوصات وقت التشغيل عكس ذلك، و as ليست فحصًا.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>// A minimal fetch-like shape (the real fetch comes from lib.dom or @types/node)
+interface HttpResponse {
+ok: boolean;
+status: number;
+json(): Promise&lt;unknown&gt;;
+}
+type Fetcher = (url: string) =&gt; Promise&lt;HttpResponse&gt;;
+interface User {
+id: number;
+name: string;
+email: string | null;
+}
+function isRecord(v: unknown): v is Record&lt;string, unknown&gt; {
+return typeof v === "object" &amp;&amp; v !== null &amp;&amp; !Array.isArray(v);
+}
+function isUser(v: unknown): v is User {
+return isRecord(v) &amp;&amp; typeof v.id === "number" &amp;&amp; typeof v.name === "string" &amp;&amp; (v.email === null || typeof v.email === "string");
+}
+class HttpError extends Error {
+status: number;
+constructor(status: number) {
+super("HTTP " + status);
+this.status = status;
+}
+}
+async function getJson&lt;T&gt;(fetcher: Fetcher, url: string, guard: (v: unknown) =&gt; v is T): Promise&lt;T&gt; {
+const res = await fetcher(url);
+if (!res.ok) throw new HttpError(res.status);
+const data: unknown = await res.json();
+if (!guard(data)) throw new TypeError("Unexpected response shape from " + url);
+return data;
+}
+const bodies: Record&lt;string, unknown&gt; = {
+"/users/1": { id: 1, name: "Layla", email: null },
+"/users/2": { id: "2", name: "Omar" },
+};
+const fake: Fetcher = async (url) =&gt; {
+const body = bodies[url];
+return { ok: body !== undefined, status: body !== undefined ? 200 : 404, json: async () =&gt; body };
+};
+const raw: unknown = JSON.parse('{"id":1}');
+// @ts-expect-error unknown must be narrowed before use
+console.log(raw.id);
+async function main() {
+const user = await getJson(fake, "/users/1", isUser);
+console.log(user.name, user.email ?? "no email");
+for (const url of ["/users/2", "/users/9"]) {
+try {
+await getJson(fake, url, isUser);
+} catch (e) {
+if (e instanceof HttpError) console.log("http", e.status);
+else if (e instanceof Error) console.log(e.name + ": " + e.message);
+}
+}
+}
+main();</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">1
+Layla no email
+TypeError: Unexpected response shape from /users/2
+http 404</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p>الدالة <code>getJson</code> لا تثق بالخادم: تقرأ الجسم كـ <code>unknown</code> ثم تمرره للحارس. الاستجابة <code>/users/2</code> نجحت شبكيًا (200) لكن <code>id</code> فيها نص، فيرفضها الحارس بـ <code>TypeError</code>، أما <code>/users/9</code> فتنتهي بـ <code>HttpError</code> بالحالة 404. السطر المسبوق بـ <code>@ts-expect-error</code> يثبت أن قراءة خاصية من <code>unknown</code> خطأ ترجمة (لكنه يعمل وقت التشغيل لأن JS لا تعرف الأنواع، ولذلك يظهر 1 أولًا).</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">اكتب حارسًا &lt;code&gt;isPost&lt;/code&gt; لكائن فيه &lt;code&gt;id: number&lt;/code&gt; و &lt;code&gt;title: string&lt;/code&gt; و &lt;code&gt;tags: string[]&lt;/code&gt;، ثم اختبره على قيمتين: واحدة صحيحة وواحدة فيها &lt;code&gt;tags&lt;/code&gt; مصفوفة أرقام.</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>fetch لا يرمي عند 404</h2><p><code>fetch</code> يرفض الوعد فقط عند أخطاء الشبكة؛ استجابة 404 أو 500 تُعدّ نجاحًا من ناحية الوعد و<code>res.ok</code> يكون false. لذلك تحتاج فحص <code>res.ok</code> يدويًا ورمي خطأ مخصص يحمل الحالة. ثم تحقق من الجسم قبل الاستخدام. اجمع الخطوات في دالة <code>getJson</code> مرة واحدة بدل تكرارها في كل مكان.</p><pre><code>async function getJson(url: string): Promise&lt;unknown&gt; {
+const res = await fetch(url);
+if (!res.ok) throw new Error("HTTP " + res.status);
+return res.json();
+}</code></pre></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>ثلاثة مستويات لتعريف الأنواع في الـ DOM</h2><p>(1) <code>getElementById</code> يعطي <code>HTMLElement | null</code>، (2) <code>querySelector&lt;T&gt;</code> يقبل معامل نوع لكنه تأكيد غير مفحوص، (3) التضييق بـ <code>instanceof</code> هو الأصدق لأنه يفحص وقت التشغيل. وأحداث DOM لها أنواعها: <code>MouseEvent</code> و<code>KeyboardEvent</code> و<code>SubmitEvent</code>، و<code>event.currentTarget</code> أدق من <code>target</code> في الغالب.</p></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">لماذا لا تثق في <code>res.json()</code>؟</span></summary><div class="iq-a"><p>لأنه يُرجع بيانات لم تُفحص قد تختلف عن النوع الذي تتوقعه.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">كيف تكتب دالة fetch آمنة الأنواع؟</span></summary><div class="iq-a"><p>دالة عامة تأخذ guard أو مخططًا: تفحص <code>res.ok</code> ثم تتحقق من الجسم وتُرجع <code>T</code> أو ترمي خطأً محددًا.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">ما الفرق بين <code>target</code> و<code>currentTarget</code>؟</span></summary><div class="iq-a"><p><code>target</code> العنصر الذي وقع عليه الحدث فعلًا (قد يكون ابنًا)، و<code>currentTarget</code> العنصر الذي رُبط به المستمع ونوعه أدق.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">كيف تولّد أنواع API تلقائيًا؟</span></summary><div class="iq-a"><p>من مواصفة OpenAPI بأداة مثل <code>openapi-typescript</code> أو من مخطط GraphQL بـ codegen، فتبقى الأنواع مطابقة للخادم، ومع ذلك أتحقق وقت التشغيل للبيانات الحساسة.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: استخدام fetch</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: querySelector</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/dom-manipulation.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: التعامل مع DOM</span></a></li><li><a href="https://nodejs.org/api/typescript.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">Official docs</span><span class="refs-t" dir="auto">Node.js: دعم TypeScript</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما نوع النتيجة الأنسب لتخزين ما ترجعه JSON.parse قبل التحقق منه؟</strong></p><ul><li>unknown</li><li>any</li><li>object</li><li>never</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>unknown</strong></p></details></li><li><p><strong>ماذا تعني as User على استجابة شبكة؟</strong></p><ul><li>تأكيد منك للمترجم بلا أي فحص وقت التشغيل</li><li>فحص بنية الاستجابة وقت التشغيل</li><li>تحويل الاستجابة إلى كائن User جديد</li><li>رفض الاستجابة إن لم تطابق</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تأكيد منك للمترجم بلا أي فحص وقت التشغيل</strong></p></details></li><li><p><strong>ما نوع document.querySelector(&quot;#a&quot;) عند استخدام lib.dom؟</strong></p><ul><li>Element | null</li><li>HTMLElement</li><li>Element</li><li>any</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>Element | null</strong></p></details></li><li><p><strong>ما الخطر في &lt;code&gt;const data = (await res.json()) as User;&lt;/code&gt;؟</strong></p><ul><li>لا يتحقق أي شيء وقت التشغيل: أي شكل يُعامل كـ User</li><li>لا يترجم</li><li>json() بطيئة</li><li>as ممنوعة مع await</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لا يتحقق أي شيء وقت التشغيل: أي شكل يُعامل كـ User</strong></p><p>&lt;code&gt;res.json()&lt;/code&gt; يعطي &lt;code&gt;any&lt;/code&gt; أو &lt;code&gt;unknown&lt;/code&gt; والتأكيد يسكت المترجم فقط. استخدم guard أو مخططًا.</p></details></li><li><p><strong>لماذا يعيد &lt;code&gt;document.querySelector(&quot;#x&quot;)&lt;/code&gt; النوع &lt;code&gt;Element | null&lt;/code&gt;؟</strong></p><ul><li>قد لا يوجد العنصر، وهو عام فلا يعرف المترجم نوع العنصر المحدد</li><li>لأن DOM قديمة</li><li>لأن null ممنوع</li><li>لا يعيد null أبدًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>قد لا يوجد العنصر، وهو عام فلا يعرف المترجم نوع العنصر المحدد</strong></p><p>للوصول إلى خصائص محددة تضيّق بـ &lt;code&gt;instanceof HTMLInputElement&lt;/code&gt; أو تمرر معامل النوع &lt;code&gt;querySelector&amp;lt;HTMLInputElement&amp;gt;&lt;/code&gt;.</p></details></li><li><p><strong>ماذا يضيف &lt;code&gt;@types/node&lt;/code&gt;؟</strong></p><ul><li>أنواع &lt;code&gt;process&lt;/code&gt; و&lt;code&gt;Buffer&lt;/code&gt; والوحدات المدمجة مثل &lt;code&gt;fs&lt;/code&gt;</li><li>مُشغّل Node</li><li>أنواع المتصفح</li><li>محوّل JavaScript</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>أنواع &lt;code&gt;process&lt;/code&gt; و&lt;code&gt;Buffer&lt;/code&gt; والوحدات المدمجة مثل &lt;code&gt;fs&lt;/code&gt;</strong></p><p>هي تعريفات فقط؛ Node نفسه يجب أن يكون مثبّتًا.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-22">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <a rel="prev" href="/typescript-learning/lessons/ts-21.html"><small>الدرس السابق</small><strong>معالجة الأخطاء والتحقق من البيانات</strong></a>
+        <a rel="next" href="/typescript-learning/lessons/ts-23.html"><small>الدرس التالي</small><strong>أنماط آمنة الأنواع: Branded وBuilder وحالات وأحداث</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>

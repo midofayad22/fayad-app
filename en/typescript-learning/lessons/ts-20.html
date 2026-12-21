@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>Types for asynchronous code — TypeScript | FAYBIT</title>
+    <meta name="description" content="Promise&amp;lt;T&amp;gt;, async/await, Awaited, Promise.all and allSettled with tuples, callback types, cancellation with AbortController, and async iterators." />
+    <link rel="canonical" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-20.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-20.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-20.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-20.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="Types for asynchronous code — TypeScript | FAYBIT" />
+    <meta property="og:description" content="Promise&amp;lt;T&amp;gt;, async/await, Awaited, Promise.all and allSettled with tuples, callback types, cancellation with AbortController, and async iterators." />
+    <meta property="og:url" content="https://faybit.vercel.app/en/typescript-learning/lessons/ts-20.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"Types for asynchronous code","item":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-20.html"}]},{"@type":"LearningResource","name":"Types for asynchronous code","description":"Promise&lt;T&gt;, async/await, Awaited, Promise.all and allSettled with tuples, callback types, cancellation with AbortController, and async iterators.","url":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-20.html","inLanguage":"en","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">Skip to content</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/en/typescript-learning/lessons/index.html">Lessons</a><a href="/typescript-learning/lessons/ts-20.html" hreflang="ar" lang="ar">العربية</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">Lesson 20 of 28</p>
+      <h1 class="lp-h1">Types for asynchronous code</h1>
+      <p class="lp-lead">Promise&amp;lt;T&amp;gt;, async/await, Awaited, Promise.all and allSettled with tuples, callback types, cancellation with AbortController, and async iterators.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-20">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="en" dir="ltr"><article class="content-card"><h2>Promise and async/await</h2><p>An <code>async</code> function always returns a <code>Promise</code> even if you write <code>return 5</code>: its type is <code>Promise&lt;number&gt;</code>, and you do not write <code>Promise</code> manually in the return type except for clarity. <code>await</code> unwraps the promise: <code>await p</code> is of type <code>T</code>. The utility type <code>Awaited&lt;T&gt;</code> unwraps nested promises. Avoid confusion: a function returning <code>Promise&lt;Promise&lt;T&gt;&gt;</code> does not really exist since promises are flattened.</p></article><article class="content-card"><h2>Promise.all and allSettled</h2><p>With <code>Promise.all([a, b])</code> TypeScript preserves the types in order like a tuple: if <code>a: Promise&lt;number&gt;</code> and <code>b: Promise&lt;string&gt;</code> the result is <code>[number, string]</code>. If one fails all reject. <code>Promise.allSettled</code> gives an array of results each <code>{status: "fulfilled", value}</code> or <code>{status: "rejected", reason}</code>, a discriminated union you narrow by <code>status</code>. <code>reason</code> is typed <code>any</code> so treat it as <code>unknown</code>.</p></article><article class="content-card"><h2>Cancellation and streams</h2><p>A promise cannot be cancelled by itself; you pass an <code>AbortSignal</code> to the function and from it to <code>fetch</code>, and on cancellation a <code>DOMException</code> named <code>AbortError</code> is thrown. For streams use <code>AsyncGenerator&lt;T&gt;</code> with <code>for await (const x of gen())</code>. A tip: wrap old callbacks in promises (<code>new Promise&lt;T&gt;((resolve, reject) =&gt; ...)</code>) so await and clear types can be used. And remember that promise errors are untyped (<code>unknown</code>), the topic of the next lesson.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>async always returns a Promise, Promise.all preserves the tuple of types, allSettled is a discriminated union, and cancellation uses AbortSignal.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>Code example</span><h2>TypeScript code</h2></div>
+</div>
+<pre dir="ltr"><code>const delay = (ms: number) =&gt; new Promise&lt;void&gt;((r) =&gt; setTimeout(r, ms));
+async function getNumber(): Promise&lt;number&gt; {
+await delay(1);
+return 42;
+}
+async function getName() {           // inferred: Promise&lt;string&gt;
+await delay(1);
+return "Sara";
+}
+async function main() {
+const n = await getNumber();       // number
+const [a, b] = await Promise.all([getNumber(), getName()]); // [number, string]
+console.log(n, a, b.toUpperCase());
+const results = await Promise.allSettled([
+getNumber(),
+Promise.reject(new Error("boom")),
+]);
+for (const r of results) {
+if (r.status === "fulfilled") console.log("ok", r.value);
+else console.log("failed", (r.reason as Error).message);
+}
+type Deep = Awaited&lt;Promise&lt;Promise&lt;string[]&gt;&gt;&gt;;   // string[]
+const deep: Deep = ["x"];
+console.log(deep);
+async function* countdown(from: number): AsyncGenerator&lt;number&gt; {
+for (let i = from; i &gt; 0; i--) { await delay(1); yield i; }
+}
+const seen: number[] = [];
+for await (const v of countdown(3)) seen.push(v);
+console.log(seen);
+const ctrl = new AbortController();
+const slow = new Promise&lt;string&gt;((resolve, reject) =&gt; {
+ctrl.signal.addEventListener("abort", () =&gt; reject(new Error("aborted")));
+setTimeout(() =&gt; resolve("done"), 50);
+});
+ctrl.abort();
+try { await slow; } catch (e) { console.log(e instanceof Error ? e.message : "?"); }
+}
+main();</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">42 42 SARA
+ok 42
+failed boom
+[ 'x' ]
+[ 3, 2, 1 ]
+aborted</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>Understanding the code</h3>
+<div><p><code>getName</code> is an async function with no written return type so the compiler inferred <code>Promise&lt;string&gt;</code>. <code>Promise.all</code> gave a tuple so <code>b</code> is precisely a string. <code>allSettled</code> gave a discriminated union on <code>status</code>. <code>Awaited</code> unwrapped two nested promises. The <code>AsyncGenerator&lt;number&gt;</code> is consumed with <code>for await</code>. Finally cancellation via <code>AbortController</code> rejected the promise before the timer finished.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>Try it yourself</span><h2>Try it yourself</h2></div>
+</div>
+<p class="practice-description">Write a function &lt;code&gt;timeout&amp;lt;T&amp;gt;(p: Promise&amp;lt;T&amp;gt;, ms: number): Promise&amp;lt;T&amp;gt;&lt;/code&gt; that rejects if the promise takes too long, and try it with a fast promise.</p>
+<div class="practice-output">
+<span>Output</span>
+<div aria-live="polite">The result will appear here.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">Go deeper</h2><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Sequential versus parallel</h2><p><code>await a(); await b();</code> runs sequentially and adds both times. For independent operations start them together then await: <code>const [x, y] = await Promise.all([a(), b()])</code>. But unbounded parallelism over a big list can flood the server or the UI; use a concurrency limit (the <code>p-limit</code> library or batching). And errors: <code>Promise.all</code> rejects on the first failure while the rest of the promises keep running in the background.</p><pre><code>const t0 = Date.now();
+await Promise.all([wait(50), wait(50)]);  // ~50ms, not 100ms</code></pre></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Floating promises</h2><p>Calling an async function without await or catch leaves the error unhandled and it shows up as an unhandled rejection that may crash a Node process. The typescript-eslint rule <code>no-floating-promises</code> detects it, as does <code>no-misused-promises</code> for passing async where a plain function is expected (such as <code>forEach</code> or an event handler). Enable them in every project.</p></article><article class="content-card iq-card"><div class="info-label">Interview questions</div><h2>Interview questions</h2><p>Questions that keep coming up in job interviews. Answer out loud first, then open the model answer.</p><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">What does an async function return?</span></summary><div class="iq-a"><p>Always a <code>Promise</code> holding the returned value.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">What is the difference between <code>Promise.all</code> and <code>allSettled</code>?</span></summary><div class="iq-a"><p><code>all</code> rejects on the first failure and gives the values, <code>allSettled</code> waits for all and gives each promise's status.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">What is the error type in catch and why?</span></summary><div class="iq-a"><p><code>unknown</code> with <code>useUnknownInCatchVariables</code> because any value can be thrown, so it must be checked before use.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">Senior</span><span class="iq-q">How do you limit concurrency when processing a thousand requests?</span></summary><div class="iq-a"><p>With a worker pool: create N workers each pulling from a shared queue until it is empty, or process fixed-size batches with <code>Promise.all</code>, or the <code>p-limit</code> library.</p></div></details></article><article class="content-card refs-card"><div class="info-label">Trusted references</div><h2>Trusted references</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html#the-awaited-type-and-promise-improvements" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">Release notes 4.5: Awaited</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: Promise</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortController" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: AbortController</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: async function</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What is the type of &lt;code&gt;async function f() { return 1; }&lt;/code&gt;?</strong></p><ul><li>&lt;code&gt;() =&amp;gt; Promise&amp;lt;number&amp;gt;&lt;/code&gt;</li><li>&lt;code&gt;() =&amp;gt; number&lt;/code&gt;</li><li>&lt;code&gt;() =&amp;gt; void&lt;/code&gt;</li><li>&lt;code&gt;() =&amp;gt; any&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;() =&amp;gt; Promise&amp;lt;number&amp;gt;&lt;/code&gt;</strong></p></details></li><li><p><strong>What is the result type of &lt;code&gt;Promise.all([p1, p2])&lt;/code&gt; with number and string?</strong></p><ul><li>&lt;code&gt;[number, string]&lt;/code&gt;</li><li>&lt;code&gt;(number | string)[]&lt;/code&gt;</li><li>&lt;code&gt;any[]&lt;/code&gt;</li><li>&lt;code&gt;Promise&amp;lt;never&amp;gt;&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;[number, string]&lt;/code&gt;</strong></p></details></li><li><p><strong>How is a fetch operation cancelled?</strong></p><ul><li>By passing an &lt;code&gt;AbortSignal&lt;/code&gt; from an &lt;code&gt;AbortController&lt;/code&gt;</li><li>By deleting the promise</li><li>With &lt;code&gt;promise.cancel()&lt;/code&gt;</li><li>It cannot be done</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>By passing an &lt;code&gt;AbortSignal&lt;/code&gt; from an &lt;code&gt;AbortController&lt;/code&gt;</strong></p></details></li><li><p><strong>What is the logic error here? &lt;code&gt;items.forEach(async (x) =&amp;gt; { await save(x); }); console.log(&quot;done&quot;);&lt;/code&gt;</strong></p><ul><li>forEach does not await promises so done prints before saving finishes</li><li>No error</li><li>save does not work inside forEach</li><li>async is forbidden in arrow functions</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>forEach does not await promises so done prints before saving finishes</strong></p><p>The callback type is &lt;code&gt;void&lt;/code&gt; so the returned promise is ignored. Use &lt;code&gt;for...of&lt;/code&gt; with await or &lt;code&gt;await Promise.all(items.map(save))&lt;/code&gt;.</p></details></li><li><p><strong>What is the type of &lt;code&gt;r&lt;/code&gt; in &lt;code&gt;const [r] = await Promise.allSettled([p])&lt;/code&gt; before narrowing?</strong></p><ul><li>&lt;code&gt;PromiseSettledResult&amp;lt;T&amp;gt;&lt;/code&gt;, a union of fulfilled and rejected</li><li>&lt;code&gt;T&lt;/code&gt;</li><li>&lt;code&gt;Error&lt;/code&gt;</li><li>&lt;code&gt;never&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;PromiseSettledResult&amp;lt;T&amp;gt;&lt;/code&gt;, a union of fulfilled and rejected</strong></p><p>You narrow it by checking &lt;code&gt;r.status&lt;/code&gt; before accessing &lt;code&gt;value&lt;/code&gt; or &lt;code&gt;reason&lt;/code&gt;.</p></details></li><li><p><strong>What does &lt;code&gt;Awaited&amp;lt;Promise&amp;lt;Promise&amp;lt;number&amp;gt;&amp;gt;&amp;gt;&lt;/code&gt; give?</strong></p><ul><li>&lt;code&gt;number&lt;/code&gt;</li><li>&lt;code&gt;Promise&amp;lt;number&amp;gt;&lt;/code&gt;</li><li>&lt;code&gt;unknown&lt;/code&gt;</li><li>&lt;code&gt;never&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;number&lt;/code&gt;</strong></p><p>It unwraps all levels recursively just as await really does.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-20">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <nav class="lp-pager" aria-label="All lessons in this course">
+        <a rel="prev" href="/en/typescript-learning/lessons/ts-19.html"><small>Previous lesson</small><strong>Modern features: decorators, using, NoInfer and more</strong></a>
+        <a rel="next" href="/en/typescript-learning/lessons/ts-21.html"><small>Next lesson</small><strong>Error handling and data validation</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/en/typescript-learning/lessons/index.html">All lessons in this course</a></p>
+    </main>
+  </body>
+</html>

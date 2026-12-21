@@ -122,7 +122,7 @@ npx tsc --showConfig             # print the resolved configuration`)]),
       w3("typescript_getstarted.php", "W3Schools: البدء مع TypeScript", "W3Schools: TypeScript Getting Started")]),
   "ts-03": E(
     [dp("التوسيع (widening) والتضييق: لماذا يتغير النوع", "Widening and narrowing: why the type changes",
-      ["النوع المستنتج للمتغير يعتمد على إمكانية تغييره. <code>const</code> يحتفظ بالحرفية لأن القيمة ثابتة، و<code>let</code> يوسّعها إلى النوع الأعم. الكائنات تتوسع خصائصها أيضًا: <code>const o = { mode: \"fast\" }</code> نوع <code>mode</code> فيه <code>string</code> لا <code>\"fast\"</code>، فإن مررت <code>o</code> لدالة تتوقع <code>\"fast\" | \"slow\"</code> ستحصل على خطأ. الحل <code>as const</code> أو <code>satisfies</code> أو كتابة النوع.",
+      ["النوع المستنتج للمتغير يعتمد على إمكانية تغييره. <code>const</code> يحتفظ بالحرفية لأن القيمة ثابتة، و<code>let</code> يوسّعها إلى النوع الأعم. الكائنات تتوسع خصائصها أيضًا: <code>const o = { mode: \"fast\" }</code> نوع <code>mode</code> فيه <code>string</code> لا <code>\"fast\"</code>، فإن مررت <code>o.mode</code> لدالة تتوقع <code>\"fast\" | \"slow\"</code> ستحصل على خطأ. الحل <code>as const</code> أو <code>satisfies</code> أو كتابة النوع.",
         pre(`const mode = "fast";                 // "fast"
 let m2 = "fast";                     // string
 const o = { mode: "fast" };          // { mode: string }
@@ -183,7 +183,7 @@ if (v !== undefined) console.log(v + 1);`)]),
         "الخلاصة العملية: للقيم المتبادلة مع الخارج (JSON، قاعدة بيانات) فضّل union أو <code>as const</code>."],
       ["<code>as const</code> makes the object read-only with literal values, <code>typeof Role</code> gives the object type and <code>keyof typeof Role</code> its keys, and indexing by the keys gives the union of values. You gain: no extra code, and values are compatible with plain strings coming from an API (<code>\"admin\"</code> is accepted directly) whereas a string enum does not accept a plain string. You lose: enum gives one name for type and value with ease, and reverse lookup for numeric ones.",
         "The practical takeaway: for values exchanged with the outside (JSON, a database) prefer a union or <code>as const</code>."])],
-    [iq("junior", "ما الفرق بين <code>type</code> الـ tuple والمصفوفة؟", "What is the difference between a tuple and an array type?",
+    [iq("junior", "ما الفرق بين الـ tuple والمصفوفة؟", "What is the difference between a tuple and an array type?",
         "الـ tuple بطول ثابت وأنواع محددة لكل موضع، والمصفوفة بطول مفتوح ونوع واحد للعناصر.",
         "A tuple has a fixed length and a specific type per position, an array has an open length and one element type."),
       iq("junior", "كيف أمنع تعديل مصفوفة؟", "How do I prevent an array from being modified?",

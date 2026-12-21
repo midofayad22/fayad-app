@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>الأنواع العامة ٢: القيود والكلاسات العامة — TypeScript | FAYBIT</title>
+    <meta name="description" content="تقييد T بـ &lt;code&gt;extends&lt;/code&gt;، وربط المفاتيح بالقيم بـ &lt;code&gt;K extends keyof T&lt;/code&gt;، وكلاسات وواجهات عامة، ومعاملات افتراضية." />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-10.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-10.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-10.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-10.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="الأنواع العامة ٢: القيود والكلاسات العامة — TypeScript | FAYBIT" />
+    <meta property="og:description" content="تقييد T بـ &lt;code&gt;extends&lt;/code&gt;، وربط المفاتيح بالقيم بـ &lt;code&gt;K extends keyof T&lt;/code&gt;، وكلاسات وواجهات عامة، ومعاملات افتراضية." />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-10.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"الأنواع العامة ٢: القيود والكلاسات العامة","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-10.html"}]},{"@type":"LearningResource","name":"الأنواع العامة ٢: القيود والكلاسات العامة","description":"تقييد T بـ <code>extends</code>، وربط المفاتيح بالقيم بـ <code>K extends keyof T</code>، وكلاسات وواجهات عامة، ومعاملات افتراضية.","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-10.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-10.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 10 من 28</p>
+      <h1 class="lp-h1">الأنواع العامة ٢: القيود والكلاسات العامة</h1>
+      <p class="lp-lead">تقييد T بـ &lt;code&gt;extends&lt;/code&gt;، وربط المفاتيح بالقيم بـ &lt;code&gt;K extends keyof T&lt;/code&gt;، وكلاسات وواجهات عامة، ومعاملات افتراضية.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-10">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>القيود بـ extends</h2><p>أحيانًا تحتاج أن يملك <code>T</code> شيئًا محددًا: <code>function longest&lt;T extends { length: number }&gt;(a: T, b: T): T</code>. يقبل النصوص والمصفوفات لأن لكليهما <code>length</code>، ويرفض الأرقام. القيد لا يضيّق النوع المُرجع: يعود <code>T</code> نفسه (النص يبقى نصًا) وهذا ما يميزه عن كتابة النوع المقيِّد مباشرة.</p></article><article class="content-card"><h2>ربط المفاتيح بالقيم</h2><p>النمط الكلاسيكي: <code>function get&lt;T, K extends keyof T&gt;(obj: T, key: K): T[K]</code>. هنا <code>K</code> يجب أن يكون اسم خاصية موجودة في <code>T</code>، ونوع الناتج هو نوع هذه الخاصية بالضبط. خطأ إملائي في اسم المفتاح يُرفض، والإكمال التلقائي يقترح المفاتيح. وسنفصّل <code>keyof</code> و<code>T[K]</code> في درس لاحق.</p></article><article class="content-card"><h2>كلاسات وواجهات عامة</h2><p>يمكن للكلاس أن يكون عامًا: <code>class Stack&lt;T&gt; { private items: T[] = []; push(x: T) {...} pop(): T | undefined {...} }</code>. المعامل ينتشر لكل الأعضاء، ويُحدد عند الإنشاء <code>new Stack&lt;number&gt;()</code>. الأعضاء الثابتة (static) لا يمكنها استخدام معامل نوع الكلاس. ومعامل النوع الافتراضي والقيد يمكن جمعهما: <code>&lt;T extends object = {}&gt;</code>.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>قيّد T بما تحتاجه فقط، وابقِ على النوع الأصلي في المخرج، واربط المفاتيح بالقيم بـ K extends keyof T.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>function longest&lt;T extends { length: number }&gt;(a: T, b: T): T {
+return a.length &gt;= b.length ? a : b;
+}
+console.log(longest("abc", "de"), longest([1, 2], [3]));
+// @ts-expect-error numbers have no length
+longest(10, 20);
+function get&lt;T, K extends keyof T&gt;(obj: T, key: K): T[K] {
+return obj[key];
+}
+const user = { name: "Sara", age: 30 };
+const nm = get(user, "name"); // string
+const ag = get(user, "age");  // number
+console.log(nm, ag + 1);
+// @ts-expect-error "email" is not a key of user
+get(user, "email");
+class Stack&lt;T&gt; {
+private items: T[] = [];
+push(x: T): this { this.items.push(x); return this; }
+pop(): T | undefined { return this.items.pop(); }
+get size(): number { return this.items.length; }
+}
+const st = new Stack&lt;number&gt;().push(1).push(2);
+console.log(st.pop(), st.size);
+interface Repo&lt;T extends { id: number }&gt; {
+find(id: number): T | undefined;
+add(item: T): void;
+}
+class MemoryRepo&lt;T extends { id: number }&gt; implements Repo&lt;T&gt; {
+private data = new Map&lt;number, T&gt;();
+find(id: number) { return this.data.get(id); }
+add(item: T) { this.data.set(item.id, item); }
+}
+const repo = new MemoryRepo&lt;{ id: number; title: string }&gt;();
+repo.add({ id: 1, title: "first" });
+console.log(repo.find(1)?.title, repo.find(2));</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">abc [ 1, 2 ]
+Sara 31
+2 1
+first undefined</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p><code>longest</code> تقبل أي شيء له <code>length</code> وترجع نفس نوع المدخل. <code>get</code> تضمن أن المفتاح موجود، ونوع الناتج يتبع الخاصية. <code>Stack&lt;T&gt;</code> تُرجع <code>this</code> من <code>push</code> للسلسلة (chaining). و<code>MemoryRepo</code> مثال واقعي: قيد <code>T extends {id: number}</code> يتيح استخدام <code>item.id</code> داخل الكلاس.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">اكتب دالة عامة &lt;code&gt;pluck&lt;/code&gt; تأخذ مصفوفة كائنات ومفتاحًا &lt;code&gt;K extends keyof T&lt;/code&gt; وتُرجع مصفوفة قيم ذلك المفتاح، ثم جرّبها على أسماء مستخدمين.</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>القيد ليس نوعًا للمخرج</h2><p>الخطأ الشائع: <code>function id(x: { length: number }): { length: number }</code> تُضيع النوع الأصلي: تمرر نصًا وتحصل على <code>{length:number}</code> فلا تستطيع استدعاء <code>toUpperCase</code>. أما <code>&lt;T extends {length:number}&gt;(x: T): T</code> فتُبقيه. هذه هي الفائدة الأساسية للقيود: «تقبل شيئًا بحد أدنى وتحتفظ بالنوع الكامل».</p><pre><code>function a(x: { length: number }) { return x; }
+function b&lt;T extends { length: number }&gt;(x: T) { return x; }
+a("hi").toUpperCase; // error: not on { length }
+b("hi").toUpperCase; // ok: T = "hi"</code></pre></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>const type parameters</h2><p>منذ TypeScript 5.0 يمكن كتابة <code>function f&lt;const T&gt;(x: T)</code> ليستنتج المترجم النوع الحرفي والقراءة فقط كأنك كتبت <code>as const</code> عند الاستدعاء. مفيد لدوال تأخذ إعدادات أو مسارات وتريد الحفاظ على القيم الدقيقة دون أن يضطر المستدعي لكتابة <code>as const</code>.</p></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">ما معنى <code>extends</code> في معامل النوع؟</span></summary><div class="iq-a"><p>قيد: يجب أن يكون T نوعًا فرعيًا من النوع المذكور أي يملك على الأقل خصائصه.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">لماذا نكتب <code>K extends keyof T</code> بدل <code>string</code>؟</span></summary><div class="iq-a"><p>لضمان أن المفتاح موجود فعلًا، ولحساب نوع القيمة <code>T[K]</code> بدقة، ولتحصل على إكمال تلقائي للمفاتيح.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">ما الفرق بين الدالة العامة المقيّدة والدالة التي تأخذ النوع المقيِّد مباشرة؟</span></summary><div class="iq-a"><p>العامة المقيّدة تحتفظ بالنوع المحدد المُمرَّر في المخرج، أما المباشرة فتُرجع النوع الأعم فتفقد المعلومات.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">كيف تصمم repository عامًا آمنًا في TypeScript؟</span></summary><div class="iq-a"><p>واجهة <code>Repo&lt;T extends {id: ID}, ID = T["id"]&gt;</code> مع دوال find/add/update، ونوع منفصل للإنشاء <code>Omit&lt;T, "id"&gt;</code>، وتنفيذات متعددة (ذاكرة، API) تحترم نفس العقد، فيسهل الاختبار.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/generics.html#generic-constraints" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: القيود</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/generics.html#generic-classes" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: الكلاسات العامة</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/keyof-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: keyof</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_keyof.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: keyof</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا يفعل &lt;code&gt;T extends { id: number }&lt;/code&gt;؟</strong></p><ul><li>يشترط أن يملك T خاصية id رقمية</li><li>يجعل T مساويًا للكائن بالضبط</li><li>يمنع الخصائص الأخرى</li><li>يحوّل T إلى كلاس</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يشترط أن يملك T خاصية id رقمية</strong></p></details></li><li><p><strong>ماذا يعني &lt;code&gt;K extends keyof T&lt;/code&gt;؟</strong></p><ul><li>K اسم خاصية موجودة في T</li><li>K قيمة من T</li><li>K يساوي T</li><li>K مصفوفة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>K اسم خاصية موجودة في T</strong></p></details></li><li><p><strong>هل يمكن لعضو static استخدام &lt;code&gt;T&lt;/code&gt; من &lt;code&gt;class Stack&amp;lt;T&amp;gt;&lt;/code&gt;؟</strong></p><ul><li>لا، لأنه ينتمي للكلاس لا للنسخ</li><li>نعم دائمًا</li><li>فقط للدوال</li><li>فقط مع any</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لا، لأنه ينتمي للكلاس لا للنسخ</strong></p></details></li><li><p><strong>ما الفرق بين &lt;code&gt;function f&amp;lt;T extends string&amp;gt;(x: T): T&lt;/code&gt; و&lt;code&gt;function f(x: string): string&lt;/code&gt; عند &lt;code&gt;f(&quot;a&quot;)&lt;/code&gt;؟</strong></p><ul><li>الأولى ترجع النوع الحرفي &lt;code&gt;&quot;a&quot;&lt;/code&gt; والثانية &lt;code&gt;string&lt;/code&gt;</li><li>لا فرق</li><li>الأولى لا تترجم</li><li>الثانية أدق</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>الأولى ترجع النوع الحرفي &lt;code&gt;&quot;a&quot;&lt;/code&gt; والثانية &lt;code&gt;string&lt;/code&gt;</strong></p><p>عندما يُقيَّد T بنوع بدائي يحتفظ بالحرفية المستنتجة، وهذا مفيد لمفاتيح وقيم ثابتة.</p></details></li><li><p><strong>لماذا يفشل &lt;code&gt;function get&amp;lt;T&amp;gt;(o: T, k: string): T[k]&lt;/code&gt;؟</strong></p><ul><li>لا ضمان أن k مفتاح في T، ويجب &lt;code&gt;K extends keyof T&lt;/code&gt;</li><li>لأن T لا يمكن فهرسته أبدًا</li><li>لأن النصوص ممنوعة</li><li>لا يفشل</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لا ضمان أن k مفتاح في T، ويجب &lt;code&gt;K extends keyof T&lt;/code&gt;</strong></p><p>للفهرسة &lt;code&gt;T[K]&lt;/code&gt; يجب أن يكون K من مفاتيح T.</p></details></li><li><p><strong>ما نوع &lt;code&gt;pluck(users, &quot;age&quot;)&lt;/code&gt; إن كان &lt;code&gt;pluck&amp;lt;T, K extends keyof T&amp;gt;(i: T[], k: K): T[K][]&lt;/code&gt;؟</strong></p><ul><li>&lt;code&gt;number[]&lt;/code&gt; إن كانت age رقمًا</li><li>&lt;code&gt;any[]&lt;/code&gt;</li><li>&lt;code&gt;(string | number)[]&lt;/code&gt; دائمًا</li><li>&lt;code&gt;unknown&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;number[]&lt;/code&gt; إن كانت age رقمًا</strong></p><p>لأن K يُستنتج حرفيًا &lt;code&gt;&quot;age&quot;&lt;/code&gt; فيُحسب &lt;code&gt;T[&quot;age&quot;]&lt;/code&gt; بدقة.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-10">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <a rel="prev" href="/typescript-learning/lessons/ts-09.html"><small>الدرس السابق</small><strong>الأنواع العامة (Generics) ١: الأساسيات</strong></a>
+        <a rel="next" href="/typescript-learning/lessons/ts-11.html"><small>الدرس التالي</small><strong>keyof وtypeof والوصول بالفهرس وas const وsatisfies</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>

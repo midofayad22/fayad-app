@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>المصفوفات والـ tuples والـ enums — TypeScript | FAYBIT</title>
+    <meta name="description" content="كتابة المصفوفات بنوعين، وtuples بأطوال وأنواع ثابتة، وreadonly، وenum مقابل union من نصوص و&lt;code&gt;as const&lt;/code&gt;." />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-04.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-04.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-04.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-04.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="المصفوفات والـ tuples والـ enums — TypeScript | FAYBIT" />
+    <meta property="og:description" content="كتابة المصفوفات بنوعين، وtuples بأطوال وأنواع ثابتة، وreadonly، وenum مقابل union من نصوص و&lt;code&gt;as const&lt;/code&gt;." />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-04.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"المصفوفات والـ tuples والـ enums","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-04.html"}]},{"@type":"LearningResource","name":"المصفوفات والـ tuples والـ enums","description":"كتابة المصفوفات بنوعين، وtuples بأطوال وأنواع ثابتة، وreadonly، وenum مقابل union من نصوص و<code>as const</code>.","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-04.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-04.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 4 من 28</p>
+      <h1 class="lp-h1">المصفوفات والـ tuples والـ enums</h1>
+      <p class="lp-lead">كتابة المصفوفات بنوعين، وtuples بأطوال وأنواع ثابتة، وreadonly، وenum مقابل union من نصوص و&lt;code&gt;as const&lt;/code&gt;.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-4">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>المصفوفات</h2><p>تُكتب مصفوفة الأرقام <code>number[]</code> أو <code>Array&lt;number&gt;</code> وهما متطابقان. المصفوفة الفارغة <code>[]</code> المهيّأة بلا نوع تُستنتج <code>never[]</code> في الوضع الصارم ما لم تكتب النوع، فاكتب <code>const xs: number[] = []</code>. ولحماية المصفوفة من التعديل استخدم <code>readonly number[]</code> أو <code>ReadonlyArray&lt;number&gt;</code>؛ تختفي عندها <code>push</code> و<code>sort</code> من النوع. ومع <code>noUncheckedIndexedAccess</code> يصبح <code>xs[0]</code> من النوع <code>number | undefined</code> وهذا أصدق.</p></article><article class="content-card"><h2>Tuples</h2><p>الـ tuple مصفوفة بطول وأنواع مواضع ثابتة: <code>[string, number]</code>. تناسب إرجاع قيمتين من دالة، ويمكن تسميتها للتوثيق: <code>[name: string, age: number]</code>. تدعم عناصر اختيارية <code>[string, number?]</code> وعناصر rest <code>[string, ...number[]]</code>. الوصول خارج الطول يُرفض وقت الترجمة. يستخدمها React في <code>useState</code> مثلًا.</p></article><article class="content-card"><h2>enum مقابل union من نصوص</h2><p>الـ <code>enum</code> يولّد كائنًا فعليًا وقت التشغيل: الرقمي يعطي أرقامًا تلقائية بالتسلسل ويدعم البحث العكسي، والنصي <code>enum Role { Admin = "admin" }</code> أوضح. المشكلة أن الـ enum ميزة ليست جزءًا من JavaScript، وبعض أدوات التحويل لا تدعم <code>const enum</code> وإعدادات مثل <code>erasableSyntaxOnly</code> تمنعه. البديل الحديث: كائن عادي مع <code>as const</code> ونوع مشتق منه، أو union من نصوص حرفية. وهو يعمل مع كل الأدوات ولا يضيف شيفرة غريبة.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>tuple للقيم المتعددة ثابتة الشكل، وreadonly للحماية، و«كائن as const + نوع مشتق» بديل حديث عن enum.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>const scores: number[] = [90, 72, 85];
+const names: Array&lt;string&gt; = ["Sara", "Omar"];
+const empty: string[] = [];
+empty.push("first");
+const frozen: readonly number[] = [1, 2, 3];
+// @ts-expect-error readonly arrays have no push
+frozen.push(4);
+type Point = [x: number, y: number];
+const origin: Point = [0, 0];
+function move(p: Point, dx: number): Point {
+return [p[0] + dx, p[1]];
+}
+console.log(move(origin, 5));
+// @ts-expect-error a Point has exactly two elements
+const bad: Point = [1, 2, 3];
+enum Level { Low, Mid, High }
+console.log(Level.Mid, Level[2]);
+const Role = { Admin: "admin", Guest: "guest" } as const;
+type Role = (typeof Role)[keyof typeof Role];
+function canEdit(r: Role): boolean {
+return r === Role.Admin;
+}
+console.log(canEdit("admin"), canEdit(Role.Guest));
+const [first, ...rest] = scores;
+console.log(first, rest, names.length, empty, frozen.length, bad.length);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">[ 5, 0 ]
+1 High
+true false
+90 [ 72, 85 ] 2 [ 'first' ] 4 3</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p>الـ tuple <code>Point</code> يرفض ثلاثة عناصر وقت الترجمة (والسطر يعمل مع ذلك لأن الأنواع تُمحى، فطول <code>bad</code> يظهر 3). الـ <code>enum Level</code> رقمي يبدأ من صفر فـ <code>Level.Mid</code> يساوي 1 و<code>Level[2]</code> بحث عكسي يعطي <code>High</code>. الكائن <code>Role</code> مع <code>as const</code> ونوعه المشتق يعطيان نفس الفائدة بلا enum، ولاحظ أن الاسم نفسه استُخدم لقيمة ولنوع.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">عرّف tuple باسم &lt;code&gt;Range&lt;/code&gt; من رقمين (بداية ونهاية) واكتب دالة &lt;code&gt;size&lt;/code&gt; تُرجع الفرق بينهما، ثم اطبع &lt;code&gt;size([3, 10])&lt;/code&gt;.</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>عناصر المصفوفة والفهرس الآمن</h2><p><code>xs[5]</code> على مصفوفة من 3 عناصر يُعطي <code>undefined</code> وقت التشغيل لكن TypeScript يقول <code>number</code>. تفعيل <code>noUncheckedIndexedAccess</code> يغيّر النوع إلى <code>number | undefined</code> فتُجبر على فحص الوجود. هو ليس ضمن <code>strict</code> لكنه يُنصح به في المشاريع الجديدة. للحلقات استخدم <code>for...of</code> الذي لا يمر بالفهرس.</p><pre><code>const xs = [10, 20, 30];
+const v = xs[5];        // number (without the flag)
+// with noUncheckedIndexedAccess: number | undefined
+if (v !== undefined) console.log(v + 1);</code></pre></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>كائن as const مقابل enum بالتفصيل</h2><p><code>as const</code> يجعل الكائن للقراءة فقط بقيم حرفية، و<code>typeof Role</code> يعطي نوع الكائن و<code>keyof typeof Role</code> مفاتيحه، وبفهرسته بالمفاتيح تحصل على union القيم. تكسب: لا شيفرة إضافية، وتتوافق القيم مع نصوص عادية قادمة من API (<code>"admin"</code> يُقبل مباشرة) بينما الـ enum النصي لا يقبل النص العادي. وتخسر: الـ enum يعطي اسمًا واحدًا بنوعه وقيمته بسهولة وبحثًا عكسيًا للرقمي.</p><p>الخلاصة العملية: للقيم المتبادلة مع الخارج (JSON، قاعدة بيانات) فضّل union أو <code>as const</code>.</p></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">ما الفرق بين <code>type</code> الـ tuple والمصفوفة؟</span></summary><div class="iq-a"><p>الـ tuple بطول ثابت وأنواع محددة لكل موضع، والمصفوفة بطول مفتوح ونوع واحد للعناصر.</p></div></details><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">كيف أمنع تعديل مصفوفة؟</span></summary><div class="iq-a"><p>أكتب نوعها <code>readonly T[]</code> أو أستخدم <code>as const</code> على القيمة الحرفية؛ وهذا فحص وقت الترجمة فقط ولا يجمّد المصفوفة وقت التشغيل (لذلك <code>Object.freeze</code> لو أردت ذلك).</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">ما عيوب الـ enum الرقمي؟</span></summary><div class="iq-a"><p>يقبل أي رقم تقريبًا في بعض الإصدارات القديمة، ويولّد كائنًا بحثًا مزدوجًا، ويخفي معنى القيم عند الطباعة، ويصعب تغيير ترتيبه دون كسر البيانات المخزنة.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">ما <code>erasableSyntaxOnly</code> ولماذا ظهر؟</span></summary><div class="iq-a"><p>خيار يمنع الصيغ التي تحتاج تحويلًا حقيقيًا (enum، namespace، خصائص المعاملات في الكلاسات) ليبقى كل TypeScript قابلًا للحذف ببساطة، وهو ما يتيح لـ Node تشغيل ملفات <code>.ts</code> بإزالة الأنواع فقط.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#arrays" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: المصفوفات</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/objects.html#tuple-types" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: Tuple types</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/enums.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: Enums</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_arrays.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: المصفوفات</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما الفرق بين &lt;code&gt;number[]&lt;/code&gt; و&lt;code&gt;[number, number]&lt;/code&gt;؟</strong></p><ul><li>الثاني بطول ثابت يساوي اثنين</li><li>الأول أسرع</li><li>لا فرق</li><li>الثاني لا يقبل أرقامًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>الثاني بطول ثابت يساوي اثنين</strong></p></details></li><li><p><strong>ماذا يمنع &lt;code&gt;readonly number[]&lt;/code&gt;؟</strong></p><ul><li>استخدام دوال التعديل مثل &lt;code&gt;push&lt;/code&gt;</li><li>قراءة العناصر</li><li>استخدام &lt;code&gt;map&lt;/code&gt;</li><li>حلقة &lt;code&gt;for&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>استخدام دوال التعديل مثل &lt;code&gt;push&lt;/code&gt;</strong></p></details></li><li><p><strong>ما بديل &lt;code&gt;enum&lt;/code&gt; الذي لا يضيف شيفرة خاصة بـ TypeScript؟</strong></p><ul><li>كائن &lt;code&gt;as const&lt;/code&gt; ونوع مشتق</li><li>&lt;code&gt;any[]&lt;/code&gt;</li><li>&lt;code&gt;void&lt;/code&gt;</li><li>&lt;code&gt;namespace&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>كائن &lt;code&gt;as const&lt;/code&gt; ونوع مشتق</strong></p></details></li><li><p><strong>ما نوع &lt;code&gt;const xs = [];&lt;/code&gt; داخل دالة في الوضع الصارم قبل أي &lt;code&gt;push&lt;/code&gt;؟</strong></p><ul><li>يتطور حسب ما يُضاف (evolving array) بدل &lt;code&gt;any[]&lt;/code&gt; ثابت</li><li>&lt;code&gt;string[]&lt;/code&gt; دائمًا</li><li>&lt;code&gt;never&lt;/code&gt;</li><li>خطأ دائمًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يتطور حسب ما يُضاف (evolving array) بدل &lt;code&gt;any[]&lt;/code&gt; ثابت</strong></p><p>مع &lt;code&gt;noImplicitAny&lt;/code&gt; يتتبع المترجم مصفوفة «متطورة» وتأخذ نوع العناصر المضافة؛ أما في موضع عام أو حقل فاكتب النوع لأنه يصبح &lt;code&gt;never[]&lt;/code&gt; أو يشتكي.</p></details></li><li><p><strong>أي تعريف يمنع &lt;code&gt;t[2]&lt;/code&gt; وقت الترجمة؟</strong></p><ul><li>&lt;code&gt;let t: [number, number]&lt;/code&gt;</li><li>&lt;code&gt;let t: number[]&lt;/code&gt;</li><li>&lt;code&gt;let t: Array&amp;lt;number&amp;gt;&lt;/code&gt;</li><li>&lt;code&gt;let t: any[]&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;let t: [number, number]&lt;/code&gt;</strong></p><p>الـ tuple له طول معروف فالفهرس 2 خارج النطاق، أما المصفوفات العادية فتقبل أي فهرس رقمي.</p></details></li><li><p><strong>لماذا قد يمنع الفريق استخدام &lt;code&gt;enum&lt;/code&gt;؟</strong></p><ul><li>لأنه ميزة تولّد شيفرة لا توجد في JavaScript وتتعارض مع أدوات الحذف فقط</li><li>لأنه لا يدعم النصوص</li><li>لأنه يبطئ المحرر</li><li>لأنه ممنوع في الوضع الصارم</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لأنه ميزة تولّد شيفرة لا توجد في JavaScript وتتعارض مع أدوات الحذف فقط</strong></p><p>الخيار &lt;code&gt;erasableSyntaxOnly&lt;/code&gt; وتشغيل TypeScript مباشرة في Node يحتاجان صيغة يمكن حذفها فقط، والـ enum ليس كذلك.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-4">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <a rel="prev" href="/typescript-learning/lessons/ts-03.html"><small>الدرس السابق</small><strong>الأنواع الأساسية والاستنتاج</strong></a>
+        <a rel="next" href="/typescript-learning/lessons/ts-05.html"><small>الدرس التالي</small><strong>الدوال: المعاملات والإرجاع والتحميل الزائد</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>

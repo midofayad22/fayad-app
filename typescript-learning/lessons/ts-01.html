@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>ما هو TypeScript ولماذا نستخدمه — TypeScript | FAYBIT</title>
+    <meta name="description" content="TypeScript هو JavaScript مع نظام أنواع ساكن يفحصه المترجم ثم يمحوه، فيبقى ناتج التشغيل JavaScript عاديًا." />
+    <link rel="canonical" href="https://faybit.vercel.app/typescript-learning/lessons/ts-01.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-01.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-01.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-01.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="ما هو TypeScript ولماذا نستخدمه — TypeScript | FAYBIT" />
+    <meta property="og:description" content="TypeScript هو JavaScript مع نظام أنواع ساكن يفحصه المترجم ثم يمحوه، فيبقى ناتج التشغيل JavaScript عاديًا." />
+    <meta property="og:url" content="https://faybit.vercel.app/typescript-learning/lessons/ts-01.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"ما هو TypeScript ولماذا نستخدمه","item":"https://faybit.vercel.app/typescript-learning/lessons/ts-01.html"}]},{"@type":"LearningResource","name":"ما هو TypeScript ولماذا نستخدمه","description":"TypeScript هو JavaScript مع نظام أنواع ساكن يفحصه المترجم ثم يمحوه، فيبقى ناتج التشغيل JavaScript عاديًا.","url":"https://faybit.vercel.app/typescript-learning/lessons/ts-01.html","inLanguage":"ar","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/typescript-learning/lessons/index.html">الدروس</a><a href="/en/typescript-learning/lessons/ts-01.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">الدرس 1 من 28</p>
+      <h1 class="lp-h1">ما هو TypeScript ولماذا نستخدمه</h1>
+      <p class="lp-lead">TypeScript هو JavaScript مع نظام أنواع ساكن يفحصه المترجم ثم يمحوه، فيبقى ناتج التشغيل JavaScript عاديًا.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-1">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="ar" dir="rtl"><article class="content-card"><h2>لغة فوق JavaScript</h2><p>TypeScript هو <strong>superset</strong> من JavaScript: كل كود JavaScript صحيح هو أيضًا كود TypeScript صحيح من ناحية الصياغة، وما تضيفه اللغة هو <strong>أنواع</strong> تكتبها بجانب القيم (<code>name: string</code>) لتصف شكل البيانات. هذه الأنواع تُفحص <em>قبل</em> التشغيل، أي وأنت تكتب في المحرر أو وقت البناء.</p><p>الفائدة العملية ثلاثة أشياء: اكتشاف الأخطاء مبكرًا (استدعاء دالة بوسيط خاطئ، قراءة خاصية غير موجودة)، إكمال تلقائي دقيق في المحرر، وتوثيق حي للكود لأن النوع يشرح ما تتوقعه الدالة وما ترجعه. في المشاريع الكبيرة والفرق يصبح إعادة التسمية والتعديل الآمن (refactoring) ممكنين لأن المترجم يدلك على كل مكان تأثر.</p></article><article class="content-card"><h2>المحو (Type Erasure) و tsc</h2><p>المترجم <code>tsc</code> يفعل شيئين منفصلين: <strong>يفحص</strong> الأنواع ويبلغ عن الأخطاء، و<strong>يُخرج</strong> ملفات JavaScript بعد حذف كل ما هو نوع فقط (<code>interface</code> و<code>type</code> وتعليقات الأنواع). هذا هو <strong>type erasure</strong>: لا يوجد أي أثر للأنواع وقت التشغيل.</p><p>نتيجة مهمة: لا يمكنك كتابة <code>if (x instanceof Course)</code> حيث <code>Course</code> هو <code>interface</code>، لأنه اختفى. وأي بيانات تأتي من الخارج (استجابة شبكة، ملف، <code>JSON.parse</code>) لا يضمن المترجم شكلها مهما كتبت من أنواع، فتحتاج إلى فحص وقت التشغيل عند الحدود. والإخراج يحدث عادةً حتى مع وجود أخطاء أنواع (ما لم تفعّل <code>noEmitOnError</code>)، فالأخطاء تحذير بنيوي لا حاجز تشغيل.</p></article><article class="content-card"><h2>نظام تدريجي وليس صارمًا بالإجبار</h2><p>TypeScript <strong>تدريجي (gradual)</strong>: تستطيع إدخاله إلى مشروع JavaScript ملفًا بعد ملف. النوع <code>any</code> يطفئ الفحص عند نقطة معينة، و<code>unknown</code> بديل آمن يجبرك على التحقق قبل الاستخدام. خيار المترجم <code>strict</code> يفعّل مجموعة فحوص (مثل <code>strictNullChecks</code> و<code>noImplicitAny</code>) وهو الإعداد الموصى به في أي مشروع جديد، وكل أمثلة هذه الدورة تُفحص في وضع strict.</p><p>كما أن TypeScript <strong>بنيوي (structural)</strong>: يهمه شكل الكائن لا اسم النوع الذي أعلنته. كائن فيه الخصائص المطلوبة بالنوع الصحيح مقبول أينما طُلب ذلك الشكل، وسنتعمق في ذلك في الدرس السادس.</p></article><article class="content-card"><h2>TypeScript 6 و 7 في 2026</h2><p>أطلق الفريق <strong>TypeScript 6.0</strong> بوصفه <strong>آخر إصدار مبني على قاعدة الكود القديمة المكتوبة بـ JavaScript</strong>، وفيه إزالة تحذيرية لخيارات قديمة وتهيئة للانتقال. ثم صدر <strong>TypeScript 7.0 في يوليو 2026</strong> وهو مترجم <strong>أصلي (native) مكتوب بلغة Go</strong>، يتحدث الفريق عن سرعة تقارب 10 أضعاف في البناء الكامل واستهلاك ذاكرة أقل، وتبعه 7.1 في ديسمبر 2026. تثبيته ما زال <code>npm i -D typescript</code> والأمر ما زال <code>tsc</code>.</p><p>في 7 أُزيلت خيارات قديمة بأخطاء صريحة (مثل <code>target: es5</code> و<code>baseUrl</code> و<code>moduleResolution: node10</code>)، وتغيرت قيم افتراضية (<code>strict</code> صار مفعّلًا). أما <strong>دلالات اللغة</strong> التي ندرسها (الأنواع، الـ generics، الـ narrowing) فلم تتغير، لذلك ما تتعلمه هنا صالح للإصدارين. محرر هذه الدورة يستخدم مترجم 6.0 الحقيقي داخل المتصفح.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>TypeScript يفحص الأنواع وقت البناء ثم يمحوها: الناتج JavaScript عادي، ولذلك تبقى بيانات الخارج بحاجة إلى تحقق وقت التشغيل.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>مثال برمجي</span><h2>كود TypeScript</h2></div>
+</div>
+<pre dir="ltr"><code>interface Course {
+title: string;
+hours: number;
+}
+function describe(c: Course): string {
+return c.title.toUpperCase() + " (" + c.hours.toFixed(1) + "h)";
+}
+console.log(describe({ title: "typescript", hours: 12 }));
+function tryDescribe(run: () =&gt; string): string {
+try {
+return run();
+} catch (e) {
+return e instanceof Error ? e.name : "unknown";
+}
+}
+// The compiler rejects this call, but the emitted JavaScript still runs it:
+const wrong = tryDescribe(() =&gt;
+// @ts-expect-error hours must be a number
+describe({ title: "oops", hours: "12" }),
+);
+console.log("wrong argument at runtime:", wrong);
+// A cast is a promise to the compiler, not a check:
+const parsed: unknown = JSON.parse('{"title":"cast","hours":"3"}');
+const sneaky = parsed as Course;
+console.log("cast hides the bug:", tryDescribe(() =&gt; describe(sneaky)));
+// Only the function survives erasure; Course left no trace.
+console.log("erased:", typeof describe, describe.length);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">TYPESCRIPT (12.0h)
+wrong argument at runtime: TypeError
+cast hides the bug: TypeError
+erased: function 1</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>فهم الكود</h3>
+<div><p>الاستدعاء الأول صحيح. في الثاني يرفض المترجم تمرير <code>"12"</code> مكان رقم (لذلك وضعنا <code>@ts-expect-error</code>، والاختبار يتأكد أن الخطأ حقيقي)، لكن JavaScript الناتج يُنفَّذ رغم ذلك ويرمي <code>TypeError</code> لأن النص ليس له <code>toFixed</code>. في الثالث يقول <code>as Course</code> للمترجم «صدّقني» فيسكت، والخطأ يظهر وقت التشغيل. السطر الأخير يثبت أن الدالة فقط بقيت بعد المحو.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>جرّب بنفسك</span><h2>جرّب بنفسك</h2></div>
+</div>
+<p class="practice-description">عرّف &lt;code&gt;interface&lt;/code&gt; باسم &lt;code&gt;Book&lt;/code&gt; فيه &lt;code&gt;title&lt;/code&gt; و&lt;code&gt;pages&lt;/code&gt;، واكتب دالة &lt;code&gt;label&lt;/code&gt; ترجع نصًا مثل &lt;code&gt;Dune (412 pages)&lt;/code&gt;، ثم اطبع نتيجتها لكتاب واحد.</p>
+<div class="practice-output">
+<span>الناتج</span>
+<div aria-live="polite">ستظهر النتيجة هنا.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">تعمّق أكثر</h2><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>ماذا يفعل tsc بالضبط</h2><p>يمر المترجم بمراحل: يحلل الملفات إلى شجرة (parse)، ويربط الأسماء بتصريحاتها (bind)، ثم يفحص الأنواع (check)، وأخيرًا يخرج JavaScript و/أو ملفات <code>.d.ts</code> (emit). مرحلة الفحص والإخراج مستقلتان، ولهذا يمكن استخدام أدوات مثل esbuild أو Node نفسه لحذف الأنواع فقط بلا فحص، ويبقى <code>tsc --noEmit</code> مسؤولًا عن الفحص وحده.</p><pre><code>// input.ts
+interface User { id: number; name: string }
+const u: User = { id: 1, name: "Sara" };
+console.log(u.name.toUpperCase());
+// output.js (after tsc): types are simply gone
+const u = { id: 1, name: "Sara" };
+console.log(u.name.toUpperCase());</code></pre><p>نتيجة هذا الفصل: أخطاء الأنواع لا تمنع التشغيل بحد ذاتها، والتشغيل الناجح لا يعني أن الأنواع سليمة. في خط التسليم المستمر شغّل الفحص صراحةً ولا تعتمد على أن البناء «نجح».</p></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>الأنواع وعد وليست ضمانًا</h2><p>النوع في TypeScript هو ادعاء يقبله المترجم ثم يبني عليه. الحالات التي يقدّم فيها المطور ادعاءً دون دليل: <code>as</code> و<code>any</code> وعلامة <code>!</code> وإعلانات المكتبات الخاطئة. أما البيانات القادمة من الشبكة أو التخزين أو المستخدم فشكلها مجهول وقت التشغيل مهما كُتب.</p><pre><code>// Compile-time only: the compiler trusts the annotation
+const data = JSON.parse(text) as { id: number };
+// Run-time check at the boundary: now the type is earned
+function isUser(v: unknown): v is { id: number } {
+return typeof v === "object" &amp;&amp; v !== null &amp;&amp; typeof (v as { id?: unknown }).id === "number";
+}</code></pre><p>الحل ليس تجنب TypeScript بل وضع التحقق عند الحدود (مكتبات مثل Zod أو دوال type guard يدوية) ثم ترك بقية الكود يثق بالأنواع. سنعود لهذا في دروس معالجة الأخطاء وكتابة واجهات API.</p></article><article class="content-card deep-card"><div class="info-label">تعمّق</div><h2>لماذا نقلوا المترجم إلى Go</h2><p>مع كبر المشاريع صار الفحص بطيئًا على المحرك القديم المكتوب بـ JavaScript. في TypeScript 7.0 (يوليو 2026) أعاد الفريق كتابة المترجم بلغة Go كبرنامج أصلي يستفيد من تعدد الأنوية والذاكرة المشتركة، مع الحفاظ على سلوك الفحص نفسه قدر الإمكان، فتقارب السرعة 10 أضعاف في البناء الكامل وتصبح استجابة المحرر أسرع بكثير.</p><p>ما يعنيك كمطور: الأمر <code>tsc</code> نفسه، وكود TypeScript نفسه. تأثر الأدوات التي تستعمل واجهة المترجم البرمجية (محللات lint وبعض الأطر) ريثما تتوفر واجهة جديدة، وأُزيلت خيارات قديمة بأخطاء صريحة. راجع ملاحظات الإصدار قبل ترقية مشروع كبير.</p></article><article class="content-card iq-card"><div class="info-label">أسئلة المقابلات</div><h2>أسئلة المقابلات</h2><p>أسئلة تتكرر في مقابلات العمل. حاول الإجابة بصوتك أولًا ثم افتح الإجابة النموذجية.</p><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">ما الفرق بين TypeScript و JavaScript؟</span></summary><div class="iq-a"><p>TypeScript هو JavaScript مضافًا إليه نظام أنواع ساكن. تُفحص الأنواع وقت البناء ثم تُمحى، والناتج JavaScript يعمل في أي بيئة. أي كود JavaScript صحيح هو كود TypeScript صحيح، لكن العكس ليس صحيحًا.</p></div></details><details class="iq iq-junior"><summary><span class="iq-lv">مبتدئ</span><span class="iq-q">هل يعمل TypeScript مباشرة في المتصفح؟</span></summary><div class="iq-a"><p>لا. المتصفح يشغل JavaScript فقط، فيجب تحويل الملفات بـ <code>tsc</code> أو أداة بناء مثل Vite أو esbuild. أما في Node الحديث فيمكن تشغيل ملفات <code>.ts</code> التي تحتوي صياغة قابلة للمحو مباشرة دون فحص أنواع.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">ما هو type erasure وما نتائجه العملية؟</span></summary><div class="iq-a"><p>هو حذف كل بنى الأنواع عند التحويل. نتائجه: لا يوجد <code>instanceof</code> على <code>interface</code>، ولا يمكن تغيير سلوك البرنامج بحسب نوع generic، ولا ضمان لشكل بيانات الخارج، فنستخدم type guards أو مكتبات تحقق عند الحدود.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">متوسط</span><span class="iq-q">ما الفرق بين <code>any</code> و<code>unknown</code>؟</span></summary><div class="iq-a"><p><code>any</code> يطفئ الفحص: يمكن استخدام القيمة بأي طريقة وتُسند لأي نوع. <code>unknown</code> يقبل أي قيمة لكن لا يسمح بأي استخدام قبل تضييق النوع بفحص. استخدم <code>unknown</code> للبيانات غير الموثوقة.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">متقدم</span><span class="iq-q">كيف تقنع فريقًا بإدخال TypeScript إلى قاعدة JavaScript كبيرة؟</span></summary><div class="iq-a"><p>أبدأ بالتدرج لا بإعادة كتابة: <code>allowJs</code> و<code>checkJs</code> أو JSDoc، ثم تحويل الملفات الأكثر تغيّرًا والحدود المشتركة (واجهات API والنماذج) أولًا، وتشغيل <code>tsc --noEmit</code> في CI، ورفع الصرامة تدريجيًا. أقيس النتيجة بعدد الأخطاء المكتشفة قبل الإنتاج وسرعة إعادة الهيكلة.</p></div></details></article><article class="content-card refs-card"><div class="info-label">مراجع موثوقة</div><h2>مراجع موثوقة</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript للمبتدئين: ما هو وكيف يعمل</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/basic-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">الدليل: الأنواع الأساسية والمحو</span></a></li><li><a href="https://www.typescriptlang.org/docs/tsconfig/" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">مرجع خيارات tsconfig (strict وغيرها)</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_intro.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: مقدمة TypeScript</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا يحدث لـ &lt;code&gt;interface&lt;/code&gt; عند تحويل الملف إلى JavaScript؟</strong></p><ul><li>يُحذف بالكامل ولا يوجد له أثر وقت التشغيل</li><li>يتحول إلى كلاس</li><li>يتحول إلى كائن فارغ</li><li>يُحفظ كتعليق يفحصه المتصفح</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يُحذف بالكامل ولا يوجد له أثر وقت التشغيل</strong></p></details></li><li><p><strong>أي عبارة عن TypeScript صحيحة؟</strong></p><ul><li>يفحص الأنواع وقت البناء ثم يخرج JavaScript عاديًا</li><li>يفحص الأنواع أثناء تشغيل البرنامج في المتصفح</li><li>يستبدل JavaScript بلغة أخرى لا تعمل في المتصفح</li><li>يجعل كل المتغيرات ثابتة النوع حتى في وقت التشغيل</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يفحص الأنواع وقت البناء ثم يخرج JavaScript عاديًا</strong></p></details></li><li><p><strong>لماذا لا يكفي نوع TypeScript لضمان شكل نتيجة &lt;code&gt;JSON.parse&lt;/code&gt;؟</strong></p><ul><li>لأن الأنواع تُمحى وقت التشغيل والبيانات تأتي من الخارج</li><li>لأن JSON.parse لا يعمل مع TypeScript</li><li>لأن JSON يقبل الأرقام فقط</li><li>لأن المترجم لا يقرأ ملفات JSON</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لأن الأنواع تُمحى وقت التشغيل والبيانات تأتي من الخارج</strong></p></details></li><li><p><strong>ماذا يطبع الكود بعد التحويل؟ &lt;code&gt;const n = JSON.parse('&quot;5&quot;') as number; console.log(n + 1);&lt;/code&gt;</strong></p><ul><li>6</li><li>51</li><li>خطأ مترجم لأن as لا تحول النص</li><li>NaN</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>51</strong></p><p>&lt;code&gt;as number&lt;/code&gt; لا تغير القيمة، هي فقط تخبر المترجم بنوعها. القيمة الفعلية نص &lt;code&gt;&quot;5&quot;&lt;/code&gt; فيكون الجمع دمج نصوص ويطبع &lt;code&gt;51&lt;/code&gt;.</p></details></li><li><p><strong>فريقك يريد أن يوقف الإخراج تلقائيًا عندما توجد أخطاء أنواع. أي خيار تستخدم؟</strong></p><ul><li>&lt;code&gt;noEmitOnError&lt;/code&gt;</li><li>&lt;code&gt;strict&lt;/code&gt;</li><li>&lt;code&gt;noImplicitAny&lt;/code&gt;</li><li>&lt;code&gt;skipLibCheck&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;noEmitOnError&lt;/code&gt;</strong></p><p>افتراضيًا يُخرج &lt;code&gt;tsc&lt;/code&gt; الملفات رغم الأخطاء. &lt;code&gt;noEmitOnError&lt;/code&gt; يمنع الإخراج عند وجود أي خطأ، أما &lt;code&gt;strict&lt;/code&gt; فيزيد الفحوص فقط.</p></details></li><li><p><strong>أي سطر يفشل وقت التشغيل لأن النوع غير موجود هناك؟</strong></p><ul><li>&lt;code&gt;x instanceof Date&lt;/code&gt;</li><li>&lt;code&gt;typeof x === &quot;string&quot;&lt;/code&gt;</li><li>&lt;code&gt;x instanceof Course&lt;/code&gt; حيث Course هو interface</li><li>&lt;code&gt;Array.isArray(x)&lt;/code&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;code&gt;x instanceof Course&lt;/code&gt; حيث Course هو interface</strong></p><p>&lt;code&gt;interface&lt;/code&gt; يُمحى بالكامل، فلا يوجد قيمة اسمها &lt;code&gt;Course&lt;/code&gt; وقت التشغيل لتكون الطرف الأيمن لـ &lt;code&gt;instanceof&lt;/code&gt;، والمترجم نفسه يرفض هذا الاستخدام.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-1">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <nav class="lp-pager" aria-label="كل دروس المسار">
+        <span></span>
+        <a rel="next" href="/typescript-learning/lessons/ts-02.html"><small>الدرس التالي</small><strong>تجهيز بيئة العمل: Node وnpm وVS Code وtsc</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/typescript-learning/lessons/index.html">كل دروس المسار</a></p>
+    </main>
+  </body>
+</html>

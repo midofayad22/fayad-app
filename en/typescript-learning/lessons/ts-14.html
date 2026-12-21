@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>Template literal types — TypeScript | FAYBIT</title>
+    <meta name="description" content="Building string types with a template &lt;code&gt;`on${string}`&lt;/code&gt;, Capitalize and Uppercase, generating event names and routes, and parsing strings with infer." />
+    <link rel="canonical" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-14.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-14.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-14.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-14.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="Template literal types — TypeScript | FAYBIT" />
+    <meta property="og:description" content="Building string types with a template &lt;code&gt;`on${string}`&lt;/code&gt;, Capitalize and Uppercase, generating event names and routes, and parsing strings with infer." />
+    <meta property="og:url" content="https://faybit.vercel.app/en/typescript-learning/lessons/ts-14.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"Template literal types","item":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-14.html"}]},{"@type":"LearningResource","name":"Template literal types","description":"Building string types with a template <code>`on${string}`</code>, Capitalize and Uppercase, generating event names and routes, and parsing strings with infer.","url":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-14.html","inLanguage":"en","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">Skip to content</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/en/typescript-learning/lessons/index.html">Lessons</a><a href="/typescript-learning/lessons/ts-14.html" hreflang="ar" lang="ar">العربية</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">Lesson 14 of 28</p>
+      <h1 class="lp-h1">Template literal types</h1>
+      <p class="lp-lead">Building string types with a template &lt;code&gt;`on${string}`&lt;/code&gt;, Capitalize and Uppercase, generating event names and routes, and parsing strings with infer.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-14">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="en" dir="ltr"><article class="content-card"><h2>Template strings as types</h2><p>Like a JavaScript template but at the type level: <code>type Greeting = `hello ${string}`</code> accepts any string beginning with <code>hello </code>. Putting unions inside a template produces the cross product: <code>`${"a"|"b"}-${1|2}`</code> gives four values <code>"a-1" | "a-2" | "b-1" | "b-2"</code>. The intrinsic types <code>Uppercase</code>, <code>Lowercase</code>, <code>Capitalize</code> and <code>Uncapitalize</code> transform literals.</p></article><article class="content-card"><h2>Generating types: events and routes</h2><p>With mapped types and renaming via <code>as</code> you generate whole interfaces: for each property <code>name</code> an event <code>onNameChange</code>. In event systems you make sure the event name is spelled correctly and the listener gets the right payload type. Patterned paths such as <code>`/users/${number}`</code> are used to describe API URLs.</p></article><article class="content-card"><h2>Parsing with infer</h2><p>You can take apart a literal string: <code>type Id&lt;S&gt; = S extends `user_${infer N}` ? N : never</code>. Recursively you split a string on a separator: <code>Split&lt;"a.b.c", "."&gt;</code>. It is the most powerful tool but to be used carefully; router libraries use it to extract path parameter names <code>:id</code> and make them keys of the result object.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>Template literal types turn naming conventions into types the compiler checks, and infer takes them apart.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>Code example</span><h2>TypeScript code</h2></div>
+</div>
+<pre dir="ltr"><code>type Greeting = `hello ${string}`;
+const g: Greeting = "hello world";
+// @ts-expect-error does not start with "hello "
+const bad: Greeting = "hi there";
+type Side = "top" | "bottom";
+type Axis = "left" | "right";
+type Corner = `${Side}-${Axis}`;
+const c: Corner = "top-left";
+console.log(g, c);
+type Events&lt;T&gt; = {
+[K in keyof T &amp; string as `on${Capitalize&lt;K&gt;}Change`]: (value: T[K]) =&gt; void;
+};
+type Form = { name: string; age: number };
+const handlers: Events&lt;Form&gt; = {
+onNameChange: (v) =&gt; console.log("name -&gt;", v.toUpperCase()),
+onAgeChange: (v) =&gt; console.log("age -&gt;", v + 1),
+};
+handlers.onNameChange("sara");
+handlers.onAgeChange(30);
+type Params&lt;S extends string&gt; =
+S extends `${string}:${infer P}/${infer Rest}` ? P | Params&lt;`/${Rest}`&gt;
+: S extends `${string}:${infer P}` ? P
+: never;
+type RouteParams = Params&lt;"/users/:id/posts/:postId"&gt;; // "id" | "postId"
+const p: RouteParams[] = ["id", "postId"];
+console.log(p);
+type Upper = Uppercase&lt;"get"&gt; | Lowercase&lt;"POST"&gt;;
+const methods: Upper[] = ["GET", "post"];
+console.log(methods.join(","), bad);</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">hello world top-left
+name -&gt; SARA
+age -&gt; 31
+[ 'id', 'postId' ]
+GET,post hi there</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>Understanding the code</h3>
+<div><p><code>Corner</code> generates four values from the product of two sets. <code>Events&lt;T&gt;</code> turns each property into a handler named <code>on…Change</code> with the property's type as its argument, so the compiler knows <code>v</code> is a string in <code>onNameChange</code> and a number in <code>onAgeChange</code>. <code>Params</code> extracts <code>id</code> and <code>postId</code> from the path recursively. Printing <code>bad</code> works because types are erased even though the compiler rejects it.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>Try it yourself</span><h2>Try it yourself</h2></div>
+</div>
+<p class="practice-description">Define a type &lt;code&gt;Getter&amp;lt;N extends string&amp;gt;&lt;/code&gt; giving &lt;code&gt;get${Capitalize&amp;lt;N&amp;gt;}&lt;/code&gt; and use it for the type &lt;code&gt;getName&lt;/code&gt;, then print a value of that type.</p>
+<div class="practice-output">
+<span>Output</span>
+<div aria-live="polite">The result will appear here.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">Go deeper</h2><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>The type-safe event pattern (typed emitter)</h2><p>Instead of <code>on(name: string, fn: Function)</code> you define an event map <code>type Events = { login: {id: number}; logout: void }</code> and <code>on&lt;K extends keyof Events&gt;(name: K, fn: (p: Events[K]) =&gt; void)</code>. A wrong name is rejected and the payload type is inferred from the name. Names like <code>onLogin</code> can be generated with the template literal. We build a full version in the type-safe patterns lesson.</p><pre><code>type Events = { login: { id: number }; logout: undefined };
+declare function on&lt;K extends keyof Events&gt;(
+name: K, fn: (payload: Events[K]) =&gt; void): void;
+on("login", (p) =&gt; p.id);   // p is { id: number }</code></pre></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Limits of string types</h2><p>String types check <em>shape</em> not <em>meaning</em>: <code>`${number}px`</code> accepts <code>"1e3px"</code> and <code>"-5px"</code>. They do not verify that a file exists or an email is valid. Use them to guard conventions (naming, prefixes), not for security validation of input; that needs a run-time check.</p></article><article class="content-card iq-card"><div class="info-label">Interview questions</div><h2>Interview questions</h2><p>Questions that keep coming up in job interviews. Answer out loud first, then open the model answer.</p><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">What are template literal types?</span></summary><div class="iq-a"><p>String types built with a template like <code>`on${string}`</code> that accept all strings matching the pattern.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">How do you generate getter names from a type's properties?</span></summary><div class="iq-a"><p>A mapped type with <code>as</code>: <code>[K in keyof T as `get${Capitalize&lt;K &amp; string&gt;}`]: () =&gt; T[K]</code>.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">Why write <code>K &amp; string</code> inside the template?</span></summary><div class="iq-a"><p>Because <code>keyof T</code> may include number and symbol, and the template accepts only string, number, bigint and boolean, so intersecting with string narrows keys to strings.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">Senior</span><span class="iq-q">How do you extract path params from <code>"/a/:id/b/:slug"</code> and build an object?</span></summary><div class="iq-a"><p>A recursive Params type like the example gives the union of parameter names, then <code>Record&lt;Params&lt;S&gt;, string&gt;</code> builds the object; this is what modern routers do.</p></div></details></article><article class="content-card refs-card"><div class="info-label">Trusted references</div><h2>Trusted references</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Template Literal Types</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">Release notes 4.1</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/mapped-types.html#key-remapping-via-as" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Key Remapping via as</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: Template literals</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>How many values does &lt;code&gt;`${&quot;a&quot;|&quot;b&quot;}${1|2}`&lt;/code&gt; give?</strong></p><ul><li>4</li><li>2</li><li>3</li><li>1</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>4</strong></p></details></li><li><p><strong>What does &lt;code&gt;Capitalize&amp;lt;&quot;abc&quot;&amp;gt;&lt;/code&gt; do?</strong></p><ul><li>Gives the type &lt;code&gt;&quot;Abc&quot;&lt;/code&gt;</li><li>Uppercases everything</li><li>Removes the first letter</li><li>Gives string</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Gives the type &lt;code&gt;&quot;Abc&quot;&lt;/code&gt;</strong></p></details></li><li><p><strong>Where are these types typically used?</strong></p><ul><li>Event names, routes and generated keys</li><li>Run-time calculations</li><li>Database connection</li><li>CSS styling</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Event names, routes and generated keys</strong></p></details></li><li><p><strong>What happens with &lt;code&gt;type T = `${string}-${string}`; const x: T = &quot;a-b-c&quot;;&lt;/code&gt;?</strong></p><ul><li>Accepted: at least one dash is enough</li><li>Rejected since it has two dashes</li><li>Accepted only with as</li><li>Becomes never</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Accepted: at least one dash is enough</strong></p><p>&lt;code&gt;${string}&lt;/code&gt; may include dashes too so matching is flexible.</p></details></li><li><p><strong>Why does compilation slow down with a big union inside a template?</strong></p><ul><li>The cross product grows fast and may exceed the allowed limit</li><li>Because strings are slow</li><li>Because infer is forbidden</li><li>Because templates run at run time</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The cross product grows fast and may exceed the allowed limit</strong></p><p>Two unions of 100 members give 10000 cases, and there is a limit of about 100 thousand members.</p></details></li><li><p><strong>What is &lt;code&gt;type X = &quot;user_42&quot; extends `user_${infer N}` ? N : never&lt;/code&gt;?</strong></p><ul><li>&lt;code&gt;&quot;42&quot;&lt;/code&gt;</li><li>&lt;code&gt;42&lt;/code&gt;</li><li>&lt;code&gt;never&lt;/code&gt;</li><li>&lt;code&gt;string&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;&quot;42&quot;&lt;/code&gt;</strong></p><p>infer inside a template captures a literal string part; to get a number use &lt;code&gt;${infer N extends number}&lt;/code&gt;.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-14">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <nav class="lp-pager" aria-label="All lessons in this course">
+        <a rel="prev" href="/en/typescript-learning/lessons/ts-13.html"><small>Previous lesson</small><strong>Built-in utility types</strong></a>
+        <a rel="next" href="/en/typescript-learning/lessons/ts-15.html"><small>Next lesson</small><strong>Classes in TypeScript</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/en/typescript-learning/lessons/index.html">All lessons in this course</a></p>
+    </main>
+  </body>
+</html>

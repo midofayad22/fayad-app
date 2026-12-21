@@ -136,7 +136,7 @@ test("the next-step card starts at the first course, then continues from real sa
 test("corrupt progress data does not break the page", async () => {
   const { ctx, page } = await open({ "fayad-html-progress": "{not json", "fayad-js-current-lesson": "banana", "fayad-last-track": "###" });
   assert.equal(await page.locator("#nextLabel").textContent(), "ابدأ من هنا");
-  assert.equal(await page.locator("[data-course-card]").count(), 11);
+  assert.equal(await page.locator("[data-course-card]").count(), 12);
   await ctx.close();
 });
 

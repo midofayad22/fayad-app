@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+    <meta name="fayad-content" content="ts" />
+    <title>Narrowing and type guards — TypeScript | FAYBIT</title>
+    <meta name="description" content="How the compiler narrows with typeof, instanceof, in and truthiness, and writing custom type guards with &lt;code&gt;is&lt;/code&gt; and assertion functions." />
+    <link rel="canonical" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-08.html" />
+    <link rel="alternate" hreflang="en" href="https://faybit.vercel.app/en/typescript-learning/lessons/ts-08.html" />
+    <link rel="alternate" hreflang="ar" href="https://faybit.vercel.app/typescript-learning/lessons/ts-08.html" />
+    <link rel="alternate" hreflang="x-default" href="https://faybit.vercel.app/typescript-learning/lessons/ts-08.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:title" content="Narrowing and type guards — TypeScript | FAYBIT" />
+    <meta property="og:description" content="How the compiler narrows with typeof, instanceof, in and truthiness, and writing custom type guards with &lt;code&gt;is&lt;/code&gt; and assertion functions." />
+    <meta property="og:url" content="https://faybit.vercel.app/en/typescript-learning/lessons/ts-08.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>try{var m=localStorage.getItem("fayad-theme");document.documentElement.setAttribute("data-theme",m==="dark"||m==="light"?m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/docs.css" />
+    <link rel="stylesheet" href="/css/lesson-doc.css" />
+    <link rel="stylesheet" href="/css/lesson-page.css" />
+    <script type="application/ld+json" id="ld-seo">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"TypeScript","item":"https://faybit.vercel.app/en/typescript-learning/lessons/index.html"},{"@type":"ListItem","position":3,"name":"Narrowing and type guards","item":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-08.html"}]},{"@type":"LearningResource","name":"Narrowing and type guards","description":"How the compiler narrows with typeof, instanceof, in and truthiness, and writing custom type guards with <code>is</code> and assertion functions.","url":"https://faybit.vercel.app/en/typescript-learning/lessons/ts-08.html","inLanguage":"en","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"TypeScript — FAYBIT","url":"https://faybit.vercel.app/typescript-learning/typescript-learning.html","provider":{"@type":"Organization","name":"FAYBIT","url":"https://faybit.vercel.app/"}}}]}</script>
+  </head>
+  <body class="lp">
+    <a class="lp-skip" href="#main">Skip to content</a>
+    <header class="lp-top">
+      <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
+      <nav class="lp-nav" aria-label="TypeScript"><a href="/en/typescript-learning/lessons/index.html">Lessons</a><a href="/typescript-learning/lessons/ts-08.html" hreflang="ar" lang="ar">العربية</a></nav>
+    </header>
+    <main id="main" class="lp-main">
+      <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/typescript-learning/lessons/index.html">TypeScript</a></nav>
+      <p class="lp-eyebrow">Lesson 8 of 28</p>
+      <h1 class="lp-h1">Narrowing and type guards</h1>
+      <p class="lp-lead">How the compiler narrows with typeof, instanceof, in and truthiness, and writing custom type guards with &lt;code&gt;is&lt;/code&gt; and assertion functions.</p>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-8">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <div class="lp-body lesson-content">
+<div lang="en" dir="ltr"><article class="content-card"><h2>Built-in narrowing</h2><p>Narrowing is the compiler knowing a more precise type inside a branch of code. The tools: <code>typeof x === "string"</code> for primitives, <code>x instanceof Date</code> for classes, <code>"swim" in animal</code> for a property's existence, comparison with a literal, a truthiness check <code>if (x)</code> which excludes <code>null</code> and <code>undefined</code>, and <code>Array.isArray</code>. The compiler follows control flow so it understands an early <code>return</code>: after <code>if (!x) return;</code> the <code>x</code> is non-empty.</p></article><article class="content-card"><h2>Custom type guards</h2><p>When the built-in checks are not enough you write a function whose return type is a "type predicate" <code>(x: unknown): x is User</code>. If it returns <code>true</code> the compiler narrows the variable to <code>User</code> in the caller. You are responsible for the check inside being correct; the compiler trusts you, so a function that always returns <code>true</code> lies to the types. There are also assertion functions <code>asserts x is User</code> which throw if the check fails and narrow the following lines.</p></article><article class="content-card"><h2>Common pitfalls</h2><p>(1) A truthiness check also excludes <code>0</code> and <code>""</code> so do not use it for numbers; use <code>!== undefined</code>. (2) Narrowing is lost inside callbacks for mutable <code>let</code> variables, so use <code>const</code>. (3) <code>typeof null</code> gives <code>"object"</code> so check <code>null</code> separately. (4) A wrong type guard is more dangerous than <code>as</code> because it looks safe.</p></article></div>
+<article class="body-card"></article>
+<article class="body-card key-card"><p>Narrow before use, write precise type guards, and remember the compiler trusts what you declare.</p></article>
+<article class="example-card">
+<div class="example-header">
+<div><span>Code example</span><h2>TypeScript code</h2></div>
+</div>
+<pre dir="ltr"><code>function size(x: string | string[] | null): number {
+if (x === null) return 0;
+if (typeof x === "string") return x.length;
+return x.length; // here x is string[]
+}
+console.log(size(null), size("abc"), size(["a", "b"]));
+class Cat { meow() { return "meow"; } }
+class Dog { bark() { return "woof"; } }
+function speak(a: Cat | Dog): string {
+return a instanceof Cat ? a.meow() : a.bark();
+}
+console.log(speak(new Cat()), speak(new Dog()));
+interface User { name: string; age: number }
+function isUser(v: unknown): v is User {
+return typeof v === "object" &amp;&amp; v !== null &amp;&amp;
+typeof (v as User).name === "string" &amp;&amp;
+typeof (v as User).age === "number";
+}
+const raw: unknown = JSON.parse('{"name":"Sara","age":30}');
+if (isUser(raw)) console.log(raw.name.toUpperCase(), raw.age + 1);
+else console.log("not a user");
+function assertString(v: unknown): asserts v is string {
+if (typeof v !== "string") throw new TypeError("expected string");
+}
+const maybe: unknown = "typed";
+assertString(maybe);
+console.log(maybe.length);
+const count: number | undefined = 0;
+console.log(count ? "truthy" : "falsy", count !== undefined ? "defined" : "missing");</code></pre>
+</article>
+<article class="result-card">
+<div class="result-preview"><div class="result-static"><pre dir="ltr">0 3 2
+meow woof
+SARA 31
+5
+falsy defined</pre></div></div>
+</article>
+<section class="explanation-card">
+<h3>Understanding the code</h3>
+<div><p><code>size</code> narrows in three stages: <code>null</code> first then <code>typeof</code>, leaving <code>string[]</code>. <code>instanceof</code> narrows to the class. <code>isUser</code> turns <code>unknown</code> into <code>User</code> after a real check of every property. <code>assertString</code> throws if the value is not a string and afterwards <code>maybe</code> is a string. The last two lines show that truthiness treats <code>0</code> as false while <code>!== undefined</code> knows it is defined.</p></div>
+</section>
+<article class="practice-card">
+<div class="practice-header">
+<div><span>Try it yourself</span><h2>Try it yourself</h2></div>
+</div>
+<p class="practice-description">Write a type guard named &lt;code&gt;isNumberArray&lt;/code&gt; that checks a value is an array whose elements are all numbers, then try it on &lt;code&gt;[1,2]&lt;/code&gt;.</p>
+<div class="practice-output">
+<span>Output</span>
+<div aria-live="polite">The result will appear here.</div>
+</div>
+</article>
+<section class="deep-zone"><h2 class="deep-zone-title">Go deeper</h2><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Control flow analysis</h2><p>The compiler does not only check the direct branches; it builds a flow graph for every function and computes each variable's type at each point. So it understands <code>return</code>, throw, continue, <code>||</code>, <code>&amp;&amp;</code> and <code>??</code>. This also explains why narrowing is lost after a call that might modify a shared <code>let</code> variable.</p><pre><code>function f(x: string | number | null) {
+if (x == null) return;        // removes null and undefined
+if (typeof x === "number") return x.toFixed();
+return x.toUpperCase();       // string here
+}</code></pre></article><article class="content-card deep-card"><div class="info-label">Go deeper</div><h2>Validating external data: type guard or library?</h2><p>Writing a manual type guard for a large object is tedious and error-prone. Libraries such as Zod and Valibot define one schema from which the type is inferred (<code>z.infer</code>) and the data is validated at run time, so definition and check never drift apart. They are used at the system boundary: API responses, config files and form input. We return to this in the error handling lesson.</p></article><article class="content-card iq-card"><div class="info-label">Interview questions</div><h2>Interview questions</h2><p>Questions that keep coming up in job interviews. Answer out loud first, then open the model answer.</p><details class="iq iq-junior"><summary><span class="iq-lv">Junior</span><span class="iq-q">What is type narrowing?</span></summary><div class="iq-a"><p>The compiler inferring a more precise type for a variable inside a branch after a check such as <code>typeof</code>.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">When do you write a custom type guard?</span></summary><div class="iq-a"><p>When built-in checks are not enough, such as verifying the shape of an external object; I return <code>v is T</code> and genuinely check the properties.</p></div></details><details class="iq iq-mid"><summary><span class="iq-lv">Mid</span><span class="iq-q">What is the difference between <code>x is T</code> and <code>asserts x is T</code>?</span></summary><div class="iq-a"><p>The first returns a boolean and narrows inside the condition; the second returns no value but throws on failure and narrows everything after it.</p></div></details><details class="iq iq-senior"><summary><span class="iq-lv">Senior</span><span class="iq-q">Why might <code>as</code> sometimes be better than a weak type guard?</span></summary><div class="iq-a"><p>Both are unsafe, but <code>as</code> is visibly an assumption to a reviewer, while a guard returning true without a real check gives a false sense of safety. Best is real validation with a schema library.</p></div></details></article><article class="content-card refs-card"><div class="info-label">Trusted references</div><h2>Trusted references</h2><ul class="refs"><li><a href="https://www.typescriptlang.org/docs/handbook/2/narrowing.html" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Narrowing</span></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/functions.html#assertion-functions" target="_blank" rel="noopener noreferrer"><span class="refs-src">TypeScript Docs</span><span class="refs-t" dir="auto">TypeScript Handbook: Assertion Functions</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof" target="_blank" rel="noopener noreferrer"><span class="refs-src">MDN Web Docs</span><span class="refs-t" dir="auto">MDN: typeof</span></a></li><li><a href="https://www.w3schools.com/typescript/typescript_casting.php" target="_blank" rel="noopener noreferrer"><span class="refs-src">W3Schools</span><span class="refs-t" dir="auto">W3Schools: TypeScript Casting</span></a></li></ul></article></section>
+<section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What does &lt;code&gt;if (x)&lt;/code&gt; exclude when &lt;code&gt;x: number | undefined&lt;/code&gt;?</strong></p><ul><li>&lt;code&gt;undefined&lt;/code&gt; and also &lt;code&gt;0&lt;/code&gt;</li><li>&lt;code&gt;undefined&lt;/code&gt; only</li><li>Nothing</li><li>All numbers</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;undefined&lt;/code&gt; and also &lt;code&gt;0&lt;/code&gt;</strong></p></details></li><li><p><strong>What does &lt;code&gt;v is User&lt;/code&gt; mean in a return type?</strong></p><ul><li>If it returns true then v is of type User</li><li>The function returns a User object</li><li>It converts v to User at run time</li><li>It forbids null</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>If it returns true then v is of type User</strong></p></details></li><li><p><strong>What is the limitation of &lt;code&gt;typeof x === &quot;object&quot;&lt;/code&gt;?</strong></p><ul><li>It also includes &lt;code&gt;null&lt;/code&gt; and arrays</li><li>It does not work for objects</li><li>It throws</li><li>It works for functions only</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It also includes &lt;code&gt;null&lt;/code&gt; and arrays</strong></p></details></li><li><p><strong>What is wrong with this type guard? &lt;code&gt;function isStr(v: unknown): v is string { return true; }&lt;/code&gt;</strong></p><ul><li>It lies to the compiler: it narrows every value to string without checking</li><li>It does not compile</li><li>It slows the program</li><li>Nothing, it is correct</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It lies to the compiler: it narrows every value to string without checking</strong></p><p>The compiler does not verify the body of a predicate function, so you carry the correctness; here non-string values will be treated as strings at run time.</p></details></li><li><p><strong>Why might narrowing be lost inside a callback?</strong></p><ul><li>Because a &lt;code&gt;let&lt;/code&gt; variable may change before the callback runs</li><li>Because callbacks do not support types</li><li>Because TypeScript disables narrowing in functions</li><li>Because const prevents narrowing</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Because a &lt;code&gt;let&lt;/code&gt; variable may change before the callback runs</strong></p><p>With &lt;code&gt;const&lt;/code&gt; narrowing persists because the value cannot change; with &lt;code&gt;let&lt;/code&gt; the compiler may fall back to the wider type to be safe.</p></details></li><li><p><strong>What is the type of &lt;code&gt;x&lt;/code&gt; after &lt;code&gt;if (typeof x === &quot;string&quot;) return;&lt;/code&gt; when &lt;code&gt;x: string | number&lt;/code&gt;?</strong></p><ul><li>&lt;code&gt;number&lt;/code&gt;</li><li>&lt;code&gt;string&lt;/code&gt;</li><li>&lt;code&gt;never&lt;/code&gt;</li><li>&lt;code&gt;string | number&lt;/code&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;code&gt;number&lt;/code&gt;</strong></p><p>The early return removes string from the remaining path and the compiler understands this via flow analysis.</p></details></li></ol></section>
+      </div>
+      <p class="lp-cta"><a class="lp-btn" href="/typescript-learning/typescript-learning.html#lesson-8">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <nav class="lp-pager" aria-label="All lessons in this course">
+        <a rel="prev" href="/en/typescript-learning/lessons/ts-07.html"><small>Previous lesson</small><strong>Unions, intersections and discriminated unions</strong></a>
+        <a rel="next" href="/en/typescript-learning/lessons/ts-09.html"><small>Next lesson</small><strong>Generics I: the basics</strong></a>
+      </nav>
+      <p class="lp-all"><a href="/en/typescript-learning/lessons/index.html">All lessons in this course</a></p>
+    </main>
+  </body>
+</html>
