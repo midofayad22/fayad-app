@@ -429,4 +429,68 @@ console.log(toPublic({ id: 1, name: "Sara", email: "s@x.com" }));`,
       [["هل <code>Readonly&lt;T&gt;</code> عميق؟", "Is <code>Readonly&lt;T&gt;</code> deep?"], [["لا، سطحي فقط", "No, shallow only"], ["نعم", "Yes"], ["فقط للمصفوفات", "Only for arrays"], ["يعتمد على strict", "Depends on strict"]], 0],
     ],
   },
+  {
+    t: ["أنواع القوالب النصية (Template Literal Types)", "Template literal types"],
+    d: ["بناء أنواع نصية بقالب <code>`on${string}`</code>، وCapitalize وUppercase، وتوليد أسماء أحداث ومسارات، وتحليل النصوص بـ infer.", "Building string types with a template <code>`on${string}`</code>, Capitalize and Uppercase, generating event names and routes, and parsing strings with infer."],
+    s: [
+      [["القوالب النصية كأنواع", "Template strings as types"], [
+        "<p>مثل قالب JavaScript لكن على مستوى الأنواع: <code>type Greeting = `hello ${string}`</code> يقبل كل نص يبدأ بـ <code>hello </code>. وعند وضع union داخل القالب يُنتج حاصل الضرب: <code>`${\"a\"|\"b\"}-${1|2}`</code> يعطي أربع قيم <code>\"a-1\" | \"a-2\" | \"b-1\" | \"b-2\"</code>. وأنواع المعالجة <code>Uppercase</code> و<code>Lowercase</code> و<code>Capitalize</code> و<code>Uncapitalize</code> تحوّل الحرفيات.</p>",
+        "<p>Like a JavaScript template but at the type level: <code>type Greeting = `hello ${string}`</code> accepts any string beginning with <code>hello </code>. Putting unions inside a template produces the cross product: <code>`${\"a\"|\"b\"}-${1|2}`</code> gives four values <code>\"a-1\" | \"a-2\" | \"b-1\" | \"b-2\"</code>. The intrinsic types <code>Uppercase</code>, <code>Lowercase</code>, <code>Capitalize</code> and <code>Uncapitalize</code> transform literals.</p>"]],
+      [["توليد الأنواع: الأحداث والمسارات", "Generating types: events and routes"], [
+        "<p>مع mapped types وإعادة التسمية بـ <code>as</code> تولّد واجهات كاملة: لكل خاصية <code>name</code> حدث <code>onNameChange</code>. وفي أنظمة الأحداث تضمن أن اسم الحدث مكتوب بشكل صحيح ويُعطى المستمع نوع الحمولة المناسب. وتُستخدم المسارات المنمّطة مثل <code>`/users/${number}`</code> لوصف عناوين API.</p>",
+        "<p>With mapped types and renaming via <code>as</code> you generate whole interfaces: for each property <code>name</code> an event <code>onNameChange</code>. In event systems you make sure the event name is spelled correctly and the listener gets the right payload type. Patterned paths such as <code>`/users/${number}`</code> are used to describe API URLs.</p>"]],
+      [["التحليل بـ infer", "Parsing with infer"], [
+        "<p>تستطيع تفكيك نص حرفي: <code>type Id&lt;S&gt; = S extends `user_${infer N}` ? N : never</code>. وتكرارًا تقسّم نصًا على فاصل: <code>Split&lt;\"a.b.c\", \".\"&gt;</code>. هذه أقوى أداة لكنها تُستخدم بحذر؛ مكتبات التوجيه (routers) تستعملها لاستخراج أسماء معاملات المسار <code>:id</code> وتجعلها مفتاحًا في كائن النتيجة.</p>",
+        "<p>You can take apart a literal string: <code>type Id&lt;S&gt; = S extends `user_${infer N}` ? N : never</code>. Recursively you split a string on a separator: <code>Split&lt;\"a.b.c\", \".\"&gt;</code>. It is the most powerful tool but to be used carefully; router libraries use it to extract path parameter names <code>:id</code> and make them keys of the result object.</p>"]],
+    ],
+    key: ["القوالب النصية تحوّل قواعد التسمية إلى أنواع يفحصها المترجم، وinfer يفككها.", "Template literal types turn naming conventions into types the compiler checks, and infer takes them apart."],
+    code: `type Greeting = \`hello \${string}\`;
+const g: Greeting = "hello world";
+// @ts-expect-error does not start with "hello "
+const bad: Greeting = "hi there";
+
+type Side = "top" | "bottom";
+type Axis = "left" | "right";
+type Corner = \`\${Side}-\${Axis}\`;
+const c: Corner = "top-left";
+console.log(g, c);
+
+type Events<T> = {
+  [K in keyof T & string as \`on\${Capitalize<K>}Change\`]: (value: T[K]) => void;
+};
+type Form = { name: string; age: number };
+const handlers: Events<Form> = {
+  onNameChange: (v) => console.log("name ->", v.toUpperCase()),
+  onAgeChange: (v) => console.log("age ->", v + 1),
+};
+handlers.onNameChange("sara");
+handlers.onAgeChange(30);
+
+type Params<S extends string> =
+  S extends \`\${string}:\${infer P}/\${infer Rest}\` ? P | Params<\`/\${Rest}\`>
+  : S extends \`\${string}:\${infer P}\` ? P
+  : never;
+type RouteParams = Params<"/users/:id/posts/:postId">; // "id" | "postId"
+const p: RouteParams[] = ["id", "postId"];
+console.log(p);
+
+type Upper = Uppercase<"get"> | Lowercase<"POST">;
+const methods: Upper[] = ["GET", "post"];
+console.log(methods.join(","), bad);`,
+    out: "hello world top-left\nname -> SARA\nage -> 31\n[ 'id', 'postId' ]\nGET,post hi there",
+    exp: [
+      "<p><code>Corner</code> يولّد أربع قيم من ضرب مجموعتين. <code>Events&lt;T&gt;</code> يحوّل كل خاصية إلى معالج اسمه <code>on…Change</code> ونوع وسيطه نوع الخاصية، فيعرف المترجم أن <code>v</code> نص في <code>onNameChange</code> ورقم في <code>onAgeChange</code>. <code>Params</code> يستخرج <code>id</code> و<code>postId</code> من المسار بالتكرار. وطبع <code>bad</code> يظهر لأن الأنواع تُمحى رغم رفض المترجم.</p>",
+      "<p><code>Corner</code> generates four values from the product of two sets. <code>Events&lt;T&gt;</code> turns each property into a handler named <code>on…Change</code> with the property's type as its argument, so the compiler knows <code>v</code> is a string in <code>onNameChange</code> and a number in <code>onAgeChange</code>. <code>Params</code> extracts <code>id</code> and <code>postId</code> from the path recursively. Printing <code>bad</code> works because types are erased even though the compiler rejects it.</p>",
+    ],
+    prompt: ["عرّف نوع <code>Getter&lt;N extends string&gt;</code> يعطي <code>get${Capitalize&lt;N&gt;}</code> واستخدمه لنوع <code>\"get\" + \"Name\"</code> ثم اطبع قيمة من هذا النوع.", "Define a type <code>Getter&lt;N extends string&gt;</code> giving <code>get${Capitalize&lt;N&gt;}</code> and use it for the type <code>getName</code>, then print a value of that type."],
+    starter: `type Getter<N extends string> = \`get\${Capitalize<N>}\`;
+
+const name: Getter<"name"> = "getName";
+console.log(name);`,
+    q: [
+      [["كم قيمة يعطي <code>`${\"a\"|\"b\"}${1|2}`</code>؟", "How many values does <code>`${\"a\"|\"b\"}${1|2}`</code> give?"], [["4", "4"], ["2", "2"], ["3", "3"], ["1", "1"]], 0],
+      [["ما وظيفة <code>Capitalize&lt;\"abc\"&gt;</code>؟", "What does <code>Capitalize&lt;\"abc\"&gt;</code> do?"], [["يعطي النوع <code>\"Abc\"</code>", "Gives the type <code>\"Abc\"</code>"], ["يحوّل الكل لكبير", "Uppercases everything"], ["يحذف الحرف الأول", "Removes the first letter"], ["يعطي string", "Gives string"]], 0],
+      [["أين تُستخدم هذه الأنواع عادةً؟", "Where are these types typically used?"], [["أسماء الأحداث والمسارات ومفاتيح مولَّدة", "Event names, routes and generated keys"], ["حسابات وقت التشغيل", "Run-time calculations"], ["ربط قاعدة البيانات", "Database connection"], ["الأنماط الشكلية CSS", "CSS styling"]], 0],
+    ],
+  },
 ];

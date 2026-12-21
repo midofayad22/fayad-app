@@ -86,4 +86,18 @@ export const EXTRA = {
       "المفتاح من union حرفي يجعل كل عضو خاصية مطلوبة، فإذا أضفت عضوًا جديدًا يظهر خطأ حتى تعرّفه.",
       "A literal-union key makes every member a required property, so adding a new member causes an error until you define it."),
   ],
+  "ts-14": [
+    Q("ماذا يحدث مع <code>type T = `${string}-${string}`; const x: T = \"a-b-c\";</code>؟", "What happens with <code>type T = `${string}-${string}`; const x: T = \"a-b-c\";</code>?",
+      [["مقبول: يكفي وجود شرطة واحدة على الأقل", "Accepted: at least one dash is enough"], ["مرفوض لأن فيه شرطتين", "Rejected since it has two dashes"], ["مقبول فقط بـ as", "Accepted only with as"], ["يتحول إلى never", "Becomes never"]], 0,
+      "<code>${string}</code> قد يضم شرطات أيضًا فالمطابقة مرنة.",
+      "<code>${string}</code> may include dashes too so matching is flexible."),
+    Q("ما سبب بطء الترجمة عند وضع union كبير داخل قالب؟", "Why does compilation slow down with a big union inside a template?",
+      [["حاصل الضرب ينمو بسرعة وقد يتجاوز الحد المسموح", "The cross product grows fast and may exceed the allowed limit"], ["لأن النصوص بطيئة", "Because strings are slow"], ["لأن infer ممنوع", "Because infer is forbidden"], ["لأن القوالب تُنفذ وقت التشغيل", "Because templates run at run time"]], 0,
+      "اتحادان من 100 عضو يعطيان 10000 حالة، وهناك حد قرابة 100 ألف عضو.",
+      "Two unions of 100 members give 10000 cases, and there is a limit of about 100 thousand members."),
+    Q("ما ناتج <code>type X = \"user_42\" extends `user_${infer N}` ? N : never</code>؟", "What is <code>type X = \"user_42\" extends `user_${infer N}` ? N : never</code>?",
+      [["<code>\"42\"</code>", "<code>\"42\"</code>"], ["<code>42</code>", "<code>42</code>"], ["<code>never</code>", "<code>never</code>"], ["<code>string</code>", "<code>string</code>"]], 0,
+      "infer داخل قالب نصي يلتقط جزءًا نصيًا حرفيًا؛ للحصول على رقم استخدم <code>${infer N extends number}</code>.",
+      "infer inside a template captures a literal string part; to get a number use <code>${infer N extends number}</code>."),
+  ],
 };

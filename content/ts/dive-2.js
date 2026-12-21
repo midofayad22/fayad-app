@@ -195,4 +195,35 @@ type StrictOmit<T, K extends keyof T> = Omit<T, K>;`)]),
       ts("handbook/2/mapped-types.html", "الدليل: Mapped Types", "TypeScript Handbook: Mapped Types"),
       w3("typescript_utility_types.php", "W3Schools: Utility Types", "W3Schools: TypeScript Utility Types"),
       mdn("Glossary/Shallow_copy", "MDN: النسخ السطحي", "MDN: Shallow copy")]),
+  "ts-14": E(
+    [dp("نمط الأحداث الآمن (typed emitter)", "The type-safe event pattern (typed emitter)",
+      ["بدل <code>on(name: string, fn: Function)</code> تعرّف خريطة أحداث <code>type Events = { login: {id: number}; logout: void }</code> ويكون <code>on&lt;K extends keyof Events&gt;(name: K, fn: (p: Events[K]) =&gt; void)</code>. فالاسم الخاطئ يُرفض ونوع الحمولة يُستنتج من الاسم. ويمكن توليد أسماء <code>onLogin</code> بالقالب النصي. سنبني نسخة كاملة في درس الأنماط الآمنة.",
+        pre(`type Events = { login: { id: number }; logout: undefined };
+declare function on<K extends keyof Events>(
+  name: K, fn: (payload: Events[K]) => void): void;
+on("login", (p) => p.id);   // p is { id: number }`)],
+      ["Instead of <code>on(name: string, fn: Function)</code> you define an event map <code>type Events = { login: {id: number}; logout: void }</code> and <code>on&lt;K extends keyof Events&gt;(name: K, fn: (p: Events[K]) =&gt; void)</code>. A wrong name is rejected and the payload type is inferred from the name. Names like <code>onLogin</code> can be generated with the template literal. We build a full version in the type-safe patterns lesson.",
+        pre(`type Events = { login: { id: number }; logout: undefined };
+declare function on<K extends keyof Events>(
+  name: K, fn: (payload: Events[K]) => void): void;
+on("login", (p) => p.id);   // p is { id: number }`)]),
+     dp("حدود الأنواع النصية", "Limits of string types",
+      ["الأنواع النصية تفحص <em>الشكل</em> لا <em>المعنى</em>: <code>`${number}px`</code> يقبل <code>\"1e3px\"</code> و<code>\"-5px\"</code>. ولا تتحقق من وجود الملف أو صحة البريد. استعملها لحراسة الاتفاقيات (التسمية، البادئات) لا للتحقق الأمني من المدخلات؛ هذا يحتاج فحصًا وقت التشغيل."],
+      ["String types check <em>shape</em> not <em>meaning</em>: <code>`${number}px`</code> accepts <code>\"1e3px\"</code> and <code>\"-5px\"</code>. They do not verify that a file exists or an email is valid. Use them to guard conventions (naming, prefixes), not for security validation of input; that needs a run-time check."])],
+    [iq("junior", "ما الـ template literal types؟", "What are template literal types?",
+        "أنواع نصية تُبنى بقالب مثل <code>`on${string}`</code> وتقبل كل النصوص المطابقة للشكل.",
+        "String types built with a template like <code>`on${string}`</code> that accept all strings matching the pattern."),
+      iq("mid", "كيف تولّد أسماء getters من خصائص نوع؟", "How do you generate getter names from a type's properties?",
+        "mapped type مع <code>as</code>: <code>[K in keyof T as `get${Capitalize&lt;K &amp; string&gt;}`]: () =&gt; T[K]</code>.",
+        "A mapped type with <code>as</code>: <code>[K in keyof T as `get${Capitalize&lt;K &amp; string&gt;}`]: () =&gt; T[K]</code>."),
+      iq("mid", "لماذا نكتب <code>K &amp; string</code> داخل القالب؟", "Why write <code>K &amp; string</code> inside the template?",
+        "لأن <code>keyof T</code> قد يشمل number وsymbol، والقالب لا يقبل إلا string وnumber وbigint وboolean، فالتقاطع مع string يضيّق المفاتيح لنصوص.",
+        "Because <code>keyof T</code> may include number and symbol, and the template accepts only string, number, bigint and boolean, so intersecting with string narrows keys to strings."),
+      iq("senior", "كيف تستخرج معاملات المسار من <code>\"/a/:id/b/:slug\"</code> وتبني كائنًا؟", "How do you extract path params from <code>\"/a/:id/b/:slug\"</code> and build an object?",
+        "نوع تكراري Params كالمثال يعطي union أسماء المعاملات، ثم <code>Record&lt;Params&lt;S&gt;, string&gt;</code> يكوّن الكائن؛ هذا ما تفعله الراوترات الحديثة.",
+        "A recursive Params type like the example gives the union of parameter names, then <code>Record&lt;Params&lt;S&gt;, string&gt;</code> builds the object; this is what modern routers do.")],
+    [ts("handbook/2/template-literal-types.html", "الدليل: Template Literal Types", "TypeScript Handbook: Template Literal Types"),
+      ts("release-notes/typescript-4-1.html", "ملاحظات 4.1", "Release notes 4.1"),
+      ts("handbook/2/mapped-types.html#key-remapping-via-as", "الدليل: إعادة تسمية المفاتيح", "TypeScript Handbook: Key Remapping via as"),
+      mdn("Web/JavaScript/Reference/Template_literals", "MDN: Template literals", "MDN: Template literals")]),
 };
