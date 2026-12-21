@@ -71,4 +71,18 @@ export const EXTRA = {
       "يكتشف أخطاء مثل تمرير نص إلى input رقمي أو استخدام خاصية غير موجودة.",
       "It finds errors such as passing a string to a numeric input or using a missing property."),
   ],
+  "ts-27": [
+    Q("ماذا يحدث لـ <code>@ts-expect-error</code> إذا أُصلح الخطأ تحته؟", "What happens to <code>@ts-expect-error</code> if the error below it is fixed?",
+      [["يُبلغ المترجم بخطأ «Unused @ts-expect-error»", "The compiler reports an \"Unused @ts-expect-error\" error"], ["لا شيء", "Nothing"], ["يُحذف تلقائيًا", "It is removed automatically"], ["يمنع الترجمة للأبد", "It blocks compilation forever"]], 0,
+      "هذا ما يجعله أنسب للديون المؤقتة من <code>@ts-ignore</code> الصامت.",
+      "This is what makes it better for temporary debt than the silent <code>@ts-ignore</code>."),
+    Q("لماذا يفضّل البدء من الملفات الطرفية (leaf) عند الترحيل؟", "Why start with leaf files when migrating?",
+      [["لأنها لا تعتمد على ملفات غير محوّلة فتُكتب أنواعها بلا انتظار", "Because they do not depend on unconverted files so their types are written without waiting"], ["لأنها الأصعب", "Because they are the hardest"], ["لأنها الأكبر", "Because they are the largest"], ["لا فرق", "No difference"]], 0,
+      "ثم تعتمد الملفات الأعلى على أنواع جاهزة وتتحسن دقة الاستنتاج صعودًا.",
+      "Then higher files rely on ready types and inference accuracy improves upward."),
+    Q("ما خطر تحويل الكل إلى <code>any</code> لإسكات الأخطاء؟", "What is the risk of turning everything to <code>any</code> to silence errors?",
+      [["تفقد الفائدة وتظهر أخطاء وقت التشغيل التي كان يمكن منعها", "You lose the benefit and run-time errors that could have been prevented appear"], ["لا خطر", "No risk"], ["يبطئ الترجمة", "It slows compilation"], ["يمنع التشغيل", "It prevents running"]], 0,
+      "استخدم <code>unknown</code> ثم ضيّق، وراقب انتشار any بقواعد lint.",
+      "Use <code>unknown</code> then narrow, and watch any spreading with lint rules."),
+  ],
 };

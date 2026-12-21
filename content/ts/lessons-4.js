@@ -451,4 +451,71 @@ console.log(em.log);`,
       [["هل يتحقق <code>http.get&lt;User[]&gt;(url)</code> من الرد وقت التشغيل؟", "Does <code>http.get&lt;User[]&gt;(url)</code> validate the response at run time?"], [["لا، هو معامل نوع فقط", "No, it is only a type parameter"], ["نعم دائمًا", "Yes always"], ["فقط في الوضع الصارم", "Only in strict mode"], ["فقط مع RxJS", "Only with RxJS"]], 0],
     ],
   },
+  {
+    t: ["ترحيل مشروع JavaScript إلى TypeScript", "Migrating a JavaScript project to TypeScript"],
+    d: ["خطة تدريجية: allowJs وcheckJs وJSDoc، وإعادة تسمية الملفات واحدًا واحدًا، ومعالجة any الموروث، ورفع الصرامة، وأدوات مساعدة، وأخطاء الترحيل الشائعة.", "A gradual plan: allowJs, checkJs and JSDoc, renaming files one at a time, handling inherited any, raising strictness, helper tools, and common migration mistakes."],
+    s: [
+      [["لا تُعد الكتابة دفعة واحدة", "Do not rewrite everything at once"], [
+        "<p>الترحيل الناجح تدريجي ويبقي المنتج يعمل طوال الوقت. الخطوات: (1) أضف <code>tsconfig.json</code> مع <code>allowJs: true</code> و<code>checkJs: false</code> و<code>noEmit: true</code> وثبّت <code>typescript</code>. (2) شغّل الفحص ليتأكد أن الأدوات تعمل. (3) أضف <code>@types/*</code> للمكتبات. (4) حوّل الملفات واحدًا واحدًا من <code>.js</code> إلى <code>.ts</code> بدءًا من الوحدات الطرفية (utils والنماذج) صعودًا نحو الأعلى. (5) في كل خطوة تبقى الاختبارات خضراء ويُدمج التغيير الصغير بسرعة.</p>",
+        "<p>A successful migration is gradual and keeps the product working all the time. The steps: (1) add <code>tsconfig.json</code> with <code>allowJs: true</code>, <code>checkJs: false</code> and <code>noEmit: true</code> and install <code>typescript</code>. (2) run the check to make sure the tooling works. (3) add <code>@types/*</code> for libraries. (4) convert files one at a time from <code>.js</code> to <code>.ts</code> starting from leaf modules (utils and models) working upward. (5) at each step tests stay green and the small change is merged quickly.</p>"]],
+      [["JSDoc وcheckJs: فحص بلا إعادة تسمية", "JSDoc and checkJs: checking without renaming"], [
+        "<p>مع <code>checkJs: true</code> أو التعليق <code>// @ts-check</code> في أعلى الملف يفحص المترجم ملفات JavaScript مستعينًا بتعليقات JSDoc: <code>/** @param {string} name */</code> و<code>/** @type {import(\"./types\").User} */</code>. طريقة ممتازة لبدء الفائدة قبل التحويل الكامل، وبعض المشاريع تبقى بها دائمًا. ويمكن استيراد الأنواع من ملفات <code>.d.ts</code> إلى JSDoc بـ <code>@typedef</code>.</p>",
+        "<p>With <code>checkJs: true</code> or the comment <code>// @ts-check</code> at the top of a file the compiler checks JavaScript files using JSDoc comments: <code>/** @param {string} name */</code> and <code>/** @type {import(\"./types\").User} */</code>. An excellent way to get value before full conversion, and some projects stay with it permanently. Types can be imported from <code>.d.ts</code> files into JSDoc with <code>@typedef</code>.</p>"]],
+      [["الأخطاء الشائعة ورفع الصرامة", "Common pitfalls and raising strictness"], [
+        "<p>(1) تحويل الكل بـ <code>any</code> ثم نسيانه: استخدم <code>unknown</code> للمجهول وسجّل المتبقي بـ <code>// TODO(types)</code>، وتتبّع عدد <code>any</code> بقاعدة lint. (2) إسكات الأخطاء بـ <code>@ts-ignore</code>: فضّل <code>@ts-expect-error</code> مع شرح لأنه يفشل حين يُصلح الخطأ. (3) البدء بـ strict كاملًا في مشروع ضخم فيغرق الفريق: ابدأ بـ <code>noImplicitAny</code> أو فعّل strict لكل مجلد جديد فقط. (4) كتابة أنواع تخالف الواقع: تحقق من البيانات القادمة من الخارج. (5) مقاومة الفريق: درّبهم وابدأ بنجاح صغير. والهدف النهائي: كل الملفات <code>.ts</code> و<code>strict: true</code> و<code>allowJs: false</code>.</p>",
+        "<p>(1) Converting everything with <code>any</code> then forgetting it: use <code>unknown</code> for the unknown and record what is left with <code>// TODO(types)</code>, and track the count of <code>any</code> with a lint rule. (2) Silencing errors with <code>@ts-ignore</code>: prefer <code>@ts-expect-error</code> with an explanation since it fails when the error is fixed. (3) Starting with full strict on a huge project and overwhelming the team: start with <code>noImplicitAny</code> or enable strict for new folders only. (4) Writing types that contradict reality: validate data coming from outside. (5) Team resistance: train them and start with a small success. The end goal: all files <code>.ts</code>, <code>strict: true</code> and <code>allowJs: false</code>.</p>"]],
+    ],
+    key: ["رحّل تدريجيًا: allowJs ثم الملفات الطرفية أولًا، واستخدم @ts-expect-error وunknown، وارفع الصرامة على مراحل.", "Migrate gradually: allowJs then leaf files first, use @ts-expect-error and unknown, and raise strictness in stages."],
+    code: `// BEFORE (JavaScript): function total(items) { return items.reduce((s, i) => s + i.price * i.qty, 0); }
+// AFTER (TypeScript): the same logic with types at the boundary.
+interface LineItem { price: number; qty: number }
+function total(items: LineItem[]): number {
+  return items.reduce((s, i) => s + i.price * i.qty, 0);
+}
+console.log(total([{ price: 5, qty: 2 }, { price: 3, qty: 1 }]));
+
+// Data from outside (like an old JS module) arrives as unknown and is validated:
+function isLineItem(v: unknown): v is LineItem {
+  return typeof v === "object" && v !== null &&
+    typeof (v as LineItem).price === "number" && typeof (v as LineItem).qty === "number";
+}
+function parseCart(raw: unknown): LineItem[] {
+  if (!Array.isArray(raw)) throw new TypeError("cart must be an array");
+  return raw.filter(isLineItem);
+}
+const legacy: unknown = JSON.parse('[{"price":10,"qty":1},{"price":"x","qty":2},{"price":4,"qty":3}]');
+console.log(total(parseCart(legacy)));
+
+// A legacy module typed loosely during migration:
+const legacyApi = { format: (n: unknown) => "$" + Number(n).toFixed(2) } as const;
+console.log(legacyApi.format(total(parseCart(legacy))));
+
+// @ts-expect-error TODO(types): legacy callers still pass strings; remove when fixed
+console.log(total([{ price: "9", qty: 1 }]));
+
+type Migration = { file: string; status: "js" | "checked" | "ts" };
+const plan: Migration[] = [
+  { file: "utils.js", status: "ts" },
+  { file: "cart.js", status: "checked" },
+  { file: "app.js", status: "js" },
+];
+const done = plan.filter((m) => m.status === "ts").length;
+console.log(done + "/" + plan.length + " converted");`,
+    out: "13\n22\n$22.00\n9\n1/3 converted",
+    exp: [
+      "<p>الدالة <code>total</code> انتقلت من JavaScript بنفس المنطق مع نوع <code>LineItem</code> عند الحد. البيانات القديمة تدخل كـ <code>unknown</code> وتمر بـ <code>isLineItem</code> فيُستبعد العنصر الفاسد (<code>price</code> نص). السطر المعلَّم <code>@ts-expect-error</code> هو دين تقني موثّق: يعمل وقت التشغيل لأن الأنواع تُمحى (الضرب يحوّل النص <code>\"9\"</code> إلى رقم فيُطبع <code>9</code>)، ومتى أُصلح المستدعي ظهر خطأ يطالب بحذف التعليق. وآخر القطعة يقيس تقدم الترحيل.</p>",
+      "<p>The <code>total</code> function moved from JavaScript with the same logic and a <code>LineItem</code> type at the boundary. Legacy data enters as <code>unknown</code> and passes through <code>isLineItem</code> so the corrupt item (<code>price</code> a string) is dropped. The line marked <code>@ts-expect-error</code> is documented technical debt: it runs at run time because types are erased (multiplication converts the string <code>\"9\"</code> to a number so <code>9</code> is printed), and once the caller is fixed an error appears asking you to remove the comment. The last part measures migration progress.</p>",
+    ],
+    prompt: ["حوّل هذه الدالة الـ JavaScript إلى TypeScript بنوع صريح: <code>function avg(xs) { return xs.reduce((a,b)=>a+b,0)/xs.length; }</code> ثم اطبع <code>avg([2,4])</code>.", "Convert this JavaScript function to TypeScript with explicit types: <code>function avg(xs) { return xs.reduce((a,b)=>a+b,0)/xs.length; }</code> then print <code>avg([2,4])</code>."],
+    starter: `function avg(xs: number[]): number {
+  return xs.reduce((a, b) => a + b, 0) / xs.length;
+}
+
+console.log(avg([2, 4]));`,
+    q: [
+      [["ما أفضل بداية لترحيل مشروع كبير؟", "What is the best start for migrating a large project?"], [["allowJs وتحويل الملفات الطرفية تدريجيًا", "allowJs and converting leaf files gradually"], ["إعادة كتابة كل شيء دفعة واحدة", "Rewriting everything at once"], ["إيقاف التطوير", "Stopping development"], ["تفعيل كل الأعلام فورًا", "Enabling every flag immediately"]], 0],
+      [["لماذا <code>@ts-expect-error</code> أفضل من <code>@ts-ignore</code>؟", "Why is <code>@ts-expect-error</code> better than <code>@ts-ignore</code>?"], [["يفشل عندما لا يعود الخطأ موجودًا فيُذكّرك بحذفه", "It fails when the error no longer exists, reminding you to remove it"], ["أسرع", "Faster"], ["يخفي أكثر", "Hides more"], ["لا فرق", "No difference"]], 0],
+      [["ما فائدة <code>// @ts-check</code>؟", "What is <code>// @ts-check</code> for?"], [["فحص ملف JavaScript بدون إعادة تسميته", "Checking a JavaScript file without renaming it"], ["حذف الأنواع", "Removing types"], ["تشغيل الاختبارات", "Running tests"], ["ضغط الملف", "Minifying the file"]], 0],
+    ],
+  },
 ];

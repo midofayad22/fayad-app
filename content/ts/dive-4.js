@@ -183,4 +183,39 @@ function Alert(p: AlertProps) {
       doc("https://vuejs.org/guide/typescript/composition-api.html", "Vue: Composition API مع TS", "Vue: TS with Composition API"),
       doc("https://angular.dev/guide/typescript-configuration", "Angular: إعداد TypeScript", "Angular: TypeScript configuration"),
       doc("https://angular.dev/guide/signals", "Angular: Signals", "Angular: Signals")]),
+  "ts-27": E(
+    [dp("JSDoc: أنواع بلا تحويل", "JSDoc: types without conversion",
+      ["بعض الفرق تبقى على JavaScript وتستفيد من TypeScript عبر JSDoc، فلا تحتاج خطوة بناء. <code>@param {string} a</code>، <code>@returns {number}</code>، <code>@typedef {{ id: number }} User</code>، <code>@template T</code> للعامة، و<code>@type {const}</code>. المترجم يفهم معظم أنواع TypeScript داخل التعليقات. العيوب: تعليقات أطول وأقل راحة للأنواع المعقدة. وهو مناسب لمكتبات صغيرة وسكربتات وبدايات الترحيل.",
+        pre(`// @ts-check
+/**
+ * @param {number[]} xs
+ * @returns {number}
+ */
+export function avg(xs) { return xs.reduce((a, b) => a + b, 0) / xs.length; }`)],
+      ["Some teams stay with JavaScript and benefit from TypeScript through JSDoc, with no build step needed. <code>@param {string} a</code>, <code>@returns {number}</code>, <code>@typedef {{ id: number }} User</code>, <code>@template T</code> for generics, and <code>@type {const}</code>. The compiler understands most TypeScript types inside comments. The drawbacks: longer comments and less comfort for complex types. It suits small libraries, scripts and migration starts.",
+        pre(`// @ts-check
+/**
+ * @param {number[]} xs
+ * @returns {number}
+ */
+export function avg(xs) { return xs.reduce((a, b) => a + b, 0) / xs.length; }`)]),
+     dp("قياس تقدم الترحيل", "Measuring migration progress",
+      ["اجعل التقدم مرئيًا: نسبة ملفات <code>.ts</code> إلى الكل، وعدد <code>any</code> الصريحة (قاعدة <code>no-explicit-any</code> بتحذير)، وعدد تعليقات <code>@ts-expect-error</code>. ضعها في لوحة CI أو تقرير أسبوعي. وضع قاعدة «لا يُسمح بملفات JavaScript جديدة» يمنع التراجع أثناء الترحيل."],
+      ["Make progress visible: the ratio of <code>.ts</code> files to all, the count of explicit <code>any</code> (the <code>no-explicit-any</code> rule as a warning), and the number of <code>@ts-expect-error</code> comments. Put them on a CI dashboard or weekly report. A rule \"no new JavaScript files allowed\" prevents regression during the migration."])],
+    [iq("junior", "كيف تبدأ ترحيل مشروع؟", "How do you start migrating a project?",
+        "أضيف tsconfig مع <code>allowJs</code> وأحوّل ملفات صغيرة تدريجيًا مع إبقاء الاختبارات تعمل.",
+        "I add a tsconfig with <code>allowJs</code> and convert small files gradually while keeping tests running."),
+      iq("mid", "ما الفرق بين <code>allowJs</code> و<code>checkJs</code>؟", "What is the difference between <code>allowJs</code> and <code>checkJs</code>?",
+        "<code>allowJs</code> يسمح بوجود ملفات JavaScript في المشروع، و<code>checkJs</code> يفحص أنواعها أيضًا.",
+        "<code>allowJs</code> allows JavaScript files in the project, and <code>checkJs</code> also checks their types."),
+      iq("mid", "كيف تتعامل مع مكتبة بلا أنواع أثناء الترحيل؟", "How do you handle a library without types during migration?",
+        "أثبّت <code>@types/…</code> إن وجدت، وإلا أكتب <code>declare module</code> مؤقتًا ثم تعريفًا صغيرًا لما أستخدمه فعلًا.",
+        "I install <code>@types/…</code> if it exists, otherwise write a temporary <code>declare module</code> then a small declaration for what I actually use."),
+      iq("senior", "كيف تقنع الفريق بالترحيل وتقيس العائد؟", "How do you convince the team to migrate and measure the return?",
+        "أبدأ بوحدة تتكرر فيها الأخطاء وأقيس أخطاء الإنتاج قبل/بعد وزمن مراجعة الشيفرة وإكمال المحرر، وأعرض نجاحًا صغيرًا، وأُبقي الترحيل تدريجيًا بلا توقف عن التطوير.",
+        "I start with a module where bugs recur and measure production errors before/after, code review time and editor completion, show a small win, and keep the migration gradual without stopping development.")],
+    [ts("handbook/migrating-from-javascript.html", "الدليل: الترحيل من JavaScript", "TypeScript Handbook: Migrating from JavaScript"),
+      ts("handbook/type-checking-javascript-files.html", "الدليل: فحص ملفات JS", "TypeScript Handbook: Type Checking JavaScript Files"),
+      ts("handbook/jsdoc-supported-types.html", "الدليل: أنواع JSDoc المدعومة", "TypeScript Handbook: JSDoc Reference"),
+      w3s("typescript_definitely_typed.php", "W3Schools: DefinitelyTyped", "W3Schools: TypeScript Definitely Typed")]),
 };
