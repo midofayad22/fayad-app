@@ -48,4 +48,33 @@ export const DEEP = {
       ts("handbook/2/functions.html#assertion-functions", "الدليل: دوال التوكيد", "TypeScript Handbook: Assertion Functions"),
       mdn("Web/JavaScript/Reference/Operators/typeof", "MDN: typeof", "MDN: typeof"),
       w3("typescript_casting.php", "W3Schools: التحويل", "W3Schools: TypeScript Casting")]),
+  "ts-09": E(
+    [dp("كيف يستنتج المترجم T", "How the compiler infers T",
+      ["يجمع المترجم «مرشحين» لـ T من كل الوسائط ثم يختار نوعًا يناسب الجميع. إن لم يجد (رقم ونص) يأخذ أول مرشح ويشكو من الباقي. يمكنك توجيه الاستنتاج بقيد <code>extends</code> (الدرس التالي) أو بكتابة T صراحة. ويسلك الاستنتاج أيضًا من نوع إرجاع الـ callback كما في <code>map</code> فيجد <code>U</code> من الدالة المُمرَّرة.",
+        pre(`function pick<T>(a: T, b: T): T { return a; }
+pick(1, 2);                        // T = number
+pick<string | number>(1, "a");     // explicit T`)],
+      ["The compiler collects \"candidates\" for T from all arguments then picks a type that fits all. If it finds none (a number and a string) it takes the first candidate and complains about the rest. You can steer inference with an <code>extends</code> constraint (next lesson) or by writing T explicitly. Inference also works from the return type of a callback as in <code>map</code>, finding <code>U</code> from the passed function.",
+        pre(`function pick<T>(a: T, b: T): T { return a; }
+pick(1, 2);                        // T = number
+pick<string | number>(1, "a");     // explicit T`)]),
+     dp("الـ Generics تُمحى", "Generics are erased",
+      ["الأنواع العامة لا وجود لها وقت التشغيل: لا يمكنك كتابة <code>new T()</code> ولا <code>typeof T</code> ولا <code>x instanceof T</code>. إن أردت إنشاء كائن من نوع عام فمرّر <em>الدالة المنشئة</em> كوسيط: <code>create&lt;T&gt;(ctor: new () =&gt; T): T</code>."],
+      ["Generic types do not exist at run time: you cannot write <code>new T()</code>, <code>typeof T</code> or <code>x instanceof T</code>. If you want to create an object of a generic type, pass the <em>constructor</em> as an argument: <code>create&lt;T&gt;(ctor: new () =&gt; T): T</code>."])],
+    [iq("junior", "ما الـ generics؟", "What are generics?",
+        "طريقة لكتابة دوال وأنواع تعمل مع أنواع مختلفة مع الحفاظ على العلاقة بينها، عبر معامل نوع مثل <code>T</code>.",
+        "A way to write functions and types that work with different types while preserving the relationships between them, using a type parameter like <code>T</code>."),
+      iq("junior", "لماذا لا نستخدم any بدلًا من generics؟", "Why not use any instead of generics?",
+        "<code>any</code> يُفقد النوع بعد الدالة، أما generics فتُبقي النوع الدقيق للمخرج وتعطي إكمالًا وفحصًا صحيحين.",
+        "<code>any</code> loses the type after the function, while generics keep the precise output type and give correct completion and checking."),
+      iq("mid", "هل تبقى الأنواع العامة وقت التشغيل؟", "Do generic types survive at run time?",
+        "لا، تُمحى بالكامل عند الترجمة؛ لذلك لا يمكن استخدام <code>T</code> في تعبيرات وقت التشغيل مثل <code>new T()</code>.",
+        "No, they are erased entirely on compilation; so <code>T</code> cannot be used in run-time expressions such as <code>new T()</code>."),
+      iq("senior", "متى يكون معامل النوع علامة سيئة (code smell)؟", "When is a type parameter a code smell?",
+        "حين يظهر مرة واحدة، أو يظهر في نوع الإرجاع فقط (تأكيد نوع مقنّع)، أو حين تتشعب القيود بحيث تصبح التواقيع أصعب قراءة من التكرار.",
+        "When it appears once, or only in the return type (a disguised type assertion), or when constraints branch so much that signatures are harder to read than duplication.")],
+    [ts("handbook/2/generics.html", "الدليل: Generics", "TypeScript Handbook: Generics"),
+      ts("handbook/2/functions.html#generic-functions", "الدليل: الدوال العامة", "TypeScript Handbook: Generic Functions"),
+      w3("typescript_generics.php", "W3Schools: Generics", "W3Schools: TypeScript Generics"),
+      mdn("Web/JavaScript/Reference/Global_Objects/Array/map", "MDN: Array.map", "MDN: Array.prototype.map")]),
 };

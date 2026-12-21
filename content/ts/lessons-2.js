@@ -68,4 +68,71 @@ if (isNumberArray(data)) {
       [["ما حدود <code>typeof x === \"object\"</code>؟", "What is the limitation of <code>typeof x === \"object\"</code>?"], [["يشمل <code>null</code> والمصفوفات أيضًا", "It also includes <code>null</code> and arrays"], ["لا يعمل مع الكائنات", "It does not work for objects"], ["يرمي خطأ", "It throws"], ["يعمل للدوال فقط", "It works for functions only"]], 0],
     ],
   },
+  {
+    t: ["الأنواع العامة (Generics) ١: الأساسيات", "Generics I: the basics"],
+    d: ["كتابة دوال وأنواع قابلة لإعادة الاستخدام بمعامل نوع <code>&lt;T&gt;</code>، وكيف يُستنتج T، وgenerics للواجهات والمصفوفات.", "Writing reusable functions and types with a type parameter <code>&lt;T&gt;</code>, how T is inferred, and generics for interfaces and arrays."],
+    s: [
+      [["لماذا Generics؟", "Why generics?"], [
+        "<p>دالة <code>first(xs: any[]): any</code> تُضيّع العلاقة بين المدخل والمخرج. الـ generics تحافظ عليها: <code>function first&lt;T&gt;(xs: T[]): T | undefined</code>. <code>T</code> «متغير نوع» يُحدد عند الاستدعاء، وغالبًا يستنتجه المترجم من الوسائط فلا تكتبه: <code>first([1,2])</code> يعطي <code>number | undefined</code>. هي أداة لجعل الشيفرة مرنة <em>وآمنة</em> معًا بدل الاختيار بين any والتكرار.</p>",
+        "<p>A function <code>first(xs: any[]): any</code> loses the relation between input and output. Generics keep it: <code>function first&lt;T&gt;(xs: T[]): T | undefined</code>. <code>T</code> is a \"type variable\" fixed at the call, and the compiler usually infers it from the arguments so you do not write it: <code>first([1,2])</code> gives <code>number | undefined</code>. It is the tool for making code flexible <em>and</em> safe instead of choosing between any and duplication.</p>"]],
+      [["أنواع وواجهات عامة", "Generic types and interfaces"], [
+        "<p>يمكن للأنواع أن تأخذ معاملات: <code>interface Box&lt;T&gt; { value: T }</code> و<code>type Pair&lt;A, B&gt; = [A, B]</code>. المصفوفات نفسها عامة (<code>Array&lt;T&gt;</code>) وكذلك <code>Promise&lt;T&gt;</code> و<code>Map&lt;K, V&gt;</code>. ويمكن إعطاء معامل النوع قيمة افتراضية <code>&lt;T = string&gt;</code>. اختر أسماء واضحة عندما يكثر عددها: <code>TItem</code>، <code>TKey</code>.</p>",
+        "<p>Types can take parameters: <code>interface Box&lt;T&gt; { value: T }</code> and <code>type Pair&lt;A, B&gt; = [A, B]</code>. Arrays are generic themselves (<code>Array&lt;T&gt;</code>) and so are <code>Promise&lt;T&gt;</code> and <code>Map&lt;K, V&gt;</code>. A type parameter can have a default <code>&lt;T = string&gt;</code>. Choose clear names when there are many: <code>TItem</code>, <code>TKey</code>.</p>"]],
+      [["قاعدة: استخدم T مرتين على الأقل", "Rule of thumb: use T at least twice"], [
+        "<p>معامل النوع المفيد يربط شيئين: مدخلًا بمخرج، أو وسيطين ببعضهما. إن ظهر <code>T</code> مرة واحدة فقط فغالبًا لا حاجة له: <code>function log&lt;T&gt;(x: T): void</code> تعادل <code>(x: unknown)</code>. وتجنب الإفراط في التجريد: generics معقدة أصعب قراءة من تكرار بسيط.</p>",
+        "<p>A useful type parameter relates two things: an input to an output, or two arguments to each other. If <code>T</code> appears only once it is probably unnecessary: <code>function log&lt;T&gt;(x: T): void</code> is equivalent to <code>(x: unknown)</code>. Avoid over-abstraction: complex generics are harder to read than simple repetition.</p>"]],
+    ],
+    key: ["معامل النوع يربط المدخل بالمخرج. دع المترجم يستنتجه، ولا تستخدمه إن ظهر مرة واحدة.", "A type parameter relates input to output. Let the compiler infer it, and do not use it if it appears once."],
+    code: `function first<T>(xs: T[]): T | undefined {
+  return xs[0];
+}
+const n = first([10, 20]);        // number | undefined
+const s = first(["a", "b"]);      // string | undefined
+console.log(n, s, first([]));
+
+interface Box<T> { value: T }
+const num: Box<number> = { value: 42 };
+const txt: Box<string> = { value: "hi" };
+console.log(num.value + 1, txt.value.toUpperCase());
+
+function pair<A, B>(a: A, b: B): [A, B] {
+  return [a, b];
+}
+const p = pair("age", 30);        // [string, number]
+console.log(p);
+
+function map<T, U>(xs: T[], fn: (x: T) => U): U[] {
+  const out: U[] = [];
+  for (const x of xs) out.push(fn(x));
+  return out;
+}
+const lens = map(["aa", "b", "cccc"], (w) => w.length); // number[]
+console.log(lens);
+
+type Result<T, E = string> = { ok: true; value: T } | { ok: false; error: E };
+function safeDiv(a: number, b: number): Result<number> {
+  return b === 0 ? { ok: false, error: "div by zero" } : { ok: true, value: a / b };
+}
+console.log(safeDiv(6, 3), safeDiv(1, 0));
+
+const cache = new Map<string, Box<number>>();
+cache.set("x", { value: 1 });
+console.log(cache.get("x")?.value);`,
+    out: "10 a undefined\n43 HI\n[ 'age', 30 ]\n[ 2, 1, 4 ]\n{ ok: true, value: 2 } { ok: false, error: 'div by zero' }\n1",
+    exp: [
+      "<p><code>first</code> تحافظ على نوع العناصر: مصفوفة أرقام تعطي رقمًا. <code>map</code> تستخدم معاملين <code>T</code> و<code>U</code> فيُستنتج <code>U</code> من ناتج الدالة (هنا <code>number</code>). <code>Result&lt;T, E = string&gt;</code> نوع عام باتحاد مميَّز ومعامل ثانٍ افتراضي، وهو نمط شائع لإرجاع النجاح أو الخطأ بلا استثناءات. و<code>Map&lt;string, Box&lt;number&gt;&gt;</code> مثال على توليف الأنواع العامة.</p>",
+      "<p><code>first</code> preserves the element type: an array of numbers gives a number. <code>map</code> uses two parameters <code>T</code> and <code>U</code> so <code>U</code> is inferred from the function's result (here <code>number</code>). <code>Result&lt;T, E = string&gt;</code> is a generic discriminated union with a default second parameter, a common pattern for returning success or failure without exceptions. <code>Map&lt;string, Box&lt;number&gt;&gt;</code> shows composing generic types.</p>",
+    ],
+    prompt: ["اكتب دالة عامة <code>last</code> تُرجع آخر عنصر في مصفوفة (أو <code>undefined</code>) ثم اطبع <code>last([1,2,3])</code>.", "Write a generic function <code>last</code> returning the last element of an array (or <code>undefined</code>), then print <code>last([1,2,3])</code>."],
+    starter: `function last<T>(xs: T[]): T | undefined {
+  return xs[xs.length - 1];
+}
+
+console.log(last([1, 2, 3]));`,
+    q: [
+      [["ماذا يفيد <code>&lt;T&gt;</code> في <code>function id&lt;T&gt;(x: T): T</code>؟", "What does <code>&lt;T&gt;</code> do in <code>function id&lt;T&gt;(x: T): T</code>?"], [["يربط نوع المخرج بنوع المدخل", "Ties the output type to the input type"], ["يحوّل x إلى any", "Turns x into any"], ["يجعل الدالة أسرع", "Makes the function faster"], ["يمنع الأرقام", "Forbids numbers"]], 0],
+      [["كيف يُحدَّد T عادةً؟", "How is T usually determined?"], [["يستنتجه المترجم من الوسائط", "The compiler infers it from the arguments"], ["يجب كتابته دائمًا", "It must always be written"], ["يُحدد وقت التشغيل", "It is determined at run time"], ["يساوي any", "It equals any"]], 0],
+      [["متى لا حاجة لمعامل نوع؟", "When is a type parameter unnecessary?"], [["عندما يظهر مرة واحدة فقط", "When it appears only once"], ["عندما تكون الدالة async", "When the function is async"], ["عندما تأخذ مصفوفة", "When it takes an array"], ["أبدًا", "Never"]], 0],
+    ],
+  },
 ];
