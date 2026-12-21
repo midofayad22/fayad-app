@@ -261,4 +261,37 @@ const o: OrderId = u; // allowed: same structure`)]),
       ts("handbook/2/everyday-types.html#differences-between-type-aliases-and-interfaces", "الدليل: type مقابل interface", "TypeScript Handbook: Type Aliases and Interfaces"),
       ts("handbook/declaration-merging.html", "الدليل: دمج التعريفات", "TypeScript Handbook: Declaration Merging"),
       w3("typescript_object_types.php", "W3Schools: أنواع الكائنات", "W3Schools: TypeScript Object Types")]),
+  "ts-07": E(
+    [dp("نمذجة الحالات المستحيلة: اجعلها غير قابلة للتمثيل", "Modelling impossible states: make them unrepresentable",
+      ["بدل <code>{ loading: boolean; data?: T; error?: string }</code> الذي يسمح بـ loading وerror معًا، استخدم اتحادًا مميَّزًا لا يمكن فيه وجود حالة متناقضة. يقل عدد الفحوص <code>if</code> في الواجهة وتختفي أخطاء «عرض البيانات القديمة مع الخطأ». هذا ما يسمى make illegal states unrepresentable.",
+        pre(`type State<T> =
+  | { status: "idle" }
+  | { status: "loading" }
+  | { status: "success"; data: T }
+  | { status: "error"; error: string };`)],
+      ["Instead of <code>{ loading: boolean; data?: T; error?: string }</code>, which allows loading and error together, use a discriminated union in which a contradictory state cannot exist. The number of <code>if</code> checks in the UI drops and bugs like \"showing stale data with the error\" disappear. This is known as making illegal states unrepresentable.",
+        pre(`type State<T> =
+  | { status: "idle" }
+  | { status: "loading" }
+  | { status: "success"; data: T }
+  | { status: "error"; error: string };`)]),
+     dp("التضييق بـ in وبعدة طرق", "Narrowing with in and other ways",
+      ["إن لم يوجد حقل مميِّز، يمكن التضييق بعامل <code>in</code> (<code>\"r\" in s</code>) أو بدالة type guard مخصصة. لكن الحقل الحرفي أوضح وأسرع وأقل عرضة للخطأ عندما تتحكم في تعريف الأنواع."],
+      ["When no discriminant field exists you can narrow with the <code>in</code> operator (<code>\"r\" in s</code>) or a custom type guard. But a literal field is clearer, faster and less error-prone when you control the type definitions."])],
+    [iq("junior", "ما الاتحاد في TypeScript؟", "What is a union in TypeScript?",
+        "نوع يقبل قيمة من عدة أنواع مكتوبة بـ <code>|</code>.",
+        "A type that accepts a value from several types written with <code>|</code>."),
+      iq("mid", "ما الاتحاد المميَّز وفائدته؟", "What is a discriminated union and what is it for?",
+        "اتحاد من كائنات يشترك كلٌّ منها في حقل حرفي يعرّف حالته، فيضيّق المترجم النوع تلقائيًا عند فحص الحقل، ويتيح فحصًا شاملًا لكل الحالات.",
+        "A union of objects that each share a literal field identifying their case, so the compiler narrows the type automatically when the field is checked, and enables exhaustive checking of all cases."),
+      iq("mid", "ما الفرق بين الاتحاد والتقاطع؟", "What is the difference between union and intersection?",
+        "الاتحاد «أو»: القيمة من نوع واحد فقط من الأنواع. التقاطع «و»: القيمة تحقق كل الأنواع معًا.",
+        "A union is \"or\": the value is of just one of the types. An intersection is \"and\": the value satisfies all the types together."),
+      iq("senior", "كيف تضمن أن إضافة حالة جديدة لا تُنسى في كل الأماكن؟", "How do you make sure a new case is never forgotten everywhere?",
+        "بالفحص الشامل: في default أسند القيمة إلى <code>never</code> (أو دالة <code>assertNever</code>)، أو بقاعدة typescript-eslint <code>switch-exhaustiveness-check</code>، فيفشل البناء عند أي حالة غير معالجة.",
+        "With exhaustiveness checking: in default assign the value to <code>never</code> (or an <code>assertNever</code> function), or the typescript-eslint rule <code>switch-exhaustiveness-check</code>, so the build fails on any unhandled case.")],
+    [ts("handbook/2/everyday-types.html#union-types", "الدليل: الاتحادات", "TypeScript Handbook: Union Types"),
+      ts("handbook/2/narrowing.html#discriminated-unions", "الدليل: الاتحادات المميَّزة", "TypeScript Handbook: Discriminated Unions"),
+      ts("handbook/2/objects.html#intersection-types", "الدليل: التقاطعات", "TypeScript Handbook: Intersection Types"),
+      w3("typescript_union_types.php", "W3Schools: الاتحادات", "W3Schools: TypeScript Union Types")]),
 };

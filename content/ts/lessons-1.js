@@ -426,4 +426,81 @@ console.log(label({ title: "Pen", price: 3 }));`,
       [["ما الذي يلتقط الخطأ الإملائي في كائن حرفي مباشر؟", "What catches a typo in a direct object literal?"], [["فحص الخصائص الزائدة", "The excess property check"], ["فحص وقت التشغيل", "A run-time check"], ["الـ readonly", "readonly"], ["الـ any", "any"]], 0],
     ],
   },
+  {
+    t: ["الاتحادات والتقاطعات والاتحادات المميَّزة", "Unions, intersections and discriminated unions"],
+    d: ["نوع يقبل عدة أشكال بـ <code>|</code>، ودمج الأنواع بـ <code>&</code>، والاتحاد المميَّز بحقل <code>kind</code> الذي يجعل الحالات آمنة بالكامل.", "A type accepting several shapes with <code>|</code>, combining types with <code>&</code>, and the discriminated union with a <code>kind</code> field that makes states fully safe."],
+    s: [
+      [["الاتحاد |", "Union |"], [
+        "<p><code>string | number</code> يعني قيمة من أحد النوعين. لا تستطيع استخدام إلا ما هو مشترك بين الأنواع حتى تضيّق: <code>x.toFixed()</code> غير مسموح على <code>string | number</code>. الاتحاد الحرفي <code>\"get\" | \"post\"</code> يصف مجموعة قيم مسموحة. ويمكن أن يكون الاتحاد من كائنات مختلفة.</p>",
+        "<p><code>string | number</code> means a value of one of the two types. You may only use what is common to the types until you narrow: <code>x.toFixed()</code> is not allowed on <code>string | number</code>. A literal union <code>\"get\" | \"post\"</code> describes a set of allowed values. A union can also be made of different objects.</p>"]],
+      [["التقاطع &", "Intersection &"], [
+        "<p><code>A &amp; B</code> نوع يملك كل خصائص A وB معًا. يُستخدم لدمج أشكال: <code>type Saved = Draft &amp; { id: number }</code>. حذار: تقاطع نوعين بخاصية واحدة متعارضة (<code>{a: string} &amp; {a: number}</code>) يجعل <code>a</code> من النوع <code>never</code> فلا يمكن إنشاء قيمة.</p>",
+        "<p><code>A &amp; B</code> is a type that has all the properties of A and B together. It is used to combine shapes: <code>type Saved = Draft &amp; { id: number }</code>. Beware: intersecting two types with one conflicting property (<code>{a: string} &amp; {a: number}</code>) makes <code>a</code> of type <code>never</code> so no value can be created.</p>"]],
+      [["الاتحاد المميَّز والفحص الشامل", "Discriminated unions and exhaustiveness"], [
+        "<p>تعطي كل حالة حقلًا حرفيًا مشتركًا (عادةً <code>kind</code> أو <code>type</code>): <code>{ kind: \"circle\"; r: number } | { kind: \"rect\"; w: number; h: number }</code>. وفي <code>switch (s.kind)</code> يعرف المترجم الحالة داخل كل <code>case</code> ويتيح لك خصائصها فقط. وفي <code>default</code> إن أسندت القيمة إلى متغير من النوع <code>never</code> فسيفشل الترجمة إذا أضفت حالة جديدة ونسيت معالجتها، وهذا هو الفحص الشامل. هذا النمط أساس نمذجة الحالات (loading/success/error) في التطبيقات.</p>",
+        "<p>Give each case a shared literal field (usually <code>kind</code> or <code>type</code>): <code>{ kind: \"circle\"; r: number } | { kind: \"rect\"; w: number; h: number }</code>. In <code>switch (s.kind)</code> the compiler knows the case inside each <code>case</code> and exposes only its properties. In <code>default</code>, if you assign the value to a variable of type <code>never</code>, compilation fails when you add a new case and forget to handle it; that is exhaustiveness checking. This pattern is the basis for modelling states (loading/success/error) in apps.</p>"]],
+    ],
+    key: ["الاتحاد المميَّز + switch + never = حالات لا يمكن نسيان أي منها.", "Discriminated union + switch + never = states where no case can be forgotten."],
+    code: `type Shape =
+  | { kind: "circle"; r: number }
+  | { kind: "rect"; w: number; h: number };
+
+function assertNever(x: never): never {
+  throw new Error("unhandled: " + JSON.stringify(x));
+}
+
+function area(s: Shape): number {
+  switch (s.kind) {
+    case "circle": return Math.round(Math.PI * s.r ** 2);
+    case "rect": return s.w * s.h;
+    default: return assertNever(s);
+  }
+}
+console.log(area({ kind: "circle", r: 2 }), area({ kind: "rect", w: 3, h: 4 }));
+
+type Draft = { title: string };
+type Saved = Draft & { id: number };
+const post: Saved = { title: "Hi", id: 7 };
+console.log(post);
+
+function format(v: string | number): string {
+  // v.toFixed(1) would not compile here: string has no toFixed
+  return typeof v === "number" ? v.toFixed(1) : v.toUpperCase();
+}
+console.log(format(3), format("abc"));
+
+type Fetch =
+  | { state: "loading" }
+  | { state: "ok"; data: string[] }
+  | { state: "error"; message: string };
+function describe(f: Fetch): string {
+  if (f.state === "ok") return f.data.length + " items";
+  if (f.state === "error") return "failed: " + f.message;
+  return "loading...";
+}
+console.log(describe({ state: "ok", data: ["a", "b"] }), describe({ state: "loading" }));`,
+    out: "13 12\n{ title: 'Hi', id: 7 }\n3.0 ABC\n2 items loading...",
+    exp: [
+      "<p>داخل <code>case \"circle\"</code> يعرف المترجم أن <code>s</code> دائرة فيسمح بـ <code>s.r</code> فقط. في <code>default</code> يصبح نوع <code>s</code> هو <code>never</code> لأن كل الحالات عولجت؛ ولو أضفت <code>triangle</code> إلى <code>Shape</code> دون معالجتها لظهر خطأ ترجمة في <code>assertNever(s)</code>. مثال <code>Fetch</code> يضيّق بـ <code>if</code> على الحقل <code>state</code> أيضًا.</p>",
+      "<p>Inside <code>case \"circle\"</code> the compiler knows <code>s</code> is a circle so only <code>s.r</code> is allowed. In <code>default</code> the type of <code>s</code> is <code>never</code> because every case was handled; if you added <code>triangle</code> to <code>Shape</code> without handling it, <code>assertNever(s)</code> would raise a compile error. The <code>Fetch</code> example also narrows with <code>if</code> on the <code>state</code> field.</p>",
+    ],
+    prompt: ["أضف الحالة <code>{ kind: \"square\"; side: number }</code> إلى <code>Shape</code> وعالجها في <code>area</code>، ثم اطبع مساحة مربع ضلعه 5.", "Add the case <code>{ kind: \"square\"; side: number }</code> to <code>Shape</code>, handle it in <code>area</code>, then print the area of a square with side 5."],
+    starter: `type Shape =
+  | { kind: "rect"; w: number; h: number }
+  | { kind: "square"; side: number };
+
+function area(s: Shape): number {
+  switch (s.kind) {
+    case "rect": return s.w * s.h;
+    case "square": return s.side ** 2;
+  }
+}
+
+console.log(area({ kind: "square", side: 5 }));`,
+    q: [
+      [["ماذا تفعل <code>A &amp; B</code>؟", "What does <code>A &amp; B</code> do?"], [["تنتج نوعًا يملك خصائص النوعين", "Produces a type that has the properties of both"], ["تقبل أحد النوعين", "Accepts one of the two types"], ["تحذف الخصائص المشتركة", "Removes shared properties"], ["تنشئ مصفوفة", "Creates an array"]], 0],
+      [["ما الذي يجعل الاتحاد «مميَّزًا»؟", "What makes a union \"discriminated\"?"], [["حقل حرفي مشترك يحدد الحالة", "A shared literal field identifying the case"], ["استخدام <code>any</code>", "Using <code>any</code>"], ["وجود أكثر من ثلاثة أعضاء", "Having more than three members"], ["كتابة <code>enum</code>", "Writing an <code>enum</code>"]], 0],
+      [["لماذا نسند القيمة إلى <code>never</code> في <code>default</code>؟", "Why assign the value to <code>never</code> in <code>default</code>?"], [["ليفشل الترجمة عند نسيان حالة جديدة", "So compilation fails when a new case is forgotten"], ["لتسريع الدالة", "To speed up the function"], ["لإخفاء الأخطاء", "To hide errors"], ["لأن switch يتطلب ذلك", "Because switch requires it"]], 0],
+    ],
+  },
 ];

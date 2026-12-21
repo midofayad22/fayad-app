@@ -86,4 +86,18 @@ export const EXTRA = {
       "الأنواع تُمحى عند الترجمة. للتجميد الفعلي استخدم <code>Object.freeze</code>.",
       "Types are erased on compilation. For real freezing use <code>Object.freeze</code>."),
   ],
+  "ts-07": [
+    Q("ما نوع <code>a</code> في <code>type T = {a: string} &amp; {a: number}</code>؟", "What is the type of <code>a</code> in <code>type T = {a: string} &amp; {a: number}</code>?",
+      [["<code>never</code>", "<code>never</code>"], ["<code>string | number</code>", "<code>string | number</code>"], ["<code>any</code>", "<code>any</code>"], ["<code>unknown</code>", "<code>unknown</code>"]], 0,
+      "الخاصية يجب أن تحقق النوعين معًا ولا قيمة تكون نصًا ورقمًا في آن واحد.",
+      "The property must satisfy both types and no value is both a string and a number."),
+    Q("أي شرط لا يضيّق اتحادًا مميَّزًا بحقل <code>kind</code>؟", "Which check does not narrow a discriminated union by its <code>kind</code> field?",
+      [["<code>if (s.kind)</code>", "<code>if (s.kind)</code>"], ["<code>if (s.kind === \"rect\")</code>", "<code>if (s.kind === \"rect\")</code>"], ["<code>switch (s.kind)</code>", "<code>switch (s.kind)</code>"], ["<code>s.kind !== \"circle\"</code>", "<code>s.kind !== \"circle\"</code>"]], 0,
+      "التضييق يتطلب مقارنة بقيمة حرفية محددة، أما فحص الصدق فلا يميّز بين الحالات.",
+      "Narrowing needs comparison with a specific literal value; a truthiness check does not tell the cases apart."),
+    Q("ما الذي يمنع <code>x.toFixed()</code> على <code>string | number</code>؟", "What prevents <code>x.toFixed()</code> on <code>string | number</code>?",
+      [["الدالة غير موجودة في كل أعضاء الاتحاد", "The method does not exist on every member of the union"], ["لأن number لا يملكها", "Because number lacks it"], ["لأنها قديمة", "Because it is deprecated"], ["لا شيء، فهي مسموحة", "Nothing, it is allowed"]], 0,
+      "في الاتحاد لا يُسمح إلا بالأعضاء المشتركة بين كل الأنواع قبل التضييق.",
+      "On a union only members common to all types are allowed before narrowing."),
+  ],
 };
