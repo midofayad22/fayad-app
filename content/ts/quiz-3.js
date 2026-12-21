@@ -86,4 +86,18 @@ export const EXTRA = {
       "يفك كل المستويات تكراريًا مثل ما يفعل await فعليًا.",
       "It unwraps all levels recursively just as await really does."),
   ],
+  "ts-21": [
+    Q("ما الخطأ هنا؟ <code>const u = JSON.parse(text) as User; save(u.name.toUpperCase());</code>", "What is wrong here? <code>const u = JSON.parse(text) as User; save(u.name.toUpperCase());</code>",
+      [["<code>as</code> لا يتحقق: بيانات خاطئة تُسقط البرنامج وقت التشغيل", "<code>as</code> does not validate: wrong data crashes the program at run time"], ["لا يترجم", "It does not compile"], ["JSON.parse ممنوعة", "JSON.parse is forbidden"], ["لا شيء", "Nothing"]], 0,
+      "التأكيد وعد للمترجم لا فحص. تحقق بمخطط أو type guard ثم استخدم النتيجة.",
+      "An assertion is a promise to the compiler, not a check. Validate with a schema or type guard then use the result."),
+    Q("ما الغرض من <code>new Error(msg, { cause: e })</code>؟", "What is <code>new Error(msg, { cause: e })</code> for?",
+      [["حفظ الخطأ الأصلي داخل الخطأ الجديد لتتبع السبب", "Keeping the original error inside the new one to trace the cause"], ["إخفاء الخطأ الأصلي", "Hiding the original error"], ["تكرار الرسالة", "Repeating the message"], ["تحويل الخطأ إلى نص", "Converting the error to a string"]], 0,
+      "تظهر السلسلة كاملة في أدوات التسجيل والمتصفح.",
+      "The full chain appears in logging tools and the browser."),
+    Q("لماذا يُفضَّل <code>code</code> ثابت على مطابقة نص الرسالة؟", "Why is a stable <code>code</code> preferred over matching the message text?",
+      [["لأن الرسائل تتغير وتُترجم بينما الرمز عقد ثابت", "Because messages change and get translated while the code is a stable contract"], ["لأن النص أسرع", "Because text is faster"], ["لأن الرمز يمنع الأخطاء", "Because the code prevents errors"], ["لا فرق", "No difference"]], 0,
+      "الواجهة تتفرع على الرمز وتعرض رسالة مترجمة مناسبة.",
+      "The UI branches on the code and shows an appropriate translated message."),
+  ],
 };

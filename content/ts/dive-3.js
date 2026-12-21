@@ -13,6 +13,7 @@ const iq = (lv, qa, qe, aa, ae) => ({ lv, q: D(qa, qe), a: D(P(aa), P(ae)) });
 const ts = (path, ar, en) => ({ s: "TS", u: "https://www.typescriptlang.org/" + path, t: D(ar, en) });
 const mdn = (path, ar, en) => ({ s: "MDN", u: M + path, t: D(ar, en) });
 const w3s = (page, ar, en) => ({ s: "W3S", u: W + page, t: D(ar, en) });
+const doc = (u, ar, en) => ({ s: "DOCS", u, t: D(ar, en) });
 const nd = (path, ar, en) => ({ s: "NODE", u: "https://nodejs.org/api/" + path, t: D(ar, en) });
 const E = (deep, interview, refs, quiz) => ({ deep, interview, refs, quiz });
 
@@ -211,4 +212,37 @@ await Promise.all([wait(50), wait(50)]);  // ~50ms, not 100ms`)]),
       mdn("Web/JavaScript/Reference/Global_Objects/Promise", "MDN: Promise", "MDN: Promise"),
       mdn("Web/API/AbortController", "MDN: AbortController", "MDN: AbortController"),
       mdn("Web/JavaScript/Reference/Statements/async_function", "MDN: async function", "MDN: async function")]),
+  "ts-21": E(
+    [dp("Zod وبدائلها: مخطط واحد، نوع واحد", "Zod and alternatives: one schema, one type",
+      ["مكتبات مثل Zod وValibot وArkType تعرّف مخططًا كقيمة وقت التشغيل ثم تشتق منه النوع، فلا ينحرف النوع عن الفحص. <code>safeParse</code> يرجع Result بدل رمي استثناء، وتضم رسائل أخطاء منظمة لكل حقل مناسبة للنماذج. استخدمها عند كل حد: استجابة API، متغيرات البيئة، ملف إعداد، محتوى localStorage، ومدخلات نموذج. وفي الخادم هي أيضًا خط دفاع أمني.",
+        pre(`import { z } from "zod";
+const User = z.object({ id: z.number(), name: z.string().min(1) });
+type User = z.infer<typeof User>;
+const r = User.safeParse(await res.json());
+if (!r.success) console.log(r.error.issues);`)],
+      ["Libraries such as Zod, Valibot and ArkType define a schema as a run-time value then derive the type from it, so the type cannot drift from the check. <code>safeParse</code> returns a Result instead of throwing and includes structured error messages per field suitable for forms. Use them at every boundary: API response, environment variables, a config file, localStorage content and form input. On a server they are also a security line of defence.",
+        pre(`import { z } from "zod";
+const User = z.object({ id: z.number(), name: z.string().min(1) });
+type User = z.infer<typeof User>;
+const r = User.safeParse(await res.json());
+if (!r.success) console.log(r.error.issues);`)]),
+     dp("هل نستخدم الاستثناءات أم Result؟", "Exceptions or Result?",
+      ["لا إجابة واحدة. الاستثناءات تنتشر تلقائيًا عبر الطبقات وتناسب الأخطاء الاستثنائية التي لا تعالجها الدالة المباشرة. Result يناسب أخطاء متوقعة تعالجها الدالة المستدعية فورًا. المزج الجيد: طبقة النطاق ترجع Result، وحدود التطبيق (خادم HTTP، مكوّنات واجهة) تحوّل الاستثناءات غير المتوقعة إلى تسجيل ورسالة عامة. وتكلفة Result أنه يلزم فحصه في كل مكان."],
+      ["There is no single answer. Exceptions propagate automatically across layers and suit exceptional errors the direct function does not handle. Result suits expected errors the calling function handles immediately. A good mix: the domain layer returns Result, and the app boundaries (HTTP server, UI components) turn unexpected exceptions into logging and a generic message. The cost of Result is that it must be checked everywhere."])],
+    [iq("junior", "كيف تتعامل مع الخطأ في catch؟", "How do you handle the error in catch?",
+        "أفحصه: <code>if (e instanceof Error)</code> قبل قراءة <code>message</code>، لأنه <code>unknown</code>.",
+        "I check it: <code>if (e instanceof Error)</code> before reading <code>message</code>, since it is <code>unknown</code>."),
+      iq("mid", "لماذا نتحقق من بيانات API رغم وجود الأنواع؟", "Why validate API data despite having types?",
+        "لأن الأنواع تُمحى وقت التشغيل والخادم قد يغيّر الشكل أو يرسل بيانات فاسدة؛ التحقق يحوّل الخلل إلى خطأ واضح عند الحدود.",
+        "Because types are erased at run time and the server may change shape or send bad data; validation turns the failure into a clear error at the boundary."),
+      iq("mid", "ما فائدة <code>z.infer</code>؟", "What is <code>z.infer</code> for?",
+        "يشتق نوع TypeScript من مخطط Zod فيبقى النوع والتحقق من مصدر واحد.",
+        "It derives a TypeScript type from a Zod schema so the type and validation have one source."),
+      iq("senior", "كيف تصمم طبقة أخطاء لتطبيق كبير؟", "How do you design an error layer for a large app?",
+        "فئة أساسية <code>AppError</code> برمز ثابت وسياق (<code>cause</code>)، أخطاء فرعية للنطاق، محوّل عند الحدود إلى استجابة HTTP أو رسالة واجهة مترجمة، تسجيل مركزي، وResult للأخطاء المتوقعة.",
+        "A base <code>AppError</code> class with a stable code and context (<code>cause</code>), domain subclasses, a converter at the boundary into an HTTP response or translated UI message, central logging, and Result for expected errors.")],
+    [ts("docs/handbook/2/narrowing.html#using-type-predicates", "الدليل: type predicates", "TypeScript Handbook: Type Predicates"),
+      mdn("Web/JavaScript/Reference/Global_Objects/Error/cause", "MDN: Error.cause", "MDN: Error cause"),
+      mdn("Web/JavaScript/Guide/Control_flow_and_error_handling", "MDN: معالجة الأخطاء", "MDN: Error handling"),
+      doc("https://zod.dev", "توثيق Zod", "Zod documentation")]),
 };

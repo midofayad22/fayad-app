@@ -478,4 +478,90 @@ timeout(Promise.resolve("fast"), 100).then(console.log);`,
       [["كيف تُلغى عملية fetch؟", "How is a fetch operation cancelled?"], [["بتمرير <code>AbortSignal</code> من <code>AbortController</code>", "By passing an <code>AbortSignal</code> from an <code>AbortController</code>"], ["بحذف الوعد", "By deleting the promise"], ["بـ <code>promise.cancel()</code>", "With <code>promise.cancel()</code>"], ["لا يمكن", "It cannot be done"]], 0],
     ],
   },
+  {
+    t: ["معالجة الأخطاء والتحقق من البيانات", "Error handling and data validation"],
+    d: ["catch بنوع unknown، وأخطاء مخصصة مع cause، ونمط Result بدل الاستثناءات، والتحقق من بيانات الحدود (JSON/API) ببناء مخطط يشتق النوع منه، وZod.", "catch with unknown, custom errors with cause, the Result pattern instead of exceptions, validating boundary data (JSON/API) with a schema that derives the type, and Zod."],
+    s: [
+      [["catch وunknown وأخطاء مخصصة", "catch, unknown and custom errors"], [
+        "<p>في JavaScript يمكن رمي أي قيمة، لذلك نوع المتغير في <code>catch</code> هو <code>unknown</code> مع <code>useUnknownInCatchVariables</code> (ضمن strict). الصحيح: <code>if (e instanceof Error) e.message</code>. أنشئ أخطاء مخصصة بـ <code>class NotFound extends Error</code> مع حقول إضافية، واستخدم الخيار <code>cause</code> لتسلسل الأخطاء: <code>new Error(\"load failed\", { cause: e })</code>. ويفضّل أن يحمل الخطأ <em>رمزًا</em> ثابتًا <code>code</code> تتفرع عليه الواجهة بدل مطابقة نص الرسالة.</p>",
+        "<p>In JavaScript any value can be thrown, so the type of the <code>catch</code> variable is <code>unknown</code> with <code>useUnknownInCatchVariables</code> (part of strict). The correct way: <code>if (e instanceof Error) e.message</code>. Create custom errors with <code>class NotFound extends Error</code> adding fields, and use the <code>cause</code> option to chain errors: <code>new Error(\"load failed\", { cause: e })</code>. Prefer the error to carry a stable <em>code</em> <code>code</code> that the UI branches on instead of matching message text.</p>"]],
+      [["نمط Result", "The Result pattern"], [
+        "<p>الاستثناءات لا تظهر في توقيع الدالة، فلا يعلم المستدعي أنها قد تفشل. نمط <code>Result</code> يجعل الفشل جزءًا من النوع: <code>type Result&lt;T, E&gt; = { ok: true; value: T } | { ok: false; error: E }</code>. يجبرك المترجم على فحص <code>ok</code> قبل الوصول إلى القيمة. استخدمه للأخطاء <em>المتوقعة</em> (تحقق، غير موجود)، وأبقِ الاستثناءات للأخطاء <em>غير المتوقعة</em> (خلل برمجي). ولا تُفرط بحيث تغلف كل شيء.</p>",
+        "<p>Exceptions do not appear in a function's signature, so the caller does not know it may fail. The <code>Result</code> pattern makes failure part of the type: <code>type Result&lt;T, E&gt; = { ok: true; value: T } | { ok: false; error: E }</code>. The compiler forces you to check <code>ok</code> before accessing the value. Use it for <em>expected</em> errors (validation, not found), and keep exceptions for <em>unexpected</em> errors (programming bugs). Do not overdo it by wrapping everything.</p>"]],
+      [["التحقق من بيانات الحدود", "Validating boundary data"], [
+        "<p>الأنواع تُمحى، فلا تحمي من بيانات فاسدة قادمة من API أو localStorage أو نموذج. الحل: التحقق وقت التشغيل عند الحدود ثم الثقة بالنوع في الداخل. تعرّف <em>مخططًا</em> (schema) واحدًا يولّد النوع والفحص معًا؛ المكتبة الأشهر Zod: <code>const User = z.object({ id: z.number(), name: z.string() })</code> و<code>type User = z.infer&lt;typeof User&gt;</code> ثم <code>User.safeParse(data)</code> يُرجع Result. وفي الدرس نبني نسخة صغيرة بأنفسنا لنفهم الفكرة.</p>",
+        "<p>Types are erased, so they do not protect against corrupt data from an API, localStorage or a form. The solution: validate at run time at the boundary then trust the type inside. You define one <em>schema</em> that generates the type and the check together; the most popular library is Zod: <code>const User = z.object({ id: z.number(), name: z.string() })</code> and <code>type User = z.infer&lt;typeof User&gt;</code> then <code>User.safeParse(data)</code> returns a Result. In the lesson we build a small version ourselves to understand the idea.</p>"]],
+    ],
+    key: ["catch يعطي unknown فتحقق منه، واجعل الأخطاء المتوقعة جزءًا من النوع، وتحقق من كل بيانات خارجية بمخطط واحد يولّد النوع.", "catch gives unknown so check it, make expected errors part of the type, and validate all external data with one schema that generates the type."],
+    code: `class AppError extends Error {
+  constructor(public readonly code: "NOT_FOUND" | "INVALID", message: string, options?: ErrorOptions) {
+    super(message, options);
+    this.name = "AppError";
+  }
+}
+
+function load(id: number): string {
+  if (id !== 1) throw new AppError("NOT_FOUND", "no item " + id);
+  return "item-1";
+}
+try {
+  load(2);
+} catch (e) {                       // e is unknown
+  if (e instanceof AppError) console.log(e.code, "-", e.message);
+  else throw e;
+}
+try {
+  try { load(9); } catch (e) { throw new Error("load failed", { cause: e }); }
+} catch (e) {
+  console.log(e instanceof Error && e.cause instanceof AppError ? "cause kept" : "lost");
+}
+
+type Result<T, E = string> = { ok: true; value: T } | { ok: false; error: E };
+function parseAge(input: unknown): Result<number> {
+  if (typeof input !== "number" || !Number.isInteger(input)) return { ok: false, error: "age must be an integer" };
+  if (input < 0 || input > 150) return { ok: false, error: "age out of range" };
+  return { ok: true, value: input };
+}
+for (const raw of [30, -1, "x"]) {
+  const r = parseAge(raw);
+  console.log(r.ok ? "age " + r.value : "error: " + r.error);
+}
+
+// A tiny schema library: one definition gives the check and the type.
+type Parser<T> = (v: unknown) => T;
+const str: Parser<string> = (v) => { if (typeof v !== "string") throw new TypeError("string expected"); return v; };
+const num: Parser<number> = (v) => { if (typeof v !== "number") throw new TypeError("number expected"); return v; };
+function object<S extends Record<string, Parser<unknown>>>(shape: S): Parser<{ [K in keyof S]: ReturnType<S[K]> }> {
+  return (v) => {
+    if (typeof v !== "object" || v === null) throw new TypeError("object expected");
+    const out: Record<string, unknown> = {};
+    for (const key of Object.keys(shape)) out[key] = shape[key]!((v as Record<string, unknown>)[key]);
+    return out as { [K in keyof S]: ReturnType<S[K]> };
+  };
+}
+const User = object({ id: num, name: str });
+type User = ReturnType<typeof User>;          // { id: number; name: string }
+const u: User = User(JSON.parse('{"id":1,"name":"Sara","extra":true}'));
+console.log(u);
+try { User({ id: "1", name: "x" }); } catch (e) { console.log((e as Error).message); }`,
+    out: "NOT_FOUND - no item 2\ncause kept\nage 30\nerror: age out of range\nerror: age must be an integer\n{ id: 1, name: 'Sara' }\nnumber expected",
+    exp: [
+      "<p><code>AppError</code> يحمل رمزًا ثابتًا، والـ <code>catch</code> يتلقى <code>unknown</code> فنفحصه بـ <code>instanceof</code>. الخيار <code>cause</code> يحفظ الخطأ الأصلي. <code>Result</code> يُلزم المستدعي بفحص <code>ok</code>. وفي النهاية مخطط مصغّر: <code>object({ id: num, name: str })</code> يبني محلِّلًا ونوعًا مشتقًّا معًا بـ <code>ReturnType</code>، فالبيانات الإضافية <code>extra</code> تُستبعد والنوع الخاطئ يُرفض وقت التشغيل.</p>",
+      "<p><code>AppError</code> carries a stable code, and <code>catch</code> receives <code>unknown</code> so we check with <code>instanceof</code>. The <code>cause</code> option keeps the original error. <code>Result</code> obliges the caller to check <code>ok</code>. Finally a mini schema: <code>object({ id: num, name: str })</code> builds a parser and a derived type together using <code>ReturnType</code>, so the extra data <code>extra</code> is dropped and the wrong type is rejected at run time.</p>",
+    ],
+    prompt: ["أضف محلِّلًا <code>bool</code> للمخطط الصغير وعرّف <code>Settings</code> بحقل <code>dark</code> منطقي، ثم حلل <code>{dark:true}</code>.", "Add a <code>bool</code> parser to the mini schema and define <code>Settings</code> with a boolean <code>dark</code> field, then parse <code>{dark:true}</code>."],
+    starter: `type Parser<T> = (v: unknown) => T;
+const bool: Parser<boolean> = (v) => {
+  if (typeof v !== "boolean") throw new TypeError("boolean expected");
+  return v;
+};
+
+const dark = bool(JSON.parse('{"dark":true}').dark);
+console.log({ dark });`,
+    q: [
+      [["لماذا نوع المتغير في <code>catch</code> هو <code>unknown</code>؟", "Why is the <code>catch</code> variable <code>unknown</code>?"], [["لأن أي قيمة يمكن رميها", "Because any value can be thrown"], ["لأن الأخطاء دائمًا نصوص", "Because errors are always strings"], ["لأن TypeScript لا يعرف Error", "Because TypeScript does not know Error"], ["لتسريع الترجمة", "To speed compilation"]], 0],
+      [["متى يناسب نمط Result؟", "When does the Result pattern fit?"], [["للأخطاء المتوقعة مثل التحقق وعدم الوجود", "For expected errors such as validation and not found"], ["لأخطاء الذاكرة", "For memory errors"], ["لكل سطر كود", "For every line of code"], ["لا يناسب أبدًا", "It never fits"]], 0],
+      [["لماذا لا تكفي الأنواع لحماية بيانات API؟", "Why are types not enough to protect API data?"], [["لأنها تُمحى ولا تتحقق وقت التشغيل", "Because they are erased and do not check at run time"], ["لأن API لا يدعم الأنواع", "Because the API does not support types"], ["لأن JSON ممنوع", "Because JSON is forbidden"], ["لأنها بطيئة", "Because they are slow"]], 0],
+    ],
+  },
 ];
