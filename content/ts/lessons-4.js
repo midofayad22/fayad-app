@@ -108,4 +108,84 @@ console.log(isPost(good), isPost(bad));`,
       Z("ما نوع document.querySelector(\"#a\") عند استخدام lib.dom؟", "What is the type of document.querySelector(\"#a\") with lib.dom?", [["Element | null", "Element | null"], ["HTMLElement", "HTMLElement"], ["Element", "Element"], ["any", "any"]], 0),
     ],
   },
+  {
+    t: ["أنماط آمنة الأنواع: Branded وBuilder وحالات وأحداث", "Type-safe patterns: branded types, builders, state machines and events"],
+    d: ["الأنواع الموسومة لمنع خلط المعرفات، وbuilder يفرض ترتيب الخطوات، وآلة حالات بانتقالات مفحوصة، وemitter بأحداث مكتوبة.", "Branded types to prevent mixing ids, a builder that enforces step order, a state machine with checked transitions, and an emitter with typed events."],
+    s: [
+      [["الأنواع الموسومة (Branded types)", "Branded types"], [
+        "<p>لأن TypeScript بنيوي، يُقبل <code>OrderId</code> مكان <code>UserId</code> إن كان كلاهما <code>number</code>. الحل: <em>وسم</em> وهمي: <code>type UserId = number &amp; { readonly __brand: \"UserId\" }</code>. لا توجد خاصية <code>__brand</code> حقيقية، هي فقط تمنع التعيين الخاطئ. تُنشأ القيمة عبر دالة واحدة تتحقق وتؤكد النوع <code>as UserId</code>، وهكذا يُضمن أن كل <code>UserId</code> في النظام مرّ بالتحقق. وتفيد في الأموال والوحدات (<code>Meters</code> مقابل <code>Feet</code>) والروابط المعقّمة.</p>",
+        "<p>Because TypeScript is structural, an <code>OrderId</code> is accepted in place of a <code>UserId</code> if both are <code>number</code>. The fix is a fake <em>brand</em>: <code>type UserId = number &amp; { readonly __brand: \"UserId\" }</code>. No real <code>__brand</code> property exists; it only prevents wrong assignment. The value is created through a single function that validates and asserts the type <code>as UserId</code>, so every <code>UserId</code> in the system is guaranteed to have passed validation. They help with money, units (<code>Meters</code> versus <code>Feet</code>) and sanitized URLs.</p>"]],
+      [["Builder وآلات الحالات", "Builders and state machines"], [
+        "<p>يمكن للأنواع أن تفرض <em>ترتيب</em> الاستدعاءات: builder يُرجع نوعًا جديدًا بعد كل خطوة فلا يظهر <code>build()</code> قبل ضبط الحقول المطلوبة. وآلة الحالات تُعرَّف بخريطة انتقالات <code>{ idle: \"loading\"; loading: \"ok\" | \"error\" }</code> ودالة <code>transition&lt;S extends State&gt;(from: S, to: Next[S])</code> فيُرفض أي انتقال غير مسموح وقت الترجمة. هكذا تتحول قواعد العمل إلى أنواع.</p>",
+        "<p>Types can enforce the <em>order</em> of calls: a builder returns a new type after each step so <code>build()</code> does not appear before the required fields are set. A state machine is defined by a transitions map <code>{ idle: \"loading\"; loading: \"ok\" | \"error\" }</code> and a function <code>transition&lt;S extends State&gt;(from: S, to: Next[S])</code> so any disallowed transition is rejected at compile time. Business rules thus become types.</p>"]],
+      [["Emitter بأحداث مكتوبة", "An emitter with typed events"], [
+        "<p>تعريف خريطة أحداث <code>type Events = { login: { id: number }; logout: undefined }</code> ثم كلاس عام <code>Emitter&lt;E&gt;</code> بدوال <code>on&lt;K extends keyof E&gt;(name: K, fn: (p: E[K]) =&gt; void)</code> و<code>emit&lt;K extends keyof E&gt;(name: K, payload: E[K])</code>. فاسم الحدث الخاطئ أو نوع الحمولة غير المطابق يُرفضان. هذا النمط هو أساس أنظمة الأحداث والـ stores في مكتبات كثيرة.</p>",
+        "<p>Define an event map <code>type Events = { login: { id: number }; logout: undefined }</code> then a generic class <code>Emitter&lt;E&gt;</code> with methods <code>on&lt;K extends keyof E&gt;(name: K, fn: (p: E[K]) =&gt; void)</code> and <code>emit&lt;K extends keyof E&gt;(name: K, payload: E[K])</code>. A wrong event name or a mismatched payload type is rejected. This pattern underlies the event systems and stores of many libraries.</p>"]],
+    ],
+    key: ["اجعل القواعد جزءًا من الأنواع: وسم للمعرفات، وانتقالات مفحوصة للحالات، وخريطة أحداث للمستمعين.", "Make rules part of the types: brands for ids, checked transitions for states, and an event map for listeners."],
+    code: `type Brand<T, B extends string> = T & { readonly __brand: B };
+type UserId = Brand<number, "UserId">;
+type OrderId = Brand<number, "OrderId">;
+
+function userId(n: number): UserId {
+  if (!Number.isInteger(n) || n <= 0) throw new RangeError("invalid user id");
+  return n as UserId;
+}
+function orderId(n: number): OrderId { return n as OrderId; }
+function loadUser(id: UserId): string { return "user#" + id; }
+
+console.log(loadUser(userId(7)));
+// @ts-expect-error a plain number is not a UserId
+loadUser(7);
+// @ts-expect-error an OrderId is not a UserId
+loadUser(orderId(7));
+
+type Next = { idle: "loading"; loading: "ok" | "error"; ok: never; error: "loading" };
+type State = keyof Next;
+function transition<S extends State>(from: S, to: Next[S]): Next[S] {
+  console.log(from + " -> " + to);
+  return to;
+}
+transition("idle", "loading");
+transition("loading", "ok");
+// @ts-expect-error idle can only go to loading
+transition("idle", "ok");
+
+type Events = { login: { id: number }; logout: undefined };
+class Emitter<E extends Record<string, unknown>> {
+  private handlers: { [K in keyof E]?: Array<(p: E[K]) => void> } = {};
+  on<K extends keyof E>(name: K, fn: (p: E[K]) => void): void {
+    (this.handlers[name] ??= []).push(fn);
+  }
+  emit<K extends keyof E>(name: K, payload: E[K]): void {
+    this.handlers[name]?.forEach((fn) => fn(payload));
+  }
+}
+const bus = new Emitter<Events>();
+bus.on("login", (p) => console.log("welcome", p.id));
+bus.on("logout", () => console.log("bye"));
+bus.emit("login", { id: 5 });
+bus.emit("logout", undefined);
+// @ts-expect-error payload must be { id: number }
+bus.emit("login", { name: "x" });`,
+    out: "user#7\nidle -> loading\nloading -> ok\nidle -> ok\nwelcome 5\nbye\nwelcome undefined",
+    exp: [
+      "<p><code>Brand&lt;T, B&gt;</code> يُنشئ أنواعًا مميزة؛ تعيين <code>7</code> أو <code>orderId(7)</code> إلى <code>UserId</code> يُرفض وقت الترجمة (ويعمل فعليًا لأن الوسم يُمحى). <code>transition</code> تقبل فقط الانتقالات المعرّفة في <code>Next</code>. و<code>Emitter&lt;Events&gt;</code> تستنتج نوع الحمولة من اسم الحدث، لذلك <code>p.id</code> رقم في المستمع.</p>",
+      "<p><code>Brand&lt;T, B&gt;</code> creates distinct types; assigning <code>7</code> or <code>orderId(7)</code> to <code>UserId</code> is rejected at compile time (it still runs because the brand is erased). <code>transition</code> accepts only transitions defined in <code>Next</code>. And <code>Emitter&lt;Events&gt;</code> infers the payload type from the event name, so <code>p.id</code> is a number in the listener.</p>",
+    ],
+    prompt: ["عرّف نوعًا موسومًا <code>Email</code> ودالة <code>email(s)</code> تتحقق من وجود <code>@</code> ثم اطبع نتيجتها لـ <code>\"a@b.com\"</code>.", "Define a branded type <code>Email</code> and a function <code>email(s)</code> that checks for an <code>@</code> then print its result for <code>\"a@b.com\"</code>."],
+    starter: `type Email = string & { readonly __brand: "Email" };
+
+function email(s: string): Email {
+  if (!s.includes("@")) throw new Error("invalid email");
+  return s as Email;
+}
+
+console.log(email("a@b.com"));`,
+    q: [
+      [["ما الغرض من النوع الموسوم؟", "What is a branded type for?"], [["منع خلط قيم من نفس النوع الأساسي", "Preventing mixing values of the same base type"], ["تسريع البرنامج", "Speeding the program"], ["تشفير القيم", "Encrypting values"], ["حذف النوع", "Deleting the type"]], 0],
+      [["هل الوسم <code>__brand</code> موجود وقت التشغيل؟", "Does the <code>__brand</code> exist at run time?"], [["لا، هو للمترجم فقط", "No, it is for the compiler only"], ["نعم كخاصية", "Yes as a property"], ["فقط في الوضع الصارم", "Only in strict mode"], ["فقط للأرقام", "Only for numbers"]], 0],
+      [["كيف يمنع الـ Emitter المكتوب خطأ اسم الحدث؟", "How does a typed Emitter prevent a wrong event name?"], [["بقيد <code>K extends keyof Events</code>", "With the constraint <code>K extends keyof Events</code>"], ["بفحص وقت التشغيل", "With a run-time check"], ["بـ any", "With any"], ["لا يمنعه", "It does not"]], 0],
+    ],
+  },
 ];

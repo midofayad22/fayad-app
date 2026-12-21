@@ -47,4 +47,39 @@ export const DEEP = {
       mdn("Web/API/Document/querySelector", "MDN: querySelector", "MDN: querySelector"),
       ts("handbook/dom-manipulation.html", "الدليل: التعامل مع DOM", "TypeScript Handbook: DOM Manipulation"),
       doc("https://nodejs.org/api/typescript.html", "Node.js: دعم TypeScript", "Node.js: TypeScript support")]),
+  "ts-23": E(
+    [dp("Builder يفرض الترتيب بالأنواع", "A builder that enforces order with types",
+      ["بدل متغير يتغير، تُرجع كل خطوة <em>نوعًا جديدًا</em> يحمل ما ضُبط. لا يظهر <code>build()</code> إلا حين يحوي النوع كل الحقول المطلوبة. يفيد في إعدادات معقدة (بناء استعلام SQL، طلب HTTP) لتجنب خطأ نسيان خطوة. الثمن: أنواع أطول وتعقيد؛ استخدمه فقط حيث يكلف الخطأ كثيرًا.",
+        pre(`class Req<H extends boolean = false> {
+  url(u: string): Req<true> { return new Req<true>(); }
+  build(this: Req<true>) { return "ready"; }
+}
+new Req().url("/a").build();   // ok
+// new Req().build();          // error: url() not called`)],
+      ["Instead of a mutable variable, each step returns a <em>new type</em> carrying what has been set. <code>build()</code> appears only when the type holds all required fields. It helps with complex setups (building an SQL query, an HTTP request) to avoid forgetting a step. The cost: longer types and complexity; use it only where a mistake is costly.",
+        pre(`class Req<H extends boolean = false> {
+  url(u: string): Req<true> { return new Req<true>(); }
+  build(this: Req<true>) { return "ready"; }
+}
+new Req().url("/a").build();   // ok
+// new Req().build();          // error: url() not called`)]),
+     dp("الأنواع الموسومة مقابل الأنواع المعتمة", "Branded versus opaque types",
+      ["بعض الفرق تستخدم <code>unique symbol</code> للوسم: <code>declare const brand: unique symbol; type Id = number &amp; { [brand]: true }</code> وهو أقوى لأنه لا يمكن تزييفه بكائن حرفي. كلاهما يُمحى. مكتبات مثل <code>type-fest</code> توفر <code>Tagged</code> و<code>Opaque</code> جاهزة. المهم أن يكون هناك مكان واحد لإنشاء القيمة."],
+      ["Some teams use a <code>unique symbol</code> for the brand: <code>declare const brand: unique symbol; type Id = number &amp; { [brand]: true }</code>, which is stronger since it cannot be faked with an object literal. Both are erased. Libraries such as <code>type-fest</code> provide ready <code>Tagged</code> and <code>Opaque</code>. What matters is having one place to create the value."])],
+    [iq("junior", "لماذا نحتاج أنواعًا موسومة؟", "Why do we need branded types?",
+        "لأن الأنواع بنيوية فلا تمنع استخدام رقم معرّف مستخدم مكان معرّف طلب؛ الوسم يجعلهما نوعين مختلفين.",
+        "Because types are structural so they do not prevent using a user id number in place of an order id; the brand makes them two different types."),
+      iq("mid", "كيف تفرض ترتيب خطوات في API بالأنواع؟", "How do you enforce step order in an API with types?",
+        "بأن تُرجع كل دالة نوعًا يحوي الحالة الجديدة (generic أو كلاس مختلف) وتُعرّف الدوال اللاحقة فقط على الحالات المناسبة.",
+        "By making each method return a type carrying the new state (a generic or a different class) and defining later methods only on the suitable states."),
+      iq("mid", "ما الفرق بين الحالات المُنمذجة بأعلام وباتحاد مميَّز؟", "What is the difference between states modelled by flags and by a discriminated union?",
+        "الأعلام تسمح بحالات متناقضة (loading وerror معًا)، أما الاتحاد المميَّز فلا يمثل إلا الحالات الصحيحة.",
+        "Flags allow contradictory states (loading and error together), while a discriminated union represents only valid states."),
+      iq("senior", "متى تتوقف عن إضافة أنواع صارمة؟", "When do you stop adding strict types?",
+        "حين تتجاوز كلفة القراءة والتعقيد فائدة منع الخطأ؛ أستثمر في الأنواع حول المال والصلاحيات والمعرفات والحدود، وأترك الشيفرة الداخلية البسيطة للاستنتاج.",
+        "When the cost of readability and complexity exceeds the benefit of preventing the error; I invest types around money, permissions, identifiers and boundaries, and leave simple internal code to inference.")],
+    [ts("handbook/2/everyday-types.html#literal-types", "الدليل: الأنواع الحرفية", "TypeScript Handbook: Literal Types"),
+      ts("handbook/2/mapped-types.html", "الدليل: Mapped Types", "TypeScript Handbook: Mapped Types"),
+      doc("https://github.com/sindresorhus/type-fest", "مكتبة type-fest", "The type-fest library"),
+      w3s("typescript_basic_generics.php", "W3Schools: Generics", "W3Schools: TypeScript Generics")]),
 };
