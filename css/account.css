@@ -1,6 +1,7 @@
 /* Account pages (dashboard + profile). Tokens only; logical properties for RTL/LTR. */
 .ac-body { margin: 0; min-height: 100vh; background: var(--fy-bg); color: var(--fy-text); font-family: var(--fy-font); line-height: 1.6; }
-.ac-wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }
+.ac-wrap { width: min(1440px, 100% - 32px); margin-inline: auto; }
+@media (min-width: 640px) { .ac-wrap { width: min(1440px, 100% - 48px); } }
 .ac-top { position: sticky; inset-block-start: 0; z-index: 20; background: color-mix(in srgb, var(--fy-bg) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-block-end: 1px solid var(--fy-border); }
 .ac-top-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
 .ac-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--fy-text); text-decoration: none; font: 800 1rem var(--fy-font-en); letter-spacing: .08em; }

@@ -132,3 +132,37 @@
 .dv2-pt-tx { grid-area: t; display: grid; gap: 2px; } .dv2-pt-tx b { font-size: .92rem; line-height: 1.4; } .dv2-pt-tx small { color: var(--fy-text-muted); font-size: .75rem; }
 @media (max-width: 900px) { .dv2-pts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 380px) { .dv2-pts { grid-template-columns: minmax(0, 1fr); } .dv2-points summary { padding-inline: 14px; } }
+
+/* ---- wide layout: the dashboard uses the same page width as the navbar; bigger icons, richer cards ---- */
+.dv2 { padding-block: 26px calc(64px + env(safe-area-inset-bottom, 0px)); }
+.dv2-card { border-radius: 22px; box-shadow: 0 18px 44px -32px rgba(0, 0, 0, .6); }
+.dv2-tile { width: 54px; height: 54px; border-radius: 16px; font-size: .86rem; }
+.dv2-cont-b .dv2-tile { width: 68px; height: 68px; border-radius: 20px; font-size: 1.05rem; }
+.dv2-cont-n { font-size: clamp(1.3rem, 1rem + 1vw, 1.8rem); }
+.dv2-kpi { padding: 18px; border-radius: 20px; gap: 4px; background: linear-gradient(160deg, color-mix(in srgb, var(--k, var(--fy-brand)) 10%, var(--fy-surface)), var(--fy-surface)); }
+.dv2-kpi b { font-size: clamp(1.7rem, 1.3rem + 1vw, 2.2rem); }
+.dv2-kpi-i { width: 44px; height: 44px; border-radius: 14px; inset-block-start: 14px; inset-inline-end: 14px; background: color-mix(in srgb, var(--k, var(--fy-brand)) 18%, var(--fy-surface)); color: var(--k, var(--fy-brand)); }
+.dv2-kpi-i svg { width: 24px; height: 24px; }
+.dv2-kpis .dv2-kpi:nth-child(1) { --k: #e5b34d; } .dv2-kpis .dv2-kpi:nth-child(2) { --k: #4fe0d0; } .dv2-kpis .dv2-kpi:nth-child(3) { --k: #86a8ff; } .dv2-kpis .dv2-kpi:nth-child(4) { --k: #c4a2ff; } .dv2-kpis .dv2-kpi:nth-child(5) { --k: #ff9a8a; }
+html[data-theme="light"] .dv2-kpis .dv2-kpi:nth-child(1) { --k: #8a6000; } html[data-theme="light"] .dv2-kpis .dv2-kpi:nth-child(2) { --k: #07696a; } html[data-theme="light"] .dv2-kpis .dv2-kpi:nth-child(3) { --k: #2f5fd0; } html[data-theme="light"] .dv2-kpis .dv2-kpi:nth-child(4) { --k: #6d3fd8; } html[data-theme="light"] .dv2-kpis .dv2-kpi:nth-child(5) { --k: #b8481a; }
+.dv2-chip { padding: 12px; } .dv2-chip-i { width: 36px; height: 36px; border-radius: 11px; } .dv2-chip-i svg { width: 20px; height: 20px; } .dv2-chip b { font-size: 1.1rem; }
+.dv2-ring { width: 104px; height: 104px; } .dv2-ring b { font-size: 2rem; }
+.dv2-ach-i { width: 40px; height: 40px; } .dv2-ach-i svg { width: 20px; height: 20px; }
+.dv2-ach .ac-ach-item { padding: 12px 14px; border-radius: 16px; }
+.dv2-ch h2 { font-size: 1.2rem; }
+/* weekly board: an empty-state message must span the whole row (it used to sit in the 28px rank column and wrap one word per line) */
+.dv2-board li.dv-rec-empty { display: block; grid-column: 1 / -1; padding: 18px 12px; text-align: center; background: transparent; border: 1px dashed var(--fy-border-strong); border-radius: 14px; color: var(--fy-text-soft); white-space: normal; }
+.dv2-board .dv-rank { width: 32px; height: 32px; }
+.dv2-board li { grid-template-columns: 32px minmax(0, 1fr) auto; padding: 10px 12px; }
+.dv2-board li:nth-child(1) .dv-rank { background: #e5b34d; color: #231a00; } .dv2-board li:nth-child(2) .dv-rank { background: #c7d0d9; color: #1a2128; } .dv2-board li:nth-child(3) .dv-rank { background: #d99560; color: #241204; }
+@media (min-width: 1040px) {
+  .dv2-grid { gap: 20px; }
+  .dv2-lead { grid-column: 1 / span 8; } .dv2-level { grid-column: 9 / span 4; }
+  .dv2-courses { grid-column: 1 / span 8; } .dv2-side { grid-column: 9 / span 4; gap: 20px; }
+  .dv2-card { padding: 28px; }
+  .dv2-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1500px) { .dv2-lead { grid-column: 1 / span 9; } .dv2-level { grid-column: 10 / span 3; } .dv2-courses { grid-column: 1 / span 9; } .dv2-side { grid-column: 10 / span 3; } .dv2-rows { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1039px) { .dv2-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .dv2-rows { grid-template-columns: minmax(0, 1fr); } }
+.dv2-courses { align-self: start; }
