@@ -62,3 +62,13 @@ html[dir="rtl"] .gnav-back > span:first-child { transform: scaleX(-1); }
 .gnav .fy-auth-in { color: var(--g-ink); background: var(--g-chip); border: 2px solid var(--g-line); }
 .gnav .fy-auth-in:hover { border-color: var(--g-accent); color: var(--g-ink); }
 .gnav-tab, .gnav-cta { white-space: nowrap; }
+
+/* ---- phones: brand, back, stats and the account/menu buttons share ONE row; section tabs get the second row (never three rows) ---- */
+@media (max-width: 560px) {
+  .gnav-in { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: "brand back stats act" "sec sec sec sec"; align-items: center; gap: 8px; padding-inline: 10px; }
+  .gnav-brand { grid-area: brand; } .gnav-back { grid-area: back; } .gnav-stats { grid-area: stats; margin: 0; justify-self: end; min-width: 0; }
+  .gnav .nav-actions { grid-area: act; } .gnav-sec { grid-area: sec; width: 100%; }
+  .gnav .fy-btn-search, .gnav .fy-btn-lang, .gnav .fy-btn-theme, .gnav .fy-btn-bell { display: none; }
+  .gnav-back { padding: 0; width: 40px; justify-content: center; } .gnav-back > span:last-child { display: none; }
+  .gnav-pill { padding: 0 8px; gap: 4px; } .gnav-pill small { display: none; }
+}

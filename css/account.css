@@ -188,3 +188,10 @@ main.ac-wrap { padding-block-end: calc(96px + env(safe-area-inset-bottom, 0px));
 @media (max-width: 860px) { .pf-cols { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) { .pf-strip { gap: 8px; } .pf-fig { padding: 12px 12px; } .pf-fig span { font-size: .78rem; } .pf-id { flex-direction: column; text-align: center; } .pf-actions { justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .pf-id, .pf-fig, .pf-card { animation: none; } }
+
+/* phones: account bar = brand + controls on one row, section links as a slim scrolling strip below */
+@media (max-width: 640px) {
+  .ac-top-in { min-height: 52px; padding-block: 2px 0; }
+  .ac-nav { margin-inline: -4px; padding-block-end: 4px; }
+  .ac-nav a { min-height: 36px; padding: 0 12px; }
+}

@@ -90,3 +90,19 @@ html[data-theme="dark"] .au-card { box-shadow: 0 28px 60px -30px rgba(0,0,0,.7);
 .au-tools .fy-controls { position: static; }
 .fy-controls--auth .fy-btn-search, .fy-controls--auth .fy-btn-account, .fy-controls--auth .fy-btn-menu, .fy-controls--auth .fy-auth { display: none !important; }
 @media (min-width: 721px) { .au-card { padding-block-start: 60px; } }
+
+/* ---- Byte mascot + pixel styling for sign-in ---- */
+.au-mascot.pm-stage { --pm-s: 1.25; margin: 0 0 18px; margin-inline-start: -6px; justify-self: start; }
+.au-mascot .pm-say { inset-inline-end: auto; inset-inline-start: calc(100% - 20px); inset-block-start: 8px; max-width: 190px; font-size: .84rem; }
+.au-side::after { content: ""; position: absolute; inset-inline-end: -40px; inset-block-end: -40px; width: 220px; height: 220px; z-index: -1; opacity: .5;
+  background: conic-gradient(from 90deg at 2px 2px, transparent 90deg, rgba(94,234,212,.35) 0) 0 0 / 22px 22px; mask-image: radial-gradient(circle, #000, transparent 70%); -webkit-mask-image: radial-gradient(circle, #000, transparent 70%); }
+.au-card::before { content: ""; position: absolute; inset-inline: 22px; inset-block-start: 0; height: 4px; border-radius: 0 0 4px 4px;
+  background: repeating-linear-gradient(90deg, var(--fy-brand) 0 12px, transparent 12px 16px); opacity: .85; }
+.au-mascot-m.pm-stage { display: none; }
+@media (max-width: 860px) {
+  .au-mascot-m.pm-stage { display: grid; --pm-s: .5; justify-self: center; margin-block: -4px 0; }
+  .au-mascot-m .pm-say { inset-inline-end: auto; inset-inline-start: calc(100% - 4px); inset-block-start: 4px; font-size: .74rem; }
+  .au-card { padding-block-start: max(8px, env(safe-area-inset-top)); }
+  .au-card::before { display: none; }
+}
+@media (max-height: 760px) and (min-width: 861px) { .au-mascot.pm-stage { --pm-s: .9; } }
