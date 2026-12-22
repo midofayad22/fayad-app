@@ -102,6 +102,15 @@ const CHROME_EN = {
   "© 2026 FAYBIT — منصة تعليمية لتعلّم البرمجة": "© 2026 FAYBIT — a platform for learning programming",
   "© 2026 FAYBIT — جميع الحقوق محفوظة": "© 2026 FAYBIT — all rights reserved",
 };
+/* text with optional inline <code>…</code> spans: built from DOM nodes (never innerHTML), so authored strings can mark code safely */
+function rich(node, text, doc = document) {
+  node.textContent = "";
+  String(text).split(/(<code>[\s\S]*?<\/code>)/).forEach((part) => {
+    const m = /^<code>([\s\S]*)<\/code>$/.exec(part);
+    if (m) { const c = doc.createElement("code"); c.textContent = m[1]; node.append(c); } else if (part) node.append(doc.createTextNode(part));
+  });
+  return node;
+}
 const squash = (x) => x.replace(/[\u064B-\u0652\u0640]/g, "").replace(/\s+/g, " ").trim();
 
 const CHROME = Object.fromEntries(Object.entries(CHROME_EN).map(([k, v]) => [squash(k), v]));
@@ -217,12 +226,12 @@ export function mountFoundation({ doc = document, track, lessons, progress, lang
       const q = qs[qi]; let answered = false;
       holder.querySelectorAll(".fd-qmeta, .fd-explain, .fd-qnext").forEach((n) => n.remove());
       if (qs.length > 1) { const m = doc.createElement("p"); m.className = "fd-qmeta"; m.textContent = FX[lang].qOf(qi + 1, qs.length); el["quiz-question"].before(m); }
-      el["quiz-question"].textContent = t(q.question, lang);
+      rich(el["quiz-question"], t(q.question, lang), doc);
       el["quiz-options"].textContent = "";
       el["quiz-result"].textContent = ""; el["quiz-result"].className = "quiz-result";
       q.options.forEach((o, i) => {
         const b = doc.createElement("button");
-        b.type = "button"; b.className = "quiz-btn"; b.textContent = t(o, lang);
+        b.type = "button"; b.className = "quiz-btn"; rich(b, t(o, lang), doc);
         b.addEventListener("click", () => {
           if (answered) return;
           answered = true;
@@ -234,7 +243,7 @@ export function mountFoundation({ doc = document, track, lessons, progress, lang
             document.dispatchEvent(new CustomEvent("fayad:wrong-answer")); b.classList.add("wrong"); el["quiz-result"].textContent = lite ? L.wrong(t(q.options[q.correct], lang)) : UI.wrong; el["quiz-result"].classList.add("error");
             el["quiz-options"].children[q.correct]?.classList.add("correct");
           }
-          if (q.explain) { const e = doc.createElement("p"); e.className = "fd-explain"; e.setAttribute("role", "note"); const st = doc.createElement("strong"); st.textContent = FX[lang].why + " "; e.append(st, t(q.explain, lang)); el["quiz-result"].after(e); }
+          if (q.explain) { const e = doc.createElement("p"); e.className = "fd-explain"; e.setAttribute("role", "note"); const st = doc.createElement("strong"); st.textContent = FX[lang].why + " "; e.append(st, rich(doc.createElement("span"), t(q.explain, lang), doc)); el["quiz-result"].after(e); }
           if (qi < qs.length - 1) { const n = doc.createElement("button"); n.type = "button"; n.className = "quiz-btn fd-qnext"; n.textContent = FX[lang].nextQ; n.addEventListener("click", () => { qi += 1; show(); el["quiz-question"].scrollIntoView?.({ block: "nearest" }); }); (el["quiz-result"].nextSibling?.classList?.contains("fd-explain") ? el["quiz-result"].nextSibling : el["quiz-result"]).after(n); n.focus(); }
         });
         el["quiz-options"].appendChild(b);
@@ -249,7 +258,7 @@ export function mountFoundation({ doc = document, track, lessons, progress, lang
     const x = l.exercise; if (!x || lite) return;
     const box = doc.createElement("div"); box.id = "fd-exercise"; box.className = "fd-exercise";
     const h = doc.createElement("h4"); h.textContent = FX[lang].exTitle;
-    const p = doc.createElement("p"); p.className = "fd-ex-prompt"; p.textContent = t(x.prompt, lang);
+    const p = doc.createElement("p"); p.className = "fd-ex-prompt"; rich(p, t(x.prompt, lang), doc);
     const row = doc.createElement("div"); row.className = "fd-ex-actions";
     const mk = (txt, fn, cls = "") => { const b = doc.createElement("button"); b.type = "button"; b.className = "editor-btn " + cls; b.textContent = txt; b.addEventListener("click", fn); row.appendChild(b); return b; };
     const status = doc.createElement("p"); status.className = "fd-ex-status"; status.setAttribute("role", "status");
@@ -314,7 +323,7 @@ export function mountFoundation({ doc = document, track, lessons, progress, lang
       el["content-title"].textContent = t(l.title, lang);
       el["lesson-icon"].innerHTML = `<i class="fa-solid ${l.icon}"></i>`;
       el["key-concept-text"].textContent = t(l.key, lang);
-      el["practice-text"].textContent = t(l.practice.prompt, lang);
+      rich(el["practice-text"], t(l.practice.prompt, lang), doc);
       renderQuiz(l);
     } else {
       el["lesson-heading"].textContent = t(l.heading, lang);
@@ -403,11 +412,11 @@ export function mountFoundation({ doc = document, track, lessons, progress, lang
     finalChoice = null;
     const area = el["final-question-area"];
     area.textContent = "";
-    const head = doc.createElement("div"); head.className = "final-question"; head.textContent = `${finalIndex + 1}. ${t(q.question, lang)}`;
+    const head = doc.createElement("div"); head.className = "final-question"; rich(head, `${finalIndex + 1}. ${t(q.question, lang)}`, doc);
     const opts = doc.createElement("div"); opts.className = "final-options";
     q.options.forEach((o, i) => {
       const b = doc.createElement("button");
-      b.type = "button"; b.className = "final-option"; b.dataset.index = String(i); b.textContent = t(o, lang);
+      b.type = "button"; b.className = "final-option"; b.dataset.index = String(i); rich(b, t(o, lang), doc);
       b.addEventListener("click", () => {
         opts.querySelectorAll(".final-option").forEach((x) => { x.classList.remove("selected"); x.setAttribute("aria-pressed", "false"); });
         b.classList.add("selected"); b.setAttribute("aria-pressed", "true"); finalChoice = i;

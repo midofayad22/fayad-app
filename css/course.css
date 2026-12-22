@@ -1896,3 +1896,28 @@ html body .lesson-content h3 { font-size: 1.15rem; } html body .lesson-content h
 
 /* long inline code in deep cards must wrap instead of widening the page (320px) */
 html body .lesson-content :not(pre) > code { overflow-wrap: anywhere; word-break: break-word; white-space: normal; }
+
+/* =========================================================
+   POLISH (Dec 22): sidebar, long code, references, inline code, scrollbars
+========================================================= */
+/* sidebar: nothing scrolls above the sticky header block (no text peeking above the "start" button) */
+.sidebar { padding-block: 0 24px; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--fy-course) 35%, transparent) transparent; scrollbar-gutter: stable; overscroll-behavior: contain; }
+.sidebar-header { padding-block-start: 28px; }
+.sidebar .cn-top { top: 0 !important; z-index: 3; box-shadow: 0 10px 14px -12px rgba(0, 0, 0, .55); }
+.sidebar::-webkit-scrollbar { width: 6px; }
+.sidebar-header h2 { font-size: clamp(1.6rem, 1.3rem + .8vw, 2rem); letter-spacing: -.5px; }
+/* long examples: ~14 lines visible, fade, one toggle */
+.example-card pre.is-collapsible { position: relative; transition: max-height .3s ease; }
+.example-card pre.is-collapsed { max-height: 400px; overflow-y: hidden; }
+.example-card pre.is-collapsed::after { content: ""; position: sticky; display: block; inset-block-end: -30px; height: 90px; margin-top: -90px; margin-bottom: -30px; pointer-events: none; background: linear-gradient(180deg, transparent, var(--fy-code-bg, #07161b) 85%); }
+.ex-more { display: block; width: calc(100% - 40px); margin: -4px 20px 18px; min-height: 44px; border: 1px solid color-mix(in srgb, var(--fy-course) 45%, var(--fy-border)); border-radius: 12px; background: color-mix(in srgb, var(--fy-course) 10%, transparent); color: var(--fy-text); font: 700 .92rem var(--fy-font); cursor: pointer; }
+.ex-more:hover { background: color-mix(in srgb, var(--fy-course) 18%, transparent); }
+.ex-more:focus-visible { outline: 3px solid var(--fy-course); outline-offset: 2px; }
+.example-card pre { padding: 22px 26px; }
+.example-card code { font-size: 13.5px; line-height: 1.8; }
+/* references: two even columns instead of 3 + 1 */
+@media (min-width: 720px) { ul.refs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+ul.refs > li > a { min-height: 76px; padding: 14px 18px; }
+/* <code> inside quiz / practice text */
+.quiz-btn code, .final-option code, #practiceText code, #quizQuestion code, .fd-ex-prompt code, .fd-explain code, #questionTitle code, #answerOptions code, .practice-card code, .quiz-card code {
+  direction: ltr; unicode-bidi: isolate; font: 600 .9em var(--fy-font-code); padding: .08em .45em; border-radius: 6px; background: color-mix(in srgb, var(--fy-course, var(--fy-brand)) 14%, transparent); color: inherit; }
