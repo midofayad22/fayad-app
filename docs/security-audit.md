@@ -22,3 +22,12 @@ Next step: ship it as `Content-Security-Policy-Report-Only` on the Preview deplo
 ## Service worker (`service-worker.js`, cache `v2`)
 - Same-origin GET only; network-first; never caches cross-origin, `/_vercel/`, range or authorised requests; offline fallback `/offline.html`; no automatic `skipWaiting` (a new worker never replaces code while a learner is typing).
 - Authenticated data (Supabase) is cross-origin, so it is never cached by the worker.
+
+## Dec 22 2026 audit (platform overhaul branch)
+- **Secrets**: working tree and full git history scanned (service_role, sb_secret, JWTs, private keys, ghp_/sk-/AKIA tokens): none. Only the Supabase publishable key (public by design) appears. `.env*` ignored. No rotation needed.
+- **Database**: all 14 public tables have RLS; user tables allow own-row access only; no anon writes; XP, hearts and solves are written through RPCs only. `game_levels` and `user_progress` have RLS and no policies (deny-all, intended). Linter WARNs about SECURITY DEFINER RPCs are by design (leaderboards public, game RPCs authenticated-only).
+- **Manual (dashboard)**: enable Leaked Password Protection; confirm password-recovery link expiry (<= 1 h) and email-confirmation settings in Supabase Auth.
+- **Headers**: HSTS, nosniff, X-Frame-Options DENY, COOP, Referrer-Policy, Permissions-Policy, baseline CSP everywhere; strict script-src CSP (no unsafe-inline/eval) on app pages, now including leaderboard.html.
+- **XSS**: every `innerHTML` with interpolation uses static strings, numbers or ids; user-provided text is set with textContent.
+- **Exposure**: `docs/`, `supabase/` and README are excluded from the deployment (.vercelignore).
+- **Known exception**: `js/engine/ts-worker.js` evaluates the vendored TypeScript bundle in a DOM-less Worker (not user code).
