@@ -29,6 +29,30 @@ import { mountExercise } from "./exercise.js";
 const DEFAULT_RESULT = "Hello FAYBIT";
 const BASE_PREVIEW_CSS = "body{font-family:Arial,Helvetica,sans-serif;padding:16px;line-height:1.7;color:#1b2b34;background:#fff}img{max-width:100%;height:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:8px}a{color:#0066cc}";
 
+/* Long example code stays readable: about 14 lines show, the rest opens with one click (presentation only; the code text is untouched). */
+/* text with optional inline <code>…</code> spans, built from DOM nodes (never innerHTML) */
+function rich(node, str, doc = document) {
+  node.textContent = "";
+  String(str).split(/(<code>[\s\S]*?<\/code>)/).forEach((part) => {
+    const m = /^<code>([\s\S]*)<\/code>$/.exec(part);
+    if (m) { const c = doc.createElement("code"); c.textContent = m[1]; node.append(c); } else if (part) node.append(doc.createTextNode(part));
+  });
+  return node;
+}
+function collapseLong(card, codeEl, lang, doc) {
+  const pre = codeEl.closest("pre"); if (!pre) return;
+  card.querySelectorAll(".ex-more").forEach((n) => n.remove());
+  const lines = (codeEl.textContent || "").split("\n").length;
+  pre.classList.remove("is-collapsed", "is-collapsible");
+  if (lines <= 18) return;
+  pre.classList.add("is-collapsible", "is-collapsed");
+  const en = lang === "en";
+  const b = doc.createElement("button"); b.type = "button"; b.className = "ex-more"; b.setAttribute("aria-expanded", "false");
+  const label = () => (pre.classList.contains("is-collapsed") ? (en ? `Show all ${lines} lines` : `عرض الكود كاملًا (${lines} سطرًا)`) : (en ? "Collapse" : "طي الكود"));
+  b.textContent = label();
+  b.addEventListener("click", () => { pre.classList.toggle("is-collapsed"); b.setAttribute("aria-expanded", String(!pre.classList.contains("is-collapsed"))); b.textContent = label(); });
+  pre.after(b);
+}
 export function mountCourse({ doc = document, track, lessons, state, lang: initialLang }) {
   const win = doc.defaultView;
   const readLang = () => (doc.documentElement.getAttribute("data-lang") === "en" ? "en" : "ar");
@@ -152,6 +176,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     const ex = l.example;
     el.exampleCard.hidden = !ex;
     el.exampleCode.textContent = ex?.code ?? "";
+    collapseLong(el.exampleCard, el.exampleCode, lang, doc);
     if (ex?.title) el.exampleHeading.textContent = text(ex.title); else el.exampleHeading.textContent = text(track.exampleHeading) || S("example.heading");
 
     const staticResult = ex?.result ? text(ex.result) : "";
@@ -165,7 +190,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
 
     const showPractice = hasPlayground && (ex || l.practice);
     el.practiceCard.hidden = !showPractice;
-    el.practiceText.textContent = l.practice?.prompt ? text(l.practice.prompt) : S("practice.hint");
+    rich(el.practiceText, l.practice?.prompt ? text(l.practice.prompt) : S("practice.hint"), doc);
     el.jsEditor.value = starterOf(l);
     el.previewPanel.hidden = !livePreview;
     el.outputWrap.hidden = livePreview;
@@ -188,12 +213,12 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     const q = state.questionData;
     el.quizQuestionNumber.textContent = S("quiz.question", { n: state.question + 1 });
     el.quizTotalQuestions.textContent = String(state.questionCount);
-    el.questionTitle.textContent = text(q.question);
+    rich(el.questionTitle, text(q.question), doc);
     el.answerOptions.textContent = "";
     order = q.options.map((_, i) => i);
     if (track.quiz?.shuffle) for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
     for (const i of order) {
-      const b = doc.createElement("button"); b.type = "button"; b.textContent = text(q.options[i]); b.dataset.index = String(i);
+      const b = doc.createElement("button"); b.type = "button"; rich(b, text(q.options[i]), doc); b.dataset.index = String(i);
       b.addEventListener("click", () => onAnswer(i, b));
       el.answerOptions.appendChild(b);
     }
@@ -215,7 +240,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     button.classList.add("correct", "correct-answer");
     el.answerFeedback.textContent = S("quiz.correct"); el.answerFeedback.className = "answer-feedback check-feedback correct correct-answer";
     const why = state.questionData.explain;       // optional per-question explanation (why the answer is right), shown after a correct pick
-    if (why) { const p = doc.createElement("p"); p.className = "answer-explain"; p.setAttribute("role", "note"); p.textContent = text(why); el.answerFeedback.insertAdjacentElement("afterend", p); }
+    if (why) { const p = doc.createElement("p"); p.className = "answer-explain"; p.setAttribute("role", "note"); rich(p, text(why), doc); el.answerFeedback.insertAdjacentElement("afterend", p); }
     el.quizNextButton.disabled = false;
   }
 

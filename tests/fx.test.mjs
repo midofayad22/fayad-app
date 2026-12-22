@@ -19,14 +19,15 @@ test("about page: reveal-on-scroll and back-to-top work; nothing stays hidden", 
   await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(1200);
   assert.equal(await page.locator(".rv:not(.is-in)").evaluateAll((e) => e.filter((x) => { const r = x.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }).length), 0);
   assert.equal(await page.locator(".fx-progress").count(), 0, "no scroll progress bar");
-  assert.ok(await page.locator(".fx-top.on").count() === 1);
-  await page.evaluate(() => scrollTo(0, 1400)); await page.waitForTimeout(500); // the button hides while the footer is in view
-  await page.locator(".fx-top").click(); await page.waitForFunction(() => scrollY < 5);
+  assert.ok(await page.locator(".bt.on").count() === 1, "Byte back-to-top appears after scrolling");
+  await page.waitForTimeout(300); // Byte stays visible over the footer
+  assert.ok(await page.locator(".bt.on").count() === 1);
+  await page.locator(".bt").click(); await page.waitForFunction(() => scrollY < 5, null, { timeout: 8000 });
   await ctx.close();
 });
 test("reduced motion: no fx elements and no hidden content", async () => {
   const { ctx, page } = await open("/about/about.html", { reducedMotion: "reduce" });
-  assert.equal(await page.locator(".fx-top, .fx-pre").count(), 0);
+  assert.equal(await page.locator(".fx-pre").count(), 0);
   assert.equal(await page.evaluate(() => document.documentElement.classList.contains("rv-on")), false);
   await ctx.close();
 });

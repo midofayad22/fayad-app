@@ -106,3 +106,31 @@ html[data-theme="dark"] .au-card { box-shadow: 0 28px 60px -30px rgba(0,0,0,.7);
   .au-card::before { display: none; }
 }
 @media (max-height: 760px) and (min-width: 861px) { .au-mascot.pm-stage { --pm-s: .9; } }
+
+/* ---- compact one-screen form (Dec 22): two columns for sign-up, tight rhythm, clear primary button ---- */
+.au-card { max-width: 580px; gap: 14px; padding: clamp(18px, 3vw, 30px) clamp(18px, 4vw, 40px); margin-block: 16px; }
+.au-card .au-tabs { margin-block-start: 6px; }
+.au-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; align-content: start; }
+.au-form > h2, .au-form > .au-sub, .au-form > .au-status, .au-form > .au-submit, .au-form > .au-link { grid-column: 1 / -1; }
+.au-form > .au-field { grid-column: 1 / -1; }
+.au-form:has(.au-field[data-only="signup"]:not([hidden])) > .au-field { grid-column: auto; }
+.au-form:has(.au-field[data-only="signup"]:not([hidden])) > .au-field:nth-of-type(2) { grid-column: auto; }
+.au-form h2 { font-size: 1.55rem; line-height: 1.25; }
+.au-sub { margin: -6px 0 2px; font-size: .95rem; }
+.au-field { gap: 5px; align-content: start; }
+.au-field label { font-size: .86rem; color: var(--fy-text-soft); }
+.au-field input { min-height: 46px; border-radius: 10px; }
+.au-meter { margin-block-start: 6px; height: 4px; } .au-hint { font-size: .76rem; line-height: 1.5; }
+.au-status { min-height: 0; } .au-status:empty { display: none; }
+.au-submit { min-height: 48px; margin-block-start: 4px; font-size: 1rem; letter-spacing: .01em; }
+.au-link { justify-self: center; min-height: 36px; padding: 0 10px; border: 0; background: none; color: var(--fy-brand); font: 600 .92rem var(--fy-font); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.au-link:hover { color: var(--fy-brand-strong, var(--fy-brand)); }
+.au-welcome { margin: 0; }
+@media (max-width: 559px) {
+  .au-form, .au-form:has(.au-field[data-only="signup"]:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
+  .au-form:has(.au-field[data-only="signup"]:not([hidden])) > .au-field { grid-column: 1 / -1; }
+}
+/* the mascot already lives on the side panel: keep the card short on laptops and phones */
+@media (max-width: 860px) { .au-mascot-m.pm-stage { --pm-s: .38; height: calc(200px * .38); } .au-card { margin-block: 8px; gap: 10px; } }
+@media (max-height: 700px) { .au-mascot-m.pm-stage { display: none; } .au-form h2 { font-size: 1.35rem; } }
+.au-tools { position: static; justify-self: end; display: flex; margin: -6px 0 -4px; }

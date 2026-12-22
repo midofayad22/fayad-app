@@ -20,19 +20,18 @@
 .ft-bottom p { margin: 0; }
 .ft-top { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--fy-border); border-radius: 999px; color: var(--fy-text-soft); text-decoration: none; transition: color .2s, border-color .2s; }
 .ft-top:hover, .ft-top:focus-visible { color: var(--fy-brand); border-color: var(--fy-brand); outline: none; }
-/* wordmark: transform/opacity only (no per-frame paint work); a vertical tint fades the letters into the page,
-   hovering lifts them one after another and slides to the brighter half of the gradient. */
+/* wordmark: outlined letters with a soft brand spotlight that follows the POINTER (pointermove, never :hover, so scrolling
+   under a still mouse can't trigger it) and plays one sweep when the footer first scrolls into view. */
 .ft-word { display: flex; justify-content: center; direction: ltr; margin: 0; padding: .02em 0 .06em; overflow: hidden; font: 800 clamp(56px, 19.5vw, 300px)/.86 var(--fy-font-en, system-ui); letter-spacing: -.04em; user-select: none; cursor: default; }
-.ft-word span { display: inline-block; padding-inline: .01em; color: transparent; opacity: 0; transform: translateY(60%);
-  background-image: linear-gradient(180deg, color-mix(in srgb, var(--fy-brand) 36%, transparent) 0%, color-mix(in srgb, var(--fy-brand) 5%, transparent) 42%, transparent 50%, var(--fy-brand) 50.1%, color-mix(in srgb, var(--fy-brand) 35%, transparent) 90%, transparent 100%);
-  background-size: 100% 200%; background-position: 0 0; background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text;
-  transition: background-position .55s cubic-bezier(.4, 0, .2, 1) calc(var(--i) * 40ms), transform .45s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * 40ms); }
-.ft-word.is-in span { opacity: 1; transform: none; animation: ft-rise .9s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i) * 70ms); }
-.ft-word:hover span { transform: translateY(-3%); background-position: 0 100%; }
-.ft-word.is-wave span { animation: ft-wave .9s cubic-bezier(.3, .7, .3, 1); animation-delay: calc(var(--i) * 60ms); }
-@keyframes ft-rise { from { transform: translateY(60%); opacity: 0; } }
-@keyframes ft-wave { 0%, 100% { transform: none; } 40% { transform: translateY(-5%); } }
-@media (prefers-reduced-motion: reduce) { .ft-word span, .ft-word.is-in span { transition: none; animation: none !important; transform: none; opacity: 1; } .ft-word:hover span { transform: none; } }
+.ft-word span { --k: 0; --mx: 50%; --my: 50%; --r: .75em; display: inline-block; padding-inline: .01em; color: transparent; opacity: 0; transform: translateY(40%);
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--fy-brand) 38%, transparent);
+  background-image:
+    radial-gradient(circle var(--r) at var(--mx) var(--my), color-mix(in srgb, var(--fy-brand) calc(var(--k) * 100%), transparent) 0, color-mix(in srgb, var(--fy-brand) calc(var(--k) * 45%), transparent) 45%, transparent 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--fy-brand) 14%, transparent), transparent 70%);
+  -webkit-background-clip: text; background-clip: text; will-change: transform; }
+.ft-word.is-in span { opacity: 1; transform: none; animation: ft-rise .85s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i) * 80ms); }
+@keyframes ft-rise { from { transform: translateY(40%); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ft-word span, .ft-word.is-in span { animation: none !important; transform: none; opacity: 1; } }
 @media (max-width: 900px) { .ft-main { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ft-brand { grid-column: 1 / -1; } }
 @media (max-width: 560px) {
   .ft { padding-top: 28px; }
@@ -73,3 +72,6 @@ html[data-theme="dark"] .ft-social a[aria-label="LinkedIn"] { --b: #4aa3ff; } ht
 @media (max-width: 900px) { .ft-main { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ft-brand { grid-column: 1 / -1; } }
 .ft > .hm-wrap { width: min(var(--container, 1200px), 100% - 48px); margin-inline: auto; }
 @media (max-width: 420px) { .ft > .hm-wrap { width: calc(100% - 32px); } }
+
+/* the floating Byte button is the only back-to-top control */
+.ft-top { display: none !important; }

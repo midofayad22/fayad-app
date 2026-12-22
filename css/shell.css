@@ -499,3 +499,15 @@ html[dir="rtl"] .fy-bar-brand::after, html[dir="rtl"] .ac-brand::after { transfo
 .nav-actions { min-height: 40px; }
 #dStats:empty { min-height: 96px; } #dTracks:empty { min-height: 260px; } #dGame:empty { min-height: 190px; } #dRecent:empty { min-height: 120px; } #dAch:empty { min-height: 160px; }
 #pSummary:empty { min-height: 96px; } #pCourses:empty { min-height: 220px; } #pAch:empty { min-height: 160px; }
+
+/* thin, themed scrollbars site-wide (the default OS bar looked out of place on dark pages) */
+html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--fy-brand, #1fd1bf) 45%, transparent) transparent; }
+html::-webkit-scrollbar { width: 10px; height: 10px; } html::-webkit-scrollbar-track { background: transparent; }
+html::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--fy-brand, #1fd1bf) 40%, transparent); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+html::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--fy-brand, #1fd1bf) 65%, transparent); background-clip: padding-box; }
+
+/* ---- ONE page width site-wide (same as the navbar): every page wrapper uses it, so the margins left/right are identical everywhere ---- */
+:root { --page-w: min(var(--container, 1440px), 100% - 32px); }
+@media (min-width: 640px) { :root { --page-w: min(var(--container, 1440px), 100% - 48px); } }
+html body .ab3-wrap, html body .hm-wrap, html body .hm-hero > .hm-wrap, html body .ac-wrap, html body.st-body .ac-wrap, html body.st-body .st-wrap, html body .ar-main, html body .zg-wrap, html body .st-wrap, html body .ft > .hm-wrap { width: var(--page-w); max-width: none; margin-inline: auto; box-sizing: border-box; }
+html body .gnav-in { max-width: var(--container, 1440px); }
