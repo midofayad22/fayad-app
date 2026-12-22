@@ -20,3 +20,21 @@ html[dir="rtl"] .fx-pre:not(.fx-in) { opacity: 0; transform: translateY(22px); }
 }
 
 .fx-top.hide { opacity: 0 !important; pointer-events: none !important; }
+
+/* Back-to-top: "Byte" the pixel robot. Click = lift-off with a flame while the page scrolls up, then he drops back in. */
+.fx-top { --pm-o: #14103a; --pm-t: #2fd6c4; --pm-d: #1a8f95; --pm-v: #1b2a5e; --pm-g: #aef7ff; --pm-y: #ffd23f; --pm-c: #ff6b8b;
+  width: 52px; height: 64px; border: 0; border-radius: 0; background: none; box-shadow: none; padding: 0; overflow: visible; filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); }
+html[data-theme="light"] .fx-top { --pm-t: #19b8a8; --pm-d: #0f7a82; }
+.fx-top svg { width: 36px; height: 51px; }
+.fx-top .fx-o { fill: var(--pm-o); } .fx-top .fx-t { fill: var(--pm-t); } .fx-top .fx-d { fill: var(--pm-d); } .fx-top .fx-v { fill: var(--pm-v); }
+.fx-top .fx-g { fill: var(--pm-g); } .fx-top .fx-y { fill: var(--pm-y); } .fx-top .fx-c { fill: var(--pm-c); }
+.fx-top .fx-flame { opacity: 0; } .fx-top:hover .fx-flame, .fx-top:focus-visible .fx-flame { opacity: 1; animation: fx-flick .3s steps(2) infinite; }
+.fx-top:hover svg { transform: translateY(-3px); } .fx-top svg { transition: transform .15s steps(3); }
+.fx-top:focus-visible { outline: 3px solid var(--fy-brand); outline-offset: 2px; border-radius: 12px; box-shadow: none; }
+.fx-top.launch { opacity: 1; pointer-events: none; animation: fx-fly 1s cubic-bezier(.5,0,.9,.4) forwards; }
+.fx-top.launch .fx-flame { opacity: 1; animation: fx-flick .12s steps(2) infinite; }
+.fx-top.land { opacity: 1; animation: fx-land .6s steps(6) both; }
+@keyframes fx-flick { 50% { transform: scaleY(1.5); transform-origin: 50% 0; } }
+@keyframes fx-fly { 0% { transform: translateY(0); } 15% { transform: translateY(6px); } 100% { transform: translateY(-120vh); } }
+@keyframes fx-land { from { transform: translateY(80px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .fx-top { display: grid; transition: none; } .fx-top .fx-flame { animation: none !important; } }
