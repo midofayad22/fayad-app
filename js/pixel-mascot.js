@@ -82,4 +82,5 @@
 
   window.FAYAD = window.FAYAD || {};
   window.FAYAD.mountMascot = mount;
+  window.FAYAD.byteSprite = sprite;
 })();

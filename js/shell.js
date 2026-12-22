@@ -425,6 +425,7 @@
     var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/css/fx.css"; l.setAttribute("data-fx", "");
     document.head.appendChild(l);
     var sc = document.createElement("script"); sc.src = "/js/fx.js"; sc.defer = true; document.head.appendChild(sc);
+    var bt = document.createElement("script"); bt.src = "/js/byte-top.js"; bt.defer = true; document.head.appendChild(bt);
   })();
   document.addEventListener("DOMContentLoaded", rememberTrack);
 

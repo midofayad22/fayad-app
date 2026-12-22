@@ -1,0 +1,23 @@
+/* Back-to-top "Byte" button. Palette vars mirror pixel-mascot.css. */
+.bt { --pm-o: #14103a; --pm-t: #2fd6c4; --pm-d: #1a8f95; --pm-v: #1b2a5e; --pm-g: #aef7ff; --pm-w: #f3fbff; --pm-y: #ffd23f; --pm-c: #ff6b8b;
+  position: fixed; z-index: 70; inset-inline-end: max(14px, env(safe-area-inset-right)); inset-block-end: max(16px, env(safe-area-inset-bottom));
+  width: 58px; height: 74px; padding: 0; border: 0; background: none; cursor: pointer; opacity: 0; transform: translateY(24px) scale(.8); pointer-events: none;
+  transition: opacity .25s ease, transform .25s steps(5); filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .4)); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+html[data-theme="light"] .bt { --pm-t: #19b8a8; --pm-d: #0f7a82; }
+.bt.on, .bt.flying { opacity: 1; transform: none; pointer-events: auto; }
+.bt-svg { display: block; width: 58px; height: auto; overflow: visible; image-rendering: pixelated; }
+.bt-svg path { shape-rendering: crispEdges; }
+.bt-svg .pm-arm-wave { opacity: 0; }
+.bt-svg .pm-body { animation: bt-idle 2.2s steps(2, jump-none) infinite; }
+.bt-flame { opacity: 0; transform-box: fill-box; }
+.bt:hover .bt-flame, .bt:focus-visible .bt-flame { opacity: .85; }
+.bt:hover:not(.flying) .bt-svg { transform: translateY(-3px); } .bt-svg { transition: transform .15s steps(3); }
+.bt.flying .pm-arm-idle { opacity: 0; } .bt.flying .pm-arm-wave { opacity: 1; }
+.bt:focus-visible { outline: 3px solid var(--fy-brand, #2fd6c4); outline-offset: 4px; border-radius: 14px; }
+.bt-sparks { position: absolute; inset-inline: 0; inset-block-end: 4px; height: 1px; pointer-events: none; }
+.bt-spark { position: absolute; inset-block-start: 0; width: 5px; height: 5px; display: block; }
+.bt-spark.pm-y { background: var(--pm-y); } .bt-spark.pm-c { background: var(--pm-c); } .bt-spark.pm-t { background: var(--pm-t); } .bt-spark.pm-w { background: var(--pm-w); }
+@keyframes bt-idle { to { transform: translateY(-1px); } }
+/* above the phone bottom bar */
+@media (max-width: 760px) { .bt { inset-block-end: calc(76px + env(safe-area-inset-bottom)); width: 46px; height: 60px; } .bt-svg { width: 46px; } }
+@media (prefers-reduced-motion: reduce) { .bt, .bt-svg, .bt-svg .pm-body { transition: none; animation: none; } }
