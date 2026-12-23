@@ -443,7 +443,7 @@
  "st1.t": "تعلّم بالتطبيق", "st1.d": "محرر ومعاينة حيّة داخل كل درس.",
  "st2.t": "اختبر نفسك", "st2.d": "أسئلة بعد كل درس مع شرح للإجابة.",
  "st3.t": "ألعاب برمجة", "st3.d": "تحديات تكتب فيها كودًا حقيقيًا.",
- "st4.t": "تابع تقدمك", "st4.d": "يُحفظ تلقائيًا في كل مسار.",
+ "tr.k": "لماذا FAYBIT", "tr.t": "مبني للتعلّم الفعلي، لا للمشاهدة", "tr.1.t": "كود حقيقي من أول درس", "tr.1.d": "كل درس فيه محرر ومعاينة حيّة تشتغل في بيئة معزولة، فتجرّب وتخطئ وتصلح دون تثبيت أي شيء.", "tr.2.t": "تقدّمك لا يضيع", "tr.2.d": "يُحفظ على جهازك فورًا، ويتزامن مع حسابك عند تسجيل الدخول لتكمل من أي جهاز.", "tr.3.t": "عربي وإنجليزي بنفس الجودة", "tr.3.d": "المحتوى مكتوب بالعربية والإنجليزية معًا، والواجهة تتبدّل بين RTL وLTR بنقرة واحدة.", "tr.n.tracks": "مسارًا", "tr.n.lessons": "درسًا", "tr.n.games": "ألعاب برمجة", "tr.n.free": "لغتان: عربي وEnglish", "st4.t": "تابع تقدمك", "st4.d": "يُحفظ تلقائيًا في كل مسار.",
  "hs.t": "ما ستتعلّمه", "hs.f1": "11 مسارًا", "hs.f2": "5 ألعاب برمجة", "hs.f3": "عربي + English",
  "rd.stages": "المراحل",
  "gm.hub.d": "كل الألعاب ومسار JavaScript المهني ولوحة الترتيب في مكان واحد.",
@@ -463,7 +463,7 @@
  "st1.t": "Learn by doing", "st1.d": "A live editor and preview inside every lesson.",
  "st2.t": "Test yourself", "st2.d": "Questions after each lesson, with explanations.",
  "st3.t": "Coding games", "st3.d": "Challenges where you write real code.",
- "st4.t": "Track progress", "st4.d": "Saved automatically in every track.",
+ "tr.k": "Why FAYBIT", "tr.t": "Built for doing, not just watching", "tr.1.t": "Real code from lesson one", "tr.1.d": "Every lesson has an editor and a live preview in a sandbox, so you can try, break and fix things without installing anything.", "tr.2.t": "Your progress stays", "tr.2.d": "Saved on your device instantly and synced to your account when you sign in, so you continue from any device.", "tr.3.t": "Arabic and English, same quality", "tr.3.d": "Content is written in both languages, and the interface flips between RTL and LTR in one tap.", "tr.n.tracks": "tracks", "tr.n.lessons": "lessons", "tr.n.games": "coding games", "tr.n.free": "languages: Arabic and English", "st4.t": "Track progress", "st4.d": "Saved automatically in every track.",
  "hs.t": "What you'll learn", "hs.f1": "11 tracks", "hs.f2": "5 coding games", "hs.f3": "Arabic + English",
  "rd.stages": "Stages",
  "gm.hub.d": "All games, the JavaScript career quest and the leaderboard in one place.",
@@ -489,6 +489,9 @@
     var ls = $("[data-stat='lessons']");
     if (tr) tr.textContent = String(F.catalog.tracks.length);
     if (ls) ls.textContent = String(F.catalog.totalLessons());
+    var tt = $("[data-tr='tracks']"), tl = $("[data-tr='lessons']");
+    if (tt) tt.textContent = String(F.catalog.tracks.length);
+    if (tl) tl.textContent = String(F.catalog.totalLessons());
     $$("[data-lessons-for]").forEach(function (el) {
       var t = tracksById[el.getAttribute("data-lessons-for")];
       if (t) el.textContent = F.i18n.t("t.lessons", { n: t.total });

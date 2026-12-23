@@ -87,6 +87,7 @@
     <script src="/js/catalog.js" defer></script>
     <script src="/js/pixel-mascot.js" defer></script>
     <script src="/js/home.js" defer></script>
+    <script type="module" src="/js/home-cockpit.js"></script>
     <script src="/js/home-tracks.js" defer></script>
     <script src="/js/home-hero.js" defer></script>
     <script src="/js/nav-menu.js" defer></script>
@@ -94,6 +95,7 @@
   
     <link rel="stylesheet" href="/css/editorial.css" />
     <link rel="stylesheet" href="/css/home-v3.css" />
+    <link rel="stylesheet" href="/css/home-trust.css" />
     <link rel="stylesheet" href="/css/pixel-mascot.css" />
     <link rel="stylesheet" href="/css/home-back.css" />
   </head>
@@ -159,6 +161,7 @@
             </div>
             <ol class="hm-win-steps"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/></svg><span data-i18n="pk.s1">اقرأ الدرس</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><span data-i18n="pk.s2">جرّب الكود</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"/></svg><span data-i18n="pk.s3">اختبر نفسك</span></li></ol>
           </div>
+          <section class="hm-act" id="hmAct" aria-label="activity" hidden></section>
           <aside class="hm-next" id="nextStep" aria-labelledby="nextLabel" data-course="com">
             <h2 class="hm-next-label" id="nextLabel" data-i18n="n.start">ابدأ من هنا</h2>
             <div class="hm-next-head">
@@ -388,6 +391,25 @@
               <span class="gc-play"><span data-i18n="gc.play">العب الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
           </div>
+        </div>
+      </section>
+          <section id="trust" class="tr-sec" data-for="guest" aria-labelledby="trTitle">
+        <div class="hm-wrap tr-grid">
+          <div class="tr-copy">
+            <p class="tr-k" data-i18n="tr.k">لماذا FAYBIT</p>
+            <h2 id="trTitle" data-i18n="tr.t">مبني للتعلّم الفعلي، لا للمشاهدة</h2>
+            <ul class="tr-points">
+              <li><strong data-i18n="tr.1.t">كود حقيقي من أول درس</strong><span data-i18n="tr.1.d">كل درس فيه محرر ومعاينة حيّة تشتغل في بيئة معزولة، فتجرّب وتخطئ وتصلح دون تثبيت أي شيء.</span></li>
+              <li><strong data-i18n="tr.2.t">تقدّمك لا يضيع</strong><span data-i18n="tr.2.d">يُحفظ على جهازك فورًا، ويتزامن مع حسابك عند تسجيل الدخول لتكمل من أي جهاز.</span></li>
+              <li><strong data-i18n="tr.3.t">عربي وإنجليزي بنفس الجودة</strong><span data-i18n="tr.3.d">المحتوى مكتوب بالعربية والإنجليزية معًا، والواجهة تتبدّل بين RTL وLTR بنقرة واحدة.</span></li>
+            </ul>
+          </div>
+          <dl class="tr-nums">
+            <div><dt data-tr="tracks">11</dt><dd data-i18n="tr.n.tracks">مسارًا</dd></div>
+            <div><dt data-tr="lessons">320</dt><dd data-i18n="tr.n.lessons">درسًا</dd></div>
+            <div><dt>5</dt><dd data-i18n="tr.n.games">ألعاب برمجة</dd></div>
+            <div><dt>2</dt><dd data-i18n="tr.n.free">لغتان: عربي وEnglish</dd></div>
+          </dl>
         </div>
       </section>
     </main>

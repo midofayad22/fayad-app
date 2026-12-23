@@ -63,6 +63,20 @@ export async function hudStats() {
     return { me: me.data?.[0] || null, hearts: hearts.data?.[0] || null };
   } catch { return null; }
 }
+/** Timestamps of the signed-in user's own activity (lessons completed, games solved, XP earned) since N days ago: feeds the home activity map. RLS limits every select to own rows. */
+export async function activityStamps(days = 126) {
+  const c = await ensureClient(); if (!c) return null;
+  const id = await uid(c); if (!id) return null;
+  const since = new Date(Date.now() - days * 864e5).toISOString();
+  const q = (table, col) => c.from(table).select(col).eq("user_id", id).gte(col, since).limit(3000);
+  try {
+    const rs = await Promise.all([q("lesson_completions", "completed_at"), q("game_solves", "solved_at"), q("xp_ledger", "created_at")]);
+    if (rs.every((r) => r.error)) return null;
+    const out = [];
+    rs.forEach((r, i) => (r.data || []).forEach((row) => out.push(row[["completed_at", "solved_at", "created_at"][i]])));
+    return out;
+  } catch { return null; }
+}
 /** A wrong quiz answer costs one heart (the server decides the new count, regenerates 1 per 30 min, caps at 5, never below 0). */
 export async function loseHeart() {
   const c = await ensureClient(); if (!c) return null;

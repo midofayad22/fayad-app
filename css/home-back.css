@@ -1,9 +1,7 @@
 /* Signed-in / returning home: full-width dashboard layout + "Byte" pixel mascot welcome.
    Loaded last on index.html; only touches html.hero-back (the returning-user state). */
 
-/* ---- one shared width for the navbar and this page ---- */
-html.hero-back .hm-wrap, html.hero-back .hm-hero > .hm-wrap { width: min(var(--container), 100% - 32px); }
-@media (min-width: 640px) { html.hero-back .hm-wrap, html.hero-back .hm-hero > .hm-wrap { width: min(var(--container), 100% - 48px); } }
+/* width comes from css/shell.css (--w-wide for the hero) */
 html.hero-back body .hm-hero-grid, html.hero-back .hm-hero-grid {
   display: grid !important; max-width: none; margin-inline: auto; gap: 16px;
   grid-template-columns: minmax(0, 1fr); align-items: stretch;
@@ -82,3 +80,46 @@ html.hero-back .hm-welcome-k, html.hero-back .hm-welcome-av { display: none; }
 html.hero-back .hm-welcome-t strong { font-size: clamp(1.6rem, 1rem + 2.4vw, 2.8rem); letter-spacing: -.01em; }
 html.hero-back .hm-welcome-t span { font-size: clamp(1rem, .9rem + .35vw, 1.2rem); }
 html.hero-back .hm-welcome-t span { display: none; }
+
+/* ---- activity cockpit: 18-week map + streak / level / XP / today's goal ---- */
+.hm-act[hidden] { display: none; }
+html.hero-back .hm-act { grid-column: 1 / -1; padding: clamp(16px, 2.4vw, 26px); border: 1px solid var(--fy-border); border-radius: 22px; background: var(--fy-surface); display: grid; gap: 16px; }
+.hm-act-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.hm-act-k { margin: 0; color: var(--fy-brand); font: 600 .8rem var(--fy-font-code); letter-spacing: .08em; text-transform: uppercase; }
+.hm-act-t { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--fy-text); }
+.hm-act-grid { display: grid; gap: 18px 28px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+@media (min-width: 900px) { .hm-act-grid { grid-template-columns: auto minmax(300px, 1fr); justify-content: space-between; } }
+.hm-act-map { min-width: 0; display: grid; gap: 10px; }
+.hm-act-cells { display: grid; grid-template-rows: repeat(7, 22px); grid-auto-flow: column; grid-auto-columns: 22px; gap: 5px; direction: ltr; justify-content: start; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.hm-act-cells i, .hm-act-legend i { display: block; border-radius: 4px; min-width: 0; background: color-mix(in srgb, var(--fy-text) 7%, transparent); }
+.hm-act-cells i[data-l="x"] { background: transparent; }
+.hm-act i[data-l="1"] { background: color-mix(in srgb, var(--fy-brand) 28%, transparent); }
+.hm-act i[data-l="2"] { background: color-mix(in srgb, var(--fy-brand) 52%, transparent); }
+.hm-act i[data-l="3"] { background: color-mix(in srgb, var(--fy-brand) 76%, transparent); }
+.hm-act i[data-l="4"] { background: var(--fy-brand); }
+.hm-act-cells.is-loading i { animation: hm-act-pulse 1.4s ease-in-out infinite; } .hm-act-cells.is-loading i:nth-child(3n) { animation-delay: .25s; } .hm-act-cells.is-loading i:nth-child(5n) { animation-delay: .5s; }
+@keyframes hm-act-pulse { 50% { opacity: .45; } }
+.hm-act-legend { display: flex; align-items: center; gap: 4px; justify-content: flex-end; color: var(--fy-text-muted); font-size: .78rem; } .hm-act-legend i { width: 12px; height: 12px; aspect-ratio: auto; }
+.hm-act-legend span:first-child { margin-inline-end: 4px; } .hm-act-legend span:last-child { margin-inline-start: 4px; }
+.hm-act-note { margin: 0; color: var(--fy-text-soft); font-size: .88rem; }
+.hm-act-side { display: grid; gap: 12px; }
+.hm-act-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.hm-act-stats li { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--fy-border); border-radius: 14px; background: color-mix(in srgb, var(--fy-surface-2, var(--fy-surface)) 70%, transparent); }
+.hm-act-stats b { font: 700 1.5rem/1.1 var(--fy-font-code); font-variant-numeric: tabular-nums; color: var(--fy-text); }
+.hm-act-stats li[data-k="streak"] b { color: var(--fy-accent, #f5a623); }
+.hm-act-stats span { color: var(--fy-text-soft); font-size: .84rem; }
+.hm-act-goal { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px dashed var(--fy-border-strong); }
+.hm-act-goal > div { display: grid; gap: 2px; min-width: 0; } .hm-act-goal strong { font-size: .95rem; } .hm-act-goal span:not(.hm-act-ring) { color: var(--fy-text-soft); font-size: .84rem; }
+.hm-act-ring { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--fy-border-strong); display: grid; place-items: center; }
+.hm-act-goal[data-done="1"] { border-style: solid; border-color: color-mix(in srgb, var(--fy-brand) 55%, transparent); background: var(--fy-brand-soft); }
+.hm-act-goal[data-done="1"] .hm-act-ring { border-color: var(--fy-brand); background: var(--fy-brand); } .hm-act-goal[data-done="1"] .hm-act-ring::after { content: ""; width: 7px; height: 12px; border: solid var(--fy-on-brand, #00110f); border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); }
+@media (max-width: 480px) { .hm-act-cells { grid-template-rows: repeat(7, 16px); grid-auto-columns: 16px; gap: 4px; } .hm-act-stats b { font-size: 1.3rem; } }
+@media (prefers-reduced-motion: reduce) { .hm-act-cells.is-loading i { animation: none; } }
+
+/* calendar-style labels: months above, weekdays beside, one-line explanation underneath */
+.hm-act-table { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 8px; direction: ltr; min-width: 0; }
+.hm-act-months { display: grid; grid-auto-flow: column; grid-auto-columns: 22px; column-gap: 5px; color: var(--fy-text-muted); font-size: .74rem; line-height: 1; }
+.hm-act-months span { white-space: nowrap; overflow: visible; }
+.hm-act-days { display: grid; grid-template-rows: repeat(7, 22px); row-gap: 5px; color: var(--fy-text-muted); font-size: .72rem; align-items: center; }
+.hm-act-hint { margin: 0; color: var(--fy-text-soft); font-size: .84rem; line-height: 1.7; }
+@media (max-width: 480px) { .hm-act-months { grid-auto-columns: 16px; column-gap: 4px; } .hm-act-days { grid-template-rows: repeat(7, 16px); row-gap: 4px; font-size: .66rem; } .hm-act-months { font-size: .66rem; } }
