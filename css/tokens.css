@@ -6,6 +6,10 @@
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:500;src:url(/assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2190-21FF,U+2212,U+2215}
 @font-face{font-family:"Readex Pro";font-style:normal;font-display:swap;font-weight:160 700;src:url(/assets/fonts/readex-pro-arabic-wght-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-display:swap;font-weight:200 800;src:url(/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Tajawal";font-style:normal;font-display:swap;font-weight:400;src:url(/assets/fonts/tajawal-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Tajawal";font-style:normal;font-display:swap;font-weight:500;src:url(/assets/fonts/tajawal-arabic-500-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Tajawal";font-style:normal;font-display:swap;font-weight:700;src:url(/assets/fonts/tajawal-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Tajawal";font-style:normal;font-display:swap;font-weight:800;src:url(/assets/fonts/tajawal-arabic-800-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:"Plex Fallback";src:local("Tahoma"),local("Segoe UI"),local("Arial");size-adjust:98%;ascent-override:104%;descent-override:42%;line-gap-override:0%}
 @font-face{font-family:"Inter Fallback";src:local("Arial"),local("Helvetica Neue");size-adjust:107%;ascent-override:90%;descent-override:22%;line-gap-override:0%}
 @font-face{font-family:"Inter";font-style:normal;font-display:swap;font-weight:100 900;src:url(/assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -19,11 +23,11 @@
 
 :root {
   /* typography */
-  --fy-font-ar: "IBM Plex Sans Arabic", "Inter", "Plex Fallback", system-ui, sans-serif;
+  --fy-font-ar: "Tajawal", "IBM Plex Sans Arabic", "Inter", "Plex Fallback", system-ui, sans-serif;
   --fy-font-en: "Inter", "IBM Plex Sans Arabic", "Inter Fallback", system-ui, -apple-system, sans-serif;
   --fy-font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --fy-font: var(--fy-font-ar);
-  --fy-font-display: "Readex Pro", "Plus Jakarta Sans", var(--fy-font-ar); /* one family for headlines too: hierarchy comes from size and weight, not from a different typeface */
+  --fy-font-display: "Tajawal", "Plus Jakarta Sans", var(--fy-font-ar); /* one family for headlines too: hierarchy comes from size and weight, not from a different typeface */
   --fy-font-title: var(--fy-font);
 
   /* type scale (rem; body copy 15px) — use these, never page-local sizes */
