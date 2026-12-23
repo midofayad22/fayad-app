@@ -6,7 +6,7 @@
 
 /* ---------- shared bits ---------- */
 .rd-kicker { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; color: var(--ed-gold); font-size: var(--fy-text-sm); font-weight: 600; }
-.rd-kicker::after { content: ""; width: 40px; height: 2px; background: var(--ed-gold); }
+.rd-kicker::after { display: none; }
 .rd-sub { margin: 0 0 24px; color: var(--fy-text-soft); line-height: 1.9; }
 .rd-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; border: 1.5px solid var(--fy-brand); border-radius: var(--ed-r-btn); color: var(--fy-brand); font-weight: 600; text-decoration: none; transition: background-color var(--fy-dur-fast), color var(--fy-dur-fast); }
 .rd-btn:hover { background: var(--fy-brand); color: var(--fy-on-brand); }
@@ -29,7 +29,7 @@ html[data-theme="dark"] .hm-hero { background: radial-gradient(60% 55% at 18% 0,
 .hm-kicker svg { width: 18px; height: 18px; }
 .hm-hero h1 { font-weight: 700; letter-spacing: -.025em; }
 .hm-t2 { position: relative; color: var(--fy-brand); }
-.hm-t2::after { content: ""; display: block; width: min(60%, 260px); height: 10px; margin-block-start: 6px; background: no-repeat center / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7C40 2 120 1 198 5' fill='none' stroke='%23e5a45b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.hm-t2::after { display: none; }
 .hm-next { border-radius: var(--ed-r-card); box-shadow: none; }
 .hm-cta, .hm-cta2, .hm-next-go { border-radius: var(--ed-r-btn); }
 .hm-cta { box-shadow: none; }
@@ -92,7 +92,7 @@ html.rc-anim .rc.is-in:hover { transform: translateY(-3px); transition-delay: 0s
 /* ---------- how it works: one row of four, numbered, hairline separated ---------- */
 .hm-how { padding-block: clamp(44px, 5vw, 72px); background: var(--fy-bg); border-block-end: 1px solid var(--fy-border); }
 .hm-how-grid { display: grid; gap: 28px; }
-.hm-how h2 { margin: 0; max-width: 24ch; padding-inline-start: 18px; border-inline-start: 3px solid var(--ed-gold); font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.4rem); font-weight: 700; letter-spacing: -.02em; }
+.hm-how h2 { margin: 0; max-width: 24ch;  font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.4rem); font-weight: 700; letter-spacing: -.02em; }
 .hm-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block-start: 1px solid var(--fy-border); }
 .hm-steps li { display: grid; gap: 12px; align-content: start; padding: 22px clamp(14px, 2vw, 28px) 6px; border-inline-start: 1px solid var(--fy-border); }
 .hm-steps li:first-child { border-inline-start: 0; padding-inline-start: 0; }
@@ -156,7 +156,7 @@ html.pl-anim .pl-demo:not(.is-in) .pl-checks span::before { opacity: .25; transf
 
 /* ===== first screen = one full viewport (guest): copy + window + feature strip, nothing cut off ===== */
 .hs { margin-block-start: clamp(20px, 3.2vh, 34px); display: grid; gap: 12px; }
-.hs-t { margin: 0; font-size: var(--fy-text-sm, .85rem); font-weight: 700; color: var(--ed-gold); letter-spacing: .02em; }
+.hs-t { margin: 0; font-size: var(--fy-text-sm, .85rem); font-weight: 700; color: var(--fy-text-muted); letter-spacing: .02em; }
 .hs-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .hs-chip { --fy-course: var(--fy-brand); display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 12px; border: 1px solid var(--fy-border); border-radius: 999px; background: color-mix(in srgb, var(--fy-course) 9%, var(--fy-surface)); color: var(--fy-text); font-size: .9rem; font-weight: 600; text-decoration: none; transition: transform .15s, border-color .15s, background .15s; }
 html[dir="rtl"] .hs-chip { padding: 0 12px 0 14px; }

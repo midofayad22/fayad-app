@@ -149,7 +149,7 @@ html[data-theme="dark"] .ab3-maker { background-color: #0f3038; }
 .ab3-maker a:focus-visible { outline: 2px solid #8ff0e4; outline-offset: 2px; box-shadow: none; }
 
 /* cta */
-.ab3-cta { padding-block: clamp(44px, 7vw, 84px); background: linear-gradient(135deg, #0b4a49, #0a3340 70%, #0b2a30); color: #eaf2f7; }
+.ab3-cta { padding-block: clamp(44px, 7vw, 84px); background: #0b2a30; border-block-start: 1px solid rgba(234,242,247,.12); color: #eaf2f7; }
 .ab3-cta-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; }
 .ab3-cta h2 { margin: 0 0 6px; color: #fff; }
 .ab3-cta p { margin: 0; color: #c7e6e2; }
@@ -222,3 +222,17 @@ html[dir="rtl"] .ab3-lk-go { transform: scaleX(-1); }
 .ab3-games li:nth-child(n) { grid-column: auto; }
 .ab3-games a { min-height: 190px; }
 @media (max-width: 560px) { .ab3-games a { min-height: 0; } }
+
+/* ---- brand pass: one accent instead of a rainbow, no repeated status badges, flatter cards ---- */
+.ab3-nums li b, html[data-theme="dark"] .ab3-nums li b, html[data-theme="light"] .ab3-nums li b { color: var(--fy-brand-strong, var(--fy-brand)); }
+.ab3-steps li { border-block-start-width: 1px; border-radius: 12px; }
+.ab3-steps b { background: var(--fy-brand-soft); color: var(--fy-brand-strong, var(--fy-brand)); border-radius: 8px; }
+.ab3-steps h3 { color: var(--fy-text); }
+.ab3-table tr::before { display: none; }
+.ab3-table tr { border-radius: 12px; padding: 14px 16px; }
+.ab3-table tr:hover { transform: none; box-shadow: none; }
+.ab3-table td:nth-of-type(2) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+.ab3-table tbody { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.ab3-games a { background: var(--fy-surface); border-radius: 12px; }
+.ab3-games li[data-tone] a:hover { border-color: var(--c); }
+@media (min-width: 900px) { .ab3-games { grid-template-columns: repeat(5, minmax(0, 1fr)); } }

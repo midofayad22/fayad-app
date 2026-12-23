@@ -17,3 +17,12 @@ html[data-theme="dark"] .hud-float { color: #ff7a90; }
 .fy-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 560px) { .hud-s { display: none; } .fy-hud { padding: 2px 4px; } }
 @media (prefers-reduced-motion: reduce) { .fy-hud.is-lost .hud-h svg, .hud-float { animation: none; } }
+
+/* hearts explainer: opens on hover/focus/tap of the heart counter */
+.hud-pop { position: fixed; z-index: 1200; padding: 14px 16px; border: 1px solid var(--fy-border-strong); border-radius: 14px; background: var(--fy-surface); color: var(--fy-text); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .55); font-size: .88rem; line-height: 1.7; }
+.hud-pop[hidden] { display: none; }
+.hp-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 1rem; } .hp-top span { font: 700 1rem var(--fy-font-code); }
+.hp-row { display: flex; gap: 6px; margin: 8px 0 6px; } .hp-row i { width: 22px; height: 22px; color: var(--fy-border-strong); } .hp-row i.on { color: #e5485d; } .hp-row svg { width: 100%; height: 100%; display: block; }
+.hp-next { margin: 0 0 8px; color: var(--fy-text-soft); } .hp-next b { color: var(--fy-text); font-family: var(--fy-font-code); font-variant-numeric: tabular-nums; }
+.hud-pop ul { margin: 0; padding-inline-start: 18px; color: var(--fy-text-soft); display: grid; gap: 2px; }
+.fy-hud .hud-h { cursor: help; }
