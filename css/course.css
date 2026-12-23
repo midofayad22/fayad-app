@@ -1877,7 +1877,7 @@ html body .content-card h3, html body .lesson-section h3, html body .fx-sec h3 {
 html body .content-card h2, html body .lesson-section h2 { font-size: 1.7rem; }
 html body .lesson-section h4, html body .fx-sec h4 { font-size: 1.1rem; }
 html body .lesson-content code { font-size: .95em; }
-html body .lesson-content pre, html body .lesson-content pre code, html body .cm-editor, html body .cm-content, html body .cm-gutters { font-size: var(--fy-editor-size, 15.5px); line-height: 1.75; }
+html body .lesson-content pre, html body .lesson-content pre code, html body .cm-editor, html body .cm-content, html body .cm-gutters { font-size: var(--fy-editor-size, 15.5px); }
 html body .info-label, html body .lesson-number, html body .iq-lv, html body .refs-src, html body .fx-lab-kicker, html body .fx-lab-badge, html body .code-ex-lang { font-size: .8125rem; letter-spacing: .02em; }
 html body .iq-q, html body .refs-t, html body .quiz-option, html body .answer-options button, html body .fx-t, html body .fx-chip, html body .fx-tog, html body .fd-ex-actions .editor-btn { font-size: 1.0625rem; }
 html body .copy-btn, html body .code-ex-copy, html body .reset-btn, html body .quiz-next-btn, html body .run-btn { font-size: 1rem; }
@@ -1921,3 +1921,14 @@ ul.refs > li > a { min-height: 76px; padding: 14px 18px; }
 /* <code> inside quiz / practice text */
 .quiz-btn code, .final-option code, #practiceText code, #quizQuestion code, .fd-ex-prompt code, .fd-explain code, #questionTitle code, #answerOptions code, .practice-card code, .quiz-card code {
   direction: ltr; unicode-bidi: isolate; font: 600 .9em var(--fy-font-code); padding: .08em .45em; border-radius: 6px; background: color-mix(in srgb, var(--fy-course, var(--fy-brand)) 14%, transparent); color: inherit; }
+
+/* code is read by learners: never merge === / != / => into ligature glyphs */
+html body pre, html body code, html body .cm-editor, html body .cm-content, html body .cm-gutters, html body .ex-code, html body .lesson-content pre code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+
+/* [hidden] must win over component display rules (the empty live-preview pane was showing in JS/TS lessons) */
+.preview-panel[hidden], #previewPanel[hidden], .editor-layout [hidden] { display: none !important; }
+
+/* program output of JS/TS examples reads like a console: left-aligned, monospace, LTR, on a dark surface */
+.result-preview:has(> .result-static.is-console:not([hidden])) { display: block; min-height: 0; padding: 0; background: var(--fy-code-bg, #0b1418); text-align: start; }
+.result-static.is-console { direction: ltr; text-align: left; margin: 0; padding: 18px 22px; border-radius: 0; background: var(--fy-code-bg, #0b1418); color: var(--fy-code-text, #d7e6ea); font: 500 .95rem/1.8 var(--fy-font-code, ui-monospace, Menlo, Consolas, monospace); white-space: pre-wrap; overflow-wrap: anywhere; }
+.result-static.is-console p, .result-static.is-console div { margin: 0; font: inherit; text-align: left; }

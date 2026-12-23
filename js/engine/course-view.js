@@ -180,7 +180,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     if (ex?.title) el.exampleHeading.textContent = text(ex.title); else el.exampleHeading.textContent = text(track.exampleHeading) || S("example.heading");
 
     const staticResult = ex?.result ? text(ex.result) : "";
-    el.exampleResult.hidden = !staticResult; el.exampleResult.innerHTML = staticResult; // authored, trusted content
+    el.exampleResult.classList.toggle("is-console", runtime === "ts" || runtime === "js"); el.exampleResult.hidden = !staticResult; el.exampleResult.innerHTML = staticResult; // authored, trusted content
     // a rendered example is lesson content, not the page structure: keep exactly one real <h1> per page for assistive tech
     el.exampleResult.querySelectorAll("h1").forEach((h) => { h.setAttribute("role", "heading"); h.setAttribute("aria-level", "3"); });
     el.jsResultStage.hidden = runtime !== "dom-js" && runtime !== "css";
