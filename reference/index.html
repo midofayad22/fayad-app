@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+
+    <link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FAYBIT" />
+
+    <!-- Preferences: theme / language / direction resolved before first paint (no flash) -->
+    <script src="/js/prefs.js"></script>
+
+    <!-- Site metadata (managed: canonical, icons, manifest, social, service worker) -->
+    <link rel="canonical" href="https://faybit.vercel.app/reference/index.html" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0D9488" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FAYBIT" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:title" content="المرجع السريع | HTML وCSS وJavaScript – FAYBIT" />
+    <meta property="og:description" content="مرجع سريع بأمثلة قابلة للنسخ والتشغيل لأهم وسوم HTML وخصائص CSS ودوال JavaScript." />
+    <meta property="og:url" content="https://faybit.vercel.app/reference/index.html" />
+    <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script src="/js/sw-register.js" defer></script>
+
+
+    <meta name="description" content="مرجع سريع بالعربية والإنجليزية لأهم وسوم HTML وخصائص CSS ودوال JavaScript، مع أمثلة قابلة للنسخ والتشغيل." />
+
+    <title>المرجع السريع | HTML وCSS وJavaScript – FAYBIT</title>
+
+    
+    <!-- FAYBIT design system (loaded after page CSS so tokens win) -->
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/theme.css" />
+    <link rel="stylesheet" href="/css/theme-overrides.css" />
+    <link rel="stylesheet" href="/css/shell.css" />
+    <link rel="stylesheet" href="/css/motion.css" />
+    <link rel="stylesheet" href="/css/footer.css" />
+    <link rel="stylesheet" href="/css/reference.css" />
+    <script src="/js/i18n.js" defer></script>
+    <script src="/js/shell.js" defer></script>
+    <script src="/js/catalog.js" defer></script>
+    <script src="/js/reference-data.js" defer></script>
+    <script src="/js/reference.js" defer></script>
+    <script src="/js/motion.js" defer></script>
+  
+    <link rel="stylesheet" href="/css/editorial.css" />
+  </head>
+  <body class="fayad-page rf-page">
+    <a class="fy-skip" href="#main" data-i18n="common.skip">تخطي إلى المحتوى</a>
+
+    <header class="navbar" id="navbar">
+      <a href="/index.html" class="logo" aria-label="FAYBIT">
+        <span class="logo-mark" aria-hidden="true"><img src="/assets/brand/logo-mark.svg" alt="" width="36" height="36" /></span>
+        <span class="logo-text">FAYBIT</span>
+      </a>
+      <nav class="nav-links" aria-label="التنقل الرئيسي" data-i18n-attr="aria-label:nav.label">
+        <a href="/index.html" class="nav-link" data-i18n="nav.home">الرئيسية</a>
+        <a href="/index.html#courses" class="nav-link" data-i18n="nav.courses">المسارات</a>
+        <a href="/play/index.html" class="nav-link" data-i18n="menu.game">الألعاب</a>
+        <a href="/about/about.html" class="nav-link" data-i18n="nav.about">عن المنصة</a>
+      </nav>
+      <div class="nav-actions"><div id="auth-container" class="auth-container" aria-live="polite" hidden></div></div>
+    </header>
+
+    <main id="main">
+      <section class="rf-hero">
+        <div class="rf-wrap">
+          <p class="rf-kicker" data-i18n="rf.kicker">المرجع السريع</p>
+          <h1 data-i18n="rf.h1">كل ما تحتاجه من HTML وCSS وJavaScript في مكان واحد</h1>
+          <p class="rf-lead" data-i18n="rf.lead">وسوم وخصائص ودوال، كل واحدة بشرح مختصر ومثال جاهز للنسخ. ابحث، انسخ، وشغّل المثال مباشرة.</p>
+          <div class="rf-tools">
+            <label class="rf-search"><span class="sr-only" data-i18n="rf.search.l">ابحث في المرجع</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="rfQ" type="search" autocomplete="off" spellcheck="false" placeholder="flex, fetch, <a>, margin…" data-i18n-attr="placeholder:rf.search.p" />
+            </label>
+            <div class="rf-tabs" role="tablist" aria-label="Reference topics" id="rfTabs">
+              <button role="tab" aria-selected="true" data-t="all" data-i18n="rf.all">الكل</button>
+              <button role="tab" aria-selected="false" data-t="html">HTML</button>
+              <button role="tab" aria-selected="false" data-t="css">CSS</button>
+              <button role="tab" aria-selected="false" data-t="js">JavaScript</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="rf-body">
+        <div class="rf-wrap">
+          <p class="rf-count" id="rfCount" aria-live="polite"></p>
+          <div class="rf-list" id="rfList"></div>
+          <p class="rf-empty" id="rfEmpty" hidden data-i18n="rf.empty">لا توجد نتائج. جرّب كلمة أخرى.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ft" id="footer">
+      <div class="hm-wrap">
+        <div class="ft-main">
+          <div class="ft-brand">
+            <a href="/index.html" class="logo ft-logo" aria-label="FAYBIT">
+              <span class="logo-mark" aria-hidden="true"><img src="/assets/brand/logo-mark.svg" alt="" width="36" height="36" /></span>
+              <span class="ft-name"><span class="logo-text">FAYBIT</span><small dir="ltr">Learn. Build. Become.</small></span>
+            </a>
+            <p class="ft-tag" data-i18n="ft.tag">تعلّم الويب والبرمجة بالممارسة: اكتب، جرّب، أخطئ، ثم أصلح.</p>
+            <div class="ft-social">
+            <a href="https://github.com/midofayad22" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg></a>
+            <a href="https://www.linkedin.com/in/abdullhamid-f-800bb5379" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+            <a href="https://www.facebook.com/share/1D2SmWfCnX/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg></a>
+            <a href="https://www.instagram.com/abdullhamid_fayad22" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          </div>
+          </div>
+          <nav class="ft-col" aria-labelledby="ft-h-learn"><h3 id="ft-h-learn" data-i18n="ft.learn">تعلّم</h3><ul><li><a href="/html-learning/html-learning.html" data-i18n="ft.html">HTML</a></li><li><a href="/css-learning/css-learning.html" data-i18n="ft.css">CSS</a></li><li><a href="/javascript-learning/javascript-learning.html" data-i18n="ft.js">JavaScript</a></li><li><a href="/advanced-javascript/advanced-javascript.html" data-i18n="ft.adv">JavaScript المتقدم</a></li><li><a href="/typescript-learning/typescript-learning.html" data-i18n="ft.ts">TypeScript</a></li></ul></nav>
+          <nav class="ft-col" aria-labelledby="ft-h-practice"><h3 id="ft-h-practice" data-i18n="ft.practice">تدرّب</h3><ul><li><a href="/fundamentals/computer-basics/com.html" data-i18n="ft.fund">أساسيات الحاسب</a></li><li><a href="/fundamentals/programming-basics/prg.html" data-i18n="ft.prg">أساسيات البرمجة</a></li><li><a href="/play/index.html" data-i18n="ft.games">الألعاب والتحديات</a></li><li><a href="/play/js-arena.html" data-i18n="ft.arena">مسار JavaScript المهني</a></li></ul></nav>
+          <nav class="ft-col" aria-labelledby="ft-h-platform"><h3 id="ft-h-platform" data-i18n="ft.platform">المنصة</h3><ul><li><a href="/dashboard.html" data-i18n="ft.dash">لوحة التقدم</a></li><li><a href="/profile.html" data-i18n="ft.profile">ملفي</a></li><li><a href="/settings/index.html" data-i18n="ft.settings">الإعدادات</a></li><li><a href="/about/about.html" data-i18n="ft.about">عن المنصة</a></li></ul></nav>
+        </div>
+        <div class="ft-bottom">
+          <p data-i18n="ft.rights">© 2026 FAYBIT. جميع الحقوق محفوظة.</p>
+          <a class="ft-top" href="#top" data-i18n="ft.top">العودة للأعلى</a>
+        </div>
+      </div>
+      <div class="ft-word" aria-hidden="true"><span style="--i:0">F</span><span style="--i:1">A</span><span style="--i:2">Y</span><span style="--i:3">B</span><span style="--i:4">I</span><span style="--i:5">T</span></div>
+    </footer>
+      <script src="/js/footer.js" defer></script>
+  </body>
+</html>
