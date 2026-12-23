@@ -4,8 +4,8 @@ import { activityStamps, hudStats } from "/js/engine/cloud.js";
 
 const WEEKS = 18;
 const TXT = {
-  ar: { k: "نشاطك", title: "آخر 18 أسبوعًا", streak: "أيام متتالية", level: "المستوى", xp: "نقطة خبرة", active: "يوم نشط", goal: "هدف اليوم", goalOpen: "أنجز درسًا أو تحديًا واحدًا", goalDone: "أحسنت — حققت هدف اليوم", less: "أقل", more: "أكثر", none: "لا نشاط", n: "{n} نشاط", off: "تعذّر تحميل نشاطك الآن. سيظهر هنا عند الاتصال بحسابك.", sum: "{a} يومًا نشطًا في آخر {w} أسبوعًا", empty: "ابدأ درسًا اليوم وستظهر أول خانة هنا." },
-  en: { k: "Your activity", title: "Last 18 weeks", streak: "Day streak", level: "Level", xp: "XP", active: "Active days", goal: "Today's goal", goalOpen: "Finish one lesson or challenge", goalDone: "Nice — today's goal is done", less: "Less", more: "More", none: "No activity", n: "{n} activities", off: "Couldn't load your activity right now. It will appear here once your account is reachable.", sum: "{a} active days in the last {w} weeks", empty: "Start a lesson today and your first square appears here." },
+  ar: { k: "نشاطك", title: "نشاطك اليومي في آخر 18 أسبوعًا", hint: "كل مربع = يوم واحد، وكلما كان اللون أغمق زاد عدد الدروس والتحديات في ذلك اليوم", streak: "أيام متتالية", level: "المستوى", xp: "نقطة خبرة", active: "يوم نشط", goal: "هدف اليوم", goalOpen: "أنجز درسًا أو تحديًا واحدًا", goalDone: "أحسنت — حققت هدف اليوم", less: "أقل", more: "أكثر", none: "لا نشاط", n: "{n} نشاط", off: "تعذّر تحميل نشاطك الآن. سيظهر هنا عند الاتصال بحسابك.", sum: "{a} يومًا نشطًا في آخر {w} أسبوعًا", empty: "ابدأ درسًا اليوم وستظهر أول خانة هنا." },
+  en: { k: "Your activity", title: "Your daily activity, last 18 weeks", hint: "Each square is one day, and the darker it is, the more lessons and challenges you finished that day", streak: "Day streak", level: "Level", xp: "XP", active: "Active days", goal: "Today's goal", goalOpen: "Finish one lesson or challenge", goalDone: "Nice — today's goal is done", less: "Less", more: "More", none: "No activity", n: "{n} activities", off: "Couldn't load your activity right now. It will appear here once your account is reachable.", sum: "{a} active days in the last {w} weeks", empty: "Start a lesson today and your first square appears here." },
 };
 const lang = () => (document.documentElement.lang || "ar").startsWith("en") ? "en" : "ar";
 const T = (k, v = {}) => (TXT[lang()][k] || k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
@@ -40,11 +40,19 @@ function render() {
   const map = el("div", "hm-act-map"); map.setAttribute("role", "img");
   map.setAttribute("aria-label", state === "ready" ? T("sum", { a: nf().format(activeDays), w: WEEKS }) : T("off"));
   const hmap = el("div", "hm-act-cells"); if (state === "loading") hmap.classList.add("is-loading");
-  list.forEach((c) => { const s = el("i"); s.dataset.l = c.future ? "x" : String(levelOf(c.n)); if (!c.future && state === "ready") s.title = `${c.d.toLocaleDateString(lang() === "en" ? "en" : "ar-EG", { day: "numeric", month: "short" })} · ${c.n ? T("n", { n: nf().format(c.n) }) : T("none")}`; hmap.appendChild(s); });
-  map.appendChild(hmap);
+  const loc = lang() === "en" ? "en" : "ar-EG";
+  list.forEach((c) => { const s = el("i"); s.dataset.l = c.future ? "x" : String(levelOf(c.n)); if (!c.future && state === "ready") s.title = `${c.d.toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long" })} · ${c.n ? T("n", { n: nf().format(c.n) }) : T("none")}`; hmap.appendChild(s); });
+  // month names above the first week of each month, weekday names beside the rows: the map reads like a calendar table
+  const months = el("div", "hm-act-months"); months.setAttribute("aria-hidden", "true");
+  let lastM = -1; for (let w = 0; w < WEEKS; w++) { const d = list[w * 7].d, m = d.getMonth(); if (m !== lastM && (w > 0 || d.getDate() < 22)) { const sp = el("span", null, d.toLocaleDateString(loc, { month: "short" })); sp.style.gridColumn = String(w + 1); months.appendChild(sp); } lastM = m; }
+  const wd = el("div", "hm-act-days"); wd.setAttribute("aria-hidden", "true");
+  for (let r = 0; r < 7; r++) { const d = list[r].d; wd.appendChild(el("span", null, r % 2 === 0 ? d.toLocaleDateString(loc, { weekday: "short" }) : "")); }
+  const table = el("div", "hm-act-table"); table.append(el("span", "hm-act-corner"), months, wd, hmap);
+  map.appendChild(table);
   const legend = el("div", "hm-act-legend"); legend.setAttribute("aria-hidden", "true"); legend.append(el("span", null, T("less")));
   [0, 1, 2, 3, 4].forEach((l) => { const s = el("i"); s.dataset.l = String(l); legend.appendChild(s); }); legend.append(el("span", null, T("more")));
   map.appendChild(legend);
+  map.appendChild(el("p", "hm-act-hint", T("hint")));
   if (state === "off") map.appendChild(el("p", "hm-act-note", T("off"))); else if (state === "ready" && !activeDays) map.appendChild(el("p", "hm-act-note", T("empty")));
 
   const me = data?.hud?.me || {};
