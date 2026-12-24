@@ -358,6 +358,19 @@
       '#fy-boot .b-bar{position:relative;width:min(240px,64vw);height:4px;border-radius:4px;background:var(--tr);overflow:hidden;margin-top:6px}' +
       '#fy-boot .b-fill{position:absolute;inset:0;transform-origin:left center;transform:scaleX(0);border-radius:4px;background:linear-gradient(90deg,var(--ac),var(--ac2))}' +
       '#fy-boot .b-pct{font:600 .72rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:var(--mut);font-variant-numeric:tabular-nums;min-width:4ch;text-align:center}' +
+      '#fy-boot .b-tile{margin:14px}' +
+      '#fy-boot .b-ringw{position:relative;display:grid;place-items:center}' +
+      '#fy-boot .b-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}' +
+      '#fy-boot .b-ring circle{fill:none;stroke-width:2.5;stroke-linecap:round}' +
+      '#fy-boot .b-ring .rt{stroke:var(--tr)}#fy-boot .b-ring .rf{stroke:var(--ac);stroke-dasharray:352;stroke-dashoffset:352;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--ac) 60%,transparent))}' +
+      '#fy-boot.is-done .b-ring .rf{stroke:var(--ac2)}' +
+      '#fy-boot .b-steps{display:grid;gap:9px;margin:6px 0 0;padding:0;list-style:none;font:500 .8rem/1.2 system-ui,sans-serif;color:var(--mut);min-width:min(260px,72vw)}' +
+      '#fy-boot .b-steps li{display:flex;align-items:center;gap:10px;opacity:0;animation:fyb-rise .5s ' + E + ' forwards}' +
+      '#fy-boot .b-steps li:nth-child(1){animation-delay:.9s}#fy-boot .b-steps li:nth-child(2){animation-delay:1.05s}#fy-boot .b-steps li:nth-child(3){animation-delay:1.2s}' +
+      '#fy-boot .b-steps .si{position:relative;flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--tr);border-top-color:var(--ac);animation:fyb-spin .8s linear infinite;transition:background .25s,border-color .25s}' +
+      '#fy-boot .b-steps li.ok{color:var(--fg)}#fy-boot .b-steps li.ok .si{animation:none;border-color:var(--ac);background:var(--ac)}' +
+      '#fy-boot .b-steps li.ok .si::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg)}' +
+      '@keyframes fyb-spin{to{transform:rotate(360deg)}}' +
       '@keyframes fyb-rise{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}' +
       '@keyframes fyb-pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}' +
       '@keyframes fyb-let{to{opacity:1;transform:none}}@keyframes fyb-fade{to{opacity:1}}@keyframes fyb-fade-in{from{opacity:0}to{opacity:1}}' +
@@ -370,10 +383,10 @@
     var word = "FAYBIT".split("").map(function (c, i) { return '<i style="animation-delay:' + (0.75 + i * 0.07).toFixed(2) + 's">' + c + "</i>"; }).join("");
     var px = ""; for (var k = 0; k < 0; k++) px += '<i style="left:' + (6 + k * 6.7) + '%;top:' + (55 + (k * 37) % 40) + '%;--d:' + (5 + (k * 13) % 5) + 's;--w:' + ((k * 0.43) % 4).toFixed(2) + 's;width:' + (4 + k % 3 * 2) + 'px;height:' + (4 + k % 3 * 2) + 'px"></i>';
     el.innerHTML = '<div class="b-bg"></div><div class="b-grid"></div>' +
-      '<div class="b-wrap"><div class="b-tile"><svg class="b-mark" viewBox="0 0 100 100" aria-hidden="true"><path class="m p1" fill="#0d9488" d="M18 22Q18 8 33 8H78L68 24Q66 27 62 27H37Q33 27 30 30L18 43Z"/><path class="m p2" fill="#14b8a6" d="M18 62 30 46Q33 42 38 42H64Q74 42 74 52Q74 62 64 62H46V80Q46 84 43 86L24 98Q18 101 18 94Z"/><path class="m p3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="3" stroke-linejoin="round" d="M83 41 96 51 83 61Z"/><rect class="m q" x="2" y="46" width="8" height="8" fill="#e5a45b"/></svg></div>' +
-      '<div class="b-word" aria-hidden="true">' + word + '</div><p class="b-sub" aria-hidden="true">LEARN · BUILD · BECOME</p><div class="b-bar" aria-hidden="true"><span class="b-fill"></span></div><span class="b-pct" aria-hidden="true">0%</span></div>';
+      '<div class="b-wrap"><div class="b-ringw"><svg class="b-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="56"/><circle class="rf" cx="60" cy="60" r="56"/></svg><div class="b-tile"><svg class="b-mark" viewBox="0 0 100 100" aria-hidden="true"><path class="m p1" fill="#0d9488" d="M18 22Q18 8 33 8H78L68 24Q66 27 62 27H37Q33 27 30 30L18 43Z"/><path class="m p2" fill="#14b8a6" d="M18 62 30 46Q33 42 38 42H64Q74 42 74 52Q74 62 64 62H46V80Q46 84 43 86L24 98Q18 101 18 94Z"/><path class="m p3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="3" stroke-linejoin="round" d="M83 41 96 51 83 61Z"/><rect class="m q" x="2" y="46" width="8" height="8" fill="#e5a45b"/></svg></div></div>' +
+      '<div class="b-word" aria-hidden="true">' + word + '</div><p class="b-sub" aria-hidden="true">LEARN · BUILD · BECOME</p><ul class="b-steps" aria-hidden="true"><li data-s="ui"><span class="si"></span><span>' + (ar ? "الواجهة والخطوط" : "Interface and fonts") + '</span></li><li data-s="content"><span class="si"></span><span>' + (ar ? "الدروس والمحتوى" : "Lessons and content") + '</span></li><li data-s="cloud"><span class="si"></span><span>' + (ar ? "الحساب والتقدّم (Supabase)" : "Account and progress (Supabase)") + '</span></li></ul><span class="b-pct" aria-hidden="true">0%</span></div>';
     root.appendChild(el);
-    var prog = el.querySelector(".b-fill"), pct = el.querySelector(".b-pct");
+    var prog = el.querySelector(".b-ring .rf"), pct = el.querySelector(".b-pct"), stepEl = { ui: el.querySelector('[data-s="ui"]'), content: el.querySelector('[data-s="content"]'), cloud: el.querySelector('[data-s="cloud"]') };
     var t0 = Date.now(), target = 8, shown = 0, finished = false;
     var stages = { dom: false, fonts: false, load: false, paint: false };
     /* ---- readiness ---- */
@@ -386,7 +399,8 @@
       var goal = ready() ? 100 : Math.min(target, 96);   // follows what has REALLY finished; never creeps on a timer
       shown += (goal - shown) * (calm ? 1 : 0.07);
       if (Math.abs(goal - shown) < 0.25) shown = goal;
-      prog.style.transform = "scaleX(" + (shown / 100).toFixed(3) + ")";
+      prog.style.strokeDashoffset = String((352 * (1 - shown / 100)).toFixed(1));
+      stepEl.ui.classList.toggle("ok", stages.dom && stages.fonts); stepEl.content.classList.toggle("ok", stages.load && stages.paint); var ap = app(); stepEl.cloud.classList.toggle("ok", ap.done >= ap.total && stages.dom);
       pct.textContent = Math.round(shown) + "%";
       el.setAttribute("aria-valuenow", String(Math.round(shown)));
       if (!finished && ready() && shown >= 99.5 && t > (calm ? 250 : 900)) return finish();
