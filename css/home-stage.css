@@ -1,0 +1,38 @@
+/* Home hero stage: product-grade backdrop (grid + spotlight + horizon glow); the hero fills exactly the first screen.
+   Loaded last on index.html. Guest hero only; the returning-user cockpit keeps its own layout. */
+html:not(.hero-back) body .hm-hero { position: relative; isolation: isolate; overflow: clip; }
+html:not(.hero-back) .hm-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60% 46% at 50% 0%, color-mix(in srgb, var(--fy-brand) 20%, transparent), transparent 72%),
+    radial-gradient(38% 34% at 86% 28%, color-mix(in srgb, var(--fy-brand) 13%, transparent), transparent 70%),
+    radial-gradient(70% 30% at 50% 104%, color-mix(in srgb, var(--fy-brand) 22%, transparent), transparent 70%),
+    radial-gradient(34% 30% at 10% 74%, color-mix(in srgb, #e5a45b 12%, transparent), transparent 72%);
+}
+html:not(.hero-back) .hm-hero::after {
+  content: ""; display: block !important; position: absolute; inset: 0; z-index: -1; pointer-events: none; width: auto; height: auto; border: 0; border-radius: 0;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--fy-text) 11%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--fy-text) 11%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px; background-position: center top;
+  -webkit-mask-image: radial-gradient(85% 75% at 50% 42%, #000 0, rgba(0,0,0,.6) 50%, transparent 100%);
+  mask-image: radial-gradient(85% 75% at 50% 42%, #000 0, rgba(0,0,0,.6) 50%, transparent 100%);
+}
+html:not(.hero-back) .hm-hero-grid { z-index: 1; }
+html:not(.hero-back) .hm-win { box-shadow: 0 30px 80px -28px color-mix(in srgb, var(--fy-brand) 38%, transparent), 0 2px 0 color-mix(in srgb, var(--fy-text) 6%, transparent) inset; }
+@media (min-width: 961px) {
+  :root { --strip-h: 0px; }
+  html:not(.hero-back) body .hm-hero { min-height: 100svh; padding-block: calc(var(--hm-nav) + clamp(24px, 5vh, 64px)) clamp(32px, 6vh, 72px); }
+  html:not(.hero-back) .hm-hero-grid { align-items: center; gap: clamp(32px, 5vw, 88px); }
+  html:not(.hero-back) .hm-hero-copy { max-width: 660px; }
+  html:not(.hero-back) .hm-hero h1 { font-size: clamp(2.5rem, 1rem + 2.8vw, 4.1rem); }
+}
+@media (min-width: 961px) and (max-height: 640px) { html:not(.hero-back) body .hm-hero { min-height: 0; } }
+@media (max-width: 960px) { html:not(.hero-back) .hm-hero::after { background-size: 44px 44px; } }
+/* phones: all 12 tracks stay reachable, as compact chips */
+@media (max-width: 720px) {
+  html:not(.hero-back) .hs-chips .hs-chip:nth-child(n+5) { display: inline-flex; }
+  html:not(.hero-back) .hs-chips { gap: 6px; }
+  html:not(.hero-back) .hs-chip { min-height: 34px; font-size: .78rem; padding-inline: 9px 10px; gap: 6px; }
+  html:not(.hero-back) .hs-ic { width: 15px; height: 15px; }
+}
