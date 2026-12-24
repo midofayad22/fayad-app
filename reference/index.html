@@ -27,8 +27,8 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FAYBIT" />
     <meta property="og:locale" content="ar_AR" />
-    <meta property="og:title" content="المرجع السريع | HTML وCSS وJavaScript – FAYBIT" />
-    <meta property="og:description" content="مرجع سريع بأمثلة قابلة للنسخ والتشغيل لأهم وسوم HTML وخصائص CSS ودوال JavaScript." />
+    <meta property="og:title" content="مختبر الكود | مرجع HTML وCSS وJavaScript ومولّد كود وأدوات Grid وFlexbox – FAYBIT" />
+    <meta property="og:description" content="مرجع عربي وإنجليزي لـ HTML وCSS وJavaScript بأمثلة تعمل، ومساعد يكتب لك الكود حسب طلبك، وأدوات Grid وFlexbox بمعاينة حيّة. مجاني بالكامل. Code lab: searchable HTML/CSS/JS reference, an AI code assistant, and live CSS Grid & Flexbox builders." />
     <meta property="og:url" content="https://faybit.vercel.app/reference/index.html" />
     <meta property="og:image" content="https://faybit.vercel.app/assets/brand/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -37,9 +37,10 @@
     <script src="/js/sw-register.js" defer></script>
 
 
-    <meta name="description" content="مرجع سريع بالعربية والإنجليزية لأهم وسوم HTML وخصائص CSS ودوال JavaScript، مع أمثلة قابلة للنسخ والتشغيل." />
+    <meta name="description" content="مرجع عربي وإنجليزي لـ HTML وCSS وJavaScript بأمثلة تعمل، ومساعد يكتب لك الكود حسب طلبك، وأدوات Grid وFlexbox بمعاينة حيّة. مجاني بالكامل. Code lab: searchable HTML/CSS/JS reference, an AI code assistant, and live CSS Grid & Flexbox builders." />
 
-    <title>المرجع السريع | HTML وCSS وJavaScript – FAYBIT</title>
+<meta name="keywords" content="مرجع HTML, مرجع CSS, مرجع JavaScript, مولد كود, مولد CSS Grid, مولد Flexbox, تعلم CSS Grid, css grid generator, flexbox generator, html css js cheat sheet, code snippets, FAYBIT" />
+    <title>مختبر الكود | مرجع HTML وCSS وJavaScript ومولّد كود وأدوات Grid وFlexbox – FAYBIT</title>
 
     
     <!-- FAYBIT design system (loaded after page CSS so tokens win) -->
@@ -55,10 +56,12 @@
     <script src="/js/shell.js" defer></script>
     <script src="/js/catalog.js" defer></script>
     <script src="/js/reference-data.js" defer></script>
+    <script src="/js/reference-tools.js" defer></script>
     <script src="/js/reference.js" defer></script>
     <script src="/js/motion.js" defer></script>
   
     <link rel="stylesheet" href="/css/editorial.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"FAYBIT Code Lab","alternateName":"مختبر الكود","url":"https://faybit.vercel.app/reference/index.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":["ar","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Searchable HTML, CSS and JavaScript reference, AI code assistant, and live CSS Grid and Flexbox builders."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAYBIT","item":"https://faybit.vercel.app/"},{"@type":"ListItem","position":2,"name":"Code Lab","item":"https://faybit.vercel.app/reference/index.html"}]}]}</script>
   </head>
   <body class="fayad-page rf-page">
     <a class="fy-skip" href="#main" data-i18n="common.skip">تخطي إلى المحتوى</a>
@@ -80,29 +83,14 @@
     <main id="main">
       <section class="rf-hero">
         <div class="rf-wrap">
-          <p class="rf-kicker" data-i18n="rf.kicker">المرجع السريع</p>
-          <h1 data-i18n="rf.h1">كل ما تحتاجه من HTML وCSS وJavaScript في مكان واحد</h1>
-          <p class="rf-lead" data-i18n="rf.lead">وسوم وخصائص ودوال، كل واحدة بشرح مختصر ومثال جاهز للنسخ. ابحث، انسخ، وشغّل المثال مباشرة.</p>
-          <div class="rf-tools">
-            <label class="rf-search"><span class="sr-only" data-i18n="rf.search.l">ابحث في المرجع</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <input id="rfQ" type="search" autocomplete="off" spellcheck="false" placeholder="flex, fetch, <a>, margin…" data-i18n-attr="placeholder:rf.search.p" />
-            </label>
-            <div class="rf-tabs" role="tablist" aria-label="Reference topics" id="rfTabs">
-              <button role="tab" aria-selected="true" data-t="all" data-i18n="rf.all">الكل</button>
-              <button role="tab" aria-selected="false" data-t="html">HTML</button>
-              <button role="tab" aria-selected="false" data-t="css">CSS</button>
-              <button role="tab" aria-selected="false" data-t="js">JavaScript</button>
-            </div>
-          </div>
+          <p class="rf-kicker" data-i18n="rf.kicker">مختبر الكود</p>
+          <h1 data-i18n="rf.h1">ابحث، اطلب، وخُذ الكود جاهزًا</h1>
+          <p class="rf-lead" data-i18n="rf.lead">مرجع HTML وCSS وJavaScript بأمثلة تعمل، ومساعد يكتب لك الكود حسب طلبك، وأدوات Grid وFlexbox ترى فيها النتيجة قبل أن تنسخ.</p>
+          <div class="rf-modes" role="tablist" aria-label="Code lab" id="rfModes"></div>
         </div>
       </section>
       <section class="rf-body">
-        <div class="rf-wrap">
-          <p class="rf-count" id="rfCount" aria-live="polite"></p>
-          <div class="rf-list" id="rfList"></div>
-          <p class="rf-empty" id="rfEmpty" hidden data-i18n="rf.empty">لا توجد نتائج. جرّب كلمة أخرى.</p>
-        </div>
+        <div class="rf-wrap" id="rfPanes"></div>
       </section>
     </main>
 

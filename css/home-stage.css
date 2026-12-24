@@ -36,3 +36,26 @@ html:not(.hero-back) .hm-win { box-shadow: 0 30px 80px -28px color-mix(in srgb, 
   html:not(.hero-back) .hs-chip { min-height: 34px; font-size: .78rem; padding-inline: 9px 10px; gap: 6px; }
   html:not(.hero-back) .hs-ic { width: 15px; height: 15px; }
 }
+
+/* Code Lab section (after the games) */
+.lb { padding-block: clamp(48px, 8vw, 104px); }
+.lb-grid { display: grid; gap: 14px; }
+.lb-head { display: grid; gap: 12px; justify-items: start; margin-bottom: 10px; }
+.lb-head h2 { margin: 0; font-size: clamp(1.6rem, 1.1rem + 2vw, 2.5rem); line-height: 1.25; max-width: 22ch; text-wrap: balance; }
+.lb-head .rd-sub { margin: 0; max-width: 62ch; }
+.lb-ask, .lb-card { position: relative; display: grid; gap: 8px; align-content: start; padding: clamp(18px, 2.4vw, 26px); border: 1px solid var(--fy-border); border-radius: 20px; background: var(--fy-surface); color: var(--fy-text); text-decoration: none; transition: border-color .15s, transform .15s; }
+.lb-ask { background: linear-gradient(160deg, color-mix(in srgb, var(--fy-brand) 12%, var(--fy-surface)), var(--fy-surface) 65%); }
+.lb-ask:hover, .lb-card:hover { border-color: color-mix(in srgb, var(--fy-brand) 55%, transparent); transform: translateY(-2px); }
+.lb-ask:focus-visible, .lb-card:focus-visible { outline: none; box-shadow: var(--fy-focus); }
+.lb-ask strong, .lb-card strong { font-size: 1.15rem; }
+.lb-ask-d, .lb-card span { color: var(--fy-text-soft); line-height: 1.8; }
+.lb-prompt { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border: 1px solid var(--fy-border-strong); border-radius: 12px; background: var(--fy-bg); color: var(--fy-text-muted); }
+.lb-prompt svg { width: 18px; height: 18px; color: var(--fy-brand); flex: none; }
+.lb-code { margin: 4px 0 0; padding: 14px; border-radius: 12px; background: #07151a; color: #d6f3ee; font: .84rem/1.7 var(--fy-font-code, monospace); overflow: hidden; text-align: left; }
+.lb-code b { color: #f2c94c; font-weight: 600; } .lb-code em { color: #7dd3fc; font-style: normal; } .lb-code u { color: #86efac; text-decoration: none; }
+@media (min-width: 900px) {
+  .lb-grid { grid-template-columns: 1.3fr 1fr; grid-template-rows: auto 1fr 1fr; }
+  .lb-head { grid-column: 1 / -1; }
+  .lb-ask { grid-row: 2 / 4; }
+}
+@media (prefers-reduced-motion: reduce) { .lb-ask, .lb-card { transition: none; } .lb-ask:hover, .lb-card:hover { transform: none; } }

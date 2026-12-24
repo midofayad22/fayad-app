@@ -259,7 +259,7 @@ test("homepage sections flow continuously: never overlap, never overflow sideway
     const { ctx, page } = await open({}, lang);
     await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(1500);
     const r = await page.evaluate(() => [...document.querySelectorAll("main > section")].map((s) => { const b = s.getBoundingClientRect(); return { id: s.id, top: b.top + scrollY, bottom: b.bottom + scrollY, h: b.height, sh: s.scrollHeight }; }));
-    assert.equal(r.length, 4);
+    assert.equal(r.length, 5);
     r.forEach((s, i) => {
       if (w <= 720 && s.h === 0) return; // phones intentionally drop the features strip (phone-specific layout)
       assert.ok(s.h > 80, `${lang}@${w}x${h}: #${s.id} collapsed (${s.h})`);
