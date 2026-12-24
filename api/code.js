@@ -64,7 +64,9 @@ export default async function handler(req, res) {
   let b = req.body; if (typeof b === "string") { try { b = JSON.parse(b); } catch { b = {}; } }
   const prompt = String(b?.prompt || "").replace(/\s+/g, " ").trim().slice(0, 500);
   if (prompt.length < 3) return res.status(400).json({ error: "prompt" });
-  const user = (b?.lang === "en" ? "Request (English): " : "الطلب (عربي): ") + prompt;
+  const prev = typeof b?.code === "string" ? b.code.slice(0, 8000) : "";
+  const user = (b?.lang === "en" ? "Request (English): " : "الطلب (عربي): ") + prompt +
+    (prev ? "\n\nThis is the current code. Apply the request as a modification of it and return the full updated document:\n```html\n" + prev + "\n```" : "");
   for (const [name, run] of providers()) {
     try { const code = extractCode(await run(user)); if (code) return res.status(200).json({ code: code.slice(0, 20000), provider: name }); } catch { /* next provider */ }
   }

@@ -109,13 +109,13 @@ for (const [lang, dir] of [["ar", "rtl"], ["en", "ltr"]]) test(`navbar: balanced
     const { ctx, page } = await open("/index.html", { w, lang });
     const r = await page.evaluate(() => { const bs = [...document.querySelectorAll(".navbar .fy-controls .fy-btn")].map((b) => { const x = b.getBoundingClientRect(); return { c: b.className.replace("fy-btn ", ""), l: Math.round(x.left), r: Math.round(x.right), w: Math.round(x.width), h: Math.round(x.height), t: Math.round(x.top) }; });
       const nav = document.querySelector(".navbar").getBoundingClientRect(); return { bs, signin: document.querySelectorAll(".navbar .nav-signin-btn, .navbar a[href*='login']:not(.fy-btn-account)").length, navL: nav.left, navR: nav.right, dir: document.documentElement.dir, over: document.documentElement.scrollWidth - innerWidth }; });
-    if (w <= 720) { // phones: the menu toggle moves to the bottom navigation bar (#bnMenu), the header keeps the other four controls
+    if (w <= 720) { // phones: the menu toggle moves to the bottom navigation bar (#bnMenu), the header keeps only search (theme + language move into the drawer)
       assert.equal(await page.locator(".bn #bnMenu").count(), 1, `${w}: bottom-bar menu present`);
       assert.equal(r.bs.find((b) => b.c === "fy-btn-menu").w, 0, `${w}: header menu toggle hidden`);
       r.bs = r.bs.filter((b) => b.c !== "fy-btn-menu");
     }
     r.bs = r.bs.map((b) => ({ ...b, c: b.c.replace(" is-guest", "") })).filter((b) => b.w > 0); // desktop guests get the Sign in / Sign up pair, the account icon is hidden
-    assert.deepEqual(r.bs.map((b) => b.c), w <= 720 ? ["fy-btn-search", "fy-btn-lang", "fy-btn-theme"] : ["fy-btn-search", "fy-btn-lang", "fy-btn-theme", "fy-btn-menu"], `${w}: order`);
+    assert.deepEqual(r.bs.map((b) => b.c), w <= 720 ? ["fy-btn-search"] : ["fy-btn-search", "fy-btn-lang", "fy-btn-theme", "fy-btn-menu"], `${w}: order`);
     assert.equal(new Set(r.bs.map((b) => b.w)).size, 1, `${w}: equal widths`); assert.equal(new Set(r.bs.map((b) => b.h)).size, 1); assert.equal(new Set(r.bs.map((b) => b.t)).size, 1, `${w}: aligned`);
     const icons = r.bs.filter((b) => b.c !== "fy-btn-menu"); const gaps = icons.slice(1).map((b, i) => (dir === "ltr" ? b.l - icons[i].r : icons[i].l - b.r)); assert.ok(gaps.every((g) => g >= 0 && g <= 12), `${w}: gaps ${gaps}`);
     const menu = r.bs[r.bs.length - 1]; if (dir === "ltr") assert.ok(r.bs.every((b) => b.r <= menu.r)); else assert.ok(r.bs.every((b) => b.l >= menu.l)); // toggle is the last control in reading order
@@ -169,4 +169,16 @@ test("every course: the whole logo uses that course's colour; the unified navbar
     await ctx.close();
   }
   assert.ok(new Set(Object.values(colours)).size >= 6, "courses should have distinct colours: " + JSON.stringify(colours));
+});
+
+test("phones: theme, language and search are reachable from the drawer, and inner pages get the same bottom app bar as home", async () => {
+  const { ctx, page } = await open("/about/about.html", { w: 390, lang: "en" });
+  assert.equal(await page.locator("nav.bn a").count(), 4, "bottom bar mounted on an inner page");
+  await page.locator("#bnMenu").click(); await page.waitForSelector(".nd.on");
+  const labels = await page.locator(".nd-prefs .nd-label").allInnerTexts();
+  assert.deepEqual(labels, ["Search", "Switch theme (light / dark)", "العربية"]);
+  const before = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
+  await page.locator(".nd-prefs .nd-item").nth(1).click(); await page.waitForTimeout(400);
+  assert.notEqual(await page.evaluate(() => document.documentElement.getAttribute("data-theme")), before);
+  await ctx.close();
 });

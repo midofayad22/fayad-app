@@ -13,7 +13,7 @@
       "rf.lead": "مرجع HTML وCSS وJavaScript بأمثلة تعمل، ومساعد يكتب لك الكود حسب طلبك مع معاينة ونسخ بضغطة.",
       "rf.m.ref": "المرجع", "rf.m.ask": "اطلب كود",
       "rf.search.l": "ابحث في المرجع", "rf.search.p": "ابحث: flex, fetch, <a>, margin…", "rf.clear": "مسح",
-      "rf.idle.h": "ابدأ من قسم أو اكتب ما تبحث عنه", "rf.cat.n": "{n} مدخلًا", "rf.pop": "الأكثر بحثًا", "rf.game.t": "تتعلم Grid وFlexbox بالتجربة؟", "rf.game.d": "العب Layout Harbor: 58 مرحلة ومحاكي يكتب لك الكود.", "rf.game.go": "افتح اللعبة",
+      "rf.idle.h": "ابدأ من قسم أو اكتب ما تبحث عنه", "rf.cat.n": "{n} مدخلًا", "rf.pop": "الأكثر بحثًا", "rf.chat.h": "ماذا تريد أن تبني اليوم؟", "rf.chat.sub": "صف الشكل أو الوظيفة بالعربية أو الإنجليزية، وسأكتب لك الكود مع معاينة حيّة.", "rf.send": "إرسال", "rf.mic": "إدخال صوتي", "rf.mic.on": "أتحدث الآن… أنا أسمعك", "rf.thinking": "أكتب الكود…", "rf.done": "تفضّل، هذا ما طلبته.", "rf.done.local": "هذا قالب جاهز من FAYBIT يناسب طلبك.", "rf.game.t": "تتعلم Grid وFlexbox بالتجربة؟", "rf.game.d": "العب Layout Harbor: 58 مرحلة ومحاكي يكتب لك الكود.", "rf.game.go": "افتح اللعبة",
       "rf.cat.html": "وسوم الصفحة وهيكلها", "rf.cat.css": "الشكل والتخطيط والحركة", "rf.cat.js": "المنطق والبيانات والتفاعل",
       "rf.count": "{n} نتيجة", "rf.back": "كل الأقسام", "rf.copy": "نسخ", "rf.copied": "تم النسخ ✓", "rf.run": "تشغيل", "rf.preview": "معاينة", "rf.noout": "(لا يوجد ناتج)",
       "rf.none.h": "لا توجد نتيجة لـ «{q}»", "rf.none.p": "جرّب كلمة أخرى، أو اطلب من المساعد أن يكتب لك الكود.", "rf.none.cta": "اطلب كود لهذا",
@@ -27,7 +27,7 @@
       "rf.lead": "An HTML, CSS and JavaScript reference with working examples, and an assistant that writes code from your request, with a preview and one-click copy.",
       "rf.m.ref": "Reference", "rf.m.ask": "Ask for code",
       "rf.search.l": "Search the reference", "rf.search.p": "Search: flex, fetch, <a>, margin…", "rf.clear": "Clear",
-      "rf.idle.h": "Pick a section or type what you need", "rf.cat.n": "{n} entries", "rf.pop": "Popular", "rf.game.t": "Learning Grid and Flexbox by doing?", "rf.game.d": "Play Layout Harbor: 58 levels and a simulator that writes the code for you.", "rf.game.go": "Open the game",
+      "rf.idle.h": "Pick a section or type what you need", "rf.cat.n": "{n} entries", "rf.pop": "Popular", "rf.chat.h": "What do you want to build today?", "rf.chat.sub": "Describe the look or the behaviour in Arabic or English and I will write the code with a live preview.", "rf.send": "Send", "rf.mic": "Voice input", "rf.mic.on": "Listening… go ahead", "rf.thinking": "Writing the code…", "rf.done": "Here you go.", "rf.done.local": "A ready-made FAYBIT template that matches your request.", "rf.game.t": "Learning Grid and Flexbox by doing?", "rf.game.d": "Play Layout Harbor: 58 levels and a simulator that writes the code for you.", "rf.game.go": "Open the game",
       "rf.cat.html": "Page elements and structure", "rf.cat.css": "Look, layout and motion", "rf.cat.js": "Logic, data and interaction",
       "rf.count": "{n} results", "rf.back": "All sections", "rf.copy": "Copy", "rf.copied": "Copied ✓", "rf.run": "Run", "rf.preview": "Preview", "rf.noout": "(no output)",
       "rf.none.h": "Nothing found for “{q}”", "rf.none.p": "Try another word, or ask the assistant to write the code.", "rf.none.cta": "Ask for code",
@@ -57,7 +57,7 @@
   var codeBlock = function (code) { var pre = el("pre", "rf-code"); pre.setAttribute("dir", "ltr"); pre.tabIndex = 0; pre.appendChild(el("code", null, code)); return pre; };
 
   /* ---------- modes ---------- */
-  var MODES = ["ref", "ask"], panes = {}, modeBtns = {}, mode = "ref";
+  var MODES = ["ask", "ref"], panes = {}, modeBtns = {}, mode = "ask";
   var modesEl = document.getElementById("rfModes"), host = document.getElementById("rfPanes");
   MODES.forEach(function (m) {
     var b = el("button", "rf-mode"); b.type = "button"; b.setAttribute("role", "tab"); b.id = "rfT-" + m; b.setAttribute("aria-controls", "rfP-" + m);
@@ -152,72 +152,114 @@
     head.append(el("p", "rf-count", tr("rf.count", { n: nf(items.length) })), back); r.res.appendChild(head);
     if (!items.length) {
       var none = el("div", "rf-none"); none.append(el("h3", null, tr("rf.none.h", { q: r.input.value.trim() })), el("p", null, tr("rf.none.p")));
-      var cta = el("button", "rf-btn rf-run", tr("rf.none.cta")); cta.type = "button"; cta.addEventListener("click", function () { askEl.input.value = r.input.value.trim(); setMode("ask", true); askEl.input.focus(); }); none.appendChild(cta); r.res.appendChild(none); return;
+      var cta = el("button", "rf-btn rf-run", tr("rf.none.cta")); cta.type = "button"; cta.addEventListener("click", function () { setMode("ask", true); ui.ta.value = r.input.value.trim(); ui.ta.focus(); }); none.appendChild(cta); r.res.appendChild(none); return;
     }
     var list = el("div", "rf-list"); items.forEach(function (e) { list.appendChild(entry(e)); }); r.res.appendChild(list);
   }
 
-  /* ---------- ask pane ---------- */
-  var askEl = {}, busy = false;
+  /* ---------- ask pane: a chat ---------- */
+  var chat = { msgs: [], busy: false, last: "", rec: null }, ui = {};
+  var HL = /(&lt;!--[\s\S]*?--&gt;|\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(&lt;\/?[a-zA-Z][\w-]*)|([\w-]+)(?=\s*:(?!\/))|(\b\d+(?:\.\d+)?(?:px|rem|em|vh|vw|%|s|ms|deg)?\b)|\b(const|let|var|function|return|if|else|for|while|new|class|import|export|await|async|true|false|null)\b|(\s[\w:-]+)(?==)/g;
+  function highlight(code) {
+    var esc = code.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return esc.replace(HL, function (m, c, str, tag, prop, num, kw, attr) {
+      var k = c ? "c" : str ? "s" : tag ? "t" : prop ? "p" : num ? "n" : kw ? "k" : attr ? "a" : ""; return k ? '<span class="hl-' + k + '">' + m + "</span>" : m;
+    });
+  }
+  var codeView = function (code) {
+    var pre = el("pre", "cl-code"); pre.setAttribute("dir", "ltr"); pre.tabIndex = 0; var c = el("code"); c.innerHTML = highlight(code); pre.appendChild(c); return pre;
+  };
+  function framePreview(code) {
+    var f = el("iframe", "cl-frame"); f.setAttribute("sandbox", "allow-same-origin"); f.title = tr("rf.preview"); f.setAttribute("scrolling", "no"); f.srcdoc = code;
+    f.addEventListener("load", function () {
+      try { var d = f.contentDocument, h = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0); f.style.height = Math.min(Math.max(h + 2, 120), 560) + "px"; } catch (e) { f.style.height = "320px"; }
+      f.closest(".cl-prev") && f.closest(".cl-prev").classList.add("is-ready"); if (ui.thread && ui.thread.scrollHeight - ui.thread.scrollTop - ui.thread.clientHeight < 420) scrollEnd();
+    });
+    return f;
+  }
   (function buildAsk() {
-    var p = panes.ask, wrap = el("div", "rf-two");
-    var side = el("div", "rf-card");
-    var lab = el("label", "rf-lab", tr("rf.ask.l")); lab.htmlFor = "rfAsk"; lab.dataset.i18n = "rf.ask.l";
-    var ta = el("textarea", "rf-ta"); ta.id = "rfAsk"; ta.rows = 4; ta.maxLength = 400; ta.placeholder = tr("rf.ask.p");
-    var go = el("button", "rf-btn rf-go", tr("rf.ask.go")); go.type = "button";
-    var tryRow = el("div", "rf-try"); tryRow.appendChild(el("span", "rf-pop-l", tr("rf.ask.try")));
-    side.append(lab, ta, go, tryRow);
-    var out = el("div", "rf-card rf-answer"); out.setAttribute("aria-live", "polite");
-    wrap.append(side, out); p.appendChild(wrap);
-    askEl = { input: ta, go: go, out: out, tryRow: tryRow };
-    go.addEventListener("click", ask);
-    ta.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); ask(); } });
-    showEmpty(); fillTry();
+    var p = panes.ask, box = el("div", "cl"); p.appendChild(box);
+    var thread = el("div", "cl-thread"); thread.setAttribute("role", "log"); thread.setAttribute("aria-live", "polite");
+    var comp = el("form", "cl-comp");
+    var ta = el("textarea", "cl-ta"); ta.rows = 1; ta.maxLength = 400; ta.id = "rfAsk"; ta.setAttribute("aria-label", tr("rf.ask.l")); ta.placeholder = tr("rf.ask.p");
+    var mic = el("button", "cl-ib cl-mic"); mic.type = "button"; mic.setAttribute("aria-label", tr("rf.mic"));
+    mic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+    var go = el("button", "cl-ib cl-send rf-go"); go.type = "submit"; go.setAttribute("aria-label", tr("rf.send"));
+    go.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) mic.hidden = true;
+    comp.append(ta, mic, go);
+    var foot = el("p", "cl-foot", tr("rf.ask.note"));
+    box.append(thread, comp, foot);
+    ui = { box: box, thread: thread, ta: ta, go: go, mic: mic, foot: foot };
+    var grow = function () { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 160) + "px"; };
+    ta.addEventListener("input", grow);
+    ta.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); comp.requestSubmit(); } });
+    comp.addEventListener("submit", function (ev) { ev.preventDefault(); send(ta.value); });
+    mic.addEventListener("click", function () {
+      if (chat.rec) { chat.rec.stop(); return; }
+      var r = new SR(); r.lang = L() === "en" ? "en-US" : "ar-EG"; r.interimResults = true; r.continuous = false; chat.rec = r; mic.classList.add("is-on"); ta.placeholder = tr("rf.mic.on");
+      var base = ta.value ? ta.value + " " : "";
+      r.onresult = function (e) { var t = ""; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; ta.value = base + t; grow(); };
+      var end = function () { chat.rec = null; mic.classList.remove("is-on"); ta.placeholder = tr("rf.ask.p"); };
+      r.onend = end; r.onerror = end; try { r.start(); } catch (x) { end(); }
+    });
+    renderThread();
   })();
-  function fillTry() {
-    var row = askEl.tryRow; [].slice.call(row.querySelectorAll(".rf-pop-b")).forEach(function (n) { n.remove(); });
-    TL.examples[L()].forEach(function (x) { var b = el("button", "rf-pop-b", x); b.type = "button"; b.addEventListener("click", function () { askEl.input.value = x; ask(); }); row.appendChild(b); });
+  function renderThread() {
+    var t = ui.thread; t.textContent = "";
+    if (!chat.msgs.length) {
+      var w = el("div", "cl-welcome");
+      var mark = el("img", "cl-mark"); mark.src = "/assets/brand/logo-mark.svg"; mark.alt = ""; mark.width = 44; mark.height = 44;
+      w.append(mark, el("h2", null, tr("rf.chat.h")), el("p", null, tr("rf.chat.sub")));
+      var sug = el("div", "cl-sug"); TL.examples[L()].slice(0, 6).forEach(function (x) { var b = el("button", "cl-chip", x); b.type = "button"; b.addEventListener("click", function () { send(x); }); sug.appendChild(b); });
+      w.appendChild(sug); t.appendChild(w); return;
+    }
+    chat.msgs.forEach(function (m) { t.appendChild(msgNode(m)); });
   }
-  function showEmpty() {
-    askEl.out.textContent = ""; var w = el("div", "rf-ghost"); w.setAttribute("aria-hidden", "true");
-    w.innerHTML = '<div class="rf-ghost-bar"><i></i><i></i><i></i></div><div class="rf-ghost-body"><span style="--w:58%"></span><span style="--w:82%"></span><span style="--w:44%"></span><span style="--w:70%"></span><span style="--w:36%"></span></div>';
-    askEl.out.append(w, el("p", "rf-empty", tr("rf.ask.empty")));
-  }
-  function ask() {
-    if (busy) return; var q = askEl.input.value.trim(); if (q.length < 2) { askEl.input.focus(); return; }
-    busy = true; askEl.go.disabled = true; askEl.go.textContent = tr("rf.ask.busy");
-    var lang = /[\u0600-\u06FF]/.test(q) ? "ar" : "en";
-    var finish = function (res) { busy = false; askEl.go.disabled = false; askEl.go.textContent = tr("rf.ask.go"); showAnswer(res); };
-    var ctl = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctl) ctl.abort(); }, 30000);
-    fetch("/api/code", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ prompt: q, lang: lang }), signal: ctl ? ctl.signal : undefined })
-      .then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); })
-      .then(function (j) { if (!j || !j.code) throw new Error("empty"); finish({ code: j.code, ai: true }); })
-      .catch(function () { var l = TL.local(q, lang); finish(l ? { code: l.code, ai: false } : { none: true }); })
-      .then(function () { clearTimeout(t); });
-  }
-  function showAnswer(r) {
-    var o = askEl.out; o.textContent = "";
-    if (window.matchMedia("(max-width: 899px)").matches) o.scrollIntoView({ block: "start", behavior: "smooth" });
-    if (r.none) { o.appendChild(el("p", "rf-empty", tr("rf.ask.nomatch"))); return; }
-    var tabs = el("div", "rf-tabs2"); tabs.setAttribute("role", "tablist");
-    var bp = el("button", "rf-t2", tr("rf.tab.prev")), bc = el("button", "rf-t2", tr("rf.tab.code")); bp.type = bc.type = "button"; bp.setAttribute("role", "tab"); bc.setAttribute("role", "tab");
-    tabs.append(bp, bc); o.appendChild(tabs);
-    var view = el("div", "rf-view"), pv = el("div", "rf-pv"); pv.appendChild(preview(r.code)); var cv = el("div", "rf-cv"); cv.appendChild(codeBlock(r.code)); view.append(pv, cv); o.appendChild(view);
-    var sel = function (w) { bp.setAttribute("aria-selected", w === "p" ? "true" : "false"); bc.setAttribute("aria-selected", w === "c" ? "true" : "false"); pv.hidden = w !== "p"; cv.hidden = w !== "c"; };
+  function msgNode(m) {
+    if (m.role === "user") { var u = el("div", "cl-msg cl-user"); u.appendChild(el("div", "cl-bub", m.text)); return u; }
+    var a = el("div", "cl-msg cl-bot"); var av = el("img", "cl-av"); av.src = "/assets/brand/logo-mark.svg"; av.alt = ""; av.width = 28; av.height = 28; a.appendChild(av);
+    var body = el("div", "cl-body"); a.appendChild(body);
+    if (m.pending) { var tp = el("div", "cl-typing"); tp.innerHTML = "<i></i><i></i><i></i>"; body.append(tp, el("p", "cl-status", tr("rf.thinking")));
+      var sk = el("div", "cl-skel"); sk.innerHTML = "<span></span><span></span><span></span>"; body.appendChild(sk); return a; }
+    if (m.none) { body.appendChild(el("p", "cl-text", tr("rf.ask.nomatch"))); return a; }
+    body.appendChild(el("p", "cl-text", m.ai ? tr("rf.done") : tr("rf.done.local")));
+    var res = el("div", "cl-res");
+    var bar = el("div", "cl-bar"), tabs = el("div", "cl-tabs"); tabs.setAttribute("role", "tablist");
+    var bp = el("button", "cl-tab", tr("rf.tab.prev")), bc = el("button", "cl-tab", tr("rf.tab.code")); bp.type = bc.type = "button"; bp.setAttribute("role", "tab"); bc.setAttribute("role", "tab"); tabs.append(bp, bc);
+    var tools = el("div", "cl-tools"), cp = el("button", "cl-tool", tr("rf.copy")); cp.type = "button"; cp.onclick = function () { copyText(cp, m.code); };
+    var dl = el("button", "cl-tool", tr("rf.dl")); dl.type = "button"; dl.onclick = function () { var u = URL.createObjectURL(new Blob([m.code], { type: "text/html" })), x = document.createElement("a"); x.href = u; x.download = "faybit-snippet.html"; document.body.appendChild(x); x.click(); x.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 1000); };
+    tools.append(cp, dl); bar.append(tabs, tools);
+    var prev = el("div", "cl-prev"), chrome = el("div", "cl-chrome"); chrome.innerHTML = "<i></i><i></i><i></i><span></span>"; prev.append(chrome, framePreview(m.code), el("div", "cl-sheen"));
+    var cv = el("div", "cl-cv"); cv.appendChild(codeView(m.code));
+    var sel = function (w) { bp.setAttribute("aria-selected", w === "p" ? "true" : "false"); bc.setAttribute("aria-selected", w === "c" ? "true" : "false"); prev.hidden = w !== "p"; cv.hidden = w !== "c"; };
     bp.onclick = function () { sel("p"); }; bc.onclick = function () { sel("c"); }; sel("p");
-    var acts = el("div", "rf-acts"); var cp = el("button", "rf-btn", tr("rf.copy")); cp.type = "button"; cp.onclick = function () { copyText(cp, r.code); };
-    var dl = el("button", "rf-btn", tr("rf.dl")); dl.type = "button"; dl.onclick = function () { var u = URL.createObjectURL(new Blob([r.code], { type: "text/html" })), a = document.createElement("a"); a.href = u; a.download = "faybit-snippet.html"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 1000); };
-    acts.append(cp, dl); o.appendChild(acts);
-    o.appendChild(el("p", "rf-src", (r.ai ? tr("rf.ask.ai") : tr("rf.ask.local")) + " · " + tr("rf.ask.note")));
+    res.append(bar, prev, cv); body.appendChild(res); return a;
+  }
+  function scrollEnd() { var t = ui.thread; if (t.scrollTo) t.scrollTo({ top: t.scrollHeight, behavior: "smooth" }); else t.scrollTop = t.scrollHeight; }
+  function send(text) {
+    text = String(text || "").trim(); if (chat.busy || text.length < 2) { ui.ta.focus(); return; }
+    chat.busy = true; ui.go.disabled = true; ui.ta.value = ""; ui.ta.style.height = "auto";
+    chat.msgs.push({ role: "user", text: text }); var pend = { role: "bot", pending: true }; chat.msgs.push(pend);
+    renderThread(); scrollEnd();
+    var lang = /[\u0600-\u06FF]/.test(text) ? "ar" : "en";
+    var done = function (r) { chat.busy = false; ui.go.disabled = false; var i = chat.msgs.indexOf(pend); chat.msgs[i] = r.none ? { role: "bot", none: true } : { role: "bot", code: r.code, ai: r.ai }; if (r.code) chat.last = r.code; renderThread(); var last = ui.thread.lastElementChild; if (last) last.classList.add("is-new"); scrollEnd(); ui.ta.focus({ preventScroll: true }); };
+    var ctl = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctl) ctl.abort(); }, 30000), t0 = Date.now();
+    var settle = function (r) { var wait = Math.max(0, 700 - (Date.now() - t0)); setTimeout(function () { done(r); }, wait); }; // never flash: the loading state is visible for at least 0.7s
+    fetch("/api/code", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ prompt: text, lang: lang, code: chat.last || undefined }), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); })
+      .then(function (j) { if (!j || !j.code) throw new Error("empty"); settle({ code: j.code, ai: true }); })
+      .catch(function () { var l = TL.local(text, lang); settle(l ? { code: l.code, ai: false } : { none: true }); })
+      .then(function () { clearTimeout(t); });
   }
 
   /* ---------- language + boot ---------- */
   function relabel() {
     MODES.forEach(function (m) { modeBtns[m].lastChild.textContent = tr("rf.m." + m); });
-    refEl.input.placeholder = tr("rf.search.p"); askEl.input.placeholder = tr("rf.ask.p"); askEl.go.textContent = tr("rf.ask.go"); fillTry(); showEmpty(); renderRef();
+    refEl.input.placeholder = tr("rf.search.p"); ui.ta.placeholder = tr("rf.ask.p"); ui.foot.textContent = tr("rf.ask.note"); ui.ta.setAttribute("aria-label", tr("rf.ask.l")); renderThread(); renderRef();
   }
   window.addEventListener("fayad:langchange", relabel);
   var h = location.hash.slice(1);
   if (/^(html|css|js)$/.test(h)) { state.topic = h; h = "ref"; }
-  F.i18n.apply(); renderRef(); setMode(MODES.indexOf(h) > -1 ? h : "ref", false);
+  F.i18n.apply(); renderRef(); setMode(MODES.indexOf(h) > -1 ? h : "ask", false);
 })();

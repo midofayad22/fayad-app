@@ -516,3 +516,13 @@ html body.ac-body[data-page="profile"] .ac-wrap, html body.ac-body[data-page="le
 html body.st-body[data-page="settings"] .st-wrap { --w: var(--w-form); }
 html body .ft > .hm-wrap { --w: 1120px; }
 html body .gnav-in { max-width: var(--container, 1440px); }
+
+/* ===== Phone app shell: with the bottom app bar present, the header keeps only what is not duplicated there ===== */
+@media (max-width: 720px) {
+  body.has-bn .navbar .fy-btn-theme, body.has-bn .navbar .fy-btn-lang, body.has-bn .navbar .fy-btn-menu,
+  body.has-bn .fy-controls--inline .fy-btn-theme, body.has-bn .fy-controls--inline .fy-btn-lang { display: none; }
+  body.has-appbar { padding-block-end: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  body.has-bn .fy-auth .fy-auth-in { min-height: 36px; padding: 0 16px; font-weight: 700; }
+  /* a guest never needs the header account icon next to the bottom-bar one */
+  body.has-bn .fy-btn-account.is-guest { display: none; }
+}
