@@ -10,7 +10,16 @@
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* reveal */
+  /* reveal: pages that did not mark anything still get the same light rise-in for content that starts below the fold */
+  if (!reduce && !document.querySelector(".hm-hero")) {
+    var cand = $$("main > section > *, main > section > * > *, main > .page-wrap > *");
+    cand.forEach(function (n, i) {
+      if (n.closest(".rv") || n.hidden || n.matches("script,style,link,template,[hidden],nav,header.navbar,.sr-only")) return;
+      var r = n.getBoundingClientRect(); if (r.top < innerHeight * 1.05 || r.height < 24 || r.height > innerHeight * 1.2) return;
+      var cs = getComputedStyle(n); if (cs.position === "fixed" || cs.position === "sticky") return;
+      n.classList.add("rv"); n.style.setProperty("--i", String(Math.min(3, $$(":scope > .rv", n.parentNode).length)));
+    });
+  }
   var rv = $$(".rv");
   if (rv.length && "IntersectionObserver" in window && !reduce) {
     /* anything already on screen is shown as-is: arming the hidden state must never blink existing content */
