@@ -1,4 +1,4 @@
-// Code Lab (/reference/): nothing is listed until the user searches; search/filter; offline "ask for code" fallback; Grid/Flex builders; /api/code guards.
+// Code Lab (/reference/): nothing is listed until the user searches; search/filter; offline "ask for code" fallback; /api/code guards.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
@@ -39,17 +39,6 @@ test("ask for code falls back to an offline template when the AI service is down
   assert.match(await page.locator("#rfP-ask .rf-code").innerText(), /repeat\(4, 1fr\)/);
   await page.fill("#rfAsk", "qwertyuiop"); await page.click(".rf-go");
   await page.waitForSelector("#rfP-ask .rf-empty"); await ctx.close();
-});
-
-test("grid and flex builders write the code that matches the controls", async () => {
-  const { ctx, page } = await open("en");
-  await page.click("#rfT-grid");
-  await page.locator("#rfP-grid select").first().selectOption("fit");
-  assert.match(await page.locator("#rfP-grid .rf-code").innerText(), /auto-fit, minmax\(160px, 1fr\)/);
-  await page.click("#rfT-flex");
-  await page.locator("#rfP-flex select").nth(2).selectOption("space-between");
-  assert.match(await page.locator("#rfP-flex .rf-code").innerText(), /justify-content: space-between/);
-  await ctx.close();
 });
 
 test("/api/code rejects bad methods, foreign origins and empty prompts, and extracts fenced code", async () => {

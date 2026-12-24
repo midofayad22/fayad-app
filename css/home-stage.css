@@ -59,3 +59,32 @@ html:not(.hero-back) .hm-win { box-shadow: 0 30px 80px -28px color-mix(in srgb, 
   .lb-ask { grid-row: 2 / 4; }
 }
 @media (prefers-reduced-motion: reduce) { .lb-ask, .lb-card { transition: none; } .lb-ask:hover, .lb-card:hover { transform: none; } }
+
+/* ===== phones (from 310px): the hero gets its own composition: headline, actions, live code window, facts, tracks ===== */
+.hm-mstats { display: none; }
+@media (max-width: 720px) {
+  html:not(.hero-back) body .hm-hero { justify-content: flex-start; padding-block: calc(var(--hm-nav) + 22px) calc(110px + env(safe-area-inset-bottom)); min-height: 0; }
+  html:not(.hero-back) .hm-hero-copy { min-height: 0; }
+  html:not(.hero-back) .hm-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  html:not(.hero-back) .hm-win { display: block !important; order: 2; margin: 0; }
+  html:not(.hero-back) .hm-win::before { display: none; }
+  html:not(.hero-back) .hm-win-steps { display: none; }
+  html:not(.hero-back) .hm-win-bar { padding: 8px 10px; gap: 6px; }
+  html:not(.hero-back) .hm-win-body { grid-template-columns: minmax(0, 1fr); }
+  html:not(.hero-back) .hm-win-code { font-size: .78rem; line-height: 1.6; padding: 10px 12px; margin: 0; }
+  html:not(.hero-back) .hm-win-out { min-height: 120px; }
+  html:not(.hero-back) .hm-win-bar .hm-run { display: none; }
+  html:not(.hero-back) .hm-mstats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+  html:not(.hero-back) .hm-mstats li { display: flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 8px; border: 1px solid var(--fy-border); border-radius: 12px; background: color-mix(in srgb, var(--fy-brand) 7%, var(--fy-surface)); color: var(--fy-text-soft); font-size: .82rem; font-weight: 700; text-align: center; }
+}
+@media (max-width: 340px) { html:not(.hero-back) .hm-win-code { font-size: .72rem; } html:not(.hero-back) .hm-mstats li { font-size: .76rem; } }
+
+/* ===== scroll-driven polish (progressive enhancement; off for reduced motion) ===== */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes hm-grid-drift { to { background-position: center 90px; } }
+    @keyframes hm-copy-away { to { opacity: .0; transform: translateY(-36px); } }
+    html:not(.hero-back) .hm-hero::after { animation: hm-grid-drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    html:not(.hero-back) .hm-hero-grid { animation: hm-copy-away linear both; animation-timeline: view(); animation-range: exit 10% exit 80%; }
+  }
+}

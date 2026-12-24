@@ -10,37 +10,31 @@
   });  F.i18n.extend({
     ar: {
       "rf.kicker": "مختبر الكود", "rf.h1": "ابحث، اطلب، وخُذ الكود جاهزًا",
-      "rf.lead": "مرجع HTML وCSS وJavaScript بأمثلة تعمل، ومساعد يكتب لك الكود حسب طلبك، وأدوات Grid وFlexbox ترى فيها النتيجة قبل أن تنسخ.",
-      "rf.m.ref": "المرجع", "rf.m.ask": "اطلب كود", "rf.m.grid": "Grid", "rf.m.flex": "Flexbox",
+      "rf.lead": "مرجع HTML وCSS وJavaScript بأمثلة تعمل، ومساعد يكتب لك الكود حسب طلبك مع معاينة ونسخ بضغطة.",
+      "rf.m.ref": "المرجع", "rf.m.ask": "اطلب كود",
       "rf.search.l": "ابحث في المرجع", "rf.search.p": "ابحث: flex, fetch, <a>, margin…", "rf.clear": "مسح",
-      "rf.idle.h": "ابدأ من قسم أو اكتب ما تبحث عنه", "rf.cat.n": "{n} مدخلًا", "rf.pop": "الأكثر بحثًا",
+      "rf.idle.h": "ابدأ من قسم أو اكتب ما تبحث عنه", "rf.cat.n": "{n} مدخلًا", "rf.pop": "الأكثر بحثًا", "rf.game.t": "تتعلم Grid وFlexbox بالتجربة؟", "rf.game.d": "العب Layout Harbor: 58 مرحلة ومحاكي يكتب لك الكود.", "rf.game.go": "افتح اللعبة",
       "rf.cat.html": "وسوم الصفحة وهيكلها", "rf.cat.css": "الشكل والتخطيط والحركة", "rf.cat.js": "المنطق والبيانات والتفاعل",
       "rf.count": "{n} نتيجة", "rf.back": "كل الأقسام", "rf.copy": "نسخ", "rf.copied": "تم النسخ ✓", "rf.run": "تشغيل", "rf.preview": "معاينة", "rf.noout": "(لا يوجد ناتج)",
       "rf.none.h": "لا توجد نتيجة لـ «{q}»", "rf.none.p": "جرّب كلمة أخرى، أو اطلب من المساعد أن يكتب لك الكود.", "rf.none.cta": "اطلب كود لهذا",
       "rf.ask.l": "صف ما تريده بالعربية أو الإنجليزية", "rf.ask.p": "مثال: بطاقة منتج بصورة وسعر وزر", "rf.ask.go": "ولّد الكود", "rf.ask.busy": "جارٍ كتابة الكود…",
       "rf.ask.try": "جرّب:", "rf.ask.empty": "اكتب ما تحتاجه وسأكتب لك الكود هنا، مع معاينة ونسخ بضغطة.",
       "rf.ask.ai": "كتبه الذكاء الاصطناعي", "rf.ask.local": "قالب جاهز من FAYBIT (المساعد غير متاح الآن)", "rf.ask.nomatch": "لم أفهم الطلب بعد. جرّب وصفًا مثل: «زر»، «بطاقة»، «نموذج تسجيل دخول» أو «جريد بـ 3 أعمدة».",
-      "rf.ask.note": "المعاينة تعرض الشكل فقط. راجع الكود قبل استخدامه في مشروعك.", "rf.tab.prev": "المعاينة", "rf.tab.code": "الكود", "rf.dl": "تنزيل .html",
-      "rf.g.cols": "الأعمدة", "rf.g.items": "العناصر", "rf.g.gap": "المسافة", "rf.g.mode": "النمط", "rf.g.equal": "أعمدة متساوية", "rf.g.fit": "تلقائي (auto-fit)", "rf.g.side": "شريط جانبي + محتوى", "rf.g.holy": "ثلاثة أعمدة (200 / مرن / 200)", "rf.g.min": "أقل عرض",
-      "rf.g.ji": "محاذاة أفقية", "rf.g.ai": "محاذاة رأسية", "rf.f.dir": "الاتجاه", "rf.f.wrap": "الالتفاف", "rf.f.jc": "توزيع على المحور الرئيسي", "rf.f.ai": "محاذاة على المحور الآخر",
-      "rf.out.css": "CSS", "rf.out.html": "HTML", "rf.out.all": "ملف كامل", "rf.build.h": "التحكم", "rf.build.out": "النتيجة"
+      "rf.ask.note": "المعاينة تعرض الشكل فقط. راجع الكود قبل استخدامه في مشروعك.", "rf.tab.prev": "المعاينة", "rf.tab.code": "الكود", "rf.dl": "تنزيل .html"
     },
     en: {
       "rf.kicker": "Code Lab", "rf.h1": "Search, ask, and take the code ready-made",
-      "rf.lead": "An HTML, CSS and JavaScript reference with working examples, an assistant that writes code from your request, and Grid and Flexbox builders that show the result before you copy.",
-      "rf.m.ref": "Reference", "rf.m.ask": "Ask for code", "rf.m.grid": "Grid", "rf.m.flex": "Flexbox",
+      "rf.lead": "An HTML, CSS and JavaScript reference with working examples, and an assistant that writes code from your request, with a preview and one-click copy.",
+      "rf.m.ref": "Reference", "rf.m.ask": "Ask for code",
       "rf.search.l": "Search the reference", "rf.search.p": "Search: flex, fetch, <a>, margin…", "rf.clear": "Clear",
-      "rf.idle.h": "Pick a section or type what you need", "rf.cat.n": "{n} entries", "rf.pop": "Popular",
+      "rf.idle.h": "Pick a section or type what you need", "rf.cat.n": "{n} entries", "rf.pop": "Popular", "rf.game.t": "Learning Grid and Flexbox by doing?", "rf.game.d": "Play Layout Harbor: 58 levels and a simulator that writes the code for you.", "rf.game.go": "Open the game",
       "rf.cat.html": "Page elements and structure", "rf.cat.css": "Look, layout and motion", "rf.cat.js": "Logic, data and interaction",
       "rf.count": "{n} results", "rf.back": "All sections", "rf.copy": "Copy", "rf.copied": "Copied ✓", "rf.run": "Run", "rf.preview": "Preview", "rf.noout": "(no output)",
       "rf.none.h": "Nothing found for “{q}”", "rf.none.p": "Try another word, or ask the assistant to write the code.", "rf.none.cta": "Ask for code",
       "rf.ask.l": "Describe what you want in Arabic or English", "rf.ask.p": "Example: a product card with image, price and a button", "rf.ask.go": "Generate code", "rf.ask.busy": "Writing the code…",
       "rf.ask.try": "Try:", "rf.ask.empty": "Describe what you need and the code appears here, with a preview and one-click copy.",
       "rf.ask.ai": "Written by AI", "rf.ask.local": "FAYBIT ready-made template (assistant unavailable right now)", "rf.ask.nomatch": "I couldn't match that yet. Try something like “button”, “card”, “login form” or “grid with 3 columns”.",
-      "rf.ask.note": "The preview shows the look only. Review the code before using it in your project.", "rf.tab.prev": "Preview", "rf.tab.code": "Code", "rf.dl": "Download .html",
-      "rf.g.cols": "Columns", "rf.g.items": "Items", "rf.g.gap": "Gap", "rf.g.mode": "Layout", "rf.g.equal": "Equal columns", "rf.g.fit": "Auto-fit", "rf.g.side": "Sidebar + content", "rf.g.holy": "Three columns (200 / flexible / 200)", "rf.g.min": "Min width",
-      "rf.g.ji": "Horizontal alignment", "rf.g.ai": "Vertical alignment", "rf.f.dir": "Direction", "rf.f.wrap": "Wrap", "rf.f.jc": "Main-axis distribution", "rf.f.ai": "Cross-axis alignment",
-      "rf.out.css": "CSS", "rf.out.html": "HTML", "rf.out.all": "Full file", "rf.build.h": "Controls", "rf.build.out": "Result"
+      "rf.ask.note": "The preview shows the look only. Review the code before using it in your project.", "rf.tab.prev": "Preview", "rf.tab.code": "Code", "rf.dl": "Download .html"
     }
   });
   var TL = window.FAYBIT_TOOLS, NORUN = { "querySelector()": 1, "addEventListener()": 1, "localStorage": 1, "<video> / <audio>": 1, "fetch()": 1 };
@@ -50,8 +44,6 @@
   var ICON = {
     ref: '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6M8 11h6"/>',
     ask: '<path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15v4M17 17h4"/>',
-    grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
-    flex: '<rect x="3" y="6" width="5" height="12" rx="1.5"/><rect x="10" y="6" width="5" height="8" rx="1.5"/><rect x="17" y="6" width="4" height="12" rx="1.5"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'
   };
   var svg = function (k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[k] + "</svg>"; };
@@ -65,7 +57,7 @@
   var codeBlock = function (code) { var pre = el("pre", "rf-code"); pre.setAttribute("dir", "ltr"); pre.tabIndex = 0; pre.appendChild(el("code", null, code)); return pre; };
 
   /* ---------- modes ---------- */
-  var MODES = ["ref", "ask", "grid", "flex"], panes = {}, modeBtns = {}, mode = "ref";
+  var MODES = ["ref", "ask"], panes = {}, modeBtns = {}, mode = "ref";
   var modesEl = document.getElementById("rfModes"), host = document.getElementById("rfPanes");
   MODES.forEach(function (m) {
     var b = el("button", "rf-mode"); b.type = "button"; b.setAttribute("role", "tab"); b.id = "rfT-" + m; b.setAttribute("aria-controls", "rfP-" + m);
@@ -149,7 +141,10 @@
         POP[k].forEach(function (w) { var b = el("button", "rf-pop-b", w); b.type = "button"; b.setAttribute("dir", "ltr"); b.addEventListener("click", function () { state.topic = k; state.q = w.toLowerCase(); r.input.value = w; renderRef(); }); pop.appendChild(b); });
         c.appendChild(pop); grid.appendChild(c);
       });
-      r.idle.appendChild(grid); return;
+      r.idle.appendChild(grid);
+      var g = el("a", "rf-game"); g.href = "/play/flex-quest.html";
+      var gt = el("span", "rf-game-t"); gt.append(el("strong", null, tr("rf.game.t")), el("span", null, tr("rf.game.d")));
+      g.append(gt, el("span", "rf-game-go", tr("rf.game.go"))); r.idle.appendChild(g); return;
     }
     var items = DATA.filter(matches);
     var head = el("div", "rf-head");
@@ -183,7 +178,11 @@
     var row = askEl.tryRow; [].slice.call(row.querySelectorAll(".rf-pop-b")).forEach(function (n) { n.remove(); });
     TL.examples[L()].forEach(function (x) { var b = el("button", "rf-pop-b", x); b.type = "button"; b.addEventListener("click", function () { askEl.input.value = x; ask(); }); row.appendChild(b); });
   }
-  function showEmpty() { askEl.out.textContent = ""; askEl.out.appendChild(el("p", "rf-empty", tr("rf.ask.empty"))); }
+  function showEmpty() {
+    askEl.out.textContent = ""; var w = el("div", "rf-ghost"); w.setAttribute("aria-hidden", "true");
+    w.innerHTML = '<div class="rf-ghost-bar"><i></i><i></i><i></i></div><div class="rf-ghost-body"><span style="--w:58%"></span><span style="--w:82%"></span><span style="--w:44%"></span><span style="--w:70%"></span><span style="--w:36%"></span></div>';
+    askEl.out.append(w, el("p", "rf-empty", tr("rf.ask.empty")));
+  }
   function ask() {
     if (busy) return; var q = askEl.input.value.trim(); if (q.length < 2) { askEl.input.focus(); return; }
     busy = true; askEl.go.disabled = true; askEl.go.textContent = tr("rf.ask.busy");
@@ -212,48 +211,10 @@
     o.appendChild(el("p", "rf-src", (r.ai ? tr("rf.ask.ai") : tr("rf.ask.local")) + " · " + tr("rf.ask.note")));
   }
 
-  /* ---------- builders ---------- */
-  function field(label, node) { var w = el("label", "rf-field"); w.appendChild(el("span", "rf-fl", label)); w.appendChild(node); return w; }
-  function select(opts, val, on) { var s = el("select", "rf-sel"); opts.forEach(function (o) { var x = document.createElement("option"); x.value = o[0]; x.textContent = o[1]; s.appendChild(x); }); s.value = val; s.addEventListener("change", on); return s; }
-  function range(min, max, val, on) { var w = el("span", "rf-range"), i = el("input"); i.type = "range"; i.min = min; i.max = max; i.value = val; var o = el("output", null, val); i.addEventListener("input", function () { o.textContent = i.value; on(); }); w.append(i, o); w.input = i; return w; }
-  function builder(pane, kind) {
-    var cfg = kind === "grid" ? { mode: "equal", cols: 3, items: 6, gap: 16, min: 160, justify: "stretch", align: "stretch" } : { dir: "row", wrap: "nowrap", justify: "flex-start", align: "stretch", items: 4, gap: 12 };
-    var wrap = el("div", "rf-two"), ctl = el("div", "rf-card"), outC = el("div", "rf-card");
-    ctl.appendChild(el("h2", "rf-h2", tr("rf.build.h"))); outC.appendChild(el("h2", "rf-h2", tr("rf.build.out")));
-    var pv = el("div", "rf-pv"), tabs = el("div", "rf-tabs2"), code = el("div", "rf-cv"), acts = el("div", "rf-acts"), cur = "css", last = null;
-    var tb = {}; [["css", "rf.out.css"], ["html", "rf.out.html"], ["all", "rf.out.all"]].forEach(function (x) { var b = el("button", "rf-t2", tr(x[1])); b.type = "button"; b.dataset.k = x[0]; tb[x[0]] = b; tabs.appendChild(b); });
-    var copy = el("button", "rf-btn", tr("rf.copy")); copy.type = "button"; acts.appendChild(copy);
-    function update() {
-      last = kind === "grid" ? TL.grid(cfg) : TL.flex(cfg);
-      pv.textContent = ""; pv.appendChild(preview(TL.doc("body{margin:14px;font-family:system-ui}" + last.css, last.html)));
-      code.textContent = ""; code.appendChild(codeBlock(cur === "css" ? last.css : cur === "html" ? last.html : last.doc));
-      Object.keys(tb).forEach(function (k) { tb[k].setAttribute("aria-selected", k === cur ? "true" : "false"); });
-    }
-    tabs.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-k]"); if (b) { cur = b.dataset.k; update(); } });
-    copy.addEventListener("click", function () { copyText(copy, cur === "css" ? last.css : cur === "html" ? last.html : last.doc); });
-    var num = function (key, label, min, max) { var r = range(min, max, cfg[key], function () { cfg[key] = +r.input.value; update(); }); ctl.appendChild(field(label, r)); };
-    if (kind === "grid") {
-      var modeSel = select([["equal", tr("rf.g.equal")], ["fit", tr("rf.g.fit")], ["side", tr("rf.g.side")], ["holy", tr("rf.g.holy")]], "equal", function () { cfg.mode = modeSel.value === "side" ? "sidebar" : modeSel.value; update(); });
-      ctl.appendChild(field(tr("rf.g.mode"), modeSel)); num("cols", tr("rf.g.cols"), 1, 12); num("items", tr("rf.g.items"), 1, 24); num("gap", tr("rf.g.gap"), 0, 48);
-      var pos = [["stretch", "stretch"], ["start", "start"], ["center", "center"], ["end", "end"]];
-      ctl.appendChild(field(tr("rf.g.ji"), select(pos, "stretch", function (e) { cfg.justify = e.target.value; update(); })));
-      ctl.appendChild(field(tr("rf.g.ai"), select(pos, "stretch", function (e) { cfg.align = e.target.value; update(); })));
-    } else {
-      ctl.appendChild(field(tr("rf.f.dir"), select([["row", "row"], ["row-reverse", "row-reverse"], ["column", "column"], ["column-reverse", "column-reverse"]], "row", function (e) { cfg.dir = e.target.value; update(); })));
-      ctl.appendChild(field(tr("rf.f.wrap"), select([["nowrap", "nowrap"], ["wrap", "wrap"]], "nowrap", function (e) { cfg.wrap = e.target.value; update(); })));
-      ctl.appendChild(field(tr("rf.f.jc"), select(["flex-start", "center", "flex-end", "space-between", "space-around", "space-evenly"].map(function (v) { return [v, v]; }), "flex-start", function (e) { cfg.justify = e.target.value; update(); })));
-      ctl.appendChild(field(tr("rf.f.ai"), select(["stretch", "flex-start", "center", "flex-end", "baseline"].map(function (v) { return [v, v]; }), "stretch", function (e) { cfg.align = e.target.value; update(); })));
-      num("items", tr("rf.g.items"), 1, 12); num("gap", tr("rf.g.gap"), 0, 48);
-    }
-    outC.append(pv, tabs, code, acts); wrap.append(ctl, outC); pane.appendChild(wrap); update();
-  }
-  builder(panes.grid, "grid"); builder(panes.flex, "flex");
-
   /* ---------- language + boot ---------- */
   function relabel() {
     MODES.forEach(function (m) { modeBtns[m].lastChild.textContent = tr("rf.m." + m); });
     refEl.input.placeholder = tr("rf.search.p"); askEl.input.placeholder = tr("rf.ask.p"); askEl.go.textContent = tr("rf.ask.go"); fillTry(); showEmpty(); renderRef();
-    ["grid", "flex"].forEach(function (k) { panes[k].textContent = ""; builder(panes[k], k); });
   }
   window.addEventListener("fayad:langchange", relabel);
   var h = location.hash.slice(1);
