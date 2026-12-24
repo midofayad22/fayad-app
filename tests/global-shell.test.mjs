@@ -20,7 +20,8 @@ for (const w of [1280, 390, 320]) {
       assert.equal(await page.locator(".fy-controls--dock").count(), 0, `${p}: dock still floating`);
       const inHeader = await page.locator(".fy-controls").evaluate((n) => !!n.closest("header, .st-top, .navbar"));
       assert.ok(inHeader, `${p}: controls are not inside a header`);
-      assert.ok(await page.locator(".fy-controls .fy-btn-theme").isVisible(), `${p}: theme button hidden`);
+      if (w > 720 || !(await page.locator("body.has-bn").count())) assert.ok(await page.locator(".fy-controls .fy-btn-theme").isVisible(), `${p}: theme button hidden`);
+      else assert.equal(await page.locator(".fy-controls .fy-btn-theme").count(), 1, `${p}: theme control stays in the DOM (reachable from the phone drawer)`);
       assert.ok((await page.evaluate(() => document.documentElement.scrollWidth)) <= w + 1, `${p}: overflow @${w}`);
       await ctx.close();
     }
