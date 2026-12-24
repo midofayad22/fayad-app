@@ -15,7 +15,7 @@ async function open(lang, w = 1280) {
   await ctx.route(/\/api\/code/, (r) => r.fulfill({ status: 503, contentType: "application/json", body: '{"error":"unavailable"}' }));
   const page = await ctx.newPage();
   await page.addInitScript((l) => { if (location.protocol.startsWith("http")) try { localStorage.setItem("fayad-language", l); } catch {} }, lang);
-  await page.goto(base + "/reference/index.html"); await page.waitForSelector(".rf-cat");
+  await page.goto(base + "/reference/index.html#ref"); await page.waitForSelector(".rf-cat");
   return { ctx, page };
 }
 
@@ -32,13 +32,13 @@ for (const lang of ["ar", "en"]) test(`reference (${lang}): idle lists nothing, 
 
 test("ask for code falls back to an offline template when the AI service is down, and previews it sandboxed", async () => {
   const { ctx, page } = await open("ar", 390);
-  await page.click("#rfT-ask"); await page.fill("#rfAsk", "جريد بـ 4 أعمدة"); await page.click(".rf-go");
-  await page.waitForSelector("#rfP-ask iframe");
-  assert.equal(await page.getAttribute("#rfP-ask iframe", "sandbox"), "");
-  await page.click("#rfP-ask .rf-t2:nth-child(2)");
-  assert.match(await page.locator("#rfP-ask .rf-code").innerText(), /repeat\(4, 1fr\)/);
-  await page.fill("#rfAsk", "qwertyuiop"); await page.click(".rf-go");
-  await page.waitForSelector("#rfP-ask .rf-empty"); await ctx.close();
+  await page.click("#rfT-ask"); await page.fill("#rfAsk", "جريد بـ 4 أعمدة"); await page.keyboard.press("Enter");
+  await page.waitForSelector(".cl-typing"); await page.waitForSelector("#rfP-ask iframe.cl-frame");
+  assert.equal(await page.getAttribute("#rfP-ask iframe.cl-frame", "sandbox"), "allow-same-origin", "preview never gets allow-scripts");
+  await page.click(".cl-tab:nth-child(2)");
+  assert.match(await page.locator("#rfP-ask .cl-code").innerText(), /repeat\(4, 1fr\)/);
+  await page.fill("#rfAsk", "qwertyuiop"); await page.keyboard.press("Enter");
+  await page.waitForFunction(() => document.querySelectorAll(".cl-bot .cl-text").length >= 2); await ctx.close();
 });
 
 test("/api/code rejects bad methods, foreign origins and empty prompts, and extracts fenced code", async () => {
