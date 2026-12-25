@@ -158,7 +158,7 @@ async function renderGame() {
   chips.append(chip("xp", "is-xp", n.format(m.xp_total), "XP"), chip("fire", "is-streak", T("g.days", { n: n.format(m.streak_days) }), T("g.streak")), chip("heart", "is-heart", `${n.format(data.hearts ? data.hearts.hearts : 5)} / 5`, (data.hearts && T("g.hearts")) || T("g.hearts")));
   box.append(chips);
   if (!side) return;
-  side.textContent = ""; side.hidden = false;
+  side.textContent = ""; side.hidden = !data.board.length;
   const hd = el("div", "dv2-ch"); const hh = el("h2", "", T("g.board")); hh.id = "dBoardT"; hd.append(hh); side.append(hd);
   const ol = el("ol", "dv2-board");
   if (!data.board.length) ol.append(el("li", "dv-rec-empty", T("g.noboard")));
@@ -208,7 +208,7 @@ function renderDashboard() {
   const ach = $("dAch"); ach.textContent = ""; let earned = 0;
   const ratio = (x) => (x.earned ? 2 : x.target ? x.progress / x.target : 0);
   const sorted = [...s.achievements].sort((x, y) => ratio(y) - ratio(x));
-  const SHOW = 5; const extra = [];
+  const SHOW = 3; const extra = [];
   sorted.forEach((a, i) => {
     if (a.earned) earned++;
     const li = el("li", "ac-ach-item" + (a.earned ? " is-earned" : "")); li.dataset.id = a.id;

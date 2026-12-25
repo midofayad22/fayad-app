@@ -38,8 +38,13 @@
   T.doc = doc;
 
   /* ---------- Offline templates for "ask for code" (used when the AI service is unreachable) ---------- */
-  var BASE = "*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.6;color:#0f172a}";
+  var BASE = "* { box-sizing: border-box; }\nbody {\n  margin: 0;\n  padding: clamp(14px, 3vw, 28px);\n  font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;\n  line-height: 1.6;\n  color: #0f172a;\n}";
+  var CENTER = "body {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}";
   var X = {
+    product: function (a) {
+      return [".product {\n  width: min(100%, 320px);\n  border-radius: 20px;\n  overflow: hidden;\n  background: #fff;\n  box-shadow: 0 1px 2px rgba(15,23,42,.06), 0 22px 44px -24px rgba(15,23,42,.38);\n  transition: transform .25s ease, box-shadow .25s ease;\n}\n.product:hover { transform: translateY(-4px); }\n.product-img { position: relative; aspect-ratio: 4 / 3; background: radial-gradient(circle at 30% 25%, #5eead4, #0d9488 55%, #134e4a); }\n.badge { position: absolute; inset: 14px auto auto 14px; padding: 4px 12px; border-radius: 999px; background: #fff; color: #0f766e; font-size: .78rem; font-weight: 700; }\n.product-body { display: grid; gap: 8px; padding: 18px 20px 20px; }\n.product h3 { margin: 0; font-size: 1.1rem; }\n.rating { color: #f59e0b; font-size: .9rem; letter-spacing: 2px; }\n.row { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }\n.price { font-size: 1.35rem; font-weight: 800; }\n.add { padding: 10px 18px; border: 0; border-radius: 999px; background: #0f172a; color: #fff; font: 600 .9rem inherit; cursor: pointer; transition: background .2s; }\n.add:hover { background: #0d9488; }\n.add:focus-visible { outline: 3px solid #5eead4; outline-offset: 2px; }",
+        '<article class="product">\n  <div class="product-img"><span class="badge">' + (a ? "جديد" : "New") + '</span></div>\n  <div class="product-body">\n    <h3>' + (a ? "سماعة لاسلكية" : "Wireless headphones") + '</h3>\n    <div class="rating" aria-label="4.8">★★★★★</div>\n    <div class="row">\n      <span class="price">' + (a ? "٢٤٩ ر.س" : "$49") + '</span>\n      <button class="add" type="button">' + (a ? "أضف للسلة" : "Add to cart") + "</button>\n    </div>\n  </div>\n</article>", true];
+    },
     button: function (a, r) {
       var pill = /دائر|pill|round|بيضاوي/i.test(r);
       return [".btn {\n  padding: 12px 26px;\n  border: 0;\n  border-radius: " + (pill ? "999px" : "10px") + ";\n  background: linear-gradient(135deg, #14b8a6, #0d9488);\n  color: #fff;\n  font: 600 1rem inherit;\n  cursor: pointer;\n  transition: transform .15s, box-shadow .15s;\n}\n.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px #0d9488; }\n.btn:focus-visible { outline: 3px solid #99f6e4; outline-offset: 3px; }", '<button class="btn" type="button">' + (a ? "ابدأ الآن" : "Get started") + "</button>"];
@@ -84,7 +89,7 @@
     }
   };
   var RULES = [
-    ["grid", /grid|شبك|جريد/i], ["flex", /flex|فليكس/i], ["button", /button|btn|زر|أزرار|ازرار/i], ["card", /card|بطاق|كارت/i],
+    ["grid", /grid|شبك|جريد/i], ["flex", /flex|فليكس/i], ["button", /button|btn|زر|أزرار|ازرار/i], ["product", /product|منتج|منتجات/i], ["card", /card|بطاق|كارت/i],
     ["navbar", /nav|قائمة علوية|شريط علوي|ناف/i], ["hero", /hero|landing|هيرو|واجهة رئيسية|صفحة هبوط/i], ["login", /login|sign ?in|form|تسجيل|نموذج|فورم/i],
     ["spinner", /spinner|loader|loading|تحميل|دوران/i], ["accordion", /accordion|faq|details|أكورديون|اكورديون|اسئلة|أسئلة/i], ["table", /table|جدول/i],
     ["gradient", /gradient|تدرج/i], ["center", /center|centre|توسيط|منتصف|وسط/i], ["footer", /footer|فوتر|تذييل/i]
@@ -98,7 +103,7 @@
         return { code: doc(BASE + "\n" + g.css, g.html, a ? "ar" : "en") };
       }
       if (k === "flex") { var f = T.flex({ justify: "space-between", align: "center", items: 4, gap: 12 }); return { code: doc(BASE + "\n" + f.css, f.html, a ? "ar" : "en") }; }
-      var r = X[k](a, p); return { code: doc(BASE + "\n" + r[0], r[1], a ? "ar" : "en") };
+      var r = X[k](a, p), mid = r[2] || /^(button|card|login|spinner|accordion|gradient|center)$/.test(k); return { code: doc(BASE + (mid ? "\n" + CENTER : "") + "\n" + r[0], r[1], a ? "ar" : "en") };
     }
     return null;
   };

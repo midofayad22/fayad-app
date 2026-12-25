@@ -322,10 +322,12 @@
   };
 })();
 
-/* ===== FAYBIT boot loader =====
-   First page of a visit only (sessionStorage). Cinematic but honest: the ring + percentage follow REAL readiness
-   (DOM parsed -> fonts -> window load -> two painted frames); it can never block forever (hard cap 5s, any error removes it).
-   Skipped for automation (navigator.webdriver) unless ?loader=1, and for bfcache restores. Silent on purpose: browsers block autoplay audio before a user gesture. */
+/* ===== FAYBIT boot loader (entrance) =====
+   First page of a visit only (sessionStorage). A short brand entrance, not a status screen: the mark assembles from pixels ("bits"),
+   resolves into the vector logo, the wordmark wipes in with a gradient sheen, then the screen opens like an iris onto the page.
+   It is tied to REAL readiness (DOM parsed -> fonts -> window load -> two painted frames -> every FY_READY part) so the entrance
+   covers the time the page genuinely needs; it never lasts less than ~1.5s, and can never block forever (hard cap 5.5s, any error removes it).
+   Skipped for automation (navigator.webdriver) unless ?loader=1, and for bfcache restores. */
 (function () {
   try {
     var d = document, root = d.documentElement, ss = window.sessionStorage;
@@ -335,59 +337,59 @@
     if (!force && nav && nav.type === "back_forward") return;
     ss.setItem("fayad-boot", "1");
     var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var ar = (root.getAttribute("lang") || "ar") === "ar";
     var E = "cubic-bezier(.2,.8,.2,1)";
     var css =
-      '#fy-boot{--bg:#061a1e;--fg:#e9f4f2;--mut:#95adb3;--ac:#2dd4bf;--ac2:#e5a45b;--tr:rgba(140,210,205,.16);position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;color:var(--fg);font-family:system-ui,sans-serif;background:var(--bg);opacity:1;transition:opacity .7s cubic-bezier(.4,0,.2,1)}' +
+      '@property --fyr{syntax:"<percentage>";inherits:false;initial-value:0%}' +
+      '#fy-boot{--bg:#061a1e;--fg:#e9f4f2;--mut:#95adb3;--ac:#2dd4bf;--ac2:#e5a45b;--tr:rgba(140,210,205,.16);--fyr:0%;position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;color:var(--fg);font-family:system-ui,sans-serif;background:var(--bg);-webkit-mask-image:radial-gradient(circle at 50% 46%,transparent var(--fyr),#000 calc(var(--fyr) + 1.5%));mask-image:radial-gradient(circle at 50% 46%,transparent var(--fyr),#000 calc(var(--fyr) + 1.5%))}' +
       'html[data-theme=light] #fy-boot{--bg:#f6f1e8;--fg:#0e2a30;--mut:#5b6b6e;--ac:#0f766e;--ac2:#85560f;--tr:rgba(48,38,22,.14)}' +
       '@media (prefers-color-scheme:light){html:not([data-theme]) #fy-boot{--bg:#f6f1e8;--fg:#0e2a30;--mut:#5b6b6e;--ac:#0f766e;--ac2:#85560f;--tr:rgba(48,38,22,.14)}}' +
-      '#fy-boot.is-out{opacity:0;pointer-events:none}' +
-      '#fy-boot .b-bg{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 42%,color-mix(in srgb,var(--ac) 16%,transparent),transparent 72%)}' +
-      '#fy-boot .b-grid{position:absolute;inset:0;background-image:radial-gradient(var(--tr) 1.2px,transparent 1.4px);background-size:26px 26px;-webkit-mask-image:radial-gradient(circle at 50% 44%,#000 0,transparent 66%);mask-image:radial-gradient(circle at 50% 44%,#000 0,transparent 66%);animation:fyb-fade-in 1s ease both}' +
-      '#fy-boot .b-wrap{position:relative;display:grid;justify-items:center;gap:20px;direction:ltr;padding:0 24px;transition:transform .6s ' + E + ',opacity .5s ease}' +
-      '#fy-boot.is-out .b-wrap{transform:translateY(-10px) scale(1.03);opacity:0}' +
-      '#fy-boot .b-tile{position:relative;width:104px;height:104px;border-radius:26px;display:grid;place-items:center;background:color-mix(in srgb,var(--fg) 6%,var(--bg));border:1px solid var(--tr);box-shadow:0 18px 44px -18px color-mix(in srgb,var(--ac) 55%,transparent);animation:fyb-rise .7s ' + E + ' both}' +
-      '#fy-boot .b-tile::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:2px solid var(--ac);opacity:0}' +
-      '#fy-boot.is-done .b-tile::after{animation:fyb-ping .8s ease-out}' +
-      '#fy-boot .b-mark{width:60px;height:60px;display:block;overflow:visible}' +
-      '#fy-boot .b-mark .m{opacity:0;animation:fyb-pop .5s cubic-bezier(.2,.9,.3,1.1) forwards}' +
-      '#fy-boot .b-mark .p1{animation-delay:.2s}#fy-boot .b-mark .p2{animation-delay:.34s}#fy-boot .b-mark .p3{animation-delay:.5s}#fy-boot .b-mark .q{animation-delay:.62s}' +
-      '#fy-boot .b-word{display:flex;gap:.16em;font:800 1.7rem/1 system-ui,sans-serif;letter-spacing:.2em;text-indent:.2em}' +
-      '#fy-boot .b-word i{font-style:normal;opacity:0;transform:translateY(40%);animation:fyb-let .5s ' + E + ' forwards}' +
-      '#fy-boot .b-sub{margin:-4px 0 0;font:600 .68rem/1 system-ui,sans-serif;letter-spacing:.3em;text-indent:.3em;color:var(--mut);opacity:0;animation:fyb-fade .6s 1s ease forwards}' +
-      '#fy-boot .b-bar{position:relative;width:min(240px,64vw);height:4px;border-radius:4px;background:var(--tr);overflow:hidden;margin-top:6px}' +
-      '#fy-boot .b-fill{position:absolute;inset:0;transform-origin:left center;transform:scaleX(0);border-radius:4px;background:linear-gradient(90deg,var(--ac),var(--ac2))}' +
-      '#fy-boot .b-pct{font:600 .72rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:var(--mut);font-variant-numeric:tabular-nums;min-width:4ch;text-align:center}' +
-      '#fy-boot .b-tile{margin:14px}' +
-      '#fy-boot .b-ringw{position:relative;display:grid;place-items:center}' +
-      '#fy-boot .b-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}' +
-      '#fy-boot .b-ring circle{fill:none;stroke-width:2.5;stroke-linecap:round}' +
-      '#fy-boot .b-ring .rt{stroke:var(--tr)}#fy-boot .b-ring .rf{stroke:var(--ac);stroke-dasharray:352;stroke-dashoffset:352;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--ac) 60%,transparent))}' +
-      '#fy-boot.is-done .b-ring .rf{stroke:var(--ac2)}' +
-      '#fy-boot .b-steps{display:grid;gap:9px;margin:6px 0 0;padding:0;list-style:none;font:500 .8rem/1.2 system-ui,sans-serif;color:var(--mut);min-width:min(260px,72vw)}' +
-      '#fy-boot .b-steps li{display:flex;align-items:center;gap:10px;opacity:0;animation:fyb-rise .5s ' + E + ' forwards}' +
-      '#fy-boot .b-steps li:nth-child(1){animation-delay:.9s}#fy-boot .b-steps li:nth-child(2){animation-delay:1.05s}#fy-boot .b-steps li:nth-child(3){animation-delay:1.2s}' +
-      '#fy-boot .b-steps .si{position:relative;flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--tr);border-top-color:var(--ac);animation:fyb-spin .8s linear infinite;transition:background .25s,border-color .25s}' +
-      '#fy-boot .b-steps li.ok{color:var(--fg)}#fy-boot .b-steps li.ok .si{animation:none;border-color:var(--ac);background:var(--ac)}' +
-      '#fy-boot .b-steps li.ok .si::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg)}' +
-      '@keyframes fyb-spin{to{transform:rotate(360deg)}}' +
-      '@keyframes fyb-rise{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}' +
-      '@keyframes fyb-pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}' +
-      '@keyframes fyb-let{to{opacity:1;transform:none}}@keyframes fyb-fade{to{opacity:1}}@keyframes fyb-fade-in{from{opacity:0}to{opacity:1}}' +
-      '@keyframes fyb-ping{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.22)}}' +
-      '@media (max-width:420px){#fy-boot .b-word{font-size:1.45rem}#fy-boot .b-tile{width:92px;height:92px;border-radius:23px}#fy-boot .b-mark{width:52px;height:52px}}' +
+      '#fy-boot.is-open{animation:fyb-iris .85s cubic-bezier(.65,0,.25,1) forwards;pointer-events:none}' +
+      '@keyframes fyb-iris{from{--fyr:0%}to{--fyr:150%}}' +
+      '#fy-boot .b-bg{position:absolute;inset:0;background:radial-gradient(55% 45% at 50% 44%,color-mix(in srgb,var(--ac) 18%,transparent),transparent 72%);opacity:0;animation:fyb-fade 1s .1s ease forwards}' +
+      '#fy-boot .b-grid{position:absolute;inset:0;background-image:linear-gradient(var(--tr) 1px,transparent 1px),linear-gradient(90deg,var(--tr) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle at 50% 46%,#000,transparent 62%);mask-image:radial-gradient(circle at 50% 46%,#000,transparent 62%);opacity:0;animation:fyb-fade 1.2s ease forwards}' +
+      '#fy-boot .b-wrap{position:relative;display:grid;justify-items:center;gap:26px;direction:ltr;padding:0 24px;transition:transform .8s ' + E + ',opacity .5s ease}' +
+      '#fy-boot.is-open .b-wrap{transform:scale(1.12);opacity:0}' +
+      '#fy-boot .b-logo{position:relative;width:112px;height:112px}' +
+      '#fy-boot .b-px,#fy-boot .b-vec{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}' +
+      '#fy-boot .b-px rect{shape-rendering:crispEdges;opacity:0;transform-box:fill-box;transform-origin:center;animation:fyb-bit .5s var(--d) cubic-bezier(.2,.9,.3,1.2) forwards}' +
+      '#fy-boot .b-px{animation:fyb-pxout .35s .95s ease forwards}' +
+      '#fy-boot .b-vec{opacity:0;transform:scale(.94);animation:fyb-vec .6s .85s ' + E + ' forwards;filter:drop-shadow(0 10px 26px color-mix(in srgb,var(--ac) 35%,transparent))}' +
+      '#fy-boot .b-word{position:relative;font:800 clamp(1.9rem,8vw,2.7rem)/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.26em;text-indent:.26em;white-space:nowrap;color:transparent;background:linear-gradient(100deg,var(--fg) 0%,var(--fg) 30%,var(--ac) 48%,var(--ac2) 56%,var(--fg) 72%,var(--fg) 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;clip-path:inset(-10% 100% -10% 0);animation:fyb-wipe .8s 1s ' + E + ' forwards,fyb-sheen 1.5s 1s ease-in-out forwards}' +
+      '#fy-boot .b-sub{margin:-8px 0 0;font:600 .66rem/1 system-ui,sans-serif;letter-spacing:.34em;text-indent:.34em;color:var(--mut);opacity:0;animation:fyb-fade .7s 1.45s ease forwards}' +
+      '#fy-boot .b-line{width:min(150px,40vw);height:2px;border-radius:2px;background:var(--tr);overflow:hidden;opacity:0;animation:fyb-fade .5s 1.2s ease forwards}' +
+      '#fy-boot .b-fill{display:block;height:100%;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:2px}' +
+      '@keyframes fyb-bit{from{opacity:0;transform:translate(var(--x),var(--y)) scale(.2)}60%{opacity:1}to{opacity:1;transform:none}}' +
+      '@keyframes fyb-pxout{to{opacity:0;transform:scale(1.04)}}' +
+      '@keyframes fyb-vec{to{opacity:1;transform:none}}' +
+      '@keyframes fyb-wipe{to{clip-path:inset(-10% 0 -10% 0)}}' +
+      '@keyframes fyb-sheen{to{background-position:0% 0}}' +
+      '@keyframes fyb-fade{to{opacity:1}}' +
+      '@media (max-width:420px){#fy-boot .b-logo{width:96px;height:96px}#fy-boot .b-word{letter-spacing:.2em;text-indent:.2em}}' +
       '@media (prefers-reduced-motion:reduce){#fy-boot,#fy-boot *{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.2s!important}}';
     var st = d.createElement("style"); st.id = "fy-boot-css"; st.textContent = css; (d.head || root).appendChild(st);
     root.classList.add("fy-booting");
+    /* the logo mark, rasterised to a 25x25 grid of "bits" (each cell takes its real colour) */
+    var P = [["M18 22Q18 8 33 8H78L68 24Q66 27 62 27H37Q33 27 30 30L18 43Z", "#0F766E"], ["M18 62 30 46Q33 42 38 42H64Q74 42 74 52Q74 62 64 62H46V80Q46 84 43 86L24 98Q18 101 18 94Z", "#0D9488"], ["M83 41 96 51 83 61Z", "#14B8A6"]];
+    var R = [[3, 41, 8, 8, "#14B8A6"], [0, 55, 6, 6, "#0F766E"], [7, 69, 7, 7, "#0D9488"]];
+    var px = "";
+    try {
+      var N = 25, cv = d.createElement("canvas"); cv.width = cv.height = N; var cx = cv.getContext("2d", { willReadFrequently: true }); cx.scale(N / 100, N / 100);
+      P.forEach(function (p) { var pa = new Path2D(p[0]); cx.fillStyle = p[1]; cx.fill(pa); cx.strokeStyle = p[1]; cx.lineWidth = 3; cx.stroke(pa); });
+      R.forEach(function (r) { cx.fillStyle = r[4]; cx.fillRect(r[0], r[1], r[2], r[3]); });
+      var img = cx.getImageData(0, 0, N, N).data, seed = 7;
+      var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+      for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+        var o = (y * N + x) * 4; if (img[o + 3] < 120) continue;
+        var ang = rnd() * 6.283, dist = 40 + rnd() * 60, delay = (x * 0.012 + y * 0.016 + rnd() * 0.22).toFixed(2);
+        px += '<rect x="' + x + '" y="' + y + '" width="1.04" height="1.04" fill="rgb(' + img[o] + "," + img[o + 1] + "," + img[o + 2] + ')" style="--x:' + (Math.cos(ang) * dist).toFixed(0) + "px;--y:" + (Math.sin(ang) * dist).toFixed(0) + "px;--d:" + delay + 's"/>';
+      }
+    } catch (e) { px = ""; }
+    var vec = '<svg class="b-vec" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="bma" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0F766E"/><stop offset="1" stop-color="#0D9488"/></linearGradient><linearGradient id="bmb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D9488"/><stop offset="1" stop-color="#0B5F59"/></linearGradient></defs><path fill="url(#bma)" d="' + P[0][0] + '"/><path fill="url(#bmb)" d="' + P[1][0] + '"/><path fill="#14B8A6" stroke="#14B8A6" stroke-width="3" stroke-linejoin="round" d="' + P[2][0] + '"/>' + R.map(function (r) { return '<rect x="' + r[0] + '" y="' + r[1] + '" width="' + r[2] + '" height="' + r[3] + '" fill="' + r[4] + '"/>'; }).join("") + "</svg>";
     var el = d.createElement("div"); el.id = "fy-boot"; el.setAttribute("role", "progressbar"); el.setAttribute("aria-label", "FAYBIT"); el.setAttribute("aria-valuemin", "0"); el.setAttribute("aria-valuemax", "100"); el.setAttribute("aria-valuenow", "0");
-    var word = "FAYBIT".split("").map(function (c, i) { return '<i style="animation-delay:' + (0.75 + i * 0.07).toFixed(2) + 's">' + c + "</i>"; }).join("");
-    var px = ""; for (var k = 0; k < 0; k++) px += '<i style="left:' + (6 + k * 6.7) + '%;top:' + (55 + (k * 37) % 40) + '%;--d:' + (5 + (k * 13) % 5) + 's;--w:' + ((k * 0.43) % 4).toFixed(2) + 's;width:' + (4 + k % 3 * 2) + 'px;height:' + (4 + k % 3 * 2) + 'px"></i>';
-    el.innerHTML = '<div class="b-bg"></div><div class="b-grid"></div>' +
-      '<div class="b-wrap"><div class="b-ringw"><svg class="b-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="56"/><circle class="rf" cx="60" cy="60" r="56"/></svg><div class="b-tile"><svg class="b-mark" viewBox="0 0 100 100" aria-hidden="true"><path class="m p1" fill="#0d9488" d="M18 22Q18 8 33 8H78L68 24Q66 27 62 27H37Q33 27 30 30L18 43Z"/><path class="m p2" fill="#14b8a6" d="M18 62 30 46Q33 42 38 42H64Q74 42 74 52Q74 62 64 62H46V80Q46 84 43 86L24 98Q18 101 18 94Z"/><path class="m p3" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="3" stroke-linejoin="round" d="M83 41 96 51 83 61Z"/><rect class="m q" x="2" y="46" width="8" height="8" fill="#e5a45b"/></svg></div></div>' +
-      '<div class="b-word" aria-hidden="true">' + word + '</div><p class="b-sub" aria-hidden="true">LEARN · BUILD · BECOME</p><ul class="b-steps" aria-hidden="true"><li data-s="ui"><span class="si"></span><span>' + (ar ? "الواجهة والخطوط" : "Interface and fonts") + '</span></li><li data-s="content"><span class="si"></span><span>' + (ar ? "الدروس والمحتوى" : "Lessons and content") + '</span></li><li data-s="cloud"><span class="si"></span><span>' + (ar ? "الحساب والتقدّم (Supabase)" : "Account and progress (Supabase)") + '</span></li></ul><span class="b-pct" aria-hidden="true">0%</span></div>';
+    el.innerHTML = '<div class="b-bg"></div><div class="b-grid"></div><div class="b-wrap"><div class="b-logo">' + (px ? '<svg class="b-px" viewBox="0 0 25 25" aria-hidden="true">' + px + "</svg>" : "") + vec + '</div><div class="b-word" aria-hidden="true">FAYBIT</div><p class="b-sub" aria-hidden="true">LEARN · BUILD · BECOME</p><div class="b-line" aria-hidden="true"><i class="b-fill"></i></div></div>';
     root.appendChild(el);
-    var prog = el.querySelector(".b-ring .rf"), pct = el.querySelector(".b-pct"), stepEl = { ui: el.querySelector('[data-s="ui"]'), content: el.querySelector('[data-s="content"]'), cloud: el.querySelector('[data-s="cloud"]') };
-    var t0 = Date.now(), target = 8, shown = 0, finished = false;
+    var fill = el.querySelector(".b-fill");
+    var t0 = Date.now(), target = 8, shown = 0, finished = false, MIN = calm ? 250 : 1700;
     var stages = { dom: false, fonts: false, load: false, paint: false };
     /* ---- readiness ---- */
     function app() { return window.FY_READY ? window.FY_READY.stats() : { total: 0, done: 0 }; }
@@ -395,29 +397,23 @@
     function ready() { var a = app(); return stages.dom && stages.fonts && stages.load && stages.paint && a.done >= a.total; }
     if (window.FY_READY) window.FY_READY.onChange(bump);
     function tick() {
-      var t = Date.now() - t0;
-      var goal = ready() ? 100 : Math.min(target, 96);   // follows what has REALLY finished; never creeps on a timer
-      shown += (goal - shown) * (calm ? 1 : 0.07);
-      if (Math.abs(goal - shown) < 0.25) shown = goal;
-      prog.style.strokeDashoffset = String((352 * (1 - shown / 100)).toFixed(1));
-      stepEl.ui.classList.toggle("ok", stages.dom && stages.fonts); stepEl.content.classList.toggle("ok", stages.load && stages.paint); var ap = app(); stepEl.cloud.classList.toggle("ok", ap.done >= ap.total && stages.dom);
-      pct.textContent = Math.round(shown) + "%";
-      el.setAttribute("aria-valuenow", String(Math.round(shown)));
-      if (!finished && ready() && shown >= 99.5 && t > (calm ? 250 : 900)) return finish();
+      var t = Date.now() - t0, goal = ready() ? 100 : Math.min(target, 96);
+      shown += (goal - shown) * (calm ? 1 : 0.07); if (Math.abs(goal - shown) < 0.25) shown = goal;
+      fill.style.transform = "scaleX(" + (shown / 100).toFixed(3) + ")"; el.setAttribute("aria-valuenow", String(Math.round(shown)));
+      if (!finished && ready() && shown >= 99.5 && t > MIN) return finish();
       if (!finished) requestAnimationFrame(tick);
     }
     function finish() {
-      if (finished) return; finished = true;
-      el.classList.add("is-done");
-      setTimeout(function () { root.classList.remove("fy-booting"); root.classList.add("fy-booted"); el.classList.add("is-out"); }, calm ? 0 : 650);
-      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); if (st.parentNode) st.parentNode.removeChild(st); }, calm ? 500 : 2000);
+      if (finished) return; finished = true; el.classList.add("is-done");
+      setTimeout(function () { root.classList.remove("fy-booting"); root.classList.add("fy-booted"); el.classList.add("is-open"); }, calm ? 0 : 260);
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); if (st.parentNode) st.parentNode.removeChild(st); }, calm ? 500 : 1500);
     }
     function mark(kx) { stages[kx] = true; bump(); }
     if (d.readyState !== "loading") mark("dom"); else d.addEventListener("DOMContentLoaded", function () { mark("dom"); });
     (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(function () { mark("fonts"); }, function () { mark("fonts"); });
     function onLoad() { bump(); mark("load"); requestAnimationFrame(function () { requestAnimationFrame(function () { mark("paint"); }); }); }
     if (d.readyState === "complete") onLoad(); else window.addEventListener("load", onLoad);
-    setTimeout(function () { stages.dom = stages.fonts = stages.load = stages.paint = true; bump(); }, 5500); // an external resource is stuck: open anyway
+    setTimeout(function () { stages.dom = stages.fonts = stages.load = stages.paint = true; bump(); }, 5500);
     window.addEventListener("pageshow", function (e) { if (e.persisted) finish(); });
     requestAnimationFrame(tick);
   } catch (e) { var n = document.getElementById("fy-boot"); if (n && n.parentNode) n.parentNode.removeChild(n); document.documentElement.classList.remove("fy-booting"); }

@@ -3,13 +3,15 @@
 //   GEMINI_API_KEY (Google AI Studio free tier) · GROQ_API_KEY · OPENROUTER_API_KEY · none -> Pollinations (anonymous)
 // If every provider fails the client falls back to its built-in offline builders, so the feature never dead-ends.
 const SYSTEM = [
-  "You are the code assistant inside FAYBIT, a free platform that teaches web development.",
-  "The user describes a small front-end piece (a button, card, navbar, grid layout, form, animation, JS helper...).",
-  "Reply with ONE complete, self-contained HTML document inside a single ```html fence and nothing after it.",
-  "Rules: HTML + CSS only unless JavaScript is truly needed (then a short <script> at the end). No external libraries, fonts or images.",
-  "Use modern CSS (flex/grid, custom properties, clamp), responsive from 320px, accessible (labels, contrast, focus styles).",
-  "If the request is Arabic, set <html lang=\"ar\" dir=\"rtl\"> and write visible text in Arabic. Keep code comments short and in the user's language.",
-  "If the request is not about web front-end code, reply with a tiny HTML page that says so politely."
+  "You are the coding assistant inside FAYBIT, a free platform that teaches web development. You chat like a friendly senior developer.",
+  "Reply format: first 1-2 short sentences in the user's language saying what you built or changed (no headings, no lists), then, when code is needed, ONE complete self-contained HTML document inside a single ```html fence, and nothing after it.",
+  "If the user only asks a question or chats, answer in plain text with no code fence.",
+  "When the user's message comes with CURRENT CODE it is an edit: change exactly what they ask, keep everything else, and return the full updated document. The result must visibly reflect the requested change; never return the code unchanged.",
+  "Rules: HTML + CSS only unless JavaScript is truly needed (then a short <script> at the end). No external libraries, fonts or images. Keep it compact.",
+  "Preview layout: the page is shown in a preview pane. For a single component (card, button, form, widget) center it: body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}. For full layouts (navbar, hero, page) fill the width instead. Never let anything overflow horizontally. Use realistic, specific content (a real product name and price, not 'Card title'), never lorem ipsum or placeholders.",
+  "Use modern CSS (flex/grid, custom properties, clamp), responsive from 320px, accessible (labels, contrast, focus styles), and a polished, modern look.",
+  "If the request is Arabic, set <html lang=\"ar\" dir=\"rtl\"> and write visible text in Arabic.",
+  "If the request is unrelated to web development, say so politely in one sentence and offer a web idea instead."
 ].join("\n");
 
 const WINDOW = 60_000, LIMIT = 8, hits = new Map();
@@ -33,14 +35,22 @@ async function post(url, headers, body, ms = 22000) {
   } finally { clearTimeout(t); }
 }
 const openai = (url, key, model) => async (prompt) => {
-  const j = await post(url, key ? { authorization: "Bearer " + key } : {}, { model, temperature: 0.4, max_tokens: 1800, messages: [{ role: "system", content: SYSTEM }, { role: "user", content: prompt }] });
+  const j = await post(url, key ? { authorization: "Bearer " + key } : {}, { model, temperature: 0.4, max_tokens: 4000, messages: [{ role: "system", content: SYSTEM }, { role: "user", content: prompt }] });
   return j?.choices?.[0]?.message?.content || "";
 };
 const gemini = (key) => async (prompt) => {
-  const model = process.env.GEMINI_MODEL || "gemini-flash-latest";
-  const j = await post(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { "x-goog-api-key": key },
-    { systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0.4, maxOutputTokens: 2048 } });
-  return (j?.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("");
+  // Fast models first (no hidden "thinking" time); the slower general alias is the last resort.
+  const models = [process.env.GEMINI_MODEL, "gemini-2.5-flash-lite", "gemini-flash-lite-latest", "gemini-flash-latest"].filter(Boolean);
+  let err;
+  for (const model of models) {
+    try {
+      const j = await post(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { "x-goog-api-key": key },
+        { systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0.5, maxOutputTokens: 8192 } }, 25000);
+      const t = (j?.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("");
+      if (t.trim()) return t;
+    } catch (e) { err = e; }
+  }
+  throw err || new Error("empty");
 };
 function providers() {
   const e = process.env, list = [];
@@ -52,8 +62,12 @@ function providers() {
 }
 export function extractCode(text) {
   const m = /```(?:html)?\s*\n([\s\S]*?)```/i.exec(text) || /```(?:html)?\s*\n([\s\S]*)$/i.exec(text);
-  const code = (m ? m[1] : text).trim();
+  const code = (m ? m[1] : /<(!doctype|html|body|div|section|style)[\s>]/i.test(text) ? text.slice(text.search(/<(!doctype|html|body|div|section|style)[\s>]/i)) : "").trim();
   return /<\/?[a-z][\s\S]*>/i.test(code) ? code : "";
+}
+export function extractNote(text) {
+  const i = text.search(/```|<(!doctype|html|body|div|section|style)[\s>]/i);
+  return (i < 0 ? text : text.slice(0, i)).replace(/[*#`]/g, "").trim().slice(0, 400);
 }
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
@@ -64,11 +78,17 @@ export default async function handler(req, res) {
   let b = req.body; if (typeof b === "string") { try { b = JSON.parse(b); } catch { b = {}; } }
   const prompt = String(b?.prompt || "").replace(/\s+/g, " ").trim().slice(0, 500);
   if (prompt.length < 3) return res.status(400).json({ error: "prompt" });
-  const prev = typeof b?.code === "string" ? b.code.slice(0, 8000) : "";
-  const user = (b?.lang === "en" ? "Request (English): " : "الطلب (عربي): ") + prompt +
-    (prev ? "\n\nThis is the current code. Apply the request as a modification of it and return the full updated document:\n```html\n" + prev + "\n```" : "");
+  const prev = typeof b?.code === "string" ? b.code.slice(0, 12000) : "";
+  const hist = Array.isArray(b?.history) ? b.history.slice(-4).map((x) => String(x).slice(0, 160)).join(" | ") : "";
+  const head = (b?.lang === "en" ? "Request (English): " : "الطلب (عربي): ") + prompt + (hist && prev ? "\nEarlier requests in this chat: " + hist : "");
+  const mk = (extra) => head + (prev ? "\n\nCURRENT CODE (apply the request to it and return the full updated document):\n```html\n" + prev + "\n```" + extra : "");
   for (const [name, run] of providers()) {
-    try { const code = extractCode(await run(user)); if (code) return res.status(200).json({ code: code.slice(0, 20000), provider: name }); } catch { /* next provider */ }
+    try {
+      let raw = await run(mk("")), code = extractCode(raw);
+      if (code && prev && code.replace(/\s+/g, "") === prev.replace(/\s+/g, "")) { raw = await run(mk("\nYour previous answer was identical to the current code. Make the requested change clearly visible this time.")); code = extractCode(raw); }
+      const note = extractNote(raw);
+      if (code || note.length > 3) return res.status(200).json({ code: code ? code.slice(0, 24000) : "", note, provider: name });
+    } catch (e) { console.error("api/code provider failed:", name, e && e.message); }
   }
   return res.status(503).json({ error: "unavailable" });
 }

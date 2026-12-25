@@ -11,30 +11,34 @@
     ar: {
       "rf.kicker": "مختبر الكود", "rf.h1": "ابحث، اطلب، وخُذ الكود جاهزًا",
       "rf.lead": "مرجع HTML وCSS وJavaScript بأمثلة تعمل، ومساعد يكتب لك الكود حسب طلبك مع معاينة ونسخ بضغطة.",
-      "rf.m.ref": "المرجع", "rf.m.ask": "اطلب كود",
+      "rf.m.ref": "المرجع", "rf.m.ask": "اطلب كود", "rf.m.ask.s": "صف ما تريده ويكتبه لك المساعد", "rf.m.ref.s": "ابحث في HTML وCSS وJavaScript",
       "rf.search.l": "ابحث في المرجع", "rf.search.p": "ابحث: flex, fetch, <a>, margin…", "rf.clear": "مسح",
       "rf.idle.h": "ابدأ من قسم أو اكتب ما تبحث عنه", "rf.cat.n": "{n} مدخلًا", "rf.pop": "الأكثر بحثًا", "rf.chat.h": "ماذا تريد أن تبني اليوم؟", "rf.chat.sub": "صف الشكل أو الوظيفة بالعربية أو الإنجليزية، وسأكتب لك الكود مع معاينة حيّة.", "rf.send": "إرسال", "rf.mic": "إدخال صوتي", "rf.mic.on": "أتحدث الآن… أنا أسمعك", "rf.thinking": "أكتب الكود…", "rf.done": "تفضّل، هذا ما طلبته.", "rf.done.local": "هذا قالب جاهز من FAYBIT يناسب طلبك.", "rf.game.t": "تتعلم Grid وFlexbox بالتجربة؟", "rf.game.d": "العب Layout Harbor: 58 مرحلة ومحاكي يكتب لك الكود.", "rf.game.go": "افتح اللعبة",
       "rf.cat.html": "وسوم الصفحة وهيكلها", "rf.cat.css": "الشكل والتخطيط والحركة", "rf.cat.js": "المنطق والبيانات والتفاعل",
       "rf.count": "{n} نتيجة", "rf.back": "كل الأقسام", "rf.copy": "نسخ", "rf.copied": "تم النسخ ✓", "rf.run": "تشغيل", "rf.preview": "معاينة", "rf.noout": "(لا يوجد ناتج)",
+      "rf.close": "إغلاق", "rf.dev.d": "عرض الكمبيوتر", "rf.dev.p": "عرض الهاتف", "rf.quota": "متبقي {n} من {m} رسالة اليوم", "rf.quota.t": "رصيدك المجاني اليومي من رسائل المساعد. يتجدد كل يوم.", "rf.quota.out": "انتهى رصيد المساعد اليوم، وهذا قالب جاهز من FAYBIT. يتجدد رصيدك غدًا.", "rf.rate": "طلبات كثيرة في وقت قصير. انتظر دقيقة ثم أعد المحاولة.",
+      "rf.ai.fail": "تعذّر الوصول إلى المساعد الآن. هذا عطل مؤقت في الخدمة وليس في طلبك.", "rf.retry": "أعد المحاولة", "rf.usetpl": "استخدم قالبًا جاهزًا",
       "rf.none.h": "لا توجد نتيجة لـ «{q}»", "rf.none.p": "جرّب كلمة أخرى، أو اطلب من المساعد أن يكتب لك الكود.", "rf.none.cta": "اطلب كود لهذا",
       "rf.ask.l": "صف ما تريده بالعربية أو الإنجليزية", "rf.ask.p": "مثال: بطاقة منتج بصورة وسعر وزر", "rf.ask.go": "ولّد الكود", "rf.ask.busy": "جارٍ كتابة الكود…",
       "rf.ask.try": "جرّب:", "rf.ask.empty": "اكتب ما تحتاجه وسأكتب لك الكود هنا، مع معاينة ونسخ بضغطة.",
       "rf.ask.ai": "كتبه الذكاء الاصطناعي", "rf.ask.local": "قالب جاهز من FAYBIT (المساعد غير متاح الآن)", "rf.ask.nomatch": "لم أفهم الطلب بعد. جرّب وصفًا مثل: «زر»، «بطاقة»، «نموذج تسجيل دخول» أو «جريد بـ 3 أعمدة».",
-      "rf.ask.note": "المعاينة تعرض الشكل فقط. راجع الكود قبل استخدامه في مشروعك.", "rf.tab.prev": "المعاينة", "rf.tab.code": "الكود", "rf.dl": "تنزيل .html"
+      "rf.ask.note": "المعاينة تعرض الشكل فقط. راجع الكود قبل استخدامه في مشروعك.", "rf.tab.prev": "المعاينة", "rf.tab.code": "الكود", "rf.dl": "تنزيل"
     },
     en: {
       "rf.kicker": "Code Lab", "rf.h1": "Search, ask, and take the code ready-made",
       "rf.lead": "An HTML, CSS and JavaScript reference with working examples, and an assistant that writes code from your request, with a preview and one-click copy.",
-      "rf.m.ref": "Reference", "rf.m.ask": "Ask for code",
+      "rf.m.ref": "Reference", "rf.m.ask": "Ask for code", "rf.m.ask.s": "Describe it and the assistant writes it", "rf.m.ref.s": "Search HTML, CSS and JavaScript",
       "rf.search.l": "Search the reference", "rf.search.p": "Search: flex, fetch, <a>, margin…", "rf.clear": "Clear",
       "rf.idle.h": "Pick a section or type what you need", "rf.cat.n": "{n} entries", "rf.pop": "Popular", "rf.chat.h": "What do you want to build today?", "rf.chat.sub": "Describe the look or the behaviour in Arabic or English and I will write the code with a live preview.", "rf.send": "Send", "rf.mic": "Voice input", "rf.mic.on": "Listening… go ahead", "rf.thinking": "Writing the code…", "rf.done": "Here you go.", "rf.done.local": "A ready-made FAYBIT template that matches your request.", "rf.game.t": "Learning Grid and Flexbox by doing?", "rf.game.d": "Play Layout Harbor: 58 levels and a simulator that writes the code for you.", "rf.game.go": "Open the game",
       "rf.cat.html": "Page elements and structure", "rf.cat.css": "Look, layout and motion", "rf.cat.js": "Logic, data and interaction",
       "rf.count": "{n} results", "rf.back": "All sections", "rf.copy": "Copy", "rf.copied": "Copied ✓", "rf.run": "Run", "rf.preview": "Preview", "rf.noout": "(no output)",
+      "rf.close": "Close", "rf.dev.d": "Desktop view", "rf.dev.p": "Phone view", "rf.quota": "{n} of {m} messages left today", "rf.quota.t": "Your free daily allowance of assistant messages. It resets every day.", "rf.quota.out": "Today's assistant allowance is used up, so this is a ready-made FAYBIT template. It resets tomorrow.", "rf.rate": "Too many requests in a short time. Wait a minute and try again.",
+      "rf.ai.fail": "The assistant could not be reached right now. This is a temporary service issue, not a problem with your request.", "rf.retry": "Try again", "rf.usetpl": "Use a ready-made template",
       "rf.none.h": "Nothing found for “{q}”", "rf.none.p": "Try another word, or ask the assistant to write the code.", "rf.none.cta": "Ask for code",
       "rf.ask.l": "Describe what you want in Arabic or English", "rf.ask.p": "Example: a product card with image, price and a button", "rf.ask.go": "Generate code", "rf.ask.busy": "Writing the code…",
       "rf.ask.try": "Try:", "rf.ask.empty": "Describe what you need and the code appears here, with a preview and one-click copy.",
       "rf.ask.ai": "Written by AI", "rf.ask.local": "FAYBIT ready-made template (assistant unavailable right now)", "rf.ask.nomatch": "I couldn't match that yet. Try something like “button”, “card”, “login form” or “grid with 3 columns”.",
-      "rf.ask.note": "The preview shows the look only. Review the code before using it in your project.", "rf.tab.prev": "Preview", "rf.tab.code": "Code", "rf.dl": "Download .html"
+      "rf.ask.note": "The preview shows the look only. Review the code before using it in your project.", "rf.tab.prev": "Preview", "rf.tab.code": "Code", "rf.dl": "Download"
     }
   });
   var TL = window.FAYBIT_TOOLS, NORUN = { "querySelector()": 1, "addEventListener()": 1, "localStorage": 1, "<video> / <audio>": 1, "fetch()": 1 };
@@ -61,7 +65,7 @@
   var modesEl = document.getElementById("rfModes"), host = document.getElementById("rfPanes");
   MODES.forEach(function (m) {
     var b = el("button", "rf-mode"); b.type = "button"; b.setAttribute("role", "tab"); b.id = "rfT-" + m; b.setAttribute("aria-controls", "rfP-" + m);
-    b.innerHTML = svg(m); b.appendChild(el("span", null, tr("rf.m." + m))); b.dataset.k = "rf.m." + m;
+    b.innerHTML = svg(m); b.appendChild(el("span", "rf-mode-t", tr("rf.m." + m))); b.appendChild(el("small", "rf-mode-s", tr("rf.m." + m + ".s"))); b.dataset.k = "rf.m." + m;
     b.addEventListener("click", function () { setMode(m, true); }); modesEl.appendChild(b); modeBtns[m] = b;
     var p = el("div", "rf-pane"); p.id = "rfP-" + m; p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", b.id); p.hidden = true; host.appendChild(p); panes[m] = p;
   });
@@ -157,8 +161,14 @@
     var list = el("div", "rf-list"); items.forEach(function (e) { list.appendChild(entry(e)); }); r.res.appendChild(list);
   }
 
-  /* ---------- ask pane: a chat ---------- */
-  var chat = { msgs: [], busy: false, last: "", rec: null }, ui = {};
+  /* ---------- ask pane: chat + artifact panel ---------- */
+  var QMAX = 20;
+  var chat = { msgs: [], busy: false, last: "", rec: null, cur: null, view: "p", dev: "d", hist: [] }, ui = {};
+  var narrow = window.matchMedia ? window.matchMedia("(max-width: 999px)") : { matches: false };
+  var quota = {
+    get: function () { try { var q = JSON.parse(localStorage.getItem("fy-lab-q") || "{}"), d = new Date().toISOString().slice(0, 10); return q.d === d ? q.n | 0 : 0; } catch (e) { return 0; } },
+    add: function () { try { localStorage.setItem("fy-lab-q", JSON.stringify({ d: new Date().toISOString().slice(0, 10), n: this.get() + 1 })); } catch (e) { /* private mode */ } }
+  };
   var HL = /(&lt;!--[\s\S]*?--&gt;|\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(&lt;\/?[a-zA-Z][\w-]*)|([\w-]+)(?=\s*:(?!\/))|(\b\d+(?:\.\d+)?(?:px|rem|em|vh|vw|%|s|ms|deg)?\b)|\b(const|let|var|function|return|if|else|for|while|new|class|import|export|await|async|true|false|null)\b|(\s[\w:-]+)(?==)/g;
   function highlight(code) {
     var esc = code.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -166,32 +176,41 @@
       var k = c ? "c" : str ? "s" : tag ? "t" : prop ? "p" : num ? "n" : kw ? "k" : attr ? "a" : ""; return k ? '<span class="hl-' + k + '">' + m + "</span>" : m;
     });
   }
-  var codeView = function (code) {
-    var pre = el("pre", "cl-code"); pre.setAttribute("dir", "ltr"); pre.tabIndex = 0; var c = el("code"); c.innerHTML = highlight(code); pre.appendChild(c); return pre;
+  function ico(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
+  var IC = {
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', up: '<path d="M12 19V5M6 11l6-6 6 6"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    code: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>', desk: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>', phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>', dl: '<path d="M12 4v11m-5-4l5 5 5-5M5 20h14"/>', spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>', chev: '<path d="M9 6l6 6-6 6"/>'
   };
-  function framePreview(code) {
-    var f = el("iframe", "cl-frame"); f.setAttribute("sandbox", "allow-same-origin"); f.title = tr("rf.preview"); f.setAttribute("scrolling", "no"); f.srcdoc = code;
-    f.addEventListener("load", function () {
-      try { var d = f.contentDocument, h = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0); f.style.height = Math.min(Math.max(h + 2, 120), 560) + "px"; } catch (e) { f.style.height = "320px"; }
-      f.closest(".cl-prev") && f.closest(".cl-prev").classList.add("is-ready"); if (ui.thread && ui.thread.scrollHeight - ui.thread.scrollTop - ui.thread.clientHeight < 420) scrollEnd();
-    });
-    return f;
+  // The preview gets a tiny safety reset (never shown in the code view): no sideways overflow, media never wider than the frame.
+  function withBase(code) {
+    var base = "<style>*,*::before,*::after{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}img,svg,video,canvas,iframe{max-width:100%}</style>";
+    return /<head[^>]*>/i.test(code) ? code.replace(/<head[^>]*>/i, function (h) { return h + base; }) : base + code;
   }
+  function codeView(code) { var pre = el("pre", "cl-code"); pre.setAttribute("dir", "ltr"); pre.tabIndex = 0; var c = el("code"); c.innerHTML = highlight(code); pre.appendChild(c); return pre; }
+  function iconBtn(cls, icon, label) { var b = el("button", cls); b.type = "button"; b.innerHTML = ico(icon); b.setAttribute("aria-label", label); b.title = label; return b; }
   (function buildAsk() {
-    var p = panes.ask, box = el("div", "cl"); p.appendChild(box);
-    var thread = el("div", "cl-thread"); thread.setAttribute("role", "log"); thread.setAttribute("aria-live", "polite");
+    var box = el("div", "cl"); box.setAttribute("data-state", "empty"); panes.ask.appendChild(box);
+    var main = el("section", "cl-chat"), thread = el("div", "cl-thread"); thread.setAttribute("role", "log"); thread.setAttribute("aria-live", "polite");
     var comp = el("form", "cl-comp");
     var ta = el("textarea", "cl-ta"); ta.rows = 1; ta.maxLength = 400; ta.id = "rfAsk"; ta.setAttribute("aria-label", tr("rf.ask.l")); ta.placeholder = tr("rf.ask.p");
-    var mic = el("button", "cl-ib cl-mic"); mic.type = "button"; mic.setAttribute("aria-label", tr("rf.mic"));
-    mic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
-    var go = el("button", "cl-ib cl-send rf-go"); go.type = "submit"; go.setAttribute("aria-label", tr("rf.send"));
-    go.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+    var row = el("div", "cl-row"), meter = el("div", "cl-meter"); meter.innerHTML = '<span class="cl-mt"></span><i><b></b></i>';
+    var mic = iconBtn("cl-ib cl-mic", IC.mic, tr("rf.mic")), go = iconBtn("cl-ib cl-send rf-go", IC.up, tr("rf.send")); go.type = "submit";
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) mic.hidden = true;
-    comp.append(ta, mic, go);
-    var foot = el("p", "cl-foot", tr("rf.ask.note"));
-    box.append(thread, comp, foot);
-    ui = { box: box, thread: thread, ta: ta, go: go, mic: mic, foot: foot };
-    var grow = function () { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 160) + "px"; };
+    row.append(meter, mic, go); comp.append(ta, row);
+    var sug = el("div", "cl-sug"), foot = el("p", "cl-foot", tr("rf.ask.note"));
+    main.append(thread, comp, sug, foot);
+    /* artifact panel */
+    var art = el("aside", "cl-art"); art.setAttribute("aria-label", tr("rf.preview"));
+    var head = el("div", "cl-art-h"), xb = iconBtn("cl-x", IC.x, tr("rf.close")), at = el("div", "cl-art-t");
+    var tabs = el("div", "cl-tabs"); tabs.setAttribute("role", "tablist");
+    var bp = el("button", "cl-tab", tr("rf.tab.prev")), bc = el("button", "cl-tab", tr("rf.tab.code")); bp.type = bc.type = "button"; bp.setAttribute("role", "tab"); bc.setAttribute("role", "tab"); tabs.append(bp, bc);
+    var tools = el("div", "cl-tools"), bd = iconBtn("cl-tool cl-dev-d", IC.desk, tr("rf.dev.d")), bph = iconBtn("cl-tool cl-dev-p", IC.phone, tr("rf.dev.p")), cp = el("button", "cl-tool cl-tool-t", tr("rf.copy")), dl = el("button", "cl-tool cl-tool-t", tr("rf.dl")); cp.type = dl.type = "button";
+    tools.append(bd, bph, cp, dl); head.append(xb, at, tabs, tools);
+    var stage = el("div", "cl-stage"), prev = el("div", "cl-prev"), cv = el("div", "cl-cv"), load = el("div", "cl-load"); load.innerHTML = '<div class="cl-load-in"><i></i><i></i><i></i></div><p></p>';
+    stage.append(prev, cv, load); art.append(head, stage); box.append(main, art);
+    ui = { box: box, thread: thread, ta: ta, go: go, mic: mic, foot: foot, sug: sug, art: art, at: at, bp: bp, bc: bc, bd: bd, bph: bph, cp: cp, dl: dl, xb: xb, prev: prev, cv: cv, load: load, meter: meter, tabs: tabs };
+    var grow = function () { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 150) + "px"; };
     ta.addEventListener("input", grow);
     ta.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); comp.requestSubmit(); } });
     comp.addEventListener("submit", function (ev) { ev.preventDefault(); send(ta.value); });
@@ -203,60 +222,104 @@
       var end = function () { chat.rec = null; mic.classList.remove("is-on"); ta.placeholder = tr("rf.ask.p"); };
       r.onend = end; r.onerror = end; try { r.start(); } catch (x) { end(); }
     });
-    renderThread();
+    bp.onclick = function () { setView("p"); }; bc.onclick = function () { setView("c"); };
+    bd.onclick = function () { setDev("d"); }; bph.onclick = function () { setDev("p"); };
+    xb.onclick = closeSheet;
+    cp.onclick = function () { if (chat.cur) copyText(cp, chat.cur.code); };
+    dl.onclick = function () { if (!chat.cur) return; var u = URL.createObjectURL(new Blob([chat.cur.code], { type: "text/html" })), x = document.createElement("a"); x.href = u; x.download = "faybit-snippet.html"; document.body.appendChild(x); x.click(); x.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 1000); };
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && art.getAttribute("data-sheet") === "open") closeSheet(); });
+    setView("p"); setDev("d"); place(); if (narrow.addEventListener) narrow.addEventListener("change", place); renderSug(); renderThread(); paintMeter();
   })();
+  function paintMeter() {
+    var n = quota.get(), left = Math.max(0, QMAX - n), m = ui.meter;
+    m.querySelector(".cl-mt").textContent = tr("rf.quota").replace("{n}", left).replace("{m}", QMAX);
+    m.querySelector("b").style.width = (left / QMAX * 100) + "%"; m.setAttribute("data-low", left <= 4 ? "1" : "0"); m.title = tr("rf.quota.t");
+  }
+  function renderSug() {
+    ui.sug.textContent = "";
+    TL.examples[L()].slice(0, 5).forEach(function (x) { var b = el("button", "cl-chip", x); b.type = "button"; b.addEventListener("click", function () { send(x); }); ui.sug.appendChild(b); });
+  }
+  function setView(v) { chat.view = v; ui.bp.setAttribute("aria-selected", v === "p" ? "true" : "false"); ui.bc.setAttribute("aria-selected", v === "c" ? "true" : "false"); ui.prev.hidden = v !== "p"; ui.cv.hidden = v !== "c"; ui.art.setAttribute("data-view", v); }
+  function setDev(d) { chat.dev = d; ui.bd.setAttribute("aria-pressed", d === "d" ? "true" : "false"); ui.bph.setAttribute("aria-pressed", d === "p" ? "true" : "false"); ui.prev.setAttribute("data-dev", d); }
+  function closeSheet() { ui.art.removeAttribute("data-sheet"); document.documentElement.classList.remove("cl-lock"); }
+  function openSheet() { if (!narrow.matches) return; place(); ui.art.setAttribute("data-sheet", "open"); document.documentElement.classList.add("cl-lock"); }
+  // On phones/tablets the panel is a full-screen sheet; it must live on <body> so no transformed ancestor can trap or clip it.
+  function place() { var want = narrow.matches ? document.body : ui.box; if (ui.art.parentNode !== want) want.appendChild(ui.art); if (!narrow.matches) closeSheet(); }
+  function setLoad(on) { [ui.box, ui.art].forEach(function (n) { if (on) n.setAttribute("data-load", "1"); else n.removeAttribute("data-load"); }); }
+  function showArt(m, open) {
+    chat.cur = m; ui.at.textContent = m.title || tr("rf.preview"); ui.prev.textContent = ""; ui.cv.textContent = "";
+    var wrap = el("div", "cl-dev"), f = el("iframe", "cl-frame"); f.setAttribute("sandbox", "allow-same-origin"); f.title = tr("rf.preview"); f.srcdoc = withBase(m.code);
+    f.addEventListener("load", function () { ui.prev.classList.add("is-ready"); }); ui.prev.classList.remove("is-ready"); wrap.appendChild(f); ui.prev.appendChild(wrap); ui.cv.appendChild(codeView(m.code));
+    ui.box.setAttribute("data-art", "1"); setLoad(false);
+    [].forEach.call(ui.thread.querySelectorAll(".cl-artchip"), function (c) { c.setAttribute("aria-pressed", c._m === m ? "true" : "false"); });
+    if (open) openSheet();
+  }
   function renderThread() {
-    var t = ui.thread; t.textContent = "";
+    var t = ui.thread; t.textContent = ""; ui.box.setAttribute("data-state", chat.msgs.length ? "active" : "empty");
     if (!chat.msgs.length) {
-      var w = el("div", "cl-welcome");
-      var mark = el("img", "cl-mark"); mark.src = "/assets/brand/logo-mark.svg"; mark.alt = ""; mark.width = 44; mark.height = 44;
-      w.append(mark, el("h2", null, tr("rf.chat.h")), el("p", null, tr("rf.chat.sub")));
-      var sug = el("div", "cl-sug"); TL.examples[L()].slice(0, 6).forEach(function (x) { var b = el("button", "cl-chip", x); b.type = "button"; b.addEventListener("click", function () { send(x); }); sug.appendChild(b); });
-      w.appendChild(sug); t.appendChild(w); return;
+      var w = el("div", "cl-welcome"), mark = el("img", "cl-mark"); mark.src = "/assets/brand/logo-mark.svg"; mark.alt = ""; mark.width = 40; mark.height = 40;
+      w.append(mark, el("h2", null, tr("rf.chat.h")), el("p", null, tr("rf.chat.sub"))); t.appendChild(w); return;
     }
     chat.msgs.forEach(function (m) { t.appendChild(msgNode(m)); });
   }
+  function reveal(p, text) {
+    var words = text.split(/(\s+)/), i = 0; p.textContent = "";
+    words.forEach(function (w) { if (!w.trim()) { p.appendChild(document.createTextNode(w)); return; } var s = el("span", "cl-w", w); s.style.animationDelay = Math.min(i++ * 28, 900) + "ms"; p.appendChild(s); });
+  }
   function msgNode(m) {
     if (m.role === "user") { var u = el("div", "cl-msg cl-user"); u.appendChild(el("div", "cl-bub", m.text)); return u; }
-    var a = el("div", "cl-msg cl-bot"); var av = el("img", "cl-av"); av.src = "/assets/brand/logo-mark.svg"; av.alt = ""; av.width = 28; av.height = 28; a.appendChild(av);
+    var a = el("div", "cl-msg cl-bot"), av = el("img", "cl-av"); av.src = "/assets/brand/logo-mark.svg"; av.alt = ""; av.width = 26; av.height = 26; a.appendChild(av);
     var body = el("div", "cl-body"); a.appendChild(body);
-    if (m.pending) { var tp = el("div", "cl-typing"); tp.innerHTML = "<i></i><i></i><i></i>"; body.append(tp, el("p", "cl-status", tr("rf.thinking")));
-      var sk = el("div", "cl-skel"); sk.innerHTML = "<span></span><span></span><span></span>"; body.appendChild(sk); return a; }
-    if (m.none) { body.appendChild(el("p", "cl-text", tr("rf.ask.nomatch"))); return a; }
-    body.appendChild(el("p", "cl-text", m.ai ? tr("rf.done") : tr("rf.done.local")));
-    var res = el("div", "cl-res");
-    var bar = el("div", "cl-bar"), tabs = el("div", "cl-tabs"); tabs.setAttribute("role", "tablist");
-    var bp = el("button", "cl-tab", tr("rf.tab.prev")), bc = el("button", "cl-tab", tr("rf.tab.code")); bp.type = bc.type = "button"; bp.setAttribute("role", "tab"); bc.setAttribute("role", "tab"); tabs.append(bp, bc);
-    var tools = el("div", "cl-tools"), cp = el("button", "cl-tool", tr("rf.copy")); cp.type = "button"; cp.onclick = function () { copyText(cp, m.code); };
-    var dl = el("button", "cl-tool", tr("rf.dl")); dl.type = "button"; dl.onclick = function () { var u = URL.createObjectURL(new Blob([m.code], { type: "text/html" })), x = document.createElement("a"); x.href = u; x.download = "faybit-snippet.html"; document.body.appendChild(x); x.click(); x.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 1000); };
-    tools.append(cp, dl); bar.append(tabs, tools);
-    var prev = el("div", "cl-prev"), chrome = el("div", "cl-chrome"); chrome.innerHTML = "<i></i><i></i><i></i><span></span>"; prev.append(chrome, framePreview(m.code), el("div", "cl-sheen"));
-    var cv = el("div", "cl-cv"); cv.appendChild(codeView(m.code));
-    var sel = function (w) { bp.setAttribute("aria-selected", w === "p" ? "true" : "false"); bc.setAttribute("aria-selected", w === "c" ? "true" : "false"); prev.hidden = w !== "p"; cv.hidden = w !== "c"; };
-    bp.onclick = function () { sel("p"); }; bc.onclick = function () { sel("c"); }; sel("p");
-    res.append(bar, prev, cv); body.appendChild(res); return a;
+    if (m.pending) { var tp = el("div", "cl-typing"); tp.innerHTML = "<i></i><i></i><i></i>"; body.append(tp, el("p", "cl-status", tr("rf.thinking"))); return a; }
+    var txt = el("p", "cl-text"); body.appendChild(txt);
+    var msg = m.none ? tr("rf.ask.nomatch") : m.err ? tr(m.err) : (m.note || (m.ai ? tr("rf.done") : tr("rf.done.local")));
+    if (m.fresh) { reveal(txt, msg); m.fresh = false; a.classList.add("is-new"); } else txt.textContent = msg;
+    if (m.retry) {
+      var acts = el("div", "cl-acts"), rb = el("button", "cl-act", tr("rf.retry")); rb.type = "button"; rb.onclick = function () { send(m.retry); }; acts.appendChild(rb);
+      if (m.tpl) { var tb = el("button", "cl-act cl-act-2", tr("rf.usetpl")); tb.type = "button"; tb.onclick = function () { sendLocal(m.retry); }; acts.appendChild(tb); }
+      body.appendChild(acts);
+    }
+    if (m.code) {
+      var chip = el("button", "cl-artchip"); chip.type = "button"; chip._m = m; chip.setAttribute("aria-pressed", m === chat.cur ? "true" : "false");
+      chip.innerHTML = '<span class="cl-ac-i">' + ico(IC.code) + '</span><span class="cl-ac-t"></span><span class="cl-ac-k"></span><span class="cl-ac-c">' + ico(IC.chev) + "</span>";
+      chip.querySelector(".cl-ac-t").textContent = m.title; chip.querySelector(".cl-ac-k").textContent = "HTML · " + tr("rf.tab.prev");
+      chip.onclick = function () { showArt(m, true); }; body.appendChild(chip);
+    }
+    return a;
+  }
+  function sendLocal(text) {
+    var lang = /[\u0600-\u06FF]/.test(text) ? "ar" : "en", l = TL.local(text, lang); if (!l) return;
+    var m = { role: "bot", code: l.code, ai: false, note: tr("rf.done.local"), title: text.length > 44 ? text.slice(0, 42) + "…" : text, fresh: true };
+    chat.msgs.push(m); chat.last = l.code; renderThread(); showArt(m, true); scrollEnd();
   }
   function scrollEnd() { var t = ui.thread; if (t.scrollTo) t.scrollTo({ top: t.scrollHeight, behavior: "smooth" }); else t.scrollTop = t.scrollHeight; }
   function send(text) {
     text = String(text || "").trim(); if (chat.busy || text.length < 2) { ui.ta.focus(); return; }
+    var title = text.length > 44 ? text.slice(0, 42) + "…" : text, lang = /[\u0600-\u06FF]/.test(text) ? "ar" : "en", useAI = quota.get() < QMAX;
     chat.busy = true; ui.go.disabled = true; ui.ta.value = ""; ui.ta.style.height = "auto";
     chat.msgs.push({ role: "user", text: text }); var pend = { role: "bot", pending: true }; chat.msgs.push(pend);
-    renderThread(); scrollEnd();
-    var lang = /[\u0600-\u06FF]/.test(text) ? "ar" : "en";
-    var done = function (r) { chat.busy = false; ui.go.disabled = false; var i = chat.msgs.indexOf(pend); chat.msgs[i] = r.none ? { role: "bot", none: true } : { role: "bot", code: r.code, ai: r.ai }; if (r.code) chat.last = r.code; renderThread(); var last = ui.thread.lastElementChild; if (last) last.classList.add("is-new"); scrollEnd(); ui.ta.focus({ preventScroll: true }); };
-    var ctl = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctl) ctl.abort(); }, 30000), t0 = Date.now();
-    var settle = function (r) { var wait = Math.max(0, 700 - (Date.now() - t0)); setTimeout(function () { done(r); }, wait); }; // never flash: the loading state is visible for at least 0.7s
-    fetch("/api/code", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ prompt: text, lang: lang, code: chat.last || undefined }), signal: ctl ? ctl.signal : undefined })
-      .then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); })
-      .then(function (j) { if (!j || !j.code) throw new Error("empty"); settle({ code: j.code, ai: true }); })
-      .catch(function () { var l = TL.local(text, lang); settle(l ? { code: l.code, ai: false } : { none: true }); })
+    renderThread(); scrollEnd(); ui.load.querySelector("p").textContent = tr("rf.thinking"); setLoad(true);
+    var done = function (r) {
+      chat.busy = false; ui.go.disabled = false; setLoad(false);
+      var i = chat.msgs.indexOf(pend), m = chat.msgs[i] = r.none ? { role: "bot", none: true, fresh: true } : { role: "bot", code: r.code || "", note: r.note, ai: r.ai, err: r.err, retry: r.retry, tpl: r.tpl, title: title, fresh: true };
+      if (m.code) { chat.last = m.code; chat.hist.push(text); }
+      renderThread(); if (m.code) showArt(m, true); scrollEnd(); paintMeter(); if (!narrow.matches) ui.ta.focus({ preventScroll: true });
+    };
+    var ctl = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctl) ctl.abort(); }, 40000), t0 = Date.now();
+    var settle = function (r) { setTimeout(function () { done(r); }, Math.max(0, 600 - (Date.now() - t0))); };
+    var offline = function (why) { var l = TL.local(text, lang); settle(l && !chat.last ? { code: l.code, ai: false, note: why ? tr(why) : "" } : l ? { code: l.code, ai: false, note: why ? tr(why) : "" } : { none: true }); };
+    if (!useAI) { offline("rf.quota.out"); return; }
+    fetch("/api/code", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ prompt: text, lang: lang, code: chat.last || undefined, history: chat.last ? chat.hist.slice(-4) : undefined }), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (r.status === 429) { var e = new Error("rate"); e.rate = 1; throw e; } if (!r.ok) throw new Error("http"); return r.json(); })
+      .then(function (j) { if (!j || (!j.code && !j.note)) throw new Error("empty"); quota.add(); settle({ code: j.code, note: j.note, ai: true }); })
+      .catch(function (e) { if (e && e.rate) settle({ err: "rf.rate" }); else settle({ err: "rf.ai.fail", retry: text, tpl: !!TL.local(text, lang) }); })
       .then(function () { clearTimeout(t); });
   }
 
   /* ---------- language + boot ---------- */
   function relabel() {
-    MODES.forEach(function (m) { modeBtns[m].lastChild.textContent = tr("rf.m." + m); });
-    refEl.input.placeholder = tr("rf.search.p"); ui.ta.placeholder = tr("rf.ask.p"); ui.foot.textContent = tr("rf.ask.note"); ui.ta.setAttribute("aria-label", tr("rf.ask.l")); renderThread(); renderRef();
+    MODES.forEach(function (m) { modeBtns[m].querySelector(".rf-mode-t").textContent = tr("rf.m." + m); modeBtns[m].querySelector(".rf-mode-s").textContent = tr("rf.m." + m + ".s"); });
+    refEl.input.placeholder = tr("rf.search.p"); ui.ta.placeholder = tr("rf.ask.p"); ui.foot.textContent = tr("rf.ask.note"); renderSug(); paintMeter(); ui.xb.setAttribute("aria-label", tr("rf.close")); ui.bp.textContent = tr("rf.tab.prev"); ui.bc.textContent = tr("rf.tab.code"); ui.cp.textContent = tr("rf.copy"); ui.dl.textContent = tr("rf.dl"); ui.ta.setAttribute("aria-label", tr("rf.ask.l")); renderThread(); renderRef();
   }
   window.addEventListener("fayad:langchange", relabel);
   var h = location.hash.slice(1);
