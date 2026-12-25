@@ -96,3 +96,7 @@ html:not(.hero-back) .hm-win { box-shadow: 0 30px 80px -28px color-mix(in srgb, 
   html:not(.hero-back) .hm-hero h1 { font-size: clamp(1.9rem, 8.6vw, 2.5rem); line-height: 1.22; }
 }
 @media (max-width: 340px) { html:not(.hero-back) .hm-hero .hm-actions[data-for="guest"] { grid-template-columns: 1fr; } }
+
+/* background clean-up: no stray glyphs/slabs glued to the hero edges; one fixed ambient layer behind the whole page */
+.hm-hero-grid::after, .hm-win::before { display: none !important; }
+body:has(.hm-hero)::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(60% 45% at 85% -5%, color-mix(in srgb, var(--fy-brand) 13%, transparent), transparent 70%), radial-gradient(45% 35% at 0% 100%, color-mix(in srgb, var(--fy-gold, #e5b34d) 7%, transparent), transparent 70%); }
