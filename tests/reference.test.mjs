@@ -33,10 +33,10 @@ for (const lang of ["ar", "en"]) test(`reference (${lang}): idle lists nothing, 
 test("ask for code falls back to an offline template when the AI service is down, and previews it sandboxed", async () => {
   const { ctx, page } = await open("ar", 390);
   await page.click("#rfT-ask"); await page.fill("#rfAsk", "جريد بـ 4 أعمدة"); await page.keyboard.press("Enter");
-  await page.waitForSelector(".cl-typing"); await page.waitForSelector("#rfP-ask iframe.cl-frame");
-  assert.equal(await page.getAttribute("#rfP-ask iframe.cl-frame", "sandbox"), "allow-same-origin", "preview never gets allow-scripts");
+  await page.waitForSelector(".cl-typing"); await page.waitForSelector("iframe.cl-frame");
+  assert.equal(await page.getAttribute("iframe.cl-frame", "sandbox"), "allow-same-origin", "preview never gets allow-scripts");
   await page.click(".cl-tab:nth-child(2)");
-  assert.match(await page.locator("#rfP-ask .cl-code").innerText(), /repeat\(4, 1fr\)/);
+  assert.match(await page.locator(".cl-art .cl-code").innerText(), /repeat\(4, 1fr\)/);
   await page.fill("#rfAsk", "qwertyuiop"); await page.keyboard.press("Enter");
   await page.waitForFunction(() => document.querySelectorAll(".cl-bot .cl-text").length >= 2); await ctx.close();
 });

@@ -38,7 +38,7 @@
   T.doc = doc;
 
   /* ---------- Offline templates for "ask for code" (used when the AI service is unreachable) ---------- */
-  var BASE = "*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.6;color:#0f172a}";
+  var BASE = "*{box-sizing:border-box}body{margin:0;padding:clamp(14px,3vw,28px);font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.6;color:#0f172a}";
   var X = {
     button: function (a, r) {
       var pill = /دائر|pill|round|بيضاوي/i.test(r);
