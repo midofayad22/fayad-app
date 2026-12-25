@@ -100,3 +100,32 @@ html:not(.hero-back) .hm-win { box-shadow: 0 30px 80px -28px color-mix(in srgb, 
 /* background clean-up: no stray glyphs/slabs glued to the hero edges; one fixed ambient layer behind the whole page */
 .hm-hero-grid::after, .hm-win::before { display: none !important; }
 body:has(.hm-hero)::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(60% 45% at 85% -5%, color-mix(in srgb, var(--fy-brand) 13%, transparent), transparent 70%), radial-gradient(45% 35% at 0% 100%, color-mix(in srgb, var(--fy-gold, #e5b34d) 7%, transparent), transparent 70%); }
+
+/* ===== phone = an app, not a shrunken page (W3Schools-style: big tappable tiles, swipeable tracks, no code windows) ===== */
+.hm-app { display: none; }
+@media (max-width: 720px) {
+  html:not(.hero-back) .hm-win { display: none !important; }
+  html:not(.hero-back) .hm-hero-grid { gap: 0; }
+  html:not(.hero-back) .hm-hero { padding-block-end: 8px; }
+  html:not(.hero-back) .hm-hero .hm-lead { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  html:not(.hero-back) .hm-hero .hm-app[data-for="guest"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
+  .ap-tile { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 12px; align-items: center; min-height: 72px; padding: 12px; border: 1px solid var(--fy-border); border-radius: 18px; background: var(--fy-surface); color: var(--fy-text); text-decoration: none; transition: transform .15s, border-color .15s; -webkit-tap-highlight-color: transparent; }
+  .ap-tile:active { transform: scale(.97); }
+  .ap-i { grid-row: 1 / 3; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); }
+  .ap-i svg { width: 22px; height: 22px; }
+  .ap-tile b { font-size: .95rem; line-height: 1.2; }
+  .ap-tile small { color: var(--fy-text-soft); font-size: .72rem; line-height: 1.3; }
+  .ap-a { --c: #2dd4bf; } .ap-b { --c: #f2b84b; } .ap-c { --c: #a78bfa; } .ap-d { --c: #60a5fa; }
+  /* the tracks become a swipeable strip */
+  html:not(.hero-back) .hs[data-for="guest"] { display: block !important; margin-top: 22px; }
+  .hs-t { margin: 0 0 10px; font-size: .82rem; font-weight: 700; color: var(--fy-text-soft); }
+  .hs-chips { display: flex !important; flex-wrap: nowrap !important; gap: 8px; overflow-x: auto; margin-inline: calc(var(--gutter, 16px) * -1); padding: 2px var(--gutter, 16px) 6px; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .hs-chips::-webkit-scrollbar { display: none; }
+  .hs-chip { flex: none; scroll-snap-align: start; }
+  /* the code lab section: compact link rows instead of code cards */
+  .lb-code, .lb-prompt, .lb-ask-d { display: none; }
+  .lb-ask, .lb-card { padding: 14px 16px; gap: 2px; border-radius: 16px; }
+  .lb-ask strong, .lb-card strong { font-size: 1rem; }
+  .lb-card span { font-size: .86rem; line-height: 1.6; }
+}
+@media (max-width: 340px) { .ap-tile { grid-template-columns: minmax(0, 1fr); text-align: start; } .ap-i { grid-row: auto; } }
