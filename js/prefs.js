@@ -324,7 +324,7 @@
 
 /* ===== FAYBIT boot loader (entrance) =====
    First page of a visit only (sessionStorage). A short brand entrance, not a status screen: the mark assembles from pixels ("bits"),
-   resolves into the vector logo, the wordmark wipes in with a gradient sheen, then the screen opens like an iris onto the page.
+   resolves into the vector logo, the wordmark wipes in with a gradient sheen, then the screen cross-fades into the app.
    It is tied to REAL readiness (DOM parsed -> fonts -> window load -> two painted frames -> every FY_READY part) so the entrance
    covers the time the page genuinely needs; it never lasts less than ~1.5s, and can never block forever (hard cap 5.5s, any error removes it).
    Skipped for automation (navigator.webdriver) unless ?loader=1, and for bfcache restores. */
@@ -339,16 +339,16 @@
     var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var E = "cubic-bezier(.2,.8,.2,1)";
     var css =
-      '@property --fyr{syntax:"<percentage>";inherits:false;initial-value:0%}' +
-      '#fy-boot{--bg:#061a1e;--fg:#e9f4f2;--mut:#95adb3;--ac:#2dd4bf;--ac2:#e5a45b;--tr:rgba(140,210,205,.16);--fyr:0%;position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;color:var(--fg);font-family:system-ui,sans-serif;background:var(--bg);-webkit-mask-image:radial-gradient(circle at 50% 46%,transparent var(--fyr),#000 calc(var(--fyr) + 1.5%));mask-image:radial-gradient(circle at 50% 46%,transparent var(--fyr),#000 calc(var(--fyr) + 1.5%))}' +
+      '#fy-boot{--bg:#061a1e;--fg:#e9f4f2;--mut:#95adb3;--ac:#2dd4bf;--ac2:#e5a45b;--tr:rgba(140,210,205,.16);--fyr:0%;position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;color:var(--fg);font-family:system-ui,sans-serif;background:var(--bg)}' +
       'html[data-theme=light] #fy-boot{--bg:#f6f1e8;--fg:#0e2a30;--mut:#5b6b6e;--ac:#0f766e;--ac2:#85560f;--tr:rgba(48,38,22,.14)}' +
       '@media (prefers-color-scheme:light){html:not([data-theme]) #fy-boot{--bg:#f6f1e8;--fg:#0e2a30;--mut:#5b6b6e;--ac:#0f766e;--ac2:#85560f;--tr:rgba(48,38,22,.14)}}' +
-      '#fy-boot.is-open{animation:fyb-iris .85s cubic-bezier(.65,0,.25,1) forwards;pointer-events:none}' +
-      '@keyframes fyb-iris{from{--fyr:0%}to{--fyr:150%}}' +
+      '#fy-boot{transition:opacity .75s cubic-bezier(.4,0,.2,1)}#fy-boot.is-open{opacity:0;pointer-events:none}' +
       '#fy-boot .b-bg{position:absolute;inset:0;background:radial-gradient(55% 45% at 50% 44%,color-mix(in srgb,var(--ac) 18%,transparent),transparent 72%);opacity:0;animation:fyb-fade 1s .1s ease forwards}' +
       '#fy-boot .b-grid{position:absolute;inset:0;background-image:linear-gradient(var(--tr) 1px,transparent 1px),linear-gradient(90deg,var(--tr) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle at 50% 46%,#000,transparent 62%);mask-image:radial-gradient(circle at 50% 46%,#000,transparent 62%);opacity:0;animation:fyb-fade 1.2s ease forwards}' +
       '#fy-boot .b-wrap{position:relative;display:grid;justify-items:center;gap:26px;direction:ltr;padding:0 24px;transition:transform .8s ' + E + ',opacity .5s ease}' +
-      '#fy-boot.is-open .b-wrap{transform:scale(1.12);opacity:0}' +
+      '#fy-boot.is-open .b-wrap{transform:scale(.94);opacity:0;transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .45s ease}' +
+      'html.fy-booted body{animation:fyb-app .8s cubic-bezier(.2,.8,.2,1) both}' +
+      '@keyframes fyb-app{from{opacity:.0;transform:scale(1.012)}to{opacity:1;transform:none}}' +
       '#fy-boot .b-logo{position:relative;width:112px;height:112px}' +
       '#fy-boot .b-px,#fy-boot .b-vec{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}' +
       '#fy-boot .b-px rect{shape-rendering:crispEdges;opacity:0;transform-box:fill-box;transform-origin:center;animation:fyb-bit .5s var(--d) cubic-bezier(.2,.9,.3,1.2) forwards}' +
@@ -389,7 +389,7 @@
     el.innerHTML = '<div class="b-bg"></div><div class="b-grid"></div><div class="b-wrap"><div class="b-logo">' + (px ? '<svg class="b-px" viewBox="0 0 25 25" aria-hidden="true">' + px + "</svg>" : "") + vec + '</div><div class="b-word" aria-hidden="true">FAYBIT</div><p class="b-sub" aria-hidden="true">LEARN · BUILD · BECOME</p><div class="b-line" aria-hidden="true"><i class="b-fill"></i></div></div>';
     root.appendChild(el);
     var fill = el.querySelector(".b-fill");
-    var t0 = Date.now(), target = 8, shown = 0, finished = false, MIN = calm ? 250 : 1700;
+    var t0 = Date.now(), target = 8, shown = 0, finished = false, MIN = calm ? 250 : 2200;
     var stages = { dom: false, fonts: false, load: false, paint: false };
     /* ---- readiness ---- */
     function app() { return window.FY_READY ? window.FY_READY.stats() : { total: 0, done: 0 }; }
@@ -406,7 +406,7 @@
     function finish() {
       if (finished) return; finished = true; el.classList.add("is-done");
       setTimeout(function () { root.classList.remove("fy-booting"); root.classList.add("fy-booted"); el.classList.add("is-open"); }, calm ? 0 : 260);
-      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); if (st.parentNode) st.parentNode.removeChild(st); }, calm ? 500 : 1500);
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); if (st.parentNode) st.parentNode.removeChild(st); }, calm ? 500 : 1300);
     }
     function mark(kx) { stages[kx] = true; bump(); }
     if (d.readyState !== "loading") mark("dom"); else d.addEventListener("DOMContentLoaded", function () { mark("dom"); });
