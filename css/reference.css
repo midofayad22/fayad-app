@@ -265,3 +265,11 @@ html.cl-lock { overflow: hidden; }
 .cl-art-t { flex: 1 1 100%; order: -1; } .cl-x { order: -2; }
 @media (min-width: 1000px) { .cl-art-h { row-gap: 10px; } .cl-tabs { margin-inline-end: auto; } .cl-tools { margin-inline-start: 0; } }
 @media (max-width: 999px) { .cl-art-t { flex: 1 1 calc(100% - 52px); } }
+
+/* active chat: no big framed box around everything; the artifact is its own rounded panel beside a clean chat column */
+@media (min-width: 1000px) {
+  .cl[data-state="active"] { border-color: transparent; background: none; gap: 16px; overflow: visible; grid-template-columns: minmax(340px, 400px) minmax(0, 1fr); }
+  .cl[data-state="active"] > .cl-art { border: 1px solid var(--cl-line); border-radius: 20px; overflow: hidden; background: var(--fy-surface); box-shadow: 0 24px 60px -40px rgba(0, 0, 0, .5); }
+  .cl[data-state="active"] .cl-chat { padding: 0; }
+  .cl[data-state="active"] .cl-thread { padding-top: 4px; padding-inline-end: 6px; }
+}
