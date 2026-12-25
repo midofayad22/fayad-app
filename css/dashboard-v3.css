@@ -1,0 +1,77 @@
+/* Dashboard v3 — layout restructure on top of v2's data rendering.
+   One hero panel (continue + level), one flat stats strip, then courses beside a slim side column.
+   Empty cards (weekly ranking, recent activity before the first lesson) are not shown at all. */
+.dv2 { padding-block: 22px calc(72px + env(safe-area-inset-bottom, 0px)); }
+.dv2-head { align-items: center; margin-block-end: 20px; }
+.dv2-head h1 { font-size: clamp(1.7rem, 1.2rem + 2vw, 2.5rem); }
+.dv2-grid { gap: 16px; }
+.dv2-card { box-shadow: none; border-radius: 20px; padding: 20px; }
+.dv2-ch h2 { font-size: 1.1rem; }
+
+/* hero: one panel, two zones */
+.dv3-hero { display: grid; grid-template-columns: minmax(0, 1fr); border: 1px solid var(--fy-border); border-radius: 24px; background: linear-gradient(135deg, color-mix(in srgb, var(--fy-brand) 11%, var(--fy-surface)), var(--fy-surface) 62%); overflow: hidden; }
+.dv3-hero .dv2-card, .dv3-hero .dv2-continue { border: 0; border-radius: 0; background: none; box-shadow: none; }
+.dv3-hero .dv2-lead { display: grid; align-content: center; }
+.dv3-hero .dv2-level { border-block-start: 1px solid var(--fy-border); }
+.dv3-hero .dv2-cont-n { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); }
+.dv3-hero .dv2-lvl { gap: 14px; } .dv3-hero .dv2-ring { width: 88px; height: 88px; } .dv3-hero .dv2-ring b { font-size: 1.7rem; }
+.dv3-hero .dv2-chip { padding: 8px 10px; background: color-mix(in srgb, var(--fy-bg) 70%, transparent); } .dv3-hero .dv2-chip-i { width: 30px; height: 30px; } .dv3-hero .dv2-chip-i svg { width: 17px; height: 17px; } .dv3-hero .dv2-chip b { font-size: 1rem; }
+@media (min-width: 860px) {
+  .dv3-hero { grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); }
+  .dv3-hero .dv2-level { border-block-start: 0; border-inline-start: 1px solid var(--fy-border); background: color-mix(in srgb, var(--fy-bg) 35%, transparent); }
+  .dv3-hero .dv2-card { padding: 28px; }
+}
+
+/* stats: one strip, 1px hairlines between cells (works for any column count) */
+.dv2-kpis { gap: 1px; border: 1px solid var(--fy-border); border-radius: 20px; background: var(--fy-border); overflow: hidden; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dv2-kpi { padding: 16px 18px; border: 0; border-radius: 0; background: var(--fy-surface); box-shadow: none; }
+.dv2-kpi b { font-size: clamp(1.4rem, 1.1rem + .8vw, 1.8rem); }
+.dv2-kpi-i { position: static; width: 28px; height: 28px; border-radius: 9px; margin-block-end: 6px; background: color-mix(in srgb, var(--k, var(--fy-brand)) 16%, transparent); }
+.dv2-kpi-i svg { width: 16px; height: 16px; }
+.dv2-kpi span { color: var(--fy-text-soft); }
+@media (min-width: 640px) { .dv2-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .dv2-kpis .dv2-kpi:last-child:nth-child(odd) { grid-column: auto; } }
+@media (min-width: 1040px) { .dv2-kpis { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* main: courses + side */
+.dv2-grid > .dv3-hero, .dv2-grid > .dv2-kpis { grid-column: 1 / -1; }
+.dv2-courses { padding: 22px; }
+.dv2-rows { gap: 10px; }
+.dv2-row.is-on, .dv2-row.is-done { padding: 14px 14px; border-radius: 16px !important; }
+.dv2-row.is-idle { padding: 10px 12px; }
+.dv2-tile { width: 46px; height: 46px; border-radius: 14px; font-size: .78rem; }
+@media (min-width: 1040px) {
+  .dv2-courses { grid-column: 1 / span 8; } .dv2-side { grid-column: 9 / span 4; gap: 16px; }
+  .dv2-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1500px) { .dv2-courses { grid-column: 1 / span 8; } .dv2-side { grid-column: 9 / span 4; } .dv2-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1039px) { .dv2-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 359px) { .dv2-rows { grid-template-columns: minmax(0, 1fr); } }
+
+/* side: compact lists */
+.dv2-ach { gap: 0; }
+.dv2-ach .ac-ach-item { padding: 10px 2px; border: 0; border-radius: 0; background: none; border-block-end: 1px solid var(--fy-border); }
+.dv2-ach .ac-ach-item.is-earned { background: none; }
+.dv2-ach .ac-ach-item:last-of-type { border-block-end: 0; }
+.dv2-ach-i { width: 34px; height: 34px; }
+.dv2-ach-i svg { width: 17px; height: 17px; }
+.dv2-more { border-style: solid; border-color: var(--fy-border); margin-block-start: 6px; }
+/* empty side cards are noise: hide them */
+.dv2-side .dv2-card:has(.dv-rec-empty) { display: none; }
+
+/* points explainer: a quiet footer control */
+.dv2-points { margin-block-start: 16px; border-radius: 16px; }
+.dv2-points summary { min-height: 56px; }
+.dv3-hero > * { grid-column: auto !important; }
+
+/* phones: the three level chips stay in one row, icon above value */
+@media (max-width: 559px) {
+  .dv3-hero .dv2-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .dv3-hero .dv2-chip { flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px; }
+  .dv3-hero .dv2-card { padding: 18px; }
+}
+
+@media (max-width: 559px) {
+  .dv2-row.is-idle .dv2-tile { display: none; }
+  .dv2-row.is-idle .ac-track-top strong { overflow-wrap: normal; word-break: normal; font-size: .86rem; }
+  .dv2-row.is-idle { min-height: 48px; }
+}
