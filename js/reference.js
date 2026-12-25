@@ -11,12 +11,13 @@
     ar: {
       "rf.kicker": "مختبر الكود", "rf.h1": "ابحث، اطلب، وخُذ الكود جاهزًا",
       "rf.lead": "مرجع HTML وCSS وJavaScript بأمثلة تعمل، ومساعد يكتب لك الكود حسب طلبك مع معاينة ونسخ بضغطة.",
-      "rf.m.ref": "المرجع", "rf.m.ask": "اطلب كود",
+      "rf.m.ref": "المرجع", "rf.m.ask": "اطلب كود", "rf.m.ask.s": "صف ما تريده ويكتبه لك المساعد", "rf.m.ref.s": "ابحث في HTML وCSS وJavaScript",
       "rf.search.l": "ابحث في المرجع", "rf.search.p": "ابحث: flex, fetch, <a>, margin…", "rf.clear": "مسح",
       "rf.idle.h": "ابدأ من قسم أو اكتب ما تبحث عنه", "rf.cat.n": "{n} مدخلًا", "rf.pop": "الأكثر بحثًا", "rf.chat.h": "ماذا تريد أن تبني اليوم؟", "rf.chat.sub": "صف الشكل أو الوظيفة بالعربية أو الإنجليزية، وسأكتب لك الكود مع معاينة حيّة.", "rf.send": "إرسال", "rf.mic": "إدخال صوتي", "rf.mic.on": "أتحدث الآن… أنا أسمعك", "rf.thinking": "أكتب الكود…", "rf.done": "تفضّل، هذا ما طلبته.", "rf.done.local": "هذا قالب جاهز من FAYBIT يناسب طلبك.", "rf.game.t": "تتعلم Grid وFlexbox بالتجربة؟", "rf.game.d": "العب Layout Harbor: 58 مرحلة ومحاكي يكتب لك الكود.", "rf.game.go": "افتح اللعبة",
       "rf.cat.html": "وسوم الصفحة وهيكلها", "rf.cat.css": "الشكل والتخطيط والحركة", "rf.cat.js": "المنطق والبيانات والتفاعل",
       "rf.count": "{n} نتيجة", "rf.back": "كل الأقسام", "rf.copy": "نسخ", "rf.copied": "تم النسخ ✓", "rf.run": "تشغيل", "rf.preview": "معاينة", "rf.noout": "(لا يوجد ناتج)",
       "rf.close": "إغلاق", "rf.dev.d": "عرض الكمبيوتر", "rf.dev.p": "عرض الهاتف", "rf.quota": "متبقي {n} من {m} رسالة اليوم", "rf.quota.t": "رصيدك المجاني اليومي من رسائل المساعد. يتجدد كل يوم.", "rf.quota.out": "انتهى رصيد المساعد اليوم، وهذا قالب جاهز من FAYBIT. يتجدد رصيدك غدًا.", "rf.rate": "طلبات كثيرة في وقت قصير. انتظر دقيقة ثم أعد المحاولة.",
+      "rf.ai.fail": "تعذّر الوصول إلى المساعد الآن. هذا عطل مؤقت في الخدمة وليس في طلبك.", "rf.retry": "أعد المحاولة", "rf.usetpl": "استخدم قالبًا جاهزًا",
       "rf.none.h": "لا توجد نتيجة لـ «{q}»", "rf.none.p": "جرّب كلمة أخرى، أو اطلب من المساعد أن يكتب لك الكود.", "rf.none.cta": "اطلب كود لهذا",
       "rf.ask.l": "صف ما تريده بالعربية أو الإنجليزية", "rf.ask.p": "مثال: بطاقة منتج بصورة وسعر وزر", "rf.ask.go": "ولّد الكود", "rf.ask.busy": "جارٍ كتابة الكود…",
       "rf.ask.try": "جرّب:", "rf.ask.empty": "اكتب ما تحتاجه وسأكتب لك الكود هنا، مع معاينة ونسخ بضغطة.",
@@ -26,12 +27,13 @@
     en: {
       "rf.kicker": "Code Lab", "rf.h1": "Search, ask, and take the code ready-made",
       "rf.lead": "An HTML, CSS and JavaScript reference with working examples, and an assistant that writes code from your request, with a preview and one-click copy.",
-      "rf.m.ref": "Reference", "rf.m.ask": "Ask for code",
+      "rf.m.ref": "Reference", "rf.m.ask": "Ask for code", "rf.m.ask.s": "Describe it and the assistant writes it", "rf.m.ref.s": "Search HTML, CSS and JavaScript",
       "rf.search.l": "Search the reference", "rf.search.p": "Search: flex, fetch, <a>, margin…", "rf.clear": "Clear",
       "rf.idle.h": "Pick a section or type what you need", "rf.cat.n": "{n} entries", "rf.pop": "Popular", "rf.chat.h": "What do you want to build today?", "rf.chat.sub": "Describe the look or the behaviour in Arabic or English and I will write the code with a live preview.", "rf.send": "Send", "rf.mic": "Voice input", "rf.mic.on": "Listening… go ahead", "rf.thinking": "Writing the code…", "rf.done": "Here you go.", "rf.done.local": "A ready-made FAYBIT template that matches your request.", "rf.game.t": "Learning Grid and Flexbox by doing?", "rf.game.d": "Play Layout Harbor: 58 levels and a simulator that writes the code for you.", "rf.game.go": "Open the game",
       "rf.cat.html": "Page elements and structure", "rf.cat.css": "Look, layout and motion", "rf.cat.js": "Logic, data and interaction",
       "rf.count": "{n} results", "rf.back": "All sections", "rf.copy": "Copy", "rf.copied": "Copied ✓", "rf.run": "Run", "rf.preview": "Preview", "rf.noout": "(no output)",
       "rf.close": "Close", "rf.dev.d": "Desktop view", "rf.dev.p": "Phone view", "rf.quota": "{n} of {m} messages left today", "rf.quota.t": "Your free daily allowance of assistant messages. It resets every day.", "rf.quota.out": "Today's assistant allowance is used up, so this is a ready-made FAYBIT template. It resets tomorrow.", "rf.rate": "Too many requests in a short time. Wait a minute and try again.",
+      "rf.ai.fail": "The assistant could not be reached right now. This is a temporary service issue, not a problem with your request.", "rf.retry": "Try again", "rf.usetpl": "Use a ready-made template",
       "rf.none.h": "Nothing found for “{q}”", "rf.none.p": "Try another word, or ask the assistant to write the code.", "rf.none.cta": "Ask for code",
       "rf.ask.l": "Describe what you want in Arabic or English", "rf.ask.p": "Example: a product card with image, price and a button", "rf.ask.go": "Generate code", "rf.ask.busy": "Writing the code…",
       "rf.ask.try": "Try:", "rf.ask.empty": "Describe what you need and the code appears here, with a preview and one-click copy.",
@@ -63,7 +65,7 @@
   var modesEl = document.getElementById("rfModes"), host = document.getElementById("rfPanes");
   MODES.forEach(function (m) {
     var b = el("button", "rf-mode"); b.type = "button"; b.setAttribute("role", "tab"); b.id = "rfT-" + m; b.setAttribute("aria-controls", "rfP-" + m);
-    b.innerHTML = svg(m); b.appendChild(el("span", null, tr("rf.m." + m))); b.dataset.k = "rf.m." + m;
+    b.innerHTML = svg(m); b.appendChild(el("span", "rf-mode-t", tr("rf.m." + m))); b.appendChild(el("small", "rf-mode-s", tr("rf.m." + m + ".s"))); b.dataset.k = "rf.m." + m;
     b.addEventListener("click", function () { setMode(m, true); }); modesEl.appendChild(b); modeBtns[m] = b;
     var p = el("div", "rf-pane"); p.id = "rfP-" + m; p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", b.id); p.hidden = true; host.appendChild(p); panes[m] = p;
   });
@@ -180,6 +182,11 @@
     code: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>', desk: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>', phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
     copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>', dl: '<path d="M12 4v11m-5-4l5 5 5-5M5 20h14"/>', spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>', chev: '<path d="M9 6l6 6-6 6"/>'
   };
+  // The preview gets a tiny safety reset (never shown in the code view): no sideways overflow, media never wider than the frame.
+  function withBase(code) {
+    var base = "<style>*,*::before,*::after{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}img,svg,video,canvas,iframe{max-width:100%}</style>";
+    return /<head[^>]*>/i.test(code) ? code.replace(/<head[^>]*>/i, function (h) { return h + base; }) : base + code;
+  }
   function codeView(code) { var pre = el("pre", "cl-code"); pre.setAttribute("dir", "ltr"); pre.tabIndex = 0; var c = el("code"); c.innerHTML = highlight(code); pre.appendChild(c); return pre; }
   function iconBtn(cls, icon, label) { var b = el("button", cls); b.type = "button"; b.innerHTML = ico(icon); b.setAttribute("aria-label", label); b.title = label; return b; }
   (function buildAsk() {
@@ -241,7 +248,7 @@
   function setLoad(on) { [ui.box, ui.art].forEach(function (n) { if (on) n.setAttribute("data-load", "1"); else n.removeAttribute("data-load"); }); }
   function showArt(m, open) {
     chat.cur = m; ui.at.textContent = m.title || tr("rf.preview"); ui.prev.textContent = ""; ui.cv.textContent = "";
-    var wrap = el("div", "cl-dev"), f = el("iframe", "cl-frame"); f.setAttribute("sandbox", "allow-same-origin"); f.title = tr("rf.preview"); f.srcdoc = m.code;
+    var wrap = el("div", "cl-dev"), f = el("iframe", "cl-frame"); f.setAttribute("sandbox", "allow-same-origin"); f.title = tr("rf.preview"); f.srcdoc = withBase(m.code);
     f.addEventListener("load", function () { ui.prev.classList.add("is-ready"); }); ui.prev.classList.remove("is-ready"); wrap.appendChild(f); ui.prev.appendChild(wrap); ui.cv.appendChild(codeView(m.code));
     ui.box.setAttribute("data-art", "1"); setLoad(false);
     [].forEach.call(ui.thread.querySelectorAll(".cl-artchip"), function (c) { c.setAttribute("aria-pressed", c._m === m ? "true" : "false"); });
@@ -267,6 +274,11 @@
     var txt = el("p", "cl-text"); body.appendChild(txt);
     var msg = m.none ? tr("rf.ask.nomatch") : m.err ? tr(m.err) : (m.note || (m.ai ? tr("rf.done") : tr("rf.done.local")));
     if (m.fresh) { reveal(txt, msg); m.fresh = false; a.classList.add("is-new"); } else txt.textContent = msg;
+    if (m.retry) {
+      var acts = el("div", "cl-acts"), rb = el("button", "cl-act", tr("rf.retry")); rb.type = "button"; rb.onclick = function () { send(m.retry); }; acts.appendChild(rb);
+      if (m.tpl) { var tb = el("button", "cl-act cl-act-2", tr("rf.usetpl")); tb.type = "button"; tb.onclick = function () { sendLocal(m.retry); }; acts.appendChild(tb); }
+      body.appendChild(acts);
+    }
     if (m.code) {
       var chip = el("button", "cl-artchip"); chip.type = "button"; chip._m = m; chip.setAttribute("aria-pressed", m === chat.cur ? "true" : "false");
       chip.innerHTML = '<span class="cl-ac-i">' + ico(IC.code) + '</span><span class="cl-ac-t"></span><span class="cl-ac-k"></span><span class="cl-ac-c">' + ico(IC.chev) + "</span>";
@@ -274,6 +286,11 @@
       chip.onclick = function () { showArt(m, true); }; body.appendChild(chip);
     }
     return a;
+  }
+  function sendLocal(text) {
+    var lang = /[\u0600-\u06FF]/.test(text) ? "ar" : "en", l = TL.local(text, lang); if (!l) return;
+    var m = { role: "bot", code: l.code, ai: false, note: tr("rf.done.local"), title: text.length > 44 ? text.slice(0, 42) + "…" : text, fresh: true };
+    chat.msgs.push(m); chat.last = l.code; renderThread(); showArt(m, true); scrollEnd();
   }
   function scrollEnd() { var t = ui.thread; if (t.scrollTo) t.scrollTo({ top: t.scrollHeight, behavior: "smooth" }); else t.scrollTop = t.scrollHeight; }
   function send(text) {
@@ -284,7 +301,7 @@
     renderThread(); scrollEnd(); ui.load.querySelector("p").textContent = tr("rf.thinking"); setLoad(true);
     var done = function (r) {
       chat.busy = false; ui.go.disabled = false; setLoad(false);
-      var i = chat.msgs.indexOf(pend), m = chat.msgs[i] = r.none ? { role: "bot", none: true, fresh: true } : { role: "bot", code: r.code || "", note: r.note, ai: r.ai, err: r.err, title: title, fresh: true };
+      var i = chat.msgs.indexOf(pend), m = chat.msgs[i] = r.none ? { role: "bot", none: true, fresh: true } : { role: "bot", code: r.code || "", note: r.note, ai: r.ai, err: r.err, retry: r.retry, tpl: r.tpl, title: title, fresh: true };
       if (m.code) { chat.last = m.code; chat.hist.push(text); }
       renderThread(); if (m.code) showArt(m, true); scrollEnd(); paintMeter(); if (!narrow.matches) ui.ta.focus({ preventScroll: true });
     };
@@ -295,13 +312,13 @@
     fetch("/api/code", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ prompt: text, lang: lang, code: chat.last || undefined, history: chat.last ? chat.hist.slice(-4) : undefined }), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { if (r.status === 429) { var e = new Error("rate"); e.rate = 1; throw e; } if (!r.ok) throw new Error("http"); return r.json(); })
       .then(function (j) { if (!j || (!j.code && !j.note)) throw new Error("empty"); quota.add(); settle({ code: j.code, note: j.note, ai: true }); })
-      .catch(function (e) { if (e && e.rate) settle({ err: "rf.rate" }); else offline("rf.ask.local"); })
+      .catch(function (e) { if (e && e.rate) settle({ err: "rf.rate" }); else settle({ err: "rf.ai.fail", retry: text, tpl: !!TL.local(text, lang) }); })
       .then(function () { clearTimeout(t); });
   }
 
   /* ---------- language + boot ---------- */
   function relabel() {
-    MODES.forEach(function (m) { modeBtns[m].lastChild.textContent = tr("rf.m." + m); });
+    MODES.forEach(function (m) { modeBtns[m].querySelector(".rf-mode-t").textContent = tr("rf.m." + m); modeBtns[m].querySelector(".rf-mode-s").textContent = tr("rf.m." + m + ".s"); });
     refEl.input.placeholder = tr("rf.search.p"); ui.ta.placeholder = tr("rf.ask.p"); ui.foot.textContent = tr("rf.ask.note"); renderSug(); paintMeter(); ui.xb.setAttribute("aria-label", tr("rf.close")); ui.bp.textContent = tr("rf.tab.prev"); ui.bc.textContent = tr("rf.tab.code"); ui.cp.textContent = tr("rf.copy"); ui.dl.textContent = tr("rf.dl"); ui.ta.setAttribute("aria-label", tr("rf.ask.l")); renderThread(); renderRef();
   }
   window.addEventListener("fayad:langchange", relabel);

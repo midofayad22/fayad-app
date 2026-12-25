@@ -8,6 +8,7 @@ const SYSTEM = [
   "If the user only asks a question or chats, answer in plain text with no code fence.",
   "When the user's message comes with CURRENT CODE it is an edit: change exactly what they ask, keep everything else, and return the full updated document. The result must visibly reflect the requested change; never return the code unchanged.",
   "Rules: HTML + CSS only unless JavaScript is truly needed (then a short <script> at the end). No external libraries, fonts or images. Keep it compact.",
+  "Preview layout: the page is shown in a preview pane. For a single component (card, button, form, widget) center it: body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}. For full layouts (navbar, hero, page) fill the width instead. Never let anything overflow horizontally. Use realistic, specific content (a real product name and price, not 'Card title'), never lorem ipsum or placeholders.",
   "Use modern CSS (flex/grid, custom properties, clamp), responsive from 320px, accessible (labels, contrast, focus styles), and a polished, modern look.",
   "If the request is Arabic, set <html lang=\"ar\" dir=\"rtl\"> and write visible text in Arabic.",
   "If the request is unrelated to web development, say so politely in one sentence and offer a web idea instead."
@@ -87,7 +88,7 @@ export default async function handler(req, res) {
       if (code && prev && code.replace(/\s+/g, "") === prev.replace(/\s+/g, "")) { raw = await run(mk("\nYour previous answer was identical to the current code. Make the requested change clearly visible this time.")); code = extractCode(raw); }
       const note = extractNote(raw);
       if (code || note.length > 3) return res.status(200).json({ code: code ? code.slice(0, 24000) : "", note, provider: name });
-    } catch { /* next provider */ }
+    } catch (e) { console.error("api/code provider failed:", name, e && e.message); }
   }
   return res.status(503).json({ error: "unavailable" });
 }
