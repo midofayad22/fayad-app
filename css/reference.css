@@ -273,3 +273,13 @@ html.cl-lock { overflow: hidden; }
   .cl[data-state="active"] .cl-chat { padding: 0; }
   .cl[data-state="active"] .cl-thread { padding-top: 4px; padding-inline-end: 6px; }
 }
+
+/* palette pass: solid tokens only (no translucent mixes) so selected states and panels read clearly in both themes */
+.cl-art, .cl[data-state="active"] > .cl-art { background: var(--fy-surface); }
+.cl-prev { background: var(--fy-bg); }
+.cl-tabs, .cl-seg { background: var(--fy-bg); border: 1px solid var(--fy-border); }
+.cl-tab[aria-selected="true"], .cl-sg[aria-pressed="true"] { background: color-mix(in srgb, var(--fy-brand) 16%, var(--fy-surface)); color: var(--fy-brand); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fy-brand) 45%, transparent); }
+.cl-tab:hover, .cl-sg:hover { color: var(--fy-text); }
+.cl-bub { background: var(--fy-surface-2, var(--fy-surface)); border: 1px solid var(--fy-border); }
+.cl-chip, .cl-artchip { background: var(--fy-surface); }
+.cl-load { background: color-mix(in srgb, var(--fy-surface) 90%, transparent); }
