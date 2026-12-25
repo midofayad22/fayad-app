@@ -5,8 +5,8 @@
   var el = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   var LABEL = { html: "HTML", css: "CSS", js: "JavaScript" };
   F.i18n.extend({
-    ar: { "nav.home": "الرئيسية", "nav.courses": "المسارات", "nav.about": "عن المنصة", "nav.label": "التنقل الرئيسي", "rf.kicker": "المرجع السريع", "rf.h1": "كل ما تحتاجه من HTML وCSS وJavaScript في مكان واحد", "rf.lead": "وسوم وخصائص ودوال، كل واحدة بشرح مختصر ومثال جاهز للنسخ. ابحث، انسخ، وشغّل المثال مباشرة.", "rf.search.l": "ابحث في المرجع", "rf.search.p": "flex, fetch, <a>, margin…", "rf.all": "الكل", "rf.empty": "لا توجد نتائج. جرّب كلمة أخرى.", "rf.copy": "نسخ", "rf.copied": "تم النسخ", "rf.run": "تشغيل", "rf.out": "الناتج", "rf.preview": "معاينة", "rf.count": "{n} عنصر", "rf.noout": "(لا ناتج)", "menu.ref": "المرجع السريع" },
-    en: { "menu.game": "Games", "ft.tag": "An independent platform for learning web development in Arabic and English.", "ft.learnH": "Learn", "ft.platH": "Platform", "ft.settings": "Settings", "menu.profile": "Profile", "menu.dashboard": "Progress dashboard", "ft.learn": "Courses", "rf.kicker": "Quick reference", "rf.h1": "Everything you need from HTML, CSS and JavaScript in one place", "rf.lead": "Tags, properties and functions, each with a short explanation and a ready-to-copy example. Search, copy, and run the example right here.", "rf.search.l": "Search the reference", "rf.search.p": "flex, fetch, <a>, margin…", "rf.all": "All", "rf.empty": "No results. Try another word.", "rf.copy": "Copy", "rf.copied": "Copied", "rf.run": "Run", "rf.out": "Output", "rf.preview": "Preview", "rf.count": "{n} entries", "rf.noout": "(no output)", "menu.ref": "Quick reference" }
+    ar: { "nav.home": "الرئيسية", "nav.courses": "المسارات", "nav.about": "عن المنصة", "nav.label": "التنقل الرئيسي", "rf.kicker": "المرجع السريع", "rf.h1": "كل ما تحتاجه من HTML وCSS وJavaScript في مكان واحد", "rf.lead": "وسوم وخصائص ودوال، كل واحدة بشرح مختصر ومثال جاهز للنسخ. ابحث، انسخ، وشغّل المثال مباشرة.", "rf.search.l": "ابحث في المرجع", "rf.search.p": "flex, fetch, <a>, margin…", "rf.all": "الكل", "rf.empty": "لا توجد نتائج. جرّب كلمة أخرى.", "rf.copy": "نسخ الكود", "rf.copied": "تم النسخ", "rf.run": "تشغيل", "rf.out": "الناتج", "rf.preview": "معاينة", "rf.count": "{n} عنصر", "rf.noout": "(لا ناتج)", "menu.ref": "المرجع السريع" },
+    en: { "menu.game": "Games", "ft.tag": "An independent platform for learning web development in Arabic and English.", "ft.learnH": "Learn", "ft.platH": "Platform", "ft.settings": "Settings", "menu.profile": "Profile", "menu.dashboard": "Progress dashboard", "ft.learn": "Courses", "rf.kicker": "Quick reference", "rf.h1": "Everything you need from HTML, CSS and JavaScript in one place", "rf.lead": "Tags, properties and functions, each with a short explanation and a ready-to-copy example. Search, copy, and run the example right here.", "rf.search.l": "Search the reference", "rf.search.p": "flex, fetch, <a>, margin…", "rf.all": "All", "rf.empty": "No results. Try another word.", "rf.copy": "Copy code", "rf.copied": "Copied", "rf.run": "Run", "rf.out": "Output", "rf.preview": "Preview", "rf.count": "{n} entries", "rf.noout": "(no output)", "menu.ref": "Quick reference" }
   });  F.i18n.extend({
     ar: {
       "rf.kicker": "مختبر الكود", "rf.h1": "ابحث، اطلب، وخُذ الكود جاهزًا",
@@ -15,14 +15,15 @@
       "rf.search.l": "ابحث في المرجع", "rf.search.p": "ابحث: flex, fetch, <a>, margin…", "rf.clear": "مسح",
       "rf.idle.h": "ابدأ من قسم أو اكتب ما تبحث عنه", "rf.cat.n": "{n} مدخلًا", "rf.pop": "الأكثر بحثًا", "rf.chat.h": "ماذا تريد أن تبني اليوم؟", "rf.chat.sub": "صف الشكل أو الوظيفة بالعربية أو الإنجليزية، وسأكتب لك الكود مع معاينة حيّة.", "rf.send": "إرسال", "rf.mic": "إدخال صوتي", "rf.mic.on": "أتحدث الآن… أنا أسمعك", "rf.thinking": "أكتب الكود…", "rf.done": "تفضّل، هذا ما طلبته.", "rf.done.local": "هذا قالب جاهز من FAYBIT يناسب طلبك.", "rf.game.t": "تتعلم Grid وFlexbox بالتجربة؟", "rf.game.d": "العب Layout Harbor: 58 مرحلة ومحاكي يكتب لك الكود.", "rf.game.go": "افتح اللعبة",
       "rf.cat.html": "وسوم الصفحة وهيكلها", "rf.cat.css": "الشكل والتخطيط والحركة", "rf.cat.js": "المنطق والبيانات والتفاعل",
-      "rf.count": "{n} نتيجة", "rf.back": "كل الأقسام", "rf.copy": "نسخ", "rf.copied": "تم النسخ ✓", "rf.run": "تشغيل", "rf.preview": "معاينة", "rf.noout": "(لا يوجد ناتج)",
-      "rf.close": "إغلاق", "rf.dev.d": "عرض الكمبيوتر", "rf.dev.p": "عرض الهاتف", "rf.quota": "متبقي {n} من {m} رسالة اليوم", "rf.quota.t": "رصيدك المجاني اليومي من رسائل المساعد. يتجدد كل يوم.", "rf.quota.out": "انتهى رصيد المساعد اليوم، وهذا قالب جاهز من FAYBIT. يتجدد رصيدك غدًا.", "rf.rate": "طلبات كثيرة في وقت قصير. انتظر دقيقة ثم أعد المحاولة.",
+      "rf.count": "{n} نتيجة", "rf.back": "كل الأقسام", "rf.copy": "نسخ الكود", "rf.copied": "تم النسخ ✓", "rf.run": "تشغيل", "rf.preview": "معاينة", "rf.noout": "(لا يوجد ناتج)",
+      "rf.close": "إغلاق", "rf.dev.d": "كمبيوتر", "rf.dev.p": "هاتف", "rf.quota": "متبقي {n} من {m} رسالة اليوم", "rf.quota.t": "رصيدك المجاني اليومي من رسائل المساعد. يتجدد كل يوم.", "rf.quota.out": "انتهى رصيد المساعد اليوم، وهذا قالب جاهز من FAYBIT. يتجدد رصيدك غدًا.", "rf.rate": "طلبات كثيرة في وقت قصير. انتظر دقيقة ثم أعد المحاولة.",
       "rf.ai.fail": "تعذّر الوصول إلى المساعد الآن. هذا عطل مؤقت في الخدمة وليس في طلبك.", "rf.retry": "أعد المحاولة", "rf.usetpl": "استخدم قالبًا جاهزًا",
+      "rf.dev": "نوع العرض", "rf.copied": "تم النسخ", "rf.mic.deny": "الميكروفون غير مسموح. اضغط أيقونة القفل بجانب عنوان الموقع واسمح بالميكروفون.", "rf.mic.none": "لم أسمع شيئًا. اضغط الميكروفون وتحدّث.", "rf.mic.err": "تعذّر التعرف على الصوت الآن. اكتب طلبك بدلًا من ذلك.",
       "rf.none.h": "لا توجد نتيجة لـ «{q}»", "rf.none.p": "جرّب كلمة أخرى، أو اطلب من المساعد أن يكتب لك الكود.", "rf.none.cta": "اطلب كود لهذا",
       "rf.ask.l": "صف ما تريده بالعربية أو الإنجليزية", "rf.ask.p": "مثال: بطاقة منتج بصورة وسعر وزر", "rf.ask.go": "ولّد الكود", "rf.ask.busy": "جارٍ كتابة الكود…",
       "rf.ask.try": "جرّب:", "rf.ask.empty": "اكتب ما تحتاجه وسأكتب لك الكود هنا، مع معاينة ونسخ بضغطة.",
       "rf.ask.ai": "كتبه الذكاء الاصطناعي", "rf.ask.local": "قالب جاهز من FAYBIT (المساعد غير متاح الآن)", "rf.ask.nomatch": "لم أفهم الطلب بعد. جرّب وصفًا مثل: «زر»، «بطاقة»، «نموذج تسجيل دخول» أو «جريد بـ 3 أعمدة».",
-      "rf.ask.note": "المعاينة تعرض الشكل فقط. راجع الكود قبل استخدامه في مشروعك.", "rf.tab.prev": "المعاينة", "rf.tab.code": "الكود", "rf.dl": "تنزيل"
+      "rf.ask.note": "المعاينة تعرض الشكل فقط. راجع الكود قبل استخدامه في مشروعك.", "rf.tab.prev": "المعاينة", "rf.tab.code": "الكود", "rf.dl": "تنزيل الملف"
     },
     en: {
       "rf.kicker": "Code Lab", "rf.h1": "Search, ask, and take the code ready-made",
@@ -31,14 +32,15 @@
       "rf.search.l": "Search the reference", "rf.search.p": "Search: flex, fetch, <a>, margin…", "rf.clear": "Clear",
       "rf.idle.h": "Pick a section or type what you need", "rf.cat.n": "{n} entries", "rf.pop": "Popular", "rf.chat.h": "What do you want to build today?", "rf.chat.sub": "Describe the look or the behaviour in Arabic or English and I will write the code with a live preview.", "rf.send": "Send", "rf.mic": "Voice input", "rf.mic.on": "Listening… go ahead", "rf.thinking": "Writing the code…", "rf.done": "Here you go.", "rf.done.local": "A ready-made FAYBIT template that matches your request.", "rf.game.t": "Learning Grid and Flexbox by doing?", "rf.game.d": "Play Layout Harbor: 58 levels and a simulator that writes the code for you.", "rf.game.go": "Open the game",
       "rf.cat.html": "Page elements and structure", "rf.cat.css": "Look, layout and motion", "rf.cat.js": "Logic, data and interaction",
-      "rf.count": "{n} results", "rf.back": "All sections", "rf.copy": "Copy", "rf.copied": "Copied ✓", "rf.run": "Run", "rf.preview": "Preview", "rf.noout": "(no output)",
-      "rf.close": "Close", "rf.dev.d": "Desktop view", "rf.dev.p": "Phone view", "rf.quota": "{n} of {m} messages left today", "rf.quota.t": "Your free daily allowance of assistant messages. It resets every day.", "rf.quota.out": "Today's assistant allowance is used up, so this is a ready-made FAYBIT template. It resets tomorrow.", "rf.rate": "Too many requests in a short time. Wait a minute and try again.",
+      "rf.count": "{n} results", "rf.back": "All sections", "rf.copy": "Copy code", "rf.copied": "Copied ✓", "rf.run": "Run", "rf.preview": "Preview", "rf.noout": "(no output)",
+      "rf.close": "Close", "rf.dev.d": "Desktop", "rf.dev.p": "Phone", "rf.quota": "{n} of {m} messages left today", "rf.quota.t": "Your free daily allowance of assistant messages. It resets every day.", "rf.quota.out": "Today's assistant allowance is used up, so this is a ready-made FAYBIT template. It resets tomorrow.", "rf.rate": "Too many requests in a short time. Wait a minute and try again.",
       "rf.ai.fail": "The assistant could not be reached right now. This is a temporary service issue, not a problem with your request.", "rf.retry": "Try again", "rf.usetpl": "Use a ready-made template",
+      "rf.dev": "Preview size", "rf.copied": "Copied", "rf.mic.deny": "Microphone is blocked. Click the lock icon next to the address and allow the microphone.", "rf.mic.none": "I did not hear anything. Tap the microphone and speak.", "rf.mic.err": "Voice recognition is unavailable right now. Please type your request.",
       "rf.none.h": "Nothing found for “{q}”", "rf.none.p": "Try another word, or ask the assistant to write the code.", "rf.none.cta": "Ask for code",
       "rf.ask.l": "Describe what you want in Arabic or English", "rf.ask.p": "Example: a product card with image, price and a button", "rf.ask.go": "Generate code", "rf.ask.busy": "Writing the code…",
       "rf.ask.try": "Try:", "rf.ask.empty": "Describe what you need and the code appears here, with a preview and one-click copy.",
       "rf.ask.ai": "Written by AI", "rf.ask.local": "FAYBIT ready-made template (assistant unavailable right now)", "rf.ask.nomatch": "I couldn't match that yet. Try something like “button”, “card”, “login form” or “grid with 3 columns”.",
-      "rf.ask.note": "The preview shows the look only. Review the code before using it in your project.", "rf.tab.prev": "Preview", "rf.tab.code": "Code", "rf.dl": "Download"
+      "rf.ask.note": "The preview shows the look only. Review the code before using it in your project.", "rf.tab.prev": "Preview", "rf.tab.code": "Code", "rf.dl": "Download file"
     }
   });
   var TL = window.FAYBIT_TOOLS, NORUN = { "querySelector()": 1, "addEventListener()": 1, "localStorage": 1, "<video> / <audio>": 1, "fetch()": 1 };
@@ -180,7 +182,7 @@
   var IC = {
     mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', up: '<path d="M12 19V5M6 11l6-6 6 6"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
     code: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>', desk: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>', phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
-    copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>', dl: '<path d="M12 4v11m-5-4l5 5 5-5M5 20h14"/>', spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>', chev: '<path d="M9 6l6 6-6 6"/>'
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>', dl: '<path d="M12 4v11m-5-4l5 5 5-5M5 20h14"/>', spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>', chev: '<path d="M9 6l6 6-6 6"/>', eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', check: '<path d="M5 12.5l4.5 4.5L19 7"/>'
   };
   // The preview gets a tiny safety reset (never shown in the code view): no sideways overflow, media never wider than the frame.
   function withBase(code) {
@@ -188,6 +190,7 @@
     return /<head[^>]*>/i.test(code) ? code.replace(/<head[^>]*>/i, function (h) { return h + base; }) : base + code;
   }
   function codeView(code) { var pre = el("pre", "cl-code"); pre.setAttribute("dir", "ltr"); pre.tabIndex = 0; var c = el("code"); c.innerHTML = highlight(code); pre.appendChild(c); return pre; }
+  function lblBtn(cls, icon, key) { var b = el("button", cls); b.type = "button"; b.dataset.k = key; b.innerHTML = ico(icon) + '<span class="t"></span>'; b.querySelector(".t").textContent = tr(key); b.title = tr(key); return b; }
   function iconBtn(cls, icon, label) { var b = el("button", cls); b.type = "button"; b.innerHTML = ico(icon); b.setAttribute("aria-label", label); b.title = label; return b; }
   (function buildAsk() {
     var box = el("div", "cl"); box.setAttribute("data-state", "empty"); panes.ask.appendChild(box);
@@ -197,19 +200,21 @@
     var row = el("div", "cl-row"), meter = el("div", "cl-meter"); meter.innerHTML = '<span class="cl-mt"></span><i><b></b></i>';
     var mic = iconBtn("cl-ib cl-mic", IC.mic, tr("rf.mic")), go = iconBtn("cl-ib cl-send rf-go", IC.up, tr("rf.send")); go.type = "submit";
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) mic.hidden = true;
-    row.append(meter, mic, go); comp.append(ta, row);
+    row.append(meter, mic, go); var hintEl = el("p", "cl-hint"); hintEl.hidden = true; hintEl.setAttribute("role", "status"); comp.append(ta, hintEl, row);
     var sug = el("div", "cl-sug"), foot = el("p", "cl-foot", tr("rf.ask.note"));
     main.append(thread, comp, sug, foot);
     /* artifact panel */
     var art = el("aside", "cl-art"); art.setAttribute("aria-label", tr("rf.preview"));
     var head = el("div", "cl-art-h"), xb = iconBtn("cl-x", IC.x, tr("rf.close")), at = el("div", "cl-art-t");
     var tabs = el("div", "cl-tabs"); tabs.setAttribute("role", "tablist");
-    var bp = el("button", "cl-tab", tr("rf.tab.prev")), bc = el("button", "cl-tab", tr("rf.tab.code")); bp.type = bc.type = "button"; bp.setAttribute("role", "tab"); bc.setAttribute("role", "tab"); tabs.append(bp, bc);
-    var tools = el("div", "cl-tools"), bd = iconBtn("cl-tool cl-dev-d", IC.desk, tr("rf.dev.d")), bph = iconBtn("cl-tool cl-dev-p", IC.phone, tr("rf.dev.p")), cp = el("button", "cl-tool cl-tool-t", tr("rf.copy")), dl = el("button", "cl-tool cl-tool-t", tr("rf.dl")); cp.type = dl.type = "button";
-    tools.append(bd, bph, cp, dl); head.append(xb, at, tabs, tools);
+    var bp = lblBtn("cl-tab", IC.eye, "rf.tab.prev"), bc = lblBtn("cl-tab", IC.code, "rf.tab.code"); bp.setAttribute("role", "tab"); bc.setAttribute("role", "tab"); tabs.append(bp, bc);
+    var dev = el("div", "cl-seg"); dev.setAttribute("role", "group"); dev.setAttribute("aria-label", tr("rf.dev"));
+    var bd = lblBtn("cl-sg", IC.desk, "rf.dev.d"), bph = lblBtn("cl-sg", IC.phone, "rf.dev.p"); dev.append(bd, bph);
+    var cp = lblBtn("cl-tool", IC.copy, "rf.copy"), dl = lblBtn("cl-tool", IC.dl, "rf.dl"), tools = el("div", "cl-tools");
+    tools.append(dev, cp, dl); head.append(xb, at, tabs, tools);
     var stage = el("div", "cl-stage"), prev = el("div", "cl-prev"), cv = el("div", "cl-cv"), load = el("div", "cl-load"); load.innerHTML = '<div class="cl-load-in"><i></i><i></i><i></i></div><p></p>';
     stage.append(prev, cv, load); art.append(head, stage); box.append(main, art);
-    ui = { box: box, thread: thread, ta: ta, go: go, mic: mic, foot: foot, sug: sug, art: art, at: at, bp: bp, bc: bc, bd: bd, bph: bph, cp: cp, dl: dl, xb: xb, prev: prev, cv: cv, load: load, meter: meter, tabs: tabs };
+    ui = { hint: hintEl, dev: dev, box: box, thread: thread, ta: ta, go: go, mic: mic, foot: foot, sug: sug, art: art, at: at, bp: bp, bc: bc, bd: bd, bph: bph, cp: cp, dl: dl, xb: xb, prev: prev, cv: cv, load: load, meter: meter, tabs: tabs };
     var grow = function () { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 150) + "px"; };
     ta.addEventListener("input", grow);
     ta.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); comp.requestSubmit(); } });
@@ -220,16 +225,20 @@
       var base = ta.value ? ta.value + " " : "";
       r.onresult = function (e) { var t = ""; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; ta.value = base + t; grow(); };
       var end = function () { chat.rec = null; mic.classList.remove("is-on"); ta.placeholder = tr("rf.ask.p"); };
-      r.onend = end; r.onerror = end; try { r.start(); } catch (x) { end(); }
+      r.onend = end; r.onerror = function (e) { end(); var c = e && e.error; hint(tr(c === "not-allowed" || c === "service-not-allowed" ? "rf.mic.deny" : c === "no-speech" ? "rf.mic.none" : "rf.mic.err")); }; try { r.start(); } catch (x) { end(); }
     });
     bp.onclick = function () { setView("p"); }; bc.onclick = function () { setView("c"); };
     bd.onclick = function () { setDev("d"); }; bph.onclick = function () { setDev("p"); };
     xb.onclick = closeSheet;
-    cp.onclick = function () { if (chat.cur) copyText(cp, chat.cur.code); };
+    cp.onclick = function () {
+      if (!chat.cur) return; var done = function () { var t = cp.querySelector(".t"), sv = cp.querySelector("svg"); cp.classList.add("is-ok"); t.textContent = tr("rf.copied"); sv.innerHTML = IC.check; setTimeout(function () { cp.classList.remove("is-ok"); t.textContent = tr(cp.dataset.k); sv.innerHTML = IC.copy; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(chat.cur.code).then(done, function () { copyText(cp, chat.cur.code); }); else copyText(cp, chat.cur.code);
+    };
     dl.onclick = function () { if (!chat.cur) return; var u = URL.createObjectURL(new Blob([chat.cur.code], { type: "text/html" })), x = document.createElement("a"); x.href = u; x.download = "faybit-snippet.html"; document.body.appendChild(x); x.click(); x.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 1000); };
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && art.getAttribute("data-sheet") === "open") closeSheet(); });
     setView("p"); setDev("d"); place(); if (narrow.addEventListener) narrow.addEventListener("change", place); renderSug(); renderThread(); paintMeter();
   })();
+  function hint(t) { var h = ui.hint; h.textContent = t; h.hidden = false; clearTimeout(hint.t); hint.t = setTimeout(function () { h.hidden = true; }, 5000); }
   function paintMeter() {
     var n = quota.get(), left = Math.max(0, QMAX - n), m = ui.meter;
     m.querySelector(".cl-mt").textContent = tr("rf.quota").replace("{n}", left).replace("{m}", QMAX);
@@ -319,7 +328,7 @@
   /* ---------- language + boot ---------- */
   function relabel() {
     MODES.forEach(function (m) { modeBtns[m].querySelector(".rf-mode-t").textContent = tr("rf.m." + m); modeBtns[m].querySelector(".rf-mode-s").textContent = tr("rf.m." + m + ".s"); });
-    refEl.input.placeholder = tr("rf.search.p"); ui.ta.placeholder = tr("rf.ask.p"); ui.foot.textContent = tr("rf.ask.note"); renderSug(); paintMeter(); ui.xb.setAttribute("aria-label", tr("rf.close")); ui.bp.textContent = tr("rf.tab.prev"); ui.bc.textContent = tr("rf.tab.code"); ui.cp.textContent = tr("rf.copy"); ui.dl.textContent = tr("rf.dl"); ui.ta.setAttribute("aria-label", tr("rf.ask.l")); renderThread(); renderRef();
+    refEl.input.placeholder = tr("rf.search.p"); ui.ta.placeholder = tr("rf.ask.p"); ui.foot.textContent = tr("rf.ask.note"); renderSug(); paintMeter(); ui.xb.setAttribute("aria-label", tr("rf.close")); [].forEach.call(ui.art.querySelectorAll("[data-k]"), function (n) { n.querySelector(".t").textContent = tr(n.dataset.k); n.title = tr(n.dataset.k); }); ui.ta.setAttribute("aria-label", tr("rf.ask.l")); renderThread(); renderRef();
   }
   window.addEventListener("fayad:langchange", relabel);
   var h = location.hash.slice(1);
