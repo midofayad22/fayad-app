@@ -17,7 +17,7 @@ async function open(init = {}, lang = "ar") {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   await ctx.addInitScript(([l, kv]) => { localStorage.setItem("fayad-language", l); for (const [k, v] of Object.entries(kv)) localStorage.setItem(k, v); }, [lang, init]);
   const page = await ctx.newPage(); await offline(page);
-  await page.goto(base + "/"); await page.waitForSelector("[data-course-card]", { state: "attached" });
+  await page.goto(base + "/"); await page.waitForSelector("#courses .rt", { state: "attached" });
   return { ctx, page };
 }
 
@@ -36,6 +36,7 @@ test("the homepage presents the real tracks, with no 18-week roadmap or timeline
   const { ctx, page } = await open({}, "en");
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   assert.doesNotMatch(html, /18[- ]week|roadmap|rm-weeks|rm-seg|class="rm/i);
+  await page.goto(base + "/paths/index.html"); await page.waitForSelector("[data-course-card]", { state: "attached" });
   const ids = await page.$$eval("[data-course-card]", (els) => els.map((e) => e.dataset.courseCard));
   assert.deepEqual(ids.sort(), ["ajs", "angular", "bs", "com", "css", "html", "js", "prg", "react", "ts", "tw", "vue"].sort());
   assert.equal(await page.locator("[data-course-card=python]").count(), 0);
@@ -67,9 +68,9 @@ test("games keep their links and per-game totals; no animation library is loaded
 test("with reduced motion nothing is hidden or armed for animation", async () => {
   const ctx = await browser.newContext({ reducedMotion: "reduce" });
   const page = await ctx.newPage(); await offline(page);
-  await page.goto(base + "/"); await page.waitForSelector("[data-course-card]", { state: "attached" });
+  await page.goto(base + "/"); await page.waitForSelector("#courses .rt", { state: "attached" });
   assert.equal(await page.evaluate(() => document.documentElement.classList.contains("rc-anim")), false);
-  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector(".rc")).opacity), "1");
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector("#courses .rt")).opacity), "1");
   await ctx.close();
 });
 
@@ -79,7 +80,7 @@ test("hero: a guest sees one visible primary action (sign up), Sign in and the t
   assert.match(await page.locator(".hm-hero .hm-cta:visible").getAttribute("href"), /login\.html\?mode=signup$/);
   assert.equal(await page.locator("#heroSignin").isVisible(), true);
   assert.equal(await page.locator("#hmPick").count(), 0, "no duplicate track picker: the roadmap is the picker");
-  assert.ok(await page.locator("[data-course-card]").count() >= 11, "real track cards");
+  assert.equal(await page.locator("#courses .rt").count(), 4, "four stage cards link to the paths page");
   await ctx.close();
   const r = await open({ "fayad-html-progress": JSON.stringify([1, 2, 3]) }, "en");
   assert.equal(await r.page.locator("html").evaluate((h) => h.classList.contains("hero-back")), true);
@@ -129,6 +130,7 @@ test("the next-step card starts at the first course, then continues from real sa
   assert.match(await page.locator("#nextStatus").innerText(), /Lesson 5 of 25/);
   assert.match(await page.locator("#heroCta").getAttribute("href"), /javascript-learning/);
   assert.equal(await page.locator("#heroCta span").innerText(), "Continue learning");
+  await page.goto(base + "/paths/index.html"); await page.waitForSelector("[data-course-card]", { state: "attached" });
   assert.match(await page.locator('[data-course-card="html"] .hm-progress-label').innerText(), /3 of 30 lessons completed/);
   await ctx.close();
 });
@@ -136,6 +138,7 @@ test("the next-step card starts at the first course, then continues from real sa
 test("corrupt progress data does not break the page", async () => {
   const { ctx, page } = await open({ "fayad-html-progress": "{not json", "fayad-js-current-lesson": "banana", "fayad-last-track": "###" });
   assert.equal(await page.locator("#nextLabel").textContent(), "ابدأ من هنا");
+  await page.goto(base + "/paths/index.html"); await page.waitForSelector("[data-course-card]", { state: "attached" });
   assert.equal(await page.locator("[data-course-card]").count(), 12);
   await ctx.close();
 });
@@ -288,8 +291,9 @@ test("practice list shows real per-game totals and distinct game identities", as
 
 test("roadmap cards open the real track pages", async () => {
   const { ctx, page } = await open();
-  const href = await page.getAttribute('.rc[data-course-card="css"]', "href");
+  await page.goto(base + "/paths/index.html"); await page.waitForSelector("[data-course-card]", { state: "attached" });
+  const href = await page.getAttribute('.pc[data-course-card="css"]', "href");
   assert.match(href, /css-learning/);
-  assert.equal(await page.locator(".rd-stage").count(), 4);
+  assert.equal(await page.locator(".pt-stage").count(), 4);
   await ctx.close();
 });

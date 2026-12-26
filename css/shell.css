@@ -602,3 +602,11 @@ header.navbar .nav-link, header.navbar .nav-link span { white-space: nowrap; }
 /* menu toggle: no divider line (it never lined up with the controls) */
 .fy-controls--inline .fy-btn-menu::before { display: none !important; }
 .fy-controls--inline .fy-btn-menu { margin-inline-start: 0; }
+
+/* navbar sliding indicator (js/nav-spy.js) */
+.nav-links > .nv-ind { display: none; }
+@media (min-width: 900px) {
+  header.navbar .nav-links > .nv-ind { display: block; position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; border-radius: 2px; background: var(--fy-brand); opacity: 0; transform: translateX(0); transition: transform .38s var(--fy-ease), width .38s var(--fy-ease), opacity .2s; pointer-events: none; will-change: transform; }
+  header.navbar .nav-link::after, header.navbar .nav-link:hover::after, header.navbar .nav-link.active::after { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { header.navbar .nav-links > .nv-ind { transition: none; } }

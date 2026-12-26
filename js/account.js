@@ -297,7 +297,7 @@ function renderProfile() {
   const list = $("pCourses"); list.textContent = "";
   const order = [...s.perTrack].filter((x) => x.started).sort((a, b) => b.percent - a.percent);   // never list courses the learner has not opened
   const unopened = s.perTrack.length - order.length;
-  if (!order.length) { const li = el("li", "pf-empty"); li.append(el("span", "", T("pf.nostart"))); const a = el("a", "pf-more", T("pf.browse")); a.href = "/index.html#courses"; li.append(" ", a); list.append(li); }
+  if (!order.length) { const li = el("li", "pf-empty"); li.append(el("span", "", T("pf.nostart"))); const a = el("a", "pf-more", T("pf.browse")); a.href = "/paths/index.html"; li.append(" ", a); list.append(li); }
   for (const t of order) {
     const meta = tracks.find((x) => x.id === t.id); if (!meta) continue;
     const li = el("li", "pf-course" + (t.started ? "" : " is-idle"));
@@ -307,7 +307,7 @@ function renderProfile() {
     const fill = el("span"); fill.style.width = `${t.percent}%`; bar.append(fill);
     a.append(top, bar, el("small", "", T("t.lessons", { done: n.format(t.completed), total: n.format(t.total) }))); li.append(a); list.append(li);
   }
-  if (order.length && unopened) { const li = el("li", "pf-empty"); const a = el("a", "pf-more", T("pf.more", { n: n.format(unopened) })); a.href = "/index.html#courses"; li.append(a); list.append(li); }
+  if (order.length && unopened) { const li = el("li", "pf-empty"); const a = el("a", "pf-more", T("pf.more", { n: n.format(unopened) })); a.href = "/paths/index.html"; li.append(a); list.append(li); }
   const ach = $("pAch"); ach.textContent = "";
   for (const x of s.achievements) { const li = el("li", "pf-badge" + (x.earned ? " is-earned" : "")); li.dataset.id = x.id; li.append(el("strong", "", T("a." + x.id)), el("small", "", x.earned ? T("a.earned") : `\u2066${n.format(x.progress)} / ${n.format(x.target)}\u2069`)); ach.append(li); }
   addLast();
