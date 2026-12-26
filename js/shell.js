@@ -179,7 +179,7 @@
     if (authCta) {
       authCta.hidden = !!u; accountBtn.classList.toggle("is-guest", !u);
       var ai = authCta.querySelector(".fy-auth-in"), au = authCta.querySelector(".fy-auth-up");
-      ai.href = loginHref(); ai.textContent = ar ? "دخول" : "Sign in";
+      ai.href = loginHref(); ai.textContent = ar ? "تسجيل الدخول" : "Sign in";
       au.href = signupHref(); au.textContent = ar ? "حساب جديد" : "Sign up";
     }
     accountBtn.textContent = "";
