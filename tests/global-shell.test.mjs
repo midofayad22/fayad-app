@@ -41,7 +41,7 @@ test("login has no floating dock: language + theme live inside the card", async 
 for (const lang of ["ar", "en"]) for (const w of [1440, 768, 390, 320]) test(`header controls receive their own clicks (${lang} @${w})`, async () => {
   const ctx = await browser.newContext({ viewport: { width: w, height: 700 }, serviceWorkers: "block" });
   await ctx.addInitScript((l) => { try { localStorage.setItem("fayad-prefs-v1", JSON.stringify({ v: 1, lang: l })); localStorage.setItem("fayad-language", l); } catch {} }, lang);
-  await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort()); const page = await ctx.newPage(); await page.goto(`${base}/index.html`); await page.waitForSelector(".fy-btn-search"); await page.waitForTimeout(1200);
+  await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort()); const page = await ctx.newPage(); await page.goto(`${base}/index.html`); await page.waitForSelector(".fy-btn-search", { state: "attached" }); await page.waitForTimeout(1200);
   const bad = await page.evaluate(() => [...document.querySelectorAll(".navbar a, .navbar button")].filter((e) => { const r = e.getBoundingClientRect(); if (!r.width || getComputedStyle(e).visibility === "hidden") return false; const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !(t && (e === t || e.contains(t) || t.contains(e))); }).map((e) => e.className || e.tagName));
   assert.deepEqual(bad, []); await ctx.close();
 });
@@ -57,5 +57,18 @@ for (const lang of ["ar", "en"]) test(`header action group is identical and last
       return { order: [...g.querySelectorAll(".fy-btn")].map((x) => x.className.replace("fy-btn fy-btn-", "")).join(), last: [...(g.closest("header") || g.parentElement).querySelectorAll("a, button")].filter((e) => !g.contains(e) && e.getBoundingClientRect().width).every((e) => rtl ? e.getBoundingClientRect().left >= gx.left - 1 : e.getBoundingClientRect().right <= gx.right + 1) }; });
     assert.equal(r.order.replace(/ is-guest/g, ""), "search,lang,theme,account,menu", path); assert.equal(r.last, true, `${path}: group is not at the far edge`); await page.close();
   }
+  await ctx.close();
+});
+
+// Desktop navbar: a wide search field (not just an icon) that opens the palette, and Ctrl+K does the same.
+for (const lang of ["ar", "en"]) test(`wide search field + Ctrl+K open the palette (${lang})`, async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 800 }, serviceWorkers: "block" });
+  await ctx.addInitScript((l) => { try { localStorage.setItem("fayad-prefs-v1", JSON.stringify({ v: 1, lang: l })); localStorage.setItem("fayad-language", l); } catch {} }, lang);
+  await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort()); const page = await ctx.newPage(); await page.goto(`${base}/index.html`);
+  await page.waitForSelector(".navbar .fy-search-field", { state: "visible" });
+  assert.ok((await page.locator(".navbar .fy-search-field").boundingBox()).width >= 180, "search field is wide");
+  assert.equal(await page.locator(".navbar .fy-btn-search").isVisible(), false, "icon button is replaced on desktop");
+  await page.click(".navbar .fy-search-field"); await page.waitForSelector(".sx.on, .sx-panel", { state: "visible" }); await page.keyboard.press("Escape"); await page.waitForTimeout(500);
+  await page.keyboard.press("Control+k"); await page.waitForSelector(".sx-panel", { state: "visible" });
   await ctx.close();
 });

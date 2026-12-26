@@ -17,9 +17,9 @@ const top = (q, n = 5, o = {}) => S.search(q, { limit: n, ...o }).map((r) => r.d
 test("index is generated from real content and is fresh (rebuild with: node tools/build-search-index.mjs)", async () => {
   const fresh = await buildIndex(); assert.equal(INDEX.hash, fresh.hash, "search/index.json is stale");
   const by = (t) => INDEX.docs.filter((d) => d.type === t).length;
-  assert.equal(by("course"), 11); assert.equal(by("lesson"), 292); assert.ok(by("module") >= 40); assert.ok(by("exercise") > 100); assert.ok(by("game") >= 30);
+  assert.equal(by("course"), 12); assert.equal(by("lesson"), 320); assert.ok(by("module") >= 40); assert.ok(by("exercise") > 100); assert.ok(by("game") >= 30);
   assert.ok(new Set(INDEX.docs.map((d) => d.id)).size === INDEX.docs.length, "ids are unique");
-  assert.ok(fs.statSync(new URL("../search/index.json", import.meta.url)).size < 1000 * 1024, "index stays small enough to ship");
+  assert.ok(fs.statSync(new URL("../search/index.json", import.meta.url)).size < 1200 * 1024, "index stays small enough to ship");
 });
 test("every indexed URL points at a real page and lesson anchors exist in range", () => {
   for (const d of INDEX.docs) { const p = d.url.split("#")[0].split("?")[0]; assert.ok(fs.existsSync(new URL(".." + p, import.meta.url)), `${d.id}: ${p}`); }
@@ -64,10 +64,10 @@ async function open(path, { w = 1280, h = 800, lang = "ar", offline = false } = 
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: "block" });
   await ctx.addInitScript((l) => { if (window !== window.top) return; try { localStorage.setItem("fayad-language", l); localStorage.setItem("fayad-prefs-v1", JSON.stringify({ v: 1, lang: l })); } catch {} }, lang);
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort()); if (offline) await ctx.route("**/search/index.json", (r) => r.abort());
-  const page = await ctx.newPage(); await page.goto(base + path); await page.waitForSelector(".fy-btn-search"); return { ctx, page };
+  const page = await ctx.newPage(); await page.goto(base + path); await page.waitForSelector(".fy-btn-search", { state: "attached" }); return { ctx, page };
 }
 test("the navbar search icon opens the overlay; typing shows grouped, highlighted results; Enter opens the selected one", async () => {
-  const { ctx, page } = await open("/index.html"); await page.click(".fy-btn-search"); await page.waitForSelector(".sx.on .sx-input");
+  const { ctx, page } = await open("/index.html"); await page.locator(".fy-btn-search:visible, .fy-search-field:visible").first().click(); await page.waitForSelector(".sx.on .sx-input");
   assert.equal(await page.evaluate(() => document.activeElement.className), "sx-input");
   await page.keyboard.type("padding"); await page.waitForSelector(".sx-opt mark");
   assert.ok((await page.locator(".sx-group h3").count()) >= 1); assert.ok((await page.locator(".sx-opt mark").count()) >= 1);
@@ -78,11 +78,11 @@ test("Ctrl+K and / open it from anywhere; Escape closes and restores focus; / is
   const { ctx, page } = await open("/css-learning/css-learning.html"); await page.keyboard.press("Control+k"); await page.waitForSelector(".sx.on");
   await page.keyboard.press("Escape"); await page.waitForTimeout(100); assert.equal(await page.locator(".sx").count(), 0);
   await page.keyboard.press("/"); await page.waitForSelector(".sx.on"); await page.keyboard.press("Escape");
-  await page.click(".fy-btn-search"); await page.waitForSelector(".sx.on"); await page.keyboard.press("Escape"); await page.waitForTimeout(100);
-  assert.equal(await page.evaluate(() => document.activeElement.classList.contains("fy-btn-search")), true); await ctx.close(); });
+  await page.locator(".fy-btn-search:visible, .fy-search-field:visible").first().click(); await page.waitForSelector(".sx.on"); await page.keyboard.press("Escape"); await page.waitForTimeout(100);
+  assert.equal(await page.evaluate(() => /fy-btn-search|fy-search-field/.test(document.activeElement.className)), true); await ctx.close(); });
 test("states: idle shows courses, no-results shows suggestions, offline index shows an error with retry", async () => {
   const { ctx, page } = await open("/index.html", { lang: "en" }); await page.keyboard.press("Control+k"); await page.waitForSelector(".sx-opt");
-  assert.equal(await page.locator('.sx-opt[data-type="course"]').count(), 11);
+  assert.equal(await page.locator('.sx-opt[data-type="course"]').count(), 12);
   await page.keyboard.type("javscript"); await page.waitForTimeout(150); assert.ok((await page.locator(".sx-opt").count()) > 0);
   await page.fill(".sx-input", "zzzzqqqq"); await page.waitForSelector(".sx-msg"); assert.match(await page.locator(".sx-msg").innerText(), /No results for/);
   await page.fill(".sx-input", "javscript"); await page.keyboard.press("Enter"); await ctx.close();
@@ -98,7 +98,7 @@ for (const [lang, dir] of [["ar", "rtl"], ["en", "ltr"]]) test(`direction follow
   if (lang === "en") { const chrome = await page.locator(".sx-bar, .sx-chips, .sx-foot, .sx-group h3").allInnerTexts(); assert.doesNotMatch(chrome.join(" "), /[؀-ۿ]/); }
   await ctx.close(); });
 test("phone: full-screen sheet, no horizontal overflow, filter chips scroll instead of wrapping", async () => {
-  const { ctx, page } = await open("/index.html", { w: 360, h: 700 }); await page.click(".fy-btn-search"); await page.waitForSelector(".sx.on"); await page.keyboard.type("flex"); await page.waitForSelector(".sx-opt mark"); await page.waitForTimeout(400);
+  const { ctx, page } = await open("/index.html", { w: 360, h: 700 }); await page.locator(".fy-btn-search:visible, .fy-search-field:visible").first().click(); await page.waitForSelector(".sx.on"); await page.keyboard.type("flex"); await page.waitForSelector(".sx-opt mark"); await page.waitForTimeout(400);
   const b = await page.locator(".sx-panel").boundingBox(); assert.ok(b.width >= 359 && b.height >= 699, JSON.stringify(b));
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await ctx.close(); });
 
@@ -106,9 +106,9 @@ test("phone: full-screen sheet, no horizontal overflow, filter chips scroll inst
 test("PWA: search works offline after it has been used once (real service worker)", async () => {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }); await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
   const page = await ctx.newPage(); await page.goto(base + "/index.html"); await page.evaluate(() => navigator.serviceWorker.ready); await page.reload(); await page.waitForFunction(() => navigator.serviceWorker.controller);
-  await page.reload(); await page.waitForSelector(".fy-btn-search"); await page.click(".fy-btn-search"); await page.waitForSelector(".sx.on .sx-opt"); await page.keyboard.press("Escape");
+  await page.reload(); await page.waitForSelector(".fy-btn-search", { state: "attached" }); await page.locator(".fy-btn-search:visible, .fy-search-field:visible").first().click(); await page.waitForSelector(".sx.on .sx-opt"); await page.keyboard.press("Escape");
   await page.waitForFunction(async () => !!(await caches.match("/search/index.json")));
-  await ctx.setOffline(true); await page.reload(); await page.waitForSelector(".fy-btn-search"); await page.click(".fy-btn-search"); await page.waitForFunction(() => document.activeElement?.classList.contains("sx-input"));
+  await ctx.setOffline(true); await page.reload(); await page.waitForSelector(".fy-btn-search", { state: "attached" }); await page.locator(".fy-btn-search:visible, .fy-search-field:visible").first().click(); await page.waitForFunction(() => document.activeElement?.classList.contains("sx-input"));
   await page.keyboard.type("padding"); await page.waitForSelector(".sx-opt mark"); assert.ok((await page.locator(".sx-opt").count()) > 0); await ctx.close();
 });
 
