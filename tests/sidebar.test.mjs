@@ -119,7 +119,7 @@ for (const [lang, dir] of [["ar", "rtl"], ["en", "ltr"]]) test(`navbar: balanced
     assert.equal(new Set(r.bs.map((b) => b.w)).size, 1, `${w}: equal widths`); assert.equal(new Set(r.bs.map((b) => b.h)).size, 1); assert.equal(new Set(r.bs.map((b) => b.t)).size, 1, `${w}: aligned`);
     const icons = r.bs.filter((b) => b.c !== "fy-btn-menu"); const gaps = icons.slice(1).map((b, i) => (dir === "ltr" ? b.l - icons[i].r : icons[i].l - b.r)); assert.ok(gaps.every((g) => g >= 0 && g <= 12), `${w}: gaps ${gaps}`);
     const menu = r.bs[r.bs.length - 1]; if (dir === "ltr") assert.ok(r.bs.every((b) => b.r <= menu.r)); else assert.ok(r.bs.every((b) => b.l >= menu.l)); // toggle is the last control in reading order
-    assert.equal(await page.locator(".navbar .fy-auth-in").isVisible(), true, `${w}: guest Sign in is visible`); if (w > 720) assert.equal(await page.locator(".navbar .fy-auth-up").isVisible(), true, `${w}: guest Sign up is visible`); assert.ok(r.bs.every((b) => b.l >= 0 && b.r <= w), `${w}: controls inside viewport`); assert.ok(r.over <= 0, `${w}: overflow`); await ctx.close();
+    assert.equal(await page.locator(".navbar .fy-auth-in").isVisible(), true, `${w}: guest Sign in is visible`); assert.equal(await page.locator(".navbar .fy-auth-up").isVisible(), false, `${w}: one sign-in button only (sign-up lives on the login page)`); assert.ok(r.bs.every((b) => b.l >= 0 && b.r <= w), `${w}: controls inside viewport`); assert.ok(r.over <= 0, `${w}: overflow`); await ctx.close();
   }
 });
 

@@ -158,7 +158,9 @@ if (!prefersReducedMotion) {
 
 const sectionsForNav = document.querySelectorAll("main section[id]");
 
-if ("IntersectionObserver" in window && sectionsForNav.length > 0) {
+/* the top navbar shows the current page only: no second scroll-spy (it fought motion.js and flickered) */
+const SPY_TOP_NAV = false;
+if (SPY_TOP_NAV && "IntersectionObserver" in window && sectionsForNav.length > 0) {
   const navObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {

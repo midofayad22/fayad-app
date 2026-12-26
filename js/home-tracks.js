@@ -36,7 +36,7 @@
 /* Roadmap stage navigator: highlights the stage in view and glides to a stage on click (hash links keep working without JS). */
 (function () {
   var links = [].slice.call(document.querySelectorAll(".rd-nav a[data-stage]"));
-  if (!links.length) return;
+  if (!links.length || !links[0].getClientRects().length) return; /* navigator hidden (single flowing grid): no per-frame scroll work */
   var stages = links.map(function (a) { return document.getElementById("rdS" + a.getAttribute("data-stage")); });
   var on = function (i) { links.forEach(function (a, k) { a.classList.toggle("is-on", k === i); if (k === i) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); };
   /* active stage = the last one whose top has passed ~40% of the viewport (the old observer kept the tall previous stage active) */

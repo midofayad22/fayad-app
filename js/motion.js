@@ -52,7 +52,7 @@
   if (bnMenu) bnMenu.addEventListener("click", function () { var b = document.querySelector(".fy-btn-menu"); if (b) b.click(); });
 
   /* scroll spy */
-  var links = $$('.nav-links a[href^="#"], .bn a[href^="#"]');
+  var links = $$('.bn a[href^="#"]'); /* the top navbar shows the current page only (no scroll-spy): stable, calmer, cheaper */
   if (!links.length) return;
   var map = {}; links.forEach(function (a) { var id = a.getAttribute("href").slice(1); (map[id] = map[id] || []).push(a); });
   var ids = Object.keys(map).filter(function (id) { return document.getElementById(id); });

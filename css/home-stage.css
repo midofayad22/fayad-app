@@ -80,7 +80,7 @@ html:not(.hero-back) .hm-win { box-shadow: 0 30px 80px -28px color-mix(in srgb, 
   @supports (animation-timeline: scroll()) {
     @keyframes hm-grid-drift { to { background-position: center 90px; } }
     @keyframes hm-copy-away { to { opacity: .0; transform: translateY(-36px); } }
-    html:not(.hero-back) .hm-hero::after { animation: hm-grid-drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    /* grid drift removed: animating background-position repainted the whole hero on every scroll frame */
     html:not(.hero-back) .hm-hero-grid { animation: hm-copy-away linear both; animation-timeline: view(); animation-range: exit 10% exit 80%; }
   }
 }
@@ -99,7 +99,7 @@ html:not(.hero-back) .hm-win { box-shadow: 0 30px 80px -28px color-mix(in srgb, 
 
 /* background clean-up: no stray glyphs/slabs glued to the hero edges; one fixed ambient layer behind the whole page */
 .hm-hero-grid::after, .hm-win::before { display: none !important; }
-body:has(.hm-hero)::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(60% 45% at 85% -5%, color-mix(in srgb, var(--fy-brand) 13%, transparent), transparent 70%), radial-gradient(45% 35% at 0% 100%, color-mix(in srgb, var(--fy-gold, #e5b34d) 7%, transparent), transparent 70%); }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(60% 45% at 85% -5%, color-mix(in srgb, var(--fy-brand) 13%, transparent), transparent 70%), radial-gradient(45% 35% at 0% 100%, color-mix(in srgb, var(--fy-gold, #e5b34d) 7%, transparent), transparent 70%); }
 
 /* ===== phone = an app, not a shrunken page (W3Schools-style: big tappable tiles, swipeable tracks, no code windows) ===== */
 .hm-app { display: none; }
@@ -153,7 +153,7 @@ body:has(.hm-hero)::before { content: ""; position: fixed; inset: 0; z-index: -1
 #courses .rc-top { position: relative; display: block !important; height: 108px; padding: 0; background: radial-gradient(120% 140% at 85% -20%, color-mix(in srgb, var(--cc) 55%, transparent), transparent 60%), linear-gradient(135deg, color-mix(in srgb, var(--cc) 26%, var(--fy-surface)), color-mix(in srgb, var(--cc) 6%, var(--fy-surface))); }
 #courses .rc-top::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(color-mix(in srgb, var(--fy-text) 7%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--fy-text) 7%, transparent) 1px, transparent 1px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(to bottom, #000, transparent 90%); mask-image: linear-gradient(to bottom, #000, transparent 90%); pointer-events: none; }
 #courses .rc-glyph { position: absolute; z-index: 1; inset-inline-start: 18px; inset-block-end: -28px; width: 60px !important; height: 60px !important; border-radius: 18px !important; background: var(--fy-surface); border: 1px solid color-mix(in srgb, var(--cc) 35%, var(--fy-border)); box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--cc) 80%, transparent); }
-#courses .rc-lv { position: absolute; z-index: 1; inset-block-start: 14px; inset-inline-end: 14px; display: inline-flex !important; padding: 4px 12px !important; border-radius: 999px; background: color-mix(in srgb, var(--fy-bg) 72%, transparent) !important; backdrop-filter: blur(6px); border: 1px solid color-mix(in srgb, var(--fy-text) 14%, transparent); color: var(--fy-text) !important; font-size: .74rem; font-weight: 700; }
+#courses .rc-lv { position: absolute; z-index: 1; inset-block-start: 14px; inset-inline-end: 14px; display: inline-flex !important; padding: 4px 12px !important; border-radius: 999px; background: color-mix(in srgb, var(--fy-bg) 72%, transparent) !important; border: 1px solid color-mix(in srgb, var(--fy-text) 14%, transparent); color: var(--fy-text) !important; font-size: .74rem; font-weight: 700; }
 
 /* body */
 #courses .rc > :not(.rc-top) { margin-inline: 20px; }
@@ -249,7 +249,7 @@ html[dir="rtl"] .lbd-u { border-radius: 16px 16px 16px 4px; }
 #games .gc-vis::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(color-mix(in srgb, var(--gc) 14%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--gc) 14%, transparent) 1px, transparent 1px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(70% 90% at 50% 50%, #000, transparent); mask-image: radial-gradient(70% 90% at 50% 50%, #000, transparent); }
 #games .gc-vis svg { position: relative; width: 132px; height: auto; filter: drop-shadow(0 8px 18px color-mix(in srgb, var(--gc) 55%, transparent)); transition: transform .4s; }
 #games .gc:hover .gc-vis svg { transform: scale(1.07) rotate(-2deg); }
-#games .gc-chip { position: absolute !important; z-index: 2; inset-block-start: 12px; inset-inline-start: 12px; inset-inline-end: auto !important; padding: 4px 11px; border-radius: 999px; font-size: .75rem; font-weight: 700; color: var(--gc); background: color-mix(in srgb, var(--fy-bg) 70%, transparent); border: 1px solid color-mix(in srgb, var(--gc) 45%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+#games .gc-chip { position: absolute !important; z-index: 2; inset-block-start: 12px; inset-inline-start: 12px; inset-inline-end: auto !important; padding: 4px 11px; border-radius: 999px; font-size: .75rem; font-weight: 700; color: var(--gc); background: color-mix(in srgb, var(--fy-bg) 70%, transparent); border: 1px solid color-mix(in srgb, var(--gc) 45%, transparent); }
 #games .gc-lv { order: 1; padding: 16px 18px 0; font-size: .75rem; font-weight: 700; letter-spacing: .02em; color: var(--gc); background: none !important; border: 0 !important; }
 #games .gc-title { order: 2; padding: 4px 18px 0; font-size: 1.15rem; line-height: 1.35; }
 #games .gc-desc { order: 3; padding: 8px 18px 0; font-size: .875rem; line-height: 1.75; color: var(--fy-text-soft); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -269,3 +269,33 @@ html[dir="rtl"] .lbd-u { border-radius: 16px 16px 16px 4px; }
 #games .gc-lv { display: block !important; }
 #games .gc-desc { display: -webkit-box !important; }
 @media (max-width: 560px) { #games .gc-lv { padding-top: 12px; } }
+
+/* ===== polish: secondary button + render cost ===== */
+.lb-link { gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 14px; border: 1.5px solid var(--fy-border-strong); background: color-mix(in srgb, var(--fy-surface) 70%, transparent); text-decoration: none !important; transition: border-color .25s ease, background-color .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease; }
+.lb-link svg { width: 19px; height: 19px; flex: none; color: var(--fy-brand); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.lb-link:hover { color: var(--fy-text); border-color: var(--fy-brand); background: color-mix(in srgb, var(--fy-brand) 11%, var(--fy-surface)); transform: translateY(-2px); box-shadow: 0 14px 26px -18px var(--fy-brand); }
+.lb-link:hover svg { transform: translateY(-1px) rotate(-8deg) scale(1.08); }
+.lb-link:active { transform: translateY(0) scale(.98); }
+.lb-link:focus-visible { outline: none; box-shadow: var(--fy-focus); }
+#games, #lab, .ft { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+@media (prefers-reduced-motion: reduce) { .lb-link, .lb-link svg { transition: none; } .lb-link:hover, .lb-link:hover svg { transform: none; } }
+
+/* ===== one continuous page: sections share the page background (no lighter/darker bands, no hard borders) ===== */
+#courses, #how, #games, #lab { background: none !important; border: 0 !important; box-shadow: none !important; }
+#courses::before, #courses::after, #games::before, #games::after, #how::before, #how::after, #lab::before, #lab::after { display: none !important; }
+#how, #games, #lab { position: relative; }
+#how::before, #games::before, #lab::before { content: ""; display: block !important; position: absolute; inset-inline: max(24px, calc((100vw - 1160px) / 2)); inset-block-start: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--fy-border), transparent); }
+
+/* ===== paths: no sticky column, clean full-width grid ===== */
+#courses .rd-grid { display: block !important; }
+#courses .rd-head { position: static !important; top: auto !important; display: grid !important; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "k b" "t b" "s b"; column-gap: 40px; align-items: end; margin-bottom: clamp(28px, 4vw, 48px); max-width: none !important; }
+#courses .rd-kicker { grid-area: k; justify-self: start; } #courses .rd-head h2 { grid-area: t; } #courses .rd-sub { grid-area: s; margin: 0; max-width: 58ch; }
+#courses .rd-head .rd-btn { grid-area: b; width: auto !important; align-self: end; padding-inline: 26px; gap: 10px; }
+#courses .rd-nav { display: none !important; }
+#courses .rd-stages { width: 100%; max-width: none; }
+#courses .rd-cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 18px !important; }
+#courses .rd-cards:has(> .rc:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+#courses .rd-cards:has(> .rc:nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+@media (max-width: 1100px) { #courses .rd-cards, #courses .rd-cards:has(> .rc:nth-child(3)), #courses .rd-cards:has(> .rc:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 760px) { #courses .rd-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "k" "t" "s" "b"; row-gap: 0; } #courses .rd-head .rd-btn { margin-top: 18px; display: inline-flex !important; width: auto !important; justify-self: start; } #courses .rd-sub, #courses .rd-kicker { display: block !important; } }
+@media (max-width: 640px) { #courses .rd-cards, #courses .rd-cards:has(> .rc:nth-child(3)), #courses .rd-cards:has(> .rc:nth-child(4)) { grid-template-columns: minmax(0, 1fr) !important; gap: 14px !important; } }
