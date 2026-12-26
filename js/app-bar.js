@@ -18,13 +18,13 @@
   var lang = function () { return document.documentElement.lang === "en" ? "en" : "ar"; };
   var svg = function (k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">' + I[k] + "</svg>"; };
   var nav = document.createElement("nav"); nav.className = "bn";
-  var tabs = [["home", "/index.html"], ["paths", "/index.html#courses"], ["games", "/play/index.html"], ["acc", "/login.html"]];
+  var tabs = [["home", "/index.html"], ["paths", "/paths/index.html"], ["games", "/play/index.html"], ["acc", "/login.html"]];
   tabs.forEach(function (t) { var a = document.createElement("a"); a.href = t[1]; a.dataset.k = t[0]; if (t[0] === "acc") a.id = "bnAccount"; a.innerHTML = svg(t[0]) + "<span></span>"; nav.appendChild(a); });
   var m = document.createElement("button"); m.type = "button"; m.id = "bnMenu"; m.dataset.k = "menu"; m.innerHTML = svg("menu") + "<span></span>"; nav.appendChild(m);
   m.addEventListener("click", function () { var b = document.querySelector(".fy-btn-menu"); if (b) b.click(); });
   function active() {
     var q = location.pathname;
-    var k = /^\/play\//.test(q) ? "games" : /^\/(dashboard|profile|leaderboard)\.html$|^\/settings\//.test(q) ? "acc" : null;
+    var k = /^\/paths\//.test(q) ? "paths" : /^\/play\//.test(q) ? "games" : /^\/(dashboard|profile|leaderboard)\.html$|^\/settings\//.test(q) ? "acc" : null;
     [].forEach.call(nav.querySelectorAll("a"), function (a) { a.classList.toggle("active", a.dataset.k === k); if (a.classList.contains("active")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   }
   function paint() {

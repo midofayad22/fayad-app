@@ -8,10 +8,10 @@ import { TOTALS } from "/js/engine/totals.js";
 import { icon } from "/js/ui/icons.js";
 
 const L = {
-  ar: { ref: "مختبر الكود", prefs: "التفضيلات", theme: "تبديل المظهر (فاتح / داكن)", langNext: "English", search: "بحث", lb: "الترتيب العام", menu: "القائمة الرئيسية", close: "إغلاق القائمة", main: "التنقل الرئيسي", acct: "حسابي", platform: "المنصة", home: "الرئيسية", courses: "المسارات التعليمية", all: "كل المسارات", games: "مركز الألعاب", dash: "لوحة التقدم",
+  ar: { allp: "خريطة المسارات", ref: "مختبر الكود", prefs: "التفضيلات", theme: "تبديل المظهر (فاتح / داكن)", langNext: "English", search: "بحث", lb: "الترتيب العام", menu: "القائمة الرئيسية", close: "إغلاق القائمة", main: "التنقل الرئيسي", acct: "حسابي", platform: "المنصة", home: "الرئيسية", courses: "المسارات التعليمية", all: "كل المسارات", games: "مركز الألعاب", dash: "لوحة التقدم",
     profile: "الملف الشخصي", ach: "الإنجازات", settings: "الإعدادات", notif: "الإشعارات", about: "عن FAYBIT", signin: "تسجيل الدخول", signout: "تسجيل الخروج", signup: "إنشاء حساب", guest: "زائر", guestNote: "احفظ تقدمك", newHere: "مستخدم جديد؟",
     cur: "الكورس الحالي", cont: "تابع من حيث توقفت", start: "ابدأ الكورس", done: "اكتمل", g1: "الأساسيات", g2: "أساسيات الويب", g3: "الأطر والمكتبات", search: "بحث", lesson: "الدرس" },
-  en: { ref: "Code Lab", prefs: "Preferences", theme: "Switch theme (light / dark)", langNext: "العربية", search: "Search", lb: "Leaderboard", menu: "Main menu", close: "Close menu", main: "Main navigation", acct: "My account", platform: "Platform", home: "Home", courses: "Learning paths", all: "All paths", games: "Games Center", dash: "Dashboard",
+  en: { allp: "All courses", ref: "Code Lab", prefs: "Preferences", theme: "Switch theme (light / dark)", langNext: "العربية", search: "Search", lb: "Leaderboard", menu: "Main menu", close: "Close menu", main: "Main navigation", acct: "My account", platform: "Platform", home: "Home", courses: "Learning paths", all: "All paths", games: "Games Center", dash: "Dashboard",
     profile: "Profile", ach: "Achievements", settings: "Settings", notif: "Notifications", about: "About FAYBIT", signin: "Sign in", signout: "Sign out", signup: "Create account", guest: "Guest", guestNote: "Save your progress", newHere: "New here?",
     cur: "Current course", cont: "Continue where you left off", start: "Start the course", done: "complete", g1: "Foundations", g2: "Web basics", g3: "Frameworks & libraries", search: "Search", lesson: "Lesson" },
 };
@@ -64,6 +64,7 @@ function build() {
   toggle.innerHTML = icon("graduation-cap", 20, "nd-ico"); toggle.append(el("span", "nd-label", T("courses"))); const chev = el("span", "nd-chev"); chev.innerHTML = icon("chevron-down", 16, "nd-chev-i"); toggle.append(chev);
   const list = el("div", "nd-sub"); list.id = "nd-courses-list"; const open0 = !!cur; toggle.setAttribute("aria-expanded", String(open0)); list.hidden = !open0;
   toggle.addEventListener("click", () => { const o = toggle.getAttribute("aria-expanded") !== "true"; toggle.setAttribute("aria-expanded", String(o)); list.hidden = !o; });
+  list.append(item("/paths/index.html", "route", T("allp"), { cls: "nd-all" }));
   for (const [gk, ids] of GROUPS) {
     list.append(el("p", "nd-sub-h", T(gk)));
     for (const id of ids) {

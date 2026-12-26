@@ -133,7 +133,7 @@
   });
 
   function start() { var top = $(".ft-top"); if (top) top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
-    hero(); counters(); reveals(); magnetic(); pointer(); window.__hmMotionReady = true; }
+    hero(); counters(); reveals(); window.__hmMotionReady = true; }
   // i18n re-applies text on DOMContentLoaded, so split/animate only after that
   function later() { requestAnimationFrame(start); }
   if (document.readyState === "complete") later(); else document.addEventListener("DOMContentLoaded", later);
