@@ -52,3 +52,20 @@
   var req = function () { if (!tick) tick = requestAnimationFrame(update); };
   window.addEventListener("scroll", req, { passive: true }); window.addEventListener("resize", req); update();
 })();
+
+/* Stage navigator captions: "3 courses" per stage, counted from the real cards (so it never drifts from the catalogue). */
+(function () {
+  var items = [].slice.call(document.querySelectorAll(".rd-nav a[data-stage]"));
+  if (!items.length) return;
+  function label(n) {
+    if (document.documentElement.lang === "en" || document.documentElement.getAttribute("data-lang") === "en") return n + (n === 1 ? " course" : " courses");
+    return n === 1 ? "مسار واحد" : n === 2 ? "مساران" : n + (n <= 10 ? " مسارات" : " مسارًا");
+  }
+  function paint() {
+    items.forEach(function (a) {
+      var st = document.getElementById("rdS" + a.getAttribute("data-stage")), sec = st && st.closest(".rd-stage"), n = sec ? sec.querySelectorAll(".rc").length : 0, sm = a.querySelector(".rd-n");
+      if (sm) sm.textContent = n ? label(n) : "";
+    });
+  }
+  paint(); document.addEventListener("fayad:langchange", function () { setTimeout(paint, 0); });
+})();

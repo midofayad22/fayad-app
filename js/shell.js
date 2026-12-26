@@ -292,6 +292,16 @@
     searchBtn.addEventListener("pointerenter", preloadSearch, { once: true });
     searchBtn.addEventListener("focus", preloadSearch, { once: true });
 
+    // wide search field (desktop navbar only; CSS hides it elsewhere): looks like an input, opens the same palette
+    var searchField = document.createElement("button");
+    searchField.type = "button";
+    searchField.className = "fy-search-field";
+    searchField.setAttribute("aria-haspopup", "dialog");
+    searchField.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="fy-sf-t"></span><kbd class="fy-sf-k" aria-hidden="true">Ctrl K</kbd>';
+    searchField.addEventListener("click", function () { openSearch(); });
+    searchField.addEventListener("pointerenter", preloadSearch, { once: true });
+    searchField.addEventListener("focus", preloadSearch, { once: true });
+
     accountBtn = document.createElement("a");
     accountBtn.className = "fy-btn fy-btn-account";
     accountBtn.addEventListener("click", function (e) { if (readUser()) { e.preventDefault(); if (menuEl) closeMenu(false); else openMenu(); } });
@@ -302,6 +312,7 @@
     paintAccount();
 
     // order (start → end): search · language · theme · account · menu. The menu toggle always closes the group, at the far edge.
+    group.appendChild(searchField);
     group.appendChild(searchBtn);
     group.appendChild(langBtn);
     group.appendChild(themeBtn);
@@ -326,6 +337,8 @@
     langBtn.setAttribute("title", i18n.t(next));
     // The label is in the *target* language, so mark it for screen readers.
     langBtn.setAttribute("lang", prefs.lang === "ar" ? "en" : "ar");
+    var sf = document.querySelector(".fy-search-field");
+    if (sf) { var st = sf.querySelector(".fy-sf-t"); if (st) st.textContent = prefs.lang === "ar" ? "ابحث عن درس أو لعبة…" : "Search lessons & games…"; sf.setAttribute("aria-label", prefs.lang === "ar" ? "بحث (Ctrl+K)" : "Search (Ctrl+K)"); }
     var sb = document.querySelector(".fy-btn-search");
     if (sb) { var sl = prefs.lang === "ar" ? "بحث (Ctrl+K)" : "Search (Ctrl+K)"; sb.setAttribute("aria-label", sl); sb.setAttribute("title", sl); }
   }

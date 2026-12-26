@@ -5,11 +5,11 @@
   var el = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   var LABEL = { html: "HTML", css: "CSS", js: "JavaScript" };
   F.i18n.extend({
-    ar: { "nav.home": "الرئيسية", "nav.courses": "المسارات", "nav.about": "عن المنصة", "nav.label": "التنقل الرئيسي", "rf.kicker": "المرجع السريع", "rf.h1": "كل ما تحتاجه من HTML وCSS وJavaScript في مكان واحد", "rf.lead": "وسوم وخصائص ودوال، كل واحدة بشرح مختصر ومثال جاهز للنسخ. ابحث، انسخ، وشغّل المثال مباشرة.", "rf.search.l": "ابحث في المرجع", "rf.search.p": "flex, fetch, <a>, margin…", "rf.all": "الكل", "rf.empty": "لا توجد نتائج. جرّب كلمة أخرى.", "rf.copy": "نسخ الكود", "rf.copied": "تم النسخ", "rf.run": "تشغيل", "rf.out": "الناتج", "rf.preview": "معاينة", "rf.count": "{n} عنصر", "rf.noout": "(لا ناتج)", "menu.ref": "المرجع السريع" },
-    en: { "menu.game": "Games", "ft.tag": "An independent platform for learning web development in Arabic and English.", "ft.learnH": "Learn", "ft.platH": "Platform", "ft.settings": "Settings", "menu.profile": "Profile", "menu.dashboard": "Progress dashboard", "ft.learn": "Courses", "rf.kicker": "Quick reference", "rf.h1": "Everything you need from HTML, CSS and JavaScript in one place", "rf.lead": "Tags, properties and functions, each with a short explanation and a ready-to-copy example. Search, copy, and run the example right here.", "rf.search.l": "Search the reference", "rf.search.p": "flex, fetch, <a>, margin…", "rf.all": "All", "rf.empty": "No results. Try another word.", "rf.copy": "Copy code", "rf.copied": "Copied", "rf.run": "Run", "rf.out": "Output", "rf.preview": "Preview", "rf.count": "{n} entries", "rf.noout": "(no output)", "menu.ref": "Quick reference" }
+    ar: { "nav.home": "الرئيسية", "nav.courses": "المسارات", "nav.about": "عن المنصة", "nav.lab": "مختبر الكود", "menu.game": "الألعاب", "nav.label": "التنقل الرئيسي", "rf.kicker": "المرجع السريع", "rf.h1": "كل ما تحتاجه من HTML وCSS وJavaScript في مكان واحد", "rf.lead": "وسوم وخصائص ودوال، كل واحدة بشرح مختصر ومثال جاهز للنسخ. ابحث، انسخ، وشغّل المثال مباشرة.", "rf.search.l": "ابحث في المرجع", "rf.search.p": "flex, fetch, <a>, margin…", "rf.all": "الكل", "rf.empty": "لا توجد نتائج. جرّب كلمة أخرى.", "rf.copy": "نسخ الكود", "rf.copied": "تم النسخ", "rf.run": "تشغيل", "rf.out": "الناتج", "rf.preview": "معاينة", "rf.count": "{n} عنصر", "rf.noout": "(لا ناتج)", "menu.ref": "المرجع السريع" },
+    en: { "menu.game": "Games", "nav.lab": "Code Lab", "ft.tag": "An independent platform for learning web development in Arabic and English.", "ft.learnH": "Learn", "ft.platH": "Platform", "ft.settings": "Settings", "menu.profile": "Profile", "menu.dashboard": "Progress dashboard", "ft.learn": "Courses", "rf.kicker": "Quick reference", "rf.h1": "Everything you need from HTML, CSS and JavaScript in one place", "rf.lead": "Tags, properties and functions, each with a short explanation and a ready-to-copy example. Search, copy, and run the example right here.", "rf.search.l": "Search the reference", "rf.search.p": "flex, fetch, <a>, margin…", "rf.all": "All", "rf.empty": "No results. Try another word.", "rf.copy": "Copy code", "rf.copied": "Copied", "rf.run": "Run", "rf.out": "Output", "rf.preview": "Preview", "rf.count": "{n} entries", "rf.noout": "(no output)", "menu.ref": "Quick reference" }
   });  F.i18n.extend({
     ar: {
-      "rf.kicker": "مختبر الكود", "rf.h1": "ابحث، اطلب، وخُذ الكود جاهزًا",
+      "rf.kicker": "مختبر الكود", "rf.chat.t": "المحادثة", "rf.chat.new": "محادثة جديدة", "rf.h1": "ابحث، اطلب، وخُذ الكود جاهزًا",
       "rf.lead": "مرجع HTML وCSS وJavaScript بأمثلة تعمل، ومساعد يكتب لك الكود حسب طلبك مع معاينة ونسخ بضغطة.",
       "rf.m.ref": "المرجع", "rf.m.ask": "اطلب كود", "rf.m.ask.s": "صف ما تريده ويكتبه لك المساعد", "rf.m.ref.s": "ابحث في HTML وCSS وJavaScript",
       "rf.search.l": "ابحث في المرجع", "rf.search.p": "ابحث: flex, fetch, <a>, margin…", "rf.clear": "مسح",
@@ -26,7 +26,7 @@
       "rf.ask.note": "المعاينة تعرض الشكل فقط. راجع الكود قبل استخدامه في مشروعك.", "rf.tab.prev": "المعاينة", "rf.tab.code": "الكود", "rf.dl": "تنزيل الملف"
     },
     en: {
-      "rf.kicker": "Code Lab", "rf.h1": "Search, ask, and take the code ready-made",
+      "rf.kicker": "Code Lab", "rf.chat.t": "Conversation", "rf.chat.new": "New chat", "rf.h1": "Search, ask, and take the code ready-made",
       "rf.lead": "An HTML, CSS and JavaScript reference with working examples, and an assistant that writes code from your request, with a preview and one-click copy.",
       "rf.m.ref": "Reference", "rf.m.ask": "Ask for code", "rf.m.ask.s": "Describe it and the assistant writes it", "rf.m.ref.s": "Search HTML, CSS and JavaScript",
       "rf.search.l": "Search the reference", "rf.search.p": "Search: flex, fetch, <a>, margin…", "rf.clear": "Clear",
@@ -202,7 +202,10 @@
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) mic.hidden = true;
     row.append(meter, mic, go); var hintEl = el("p", "cl-hint"); hintEl.hidden = true; hintEl.setAttribute("role", "status"); comp.append(ta, hintEl, row);
     var sug = el("div", "cl-sug"), foot = el("p", "cl-foot", tr("rf.ask.note"));
-    main.append(thread, comp, sug, foot);
+    var top = el("div", "cl-top"), topT = el("span", "cl-top-t", tr("rf.chat.t")), nw = el("button", "cl-new"); nw.type = "button"; nw.innerHTML = ico('<path d="M12 5v14M5 12h14"/>') + '<span></span>'; nw.querySelector("span").textContent = tr("rf.chat.new");
+    top.append(topT, nw);
+    nw.addEventListener("click", function () { if (chat.busy) return; chat.msgs = []; chat.last = ""; chat.hist = []; chat.cur = null; ui.box.removeAttribute("data-art"); closeSheet(); renderThread(); ui.ta.focus({ preventScroll: true }); });
+    main.append(top, thread, comp, sug, foot);
     /* artifact panel */
     var art = el("aside", "cl-art"); art.setAttribute("aria-label", tr("rf.preview"));
     var head = el("div", "cl-art-h"), xb = iconBtn("cl-x", IC.x, tr("rf.close")), at = el("div", "cl-art-t");
@@ -214,7 +217,7 @@
     tools.append(dev, cp, dl); head.append(xb, at, tabs, tools);
     var stage = el("div", "cl-stage"), prev = el("div", "cl-prev"), cv = el("div", "cl-cv"), load = el("div", "cl-load"); load.innerHTML = '<div class="cl-load-in"><i></i><i></i><i></i></div><p></p>';
     stage.append(prev, cv, load); art.append(head, stage); box.append(main, art);
-    ui = { hint: hintEl, dev: dev, box: box, thread: thread, ta: ta, go: go, mic: mic, foot: foot, sug: sug, art: art, at: at, bp: bp, bc: bc, bd: bd, bph: bph, cp: cp, dl: dl, xb: xb, prev: prev, cv: cv, load: load, meter: meter, tabs: tabs };
+    ui = { top: topT, nw: nw, hint: hintEl, dev: dev, box: box, thread: thread, ta: ta, go: go, mic: mic, foot: foot, sug: sug, art: art, at: at, bp: bp, bc: bc, bd: bd, bph: bph, cp: cp, dl: dl, xb: xb, prev: prev, cv: cv, load: load, meter: meter, tabs: tabs };
     var grow = function () { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 150) + "px"; };
     ta.addEventListener("input", grow);
     ta.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); comp.requestSubmit(); } });
@@ -242,11 +245,11 @@
   function paintMeter() {
     var n = quota.get(), left = Math.max(0, QMAX - n), m = ui.meter;
     m.querySelector(".cl-mt").textContent = tr("rf.quota").replace("{n}", left).replace("{m}", QMAX);
-    m.querySelector("b").style.width = (left / QMAX * 100) + "%"; m.setAttribute("data-low", left <= 4 ? "1" : "0"); m.title = tr("rf.quota.t");
+    m.querySelector("b").style.width = (left / QMAX * 100) + "%"; m.hidden = left > 5; m.setAttribute("data-low", left <= 3 ? "1" : "0"); m.title = tr("rf.quota.t");
   }
   function renderSug() {
     ui.sug.textContent = "";
-    TL.examples[L()].slice(0, 5).forEach(function (x) { var b = el("button", "cl-chip", x); b.type = "button"; b.addEventListener("click", function () { send(x); }); ui.sug.appendChild(b); });
+    TL.examples[L()].slice(0, 4).forEach(function (x) { var b = el("button", "cl-chip"); b.type = "button"; b.innerHTML = '<span class="cl-ci">' + ico(IC.spark) + "</span><span></span>"; b.lastChild.textContent = x; b.addEventListener("click", function () { send(x); }); ui.sug.appendChild(b); });
   }
   function setView(v) { chat.view = v; ui.bp.setAttribute("aria-selected", v === "p" ? "true" : "false"); ui.bc.setAttribute("aria-selected", v === "c" ? "true" : "false"); ui.prev.hidden = v !== "p"; ui.cv.hidden = v !== "c"; ui.art.setAttribute("data-view", v); }
   function setDev(d) { chat.dev = d; ui.bd.setAttribute("aria-pressed", d === "d" ? "true" : "false"); ui.bph.setAttribute("aria-pressed", d === "p" ? "true" : "false"); ui.prev.setAttribute("data-dev", d); }
@@ -328,7 +331,7 @@
   /* ---------- language + boot ---------- */
   function relabel() {
     MODES.forEach(function (m) { modeBtns[m].querySelector(".rf-mode-t").textContent = tr("rf.m." + m); modeBtns[m].querySelector(".rf-mode-s").textContent = tr("rf.m." + m + ".s"); });
-    refEl.input.placeholder = tr("rf.search.p"); ui.ta.placeholder = tr("rf.ask.p"); ui.foot.textContent = tr("rf.ask.note"); renderSug(); paintMeter(); ui.xb.setAttribute("aria-label", tr("rf.close")); [].forEach.call(ui.art.querySelectorAll("[data-k]"), function (n) { n.querySelector(".t").textContent = tr(n.dataset.k); n.title = tr(n.dataset.k); }); ui.ta.setAttribute("aria-label", tr("rf.ask.l")); renderThread(); renderRef();
+    ui.top.textContent = tr("rf.chat.t"); ui.nw.querySelector("span").textContent = tr("rf.chat.new"); refEl.input.placeholder = tr("rf.search.p"); ui.ta.placeholder = tr("rf.ask.p"); ui.foot.textContent = tr("rf.ask.note"); renderSug(); paintMeter(); ui.xb.setAttribute("aria-label", tr("rf.close")); [].forEach.call(ui.art.querySelectorAll("[data-k]"), function (n) { n.querySelector(".t").textContent = tr(n.dataset.k); n.title = tr(n.dataset.k); }); ui.ta.setAttribute("aria-label", tr("rf.ask.l")); renderThread(); renderRef();
   }
   window.addEventListener("fayad:langchange", relabel);
   var h = location.hash.slice(1);

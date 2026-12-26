@@ -7,6 +7,7 @@
 
   F.i18n.extend({
     ar: {
+      "nav.lab": "مختبر الكود",
       "ab3.b.free": "مجانية", "ab3.b.bi": "بالعربية والإنجليزية", "ab3.b.live": "محرر كود حي", "ab3.b.theme": "وضع فاتح وداكن",
       "ab3.n.tracks": "مسارًا", "ab3.n.lessons": "درسًا", "ab3.n.games": "ألعاب وتحديات", "ab3.n.langs": "لغتان للدروس",
       "ab3.what.t": "أربع خطوات في كل درس", "ab3.what.p": "لا تكتفي بالقراءة: كل درس ينتهي بتجربة واختبار، وبعده ألعاب تثبّت الفكرة.",
@@ -22,6 +23,7 @@
       "a.mk.title": "من يقف وراء FAYBIT", "a.mk.p": "FAYBIT مشروع مستقل يطوّره عبد الحميد فياض. أعماله ومشاريعه الأخرى متاحة على الروابط التالية."
     },
     en: {
+      "nav.lab": "Code Lab",
       "ab3.b.free": "Free", "ab3.b.bi": "Arabic and English", "ab3.b.live": "Live code editor", "ab3.b.theme": "Light and dark themes",
       "ab3.n.tracks": "tracks", "ab3.n.lessons": "lessons", "ab3.n.games": "games and challenges", "ab3.n.langs": "languages for lessons",
       "ab3.what.t": "Four steps in every lesson", "ab3.what.p": "You do not just read: every lesson ends with a try-it and a quiz, followed by games that lock the idea in.",
