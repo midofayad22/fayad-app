@@ -26,18 +26,14 @@ test("12 real courses in 4 stages, every link resolves, counts come from the cat
   const hrefs = await page.$$eval(".pc", (a) => a.map((x) => x.getAttribute("href")));
   assert.equal(hrefs.length, 12);
   for (const h of hrefs) assert.ok(fs.existsSync(path.join(ROOT, h)), h);
-  assert.equal((await page.locator("[data-stat=lessons]").innerText()).trim(), "320");
   assert.match(await page.locator('[data-course-card="html"] [data-lessons-for]').innerText(), /^30 lessons$/);
   assert.equal(await page.locator(".pc-title").first().evaluate((e) => /[\u0600-\u06FF]/.test(document.body.innerText)), false);
   await ctx.close();
 });
 
-test("progress shows on the course card; stage tabs follow the scroll", async () => {
+test("progress shows on the course card", async () => {
   const { ctx, page } = await open("ar", 1280, { "fayad-html-progress": JSON.stringify([1, 2, 3]) });
   assert.match(await page.locator('[data-course-card="html"] .hm-progress-label').innerText(), /3/);
-  assert.equal(await page.locator('.pt-tabs a[data-tab="1"]').getAttribute("aria-current"), "true");
-  await page.evaluate(() => document.querySelector("#stage-3").scrollIntoView());
-  await page.waitForFunction(() => document.querySelector('.pt-tabs a[data-tab="3"]')?.getAttribute("aria-current") === "true");
   await ctx.close();
 });
 

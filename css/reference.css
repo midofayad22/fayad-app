@@ -328,3 +328,38 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .cl-new { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border: 1px solid var(--fy-border-strong); border-radius: 10px; background: none; color: var(--fy-text-soft); font: 600 .82rem inherit; font-family: inherit; cursor: pointer; }
 .cl-new svg { width: 16px; height: 16px; } .cl-new:hover { color: var(--fy-brand); border-color: var(--fy-brand); }
 @media (max-width: 520px) { .rf-modes { width: 100% !important; } .rf-mode { flex: 1 1 0; flex-direction: row !important; justify-content: center; white-space: nowrap; padding: 0 10px !important; } .rf-mode-t { font-size: .88rem; } }
+
+/* ===== Code Lab v6: wide, structured, calm. Visible heading, two clear tool cards, bordered workspaces ===== */
+body .rf-wrap { width: min(1240px, 100% - 32px); }
+body .rf-hero { padding: calc(var(--nav-height, 104px) + clamp(22px, 3.5vw, 40px)) 0 clamp(14px, 2vw, 22px) !important; }
+body .rf-hero .rf-wrap { display: grid !important; gap: 8px !important; justify-content: stretch !important; }
+body .rf-hero h1, body .rf-hero .rf-lead { position: static !important; display: block !important; width: auto !important; height: auto !important; margin: 0 !important; clip: auto !important; overflow: visible !important; white-space: normal !important; }
+body .rf-hero h1 { font-size: clamp(1.6rem, 1.1rem + 2vw, 2.5rem) !important; max-width: none !important; line-height: 1.2; }
+body .rf-hero .rf-lead { color: var(--fy-text-soft); max-width: 70ch; line-height: 1.85; margin-bottom: 14px !important; }
+body .rf-hero .rf-kicker { display: none !important; }
+body .rf-modes { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px !important; width: 100% !important; padding: 0 !important; border: 0 !important; background: none !important; border-radius: 0 !important; }
+body .rf-mode { display: grid !important; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: center; justify-content: stretch !important; min-height: 76px !important; padding: 14px 18px !important; border: 1px solid transparent !important; border-radius: 12px !important; background: var(--fy-surface) !important; color: var(--fy-text) !important; text-align: start; box-shadow: var(--card-sh, 0 1px 3px rgba(0,0,0,.1)); transition: box-shadow .3s ease, border-color .3s ease, background-color .3s ease; cursor: pointer; }
+body .rf-mode svg { grid-row: 1 / 3; width: 42px !important; height: 42px !important; padding: 10px !important; border-radius: 10px !important; background: color-mix(in srgb, var(--fy-brand) 14%, transparent) !important; color: var(--fy-brand) !important; transition: background-color .3s, color .3s; }
+body .rf-mode-t { font-weight: 700; font-size: 1.05rem; } body .rf-mode-s { display: block; color: var(--fy-text-soft); font-size: .86rem; font-weight: 400; line-height: 1.5; }
+body .rf-mode:hover { box-shadow: var(--card-sh-h, 0 4px 14px rgba(0,0,0,.15)); }
+body .rf-mode[aria-selected="true"] { border-color: var(--fy-brand) !important; background: color-mix(in srgb, var(--fy-brand) 8%, var(--fy-surface)) !important; }
+body .rf-mode[aria-selected="true"] svg { background: var(--fy-brand) !important; color: var(--fy-on-brand, #00110f) !important; }
+@media (max-width: 560px) { body .rf-modes { gap: 8px !important; } body .rf-mode { grid-template-columns: 1fr; justify-items: start; padding: 12px !important; min-height: 0 !important; } body .rf-mode svg { grid-row: auto; } body .rf-mode-s { display: none; } }
+body .rf-body { padding-block: 4px clamp(40px, 6vw, 80px) !important; min-height: 70vh; }
+body .rf-pane:not([hidden]) { animation: rf-in .35s ease both; }
+@keyframes rf-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { body .rf-pane:not([hidden]) { animation: none; } }
+/* reference workspace: one bordered card, with a short explanation on top */
+#rfP-ref { padding: clamp(16px, 2.4vw, 28px); border-radius: 14px; background: var(--fy-surface); box-shadow: var(--card-sh, 0 1px 3px rgba(0,0,0,.1)); }
+#rfP-ref .rf-search { background: var(--fy-bg); }
+body .rf-cat { background: var(--fy-surface-2) !important; border: 1px solid var(--fy-border) !important; border-radius: 12px !important; box-shadow: none; transition: box-shadow .3s ease, border-color .3s ease, transform .3s ease !important; }
+body .rf-cat:hover { transform: translateY(-2px); box-shadow: var(--card-sh-h, 0 4px 14px rgba(0,0,0,.15)); }
+body .rf-pop-b { background: var(--fy-surface) !important; }
+body .rf-game { border-radius: 12px !important; background: var(--fy-surface-2) !important; border: 1px solid var(--fy-border) !important; }
+body .rf-mode .rf-mode-s { display: block !important; }
+@media (max-width: 560px) { body .rf-mode .rf-mode-s { display: none !important; } }
+/* ask workspace: empty state sits in a wide bordered card */
+.cl[data-state="empty"] { background: var(--fy-surface); border-radius: 14px; box-shadow: var(--card-sh, 0 1px 3px rgba(0,0,0,.1)); padding: clamp(18px, 3vw, 40px); min-height: 520px; display: grid; align-items: center; }
+.cl[data-state="empty"] .cl-chat { max-width: 860px !important; padding-bottom: 0 !important; }
+.cl[data-state="empty"] .cl-sug { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+body .rf-hero .rf-lead { text-wrap: pretty; max-width: none !important; }

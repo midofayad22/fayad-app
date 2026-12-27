@@ -17,7 +17,7 @@ async function open(init = {}, lang = "ar") {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   await ctx.addInitScript(([l, kv]) => { localStorage.setItem("fayad-language", l); for (const [k, v] of Object.entries(kv)) localStorage.setItem(k, v); }, [lang, init]);
   const page = await ctx.newPage(); await offline(page);
-  await page.goto(base + "/"); await page.waitForSelector("#courses .rt", { state: "attached" });
+  await page.goto(base + "/"); await page.waitForSelector("#courses .ln-chip", { state: "attached" });
   return { ctx, page };
 }
 
@@ -68,9 +68,9 @@ test("games keep their links and per-game totals; no animation library is loaded
 test("with reduced motion nothing is hidden or armed for animation", async () => {
   const ctx = await browser.newContext({ reducedMotion: "reduce" });
   const page = await ctx.newPage(); await offline(page);
-  await page.goto(base + "/"); await page.waitForSelector("#courses .rt", { state: "attached" });
+  await page.goto(base + "/"); await page.waitForSelector("#courses .ln-chip", { state: "attached" });
   assert.equal(await page.evaluate(() => document.documentElement.classList.contains("rc-anim")), false);
-  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector("#courses .rt")).opacity), "1");
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector("#courses .ln-chip")).opacity), "1");
   await ctx.close();
 });
 
@@ -80,7 +80,7 @@ test("hero: a guest sees one visible primary action (sign up), Sign in and the t
   assert.match(await page.locator(".hm-hero .hm-cta:visible").getAttribute("href"), /login\.html\?mode=signup$/);
   assert.equal(await page.locator("#heroSignin").isVisible(), true);
   assert.equal(await page.locator("#hmPick").count(), 0, "no duplicate track picker: the roadmap is the picker");
-  assert.equal(await page.locator("#courses .rt").count(), 4, "four stage cards link to the paths page");
+  assert.equal(await page.locator("#courses .ln-chip").count(), 12, "twelve course chips");
   await ctx.close();
   const r = await open({ "fayad-html-progress": JSON.stringify([1, 2, 3]) }, "en");
   assert.equal(await r.page.locator("html").evaluate((h) => h.classList.contains("hero-back")), true);

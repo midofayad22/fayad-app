@@ -339,9 +339,9 @@
     var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var E = "cubic-bezier(.2,.8,.2,1)";
     var css =
-      '#fy-boot{--bg:#061a1e;--fg:#e9f4f2;--mut:#95adb3;--ac:#2dd4bf;--ac2:#e5a45b;--tr:rgba(140,210,205,.16);--fyr:0%;position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;color:var(--fg);font-family:system-ui,sans-serif;background:var(--bg)}' +
-      'html[data-theme=light] #fy-boot{--bg:#f6f1e8;--fg:#0e2a30;--mut:#5b6b6e;--ac:#0f766e;--ac2:#85560f;--tr:rgba(48,38,22,.14)}' +
-      '@media (prefers-color-scheme:light){html:not([data-theme]) #fy-boot{--bg:#f6f1e8;--fg:#0e2a30;--mut:#5b6b6e;--ac:#0f766e;--ac2:#85560f;--tr:rgba(48,38,22,.14)}}' +
+      '#fy-boot{--bg:#101a1e;--fg:#ecf4f4;--mut:#879a9e;--ac:#2dd4bf;--ac2:#e5a45b;--tr:rgba(255,255,255,.12);--fyr:0%;position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;color:var(--fg);font-family:system-ui,sans-serif;background:var(--bg)}' +
+      'html[data-theme=light] #fy-boot{--bg:#edf2f2;--fg:#162126;--mut:#5b6b6e;--ac:#0f766e;--ac2:#85560f;--tr:rgba(48,38,22,.14)}' +
+      '@media (prefers-color-scheme:light){html:not([data-theme]) #fy-boot{--bg:#edf2f2;--fg:#162126;--mut:#5b6b6e;--ac:#0f766e;--ac2:#85560f;--tr:rgba(48,38,22,.14)}}' +
       '#fy-boot{transition:opacity .75s cubic-bezier(.4,0,.2,1)}#fy-boot.is-open{opacity:0;pointer-events:none}' +
       '#fy-boot .b-bg{position:absolute;inset:0;background:radial-gradient(55% 45% at 50% 44%,color-mix(in srgb,var(--ac) 18%,transparent),transparent 72%);opacity:0;animation:fyb-fade 1s .1s ease forwards}' +
       '#fy-boot .b-grid{position:absolute;inset:0;background-image:linear-gradient(var(--tr) 1px,transparent 1px),linear-gradient(90deg,var(--tr) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle at 50% 46%,#000,transparent 62%);mask-image:radial-gradient(circle at 50% 46%,#000,transparent 62%);opacity:0;animation:fyb-fade 1.2s ease forwards}' +
@@ -472,3 +472,6 @@
     setTimeout(release, 2500);
   } catch (e) { document.documentElement.classList.remove("fy-veil"); }
 })();
+
+/* course strip pages: reserve the strip height before first paint (no layout shift) */
+(function () { try { if (/^\/(index\.html)?$|^\/(paths|reference|about)\//.test(location.pathname)) document.documentElement.classList.add("fy-hasstrip"); } catch (e) {} })();

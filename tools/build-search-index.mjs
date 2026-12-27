@@ -29,6 +29,11 @@ const PAGES = [
   { id: "page-security", href: "/settings/security.html", title: { ar: "الأمان وكلمة المرور", en: "Security and password" }, desc: { ar: "كلمة المرور وحذف الحساب.", en: "Password and account deletion." } },
   { id: "page-accessibility", href: "/settings/accessibility.html", title: { ar: "إمكانية الوصول", en: "Accessibility" }, desc: { ar: "تقليل الحركة والتباين وحجم النص.", en: "Reduced motion, contrast and text size." } },
   { id: "page-games", href: "/play/index.html", title: { ar: "مركز الألعاب", en: "Games hub" }, desc: { ar: "تعلّم باللعب: ألغاز قصيرة بمراحل متدرجة.", en: "Learn by playing: short puzzles with growing levels." } },
+  { id: "page-paths", href: "/paths/index.html", title: { ar: "المسارات", en: "Courses" }, desc: { ar: "كل المسارات الـ12 في 4 مراحل: من أساسيات الحاسوب إلى React وVue وAngular.", en: "All 12 courses in 4 stages: from computer basics to React, Vue and Angular." } },
+  { id: "page-lab", href: "/reference/index.html#ask", title: { ar: "مختبر الكود: اطلب كود", en: "Code Lab: ask for code" }, desc: { ar: "اكتب ما تريده بالعربية أو الإنجليزية فيكتب لك المساعد الكود مع معاينة حية ونسخ وتنزيل.", en: "Describe what you want in Arabic or English and the assistant writes the code with a live preview, copy and download." } },
+  { id: "page-reference", href: "/reference/index.html#ref", title: { ar: "المرجع السريع", en: "Quick reference" }, desc: { ar: "مرجع HTML وCSS وJavaScript بأمثلة قابلة للتشغيل.", en: "HTML, CSS and JavaScript quick reference with runnable examples." } },
+  { id: "page-leaderboard", href: "/leaderboard.html", title: { ar: "لوحة الترتيب", en: "Leaderboard" }, desc: { ar: "ترتيب اللاعبين حسب النقاط في الألعاب.", en: "Player ranking by points across the games." } },
+  { id: "page-login", href: "/login.html", title: { ar: "تسجيل الدخول وإنشاء حساب", en: "Sign in and create account" }, desc: { ar: "ادخل لحفظ تقدّمك ونقاطك على كل أجهزتك.", en: "Sign in to save your progress and points on all your devices." } },
   { id: "page-about", href: "/about/about.html", title: { ar: "عن المنصة", en: "About FAYBIT" }, desc: { ar: "قصة المنصة وصاحبها.", en: "The story behind the platform." } },
 ];
 
@@ -103,6 +108,11 @@ export async function buildIndex() {
     CHALLENGES.forEach((c, i) => docs.push({ id: `game-js-${c.id}`, type: "game", track: "js", url: `/play/js-arena.html?l=${i + 1}`, title: T(c.title), parent, desc: { ar: clip(plain(T(c.brief).ar || ""), 160), en: clip(plain(T(c.brief).en || ""), 160) } }));
     const { LEVELS } = await import(pathToFileURL(path.join(ROOT, "js/game/quest/worlds.js")).href);
     for (const l of LEVELS) docs.push({ id: `game-js-q${l.n}`, type: "game", track: "js", url: `/play/js-arena.html?l=${l.n}`, title: l.title, parent, desc: { ar: clip(plain(l.story?.ar || ""), 160), en: clip(plain(l.story?.en || ""), 160) } });
+  }
+  {
+    const vm = await import("node:vm"); const ctx = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/reference-data.js"), "utf8"), ctx);
+    const P = { html: { ar: "مرجع HTML", en: "HTML reference" }, css: { ar: "مرجع CSS", en: "CSS reference" }, js: { ar: "مرجع JavaScript", en: "JavaScript reference" } };
+    (ctx.window.FAYBIT_REF || []).forEach((r, i) => docs.push({ id: `ref-${i}`, type: "topic", track: r.t, url: `/reference/index.html?q=${encodeURIComponent(r.n)}#ref`, title: { ar: r.n, en: r.n }, parent: P[r.t], desc: { ar: clip(r.ar || "", 160), en: clip(r.en || "", 160) } }));
   }
   for (const p of PAGES) docs.push({ id: p.id, type: "page", url: p.href, title: p.title, desc: p.desc });
   const clean = (o) => JSON.parse(JSON.stringify(o, (k, v) => (v === "" || v === undefined ? undefined : v)));

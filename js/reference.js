@@ -11,7 +11,7 @@
     ar: {
       "rf.kicker": "مختبر الكود", "rf.chat.t": "المحادثة", "rf.chat.new": "محادثة جديدة", "rf.h1": "ابحث، اطلب، وخُذ الكود جاهزًا",
       "rf.lead": "مرجع HTML وCSS وJavaScript بأمثلة تعمل، ومساعد يكتب لك الكود حسب طلبك مع معاينة ونسخ بضغطة.",
-      "rf.m.ref": "المرجع", "rf.m.ask": "اطلب كود", "rf.m.ask.s": "صف ما تريده ويكتبه لك المساعد", "rf.m.ref.s": "ابحث في HTML وCSS وJavaScript",
+      "rf.m.ref": "المرجع السريع", "rf.m.ask": "اطلب كود", "rf.m.ask.s": "صف ما تريده بالعربية أو الإنجليزية ويكتب لك المساعد الكود مع معاينة حيّة", "rf.m.ref.s": "ابحث عن أي وسم أو خاصية أو دالة، واحصل على شرح قصير ومثال تشغّله",
       "rf.search.l": "ابحث في المرجع", "rf.search.p": "ابحث: flex, fetch, <a>, margin…", "rf.clear": "مسح",
       "rf.idle.h": "ابدأ من قسم أو اكتب ما تبحث عنه", "rf.cat.n": "{n} مدخلًا", "rf.pop": "الأكثر بحثًا", "rf.chat.h": "ماذا تريد أن تبني اليوم؟", "rf.chat.sub": "صف الشكل أو الوظيفة بالعربية أو الإنجليزية، وسأكتب لك الكود مع معاينة حيّة.", "rf.send": "إرسال", "rf.mic": "إدخال صوتي", "rf.mic.on": "أتحدث الآن… أنا أسمعك", "rf.thinking": "أكتب الكود…", "rf.done": "تفضّل، هذا ما طلبته.", "rf.done.local": "هذا قالب جاهز من FAYBIT يناسب طلبك.", "rf.game.t": "تتعلم Grid وFlexbox بالتجربة؟", "rf.game.d": "العب Layout Harbor: 58 مرحلة ومحاكي يكتب لك الكود.", "rf.game.go": "افتح اللعبة",
       "rf.cat.html": "وسوم الصفحة وهيكلها", "rf.cat.css": "الشكل والتخطيط والحركة", "rf.cat.js": "المنطق والبيانات والتفاعل",
@@ -28,7 +28,7 @@
     en: {
       "rf.kicker": "Code Lab", "rf.chat.t": "Conversation", "rf.chat.new": "New chat", "rf.h1": "Search, ask, and take the code ready-made",
       "rf.lead": "An HTML, CSS and JavaScript reference with working examples, and an assistant that writes code from your request, with a preview and one-click copy.",
-      "rf.m.ref": "Reference", "rf.m.ask": "Ask for code", "rf.m.ask.s": "Describe it and the assistant writes it", "rf.m.ref.s": "Search HTML, CSS and JavaScript",
+      "rf.m.ref": "Quick reference", "rf.m.ask": "Ask for code", "rf.m.ask.s": "Describe it in Arabic or English and the assistant writes the code with a live preview", "rf.m.ref.s": "Look up any tag, property or function and get a short explanation with a runnable example",
       "rf.search.l": "Search the reference", "rf.search.p": "Search: flex, fetch, <a>, margin…", "rf.clear": "Clear",
       "rf.idle.h": "Pick a section or type what you need", "rf.cat.n": "{n} entries", "rf.pop": "Popular", "rf.chat.h": "What do you want to build today?", "rf.chat.sub": "Describe the look or the behaviour in Arabic or English and I will write the code with a live preview.", "rf.send": "Send", "rf.mic": "Voice input", "rf.mic.on": "Listening… go ahead", "rf.thinking": "Writing the code…", "rf.done": "Here you go.", "rf.done.local": "A ready-made FAYBIT template that matches your request.", "rf.game.t": "Learning Grid and Flexbox by doing?", "rf.game.d": "Play Layout Harbor: 58 levels and a simulator that writes the code for you.", "rf.game.go": "Open the game",
       "rf.cat.html": "Page elements and structure", "rf.cat.css": "Look, layout and motion", "rf.cat.js": "Logic, data and interaction",
@@ -337,4 +337,5 @@
   var h = location.hash.slice(1);
   if (/^(html|css|js)$/.test(h)) { state.topic = h; h = "ref"; }
   F.i18n.apply(); renderRef(); setMode(MODES.indexOf(h) > -1 ? h : "ask", false);
+  try { var qp = new URLSearchParams(location.search).get("q"); if (qp && refEl.input) { refEl.input.value = qp; refEl.input.dispatchEvent(new Event("input", { bubbles: true })); } } catch (e) {}
 })();
