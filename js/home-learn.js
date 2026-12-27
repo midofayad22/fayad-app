@@ -42,6 +42,7 @@
     fileEl.textContent = FILE[id];
     var on = chips.filter(function (c) { return c.dataset.c === id; })[0];
     go.href = on.getAttribute("href");
+    go.setAttribute("data-course", on.dataset.course); var card = document.getElementById("lnCard"); if (card) card.setAttribute("data-course", on.dataset.course);
     goT.textContent = F.i18n.t("ln.go", { n: NAMES[id] });
     if (focus && on.scrollIntoView) on.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
   }

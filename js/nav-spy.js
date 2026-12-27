@@ -33,7 +33,6 @@
     var map = [
       [".hm-hero", find(/^\/?(index\.html)?$/) || links[0]],
       ["#courses", find(/paths/)],
-      ["#how", find(/paths/)],
       ["#games", find(/games|play/)],
       ["#lab", find(/reference/)]
     ].map(function (m) { return { el: document.querySelector(m[0]), link: m[1] }; }).filter(function (m) { return m.el && m.link; });
