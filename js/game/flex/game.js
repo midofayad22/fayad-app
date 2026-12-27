@@ -9,12 +9,12 @@ import { makeBoard, compare } from "./board.js";
 import { mountLab } from "./lab.js";
 
 const DICT = {
-  ar: { "fq.home": "الرئيسية", "fq.hub": "الألعاب", "fq.dash": "لوحة التقدم", "fq.name": "ميناء التخطيط · Layout Harbor", "fq.mission": "مهمتك", "fq.mapShort": "الخريطة", "fq.prev": "المرحلة السابقة", "fq.hintN": "تلميح ({a}/{b})", "fq.sub": "أنت مشرف الميناء: اكتب CSS حقيقيًا ورتّب الصناديق على الرصيف بـ Flexbox ثم في ساحة الحاويات بـ Grid.", "fq.tabLevels": "المراحل", "fq.tabLab": "المحاكي (يكتب الكود)", "fq.partDone": "{a} من {b} مرحلة", "fq.open": "ابدأ", "fq.again": "أكمل", "fq.points": "نقاط اللعبة",
+  ar: { "fq.home": "الرئيسية", "fq.hub": "الألعاب", "fq.dash": "لوحة التقدم", "fq.name": "ميناء التخطيط · Layout Harbor", "fq.mission": "مهمتك", "fq.mapShort": "الخريطة", "fq.prev": "المرحلة السابقة", "fq.hintN": "تلميح ({a}/{b})", "fq.sub": "أنت مشرف الميناء: اكتب CSS حقيقيًا ورتّب الصناديق على الرصيف بـ Flexbox ثم في ساحة الحاويات بـ Grid.", "fq.tabLevels": "المراحل", "fq.tabLab": "المحاكي", "fq.partDone": "{a} من {b} مرحلة", "fq.open": "ابدأ", "fq.again": "أكمل", "fq.points": "نقاط اللعبة",
     "fq.note": "نقاط اللعبة تُحفظ على هذا الجهاز وتُحسب منفصلة عن نقاط الدروس: 10 نقاط لكل مرحلة تُحلّ لأول مرة (12 للمراحل المتقدمة)، و5 إضافية إن حللتها دون تلميح.",
     "fq.map": "← الخريطة", "fq.target": "الخطة (الهدف)", "fq.yours": "لوحتك", "fq.hint": "تلميح", "fq.sol": "أرني الحل", "fq.reset": "إعادة الضبط", "fq.learn": "تعلّم", "fq.won": "وصلت الشحنة!", "fq.alts": "طرق أخرى صحيحة", "fq.next": "المرحلة التالية",
     level: "المرحلة {n}", runOk: "تم التشغيل: كل الصناديق في مكانها.", runPart: "تم التشغيل: {a} من {b} صناديق في مكانها. قارن مع «الخطة» وعدّل.", runFail: "تعذّر تطبيق الكود. راجع الأقواس والفواصل المنقوطة.", placed: "{a} / {b} في مكانها", locked: "أنهِ المرحلة السابقة أولًا", noHint: "لا مزيد من التلميحات. جرّب «أرني الحل» إن علقت.", solShown: "هذا هو الحل المرجعي. اقرأه ثم اكتبه بنفسك لتفهمه.", pts: "+{p} نقطة", again: "حُلّت من قبل", allDone: "أنهيت كل المراحل! أنت مشرف الرصيف الأول 🏆",
     mapHint: "المرحلة {n} · {s}", done: "محلولة", stars: "{n} من 3 نجوم", starWhy: "نجمة لحلّ المرحلة، نجمة لحلّها دون تلميح أو كشف الحل، ونجمة لحلّ مختصر." },
-  en: { "fq.home": "Home", "fq.hub": "Games", "fq.dash": "Progress dashboard", "fq.name": "Layout Harbor", "fq.mission": "Your mission", "fq.mapShort": "Map", "fq.prev": "Previous level", "fq.hintN": "Hint ({a}/{b})", "fq.sub": "You run the harbor: write real CSS to line crates up on the dock with Flexbox, then in the container yard with Grid.", "fq.tabLevels": "Levels", "fq.tabLab": "Simulator (writes the code)", "fq.partDone": "{a} of {b} levels", "fq.open": "Start", "fq.again": "Continue", "fq.points": "Game points",
+  en: { "fq.home": "Home", "fq.hub": "Games", "fq.dash": "Progress dashboard", "fq.name": "Layout Harbor", "fq.mission": "Your mission", "fq.mapShort": "Map", "fq.prev": "Previous level", "fq.hintN": "Hint ({a}/{b})", "fq.sub": "You run the harbor: write real CSS to line crates up on the dock with Flexbox, then in the container yard with Grid.", "fq.tabLevels": "Levels", "fq.tabLab": "Simulator", "fq.partDone": "{a} of {b} levels", "fq.open": "Start", "fq.again": "Continue", "fq.points": "Game points",
     "fq.note": "Game points are saved on this device and counted separately from lesson points: 10 per level solved for the first time (12 for the advanced ones), plus 5 if solved without a hint.",
     "fq.map": "← Map", "fq.target": "The plan (target)", "fq.yours": "Your board", "fq.hint": "Hint", "fq.sol": "Show solution", "fq.reset": "Reset", "fq.learn": "Learn", "fq.won": "Cargo delivered!", "fq.alts": "Other valid ways", "fq.next": "Next level",
     level: "Level {n}", runOk: "Ran: every crate is in place.", runPart: "Ran: {a} of {b} crates are in place. Compare with the plan and adjust.", runFail: "Could not apply the code. Check braces and semicolons.", placed: "{a} / {b} in place", locked: "Finish the previous level first", noHint: "No more hints. Try 'Show solution' if you are stuck.", solShown: "This is the reference solution. Read it, then type it yourself to understand it.", pts: "+{p} points", again: "Already solved", allDone: "You finished every level! Harbor master 🏆",
@@ -55,21 +55,25 @@ function renderMap() {
   });
   const box = $("fqChapters"); box.textContent = "";
   PARTS.forEach((p) => {
-    const head = document.createElement("h2"); head.className = "fqg-parthead fqg-parthead-" + p.id; head.id = "part-" + p.id; head.textContent = p.name[lang()]; box.appendChild(head);
-    CHAPTERS.filter((c) => c.part === p.id).forEach((c) => {
-      const sec = document.createElement("section"); sec.className = "fqg-chap";
-      sec.innerHTML = `<header><h3></h3><p></p></header><div class="fqg-lv"></div>`;
+    const wrap = document.createElement("div"); wrap.className = "fqg-group fqg-group-" + p.id;
+    const head = document.createElement("h2"); head.className = "fqg-parthead"; head.id = "part-" + p.id; head.textContent = p.name[lang()]; wrap.appendChild(head);
+    const grid = document.createElement("div"); grid.className = "fqg-grid"; wrap.appendChild(grid);
+    CHAPTERS.filter((c) => c.part === p.id).forEach((c, ci) => {
+      const inChapter = LEVELS.filter((l) => l.chapter === c.id), solvedN = inChapter.filter((l) => done[l.id]).length;
+      const sec = document.createElement("section"); sec.className = "fqg-chap" + (solvedN === inChapter.length ? " is-complete" : "");
+      sec.innerHTML = `<header><b class="fqg-chap-n" aria-hidden="true">${ci + 1}</b><h3></h3><span class="fqg-chap-c" dir="ltr">${solvedN}/${inChapter.length}</span><p></p></header><div class="fqg-lv"></div>`;
       sec.querySelector("h3").textContent = c.name[lang()]; sec.querySelector("p").textContent = c.blurb[lang()];
       const row = sec.querySelector(".fqg-lv");
-      LEVELS.filter((l) => l.chapter === c.id).forEach((l) => {
+      inChapter.forEach((l) => {
         const b = document.createElement("a"); b.className = "fqg-node" + (done[l.id] ? " is-done" : "") + (unlocked(l.id) ? "" : " is-locked");
         b.href = "#" + l.id; b.setAttribute("aria-label", T("level", { n: l.id }) + (done[l.id] ? " · " + T("done") : unlocked(l.id) ? "" : " · " + T("locked")));
         if (!unlocked(l.id)) { b.setAttribute("aria-disabled", "true"); b.tabIndex = -1; b.addEventListener("click", (e) => e.preventDefault()); }
         b.innerHTML = `<b>${l.id}</b><span class="fqg-st">${[0, 1, 2].map((i) => starSvg(i < (stars[l.id] || (done[l.id] ? 1 : 0)))).join("")}</span>`;
         row.appendChild(b);
       });
-      box.appendChild(sec);
+      grid.appendChild(sec);
     });
+    box.appendChild(wrap);
   });
 }
 
@@ -156,4 +160,4 @@ route();
 { const map = $("fqMap"); mountHowTo({ host: map, before: map.querySelector(".fqg-hero")?.nextElementSibling || null, key: "flex", titles: { ar: "كيف تلعب؟", en: "How to play" }, steps: [
   { ar: "انظر إلى «الخطة (الهدف)»: هذا ترتيب الصناديق المطلوب.", en: "Look at the target board: that is the layout you need." },
   { ar: "اكتب CSS (مثل display:flex و justify-content) في المحرر.", en: "Type CSS (display:flex, justify-content…) in the editor." },
-  { ar: "اضغط «تحديث المعاينة» أو Ctrl+Enter لتتحرك الصناديق، حتى تطابق الخطة.", en: "Press Update preview or Ctrl+Enter to move the boxes until they match the target." } ] }); }
+  { ar: "اضغط «تشغيل» أو Ctrl+Enter لتتحرك الصناديق، حتى تطابق الخطة.", en: "Press Run or Ctrl+Enter to move the boxes until they match the target." } ] }); }
