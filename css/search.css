@@ -124,3 +124,19 @@ mark.sx-hit { background: color-mix(in srgb, var(--fy-brand) 20%, transparent); 
 
 /* v4: calmer highlight, clearer row hover */
 mark.sx-hit { background: none !important; color: var(--fy-brand) !important; font-weight: 800; padding: 0; box-shadow: none; text-decoration: none; }
+
+/* ---- v5: the page dims and blurs at once; on desktop the panel grows out of the search field ---- */
+.sx, .sx.on { opacity: 1; transition: none; }
+.sx-panel { animation: sx-in .2s ease-out; }
+@keyframes sx-in { from { opacity: 0; transform: translateY(-6px); } }
+.sx.sx-drop { display: block; padding: 0; }
+.sx.sx-drop .sx-panel { position: absolute; margin: 0; transform: none; border-radius: 12px; animation: sx-grow .24s ease-out; transition: left .24s cubic-bezier(.2,.8,.2,1), width .24s cubic-bezier(.2,.8,.2,1); }
+.sx.sx-drop .sx-bar { min-height: 46px; padding-block: 0; }
+.sx.sx-drop .sx-input { font-size: 1rem; padding: 8px 0; }
+@keyframes sx-grow { from { clip-path: inset(0 0 calc(100% - 46px) 0 round 12px); } to { clip-path: inset(0 0 0 0 round 12px); } }
+@media (prefers-reduced-motion: reduce) { .sx-panel, .sx.sx-drop .sx-panel { animation: none; transition: none; } }
+/* clear (small filled dot) reads differently from close; phones have no keyboard so no key hints */
+.sx .sx-clear { min-width: 24px; width: 24px; min-height: 24px; height: 24px; margin: 6px; border-radius: 50%; font-size: 1rem; background: color-mix(in srgb, var(--fy-text) 12%, transparent); position: relative; }
+.sx .sx-clear::after { content: ""; position: absolute; inset: -8px; }
+.sx .sx-clear[hidden] { display: none; }
+@media (max-width: 640px) { .sx .sx-foot { display: none; } }

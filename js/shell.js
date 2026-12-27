@@ -213,6 +213,11 @@
   function preloadSearch() { loadSearch().then(function (m) { m.preload().catch(function () {}); }); }
   function openSearch(query) { return loadSearch().then(function (m) { return m.open({ query: query || "" }); }); }
   window.FAYAD.openSearch = openSearch;
+  /* fetch the (small) palette code when the browser is idle, so the first press dims the page and opens at once; the index still waits for intent */
+  (function idleSearch() {
+    function run() { (window.requestIdleCallback || function (f) { setTimeout(f, 900); })(function () { loadSearch().catch(function () { searchMod = null; }); }); }
+    if (document.readyState === "complete") run(); else window.addEventListener("load", run, { once: true });
+  })();
   document.addEventListener("keydown", function (e) {
     var k = e.key;
     var typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "") || (e.target && e.target.isContentEditable);
