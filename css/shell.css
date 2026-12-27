@@ -641,11 +641,11 @@ html[dir="rtl"] .fy-strip { direction: ltr; }
 }
 
 /* ---- lesson pages: the same single sign-in button as the rest of the site (phones use the account icon) ---- */
-.learning-actions .fy-auth .fy-auth-up { display: none; }
-.learning-actions .fy-auth .fy-auth-in { min-height: 38px; padding-inline: 18px; border: 0; border-radius: 8px; color: var(--fy-on-brand, #04201d); background: var(--fy-brand); font-weight: 700; }
+:is(.learning-actions, .ac-top-in) .fy-auth .fy-auth-up { display: none !important; }
+:is(.learning-actions, .ac-top-in) .fy-auth .fy-auth-in { min-height: 38px; padding-inline: 18px; border: 0; border-radius: 8px; color: var(--fy-on-brand, #04201d); background: var(--fy-brand); font-weight: 700; }
 @media (max-width: 600px) {
-  .learning-actions .fy-auth { display: none; }
-  .learning-actions .fy-btn-account.is-guest { display: inline-flex; }
+  :is(.learning-actions, .ac-top-in) .fy-auth { display: none; }
+  :is(.learning-actions, .ac-top-in) .fy-btn-account.is-guest { display: inline-flex; }
 }
 
 /* lesson bar: the search field sits with the controls, exactly as on the other pages */

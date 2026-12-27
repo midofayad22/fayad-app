@@ -139,7 +139,7 @@ $("fqNext").addEventListener("click", () => { location.hash = "#" + LEVELS[Math.
 const toMap = () => { location.hash = ""; };
 $("fqBack").addEventListener("click", toMap); $("fqToMap").addEventListener("click", toMap);
 
-function route() { const n = Number(location.hash.slice(1)); if (n) openLevel(n); else { renderMap(); show("map"); } }
+function route() { const n = Number(location.hash.slice(1)); if (n) openLevel(n); else { renderMap(); show("map"); if (location.hash === "#lab") { tab("lab"); setTimeout(() => $("fqTabLab").scrollIntoView({ block: "start" }), 250); } } }
 window.addEventListener("hashchange", route);
 document.addEventListener("fayad:langchange", () => { if (!$("fqPlay").hidden) { const keep = $("fqCss").value; openLevel(lvl().id).then(() => { setCode(keep); refresh(false); }); } else renderMap(); });
 let lab = null;

@@ -363,3 +363,49 @@ body .rf-mode .rf-mode-s { display: block !important; }
 .cl[data-state="empty"] .cl-chat { max-width: 860px !important; padding-bottom: 0 !important; }
 .cl[data-state="empty"] .cl-sug { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 body .rf-hero .rf-lead { text-wrap: pretty; max-width: none !important; }
+
+/* ===================== Code Lab v7 ===================== */
+/* search row: one control family, same height and radius */
+#rfP-ref .rf-bar { gap: 10px; }
+#rfP-ref .rf-search { min-height: 52px; border-radius: 12px; }
+#rfP-ref .rf-search svg { color: var(--fy-brand); width: 20px; height: 20px; }
+#rfP-ref .rf-search input { text-align: start; }
+html[dir="rtl"] #rfP-ref .rf-search input:placeholder-shown { direction: rtl !important; }
+#rfP-ref .rf-chips { flex-wrap: nowrap; gap: 8px; }
+html body #rfP-ref .rf-chip { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 18px; border-radius: 12px; background: var(--fy-bg); transition: border-color .3s ease, background-color .3s ease, color .3s ease; }
+html body #rfP-ref .rf-chip::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+.rf-chip[data-t="html"], .rf-cat[data-t="html"] { --c: #f0794a; } .rf-chip[data-t="css"], .rf-cat[data-t="css"] { --c: #5b8cff; } .rf-chip[data-t="js"], .rf-cat[data-t="js"] { --c: #e3b620; }
+html body #rfP-ref .rf-chip:hover { border-color: var(--c); color: var(--fy-text); }
+html body #rfP-ref .rf-chip[aria-pressed="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) 16%, var(--fy-surface)); color: var(--fy-text); box-shadow: 0 0 0 1px var(--c) inset; }
+
+/* section cards: padded, a coloured head, popular entries in the body */
+body #rfP-ref .rf-cats { gap: 14px; }
+body #rfP-ref .rf-cat { display: flex; flex-direction: column; gap: 0; padding: 0 !important; overflow: hidden; text-align: start; }
+body #rfP-ref .rf-cat-open { grid-template-columns: minmax(0, 1fr) auto; align-items: center; justify-items: start; column-gap: 10px; row-gap: 6px; width: 100%; padding: 18px 20px 16px; border-top: 4px solid var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); }
+body #rfP-ref .rf-cat-t { font-size: 1.35rem; color: var(--fy-text); }
+body #rfP-ref .rf-cat-d { grid-column: 1 / -1; grid-row: 2; line-height: 1.6; }
+body #rfP-ref .rf-cat-n { grid-column: 2; grid-row: 1; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c) 22%, transparent); color: var(--fy-text); font-weight: 700; white-space: nowrap; }
+body #rfP-ref .rf-pop { align-content: start; flex: 1; gap: 8px; padding: 16px 20px 20px; border: 0; }
+body #rfP-ref .rf-pop-l { flex-basis: 100%; margin: 0; }
+body #rfP-ref .rf-pop-b { min-height: 34px; transition: border-color .3s ease; }
+body #rfP-ref .rf-pop-b:hover { border-color: var(--c); }
+
+/* simulator banner */
+body #rfP-ref .rf-game { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; padding: 16px 20px; }
+.rf-game-ic { display: grid; grid-template-columns: 18px 18px; grid-auto-rows: 18px; gap: 4px; }
+.rf-game-ic i { border-radius: 5px; background: var(--fy-brand); } .rf-game-ic i:nth-child(2) { background: #5b8cff; } .rf-game-ic i:nth-child(3) { background: #e3b620; grid-column: 1 / -1; } .rf-game-ic i:nth-child(4) { display: none; }
+@media (max-width: 640px) { body #rfP-ref .rf-game { grid-template-columns: auto minmax(0, 1fr); } body #rfP-ref .rf-game-go { grid-column: 1 / -1; justify-content: center; } #rfP-ref .rf-chips { width: 100%; } }
+
+/* composer: voice on the start side, send on the end side */
+.cl-row .cl-mic { border: 1px solid var(--fy-border-strong); }
+.cl-row .cl-meter { margin-inline: 6px auto; }
+.cl-row .cl-send { margin-inline-start: auto; }
+
+/* starter ideas: compact pills with their own glyph */
+html body .cl[data-state="empty"] .cl-sug { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+html body .cl .cl-sug .cl-chip { display: inline-flex; width: auto; min-height: 44px; gap: 10px; padding: 0 8px; padding-inline-end: 18px; border-radius: 999px; background: var(--fy-surface-2); border: 1px solid var(--fy-border); color: var(--fy-text); font-weight: 600; transition: border-color .3s ease, background-color .3s ease, transform .3s ease; }
+html body .cl .cl-sug .cl-chip .cl-ci { width: 30px; height: 30px; border-radius: 50%; }
+html body .cl .cl-sug .cl-chip:hover { border-color: var(--fy-brand); background: color-mix(in srgb, var(--fy-brand) 10%, var(--fy-surface)); transform: translateY(-2px); }
+.cl .cl-sug .cl-chip:nth-child(2) .cl-ci { color: #5b8cff; background: color-mix(in srgb, #5b8cff 18%, transparent); }
+.cl .cl-sug .cl-chip:nth-child(3) .cl-ci { color: #c9930c; background: color-mix(in srgb, #e3b620 20%, transparent); }
+.cl .cl-sug .cl-chip:nth-child(4) .cl-ci { color: #e0683a; background: color-mix(in srgb, #f0794a 18%, transparent); }

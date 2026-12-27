@@ -80,3 +80,7 @@ html body .zg-right .gk-apply .gk-apply-btn span { color: inherit; }
 
 /* phones: hero lead paragraphs are filler — the title and the play button are the page */
 @media (max-width: 640px) { .zg-lead, .qh-s { display: none; } .gd-howto-open { min-height: 40px; } }
+
+/* simulator view: the "how to play" strip is about the stages, so it steps aside; the tabs stay clear of the bar when jumped to */
+#fqMap:has(#fqTabLab[aria-selected="true"]) .gd-howto { display: none; }
+#fqTabLab, #fqTabLevels { scroll-margin-top: 90px; }
