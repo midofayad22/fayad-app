@@ -42,6 +42,7 @@
     <link rel="stylesheet" href="/css/footer.css" />
     <link rel="stylesheet" href="/css/editorial.css" />
     <link rel="stylesheet" href="/css/paths.css" />
+    <link rel="stylesheet" href="/css/w3.css" />
     <script src="/js/i18n.js" defer></script>
     <script src="/js/shell.js" defer></script>
     <script src="/js/catalog.js" defer></script>
@@ -71,23 +72,9 @@
       <section class="pt-hero">
         <div class="pt-wrap">
           <h1 data-i18n="pt.h1">المسارات</h1>
-          <p class="pt-lead" data-i18n="pt.lead">ابدأ من المرحلة الأولى أو ادخل مباشرة على المسار الذي تحتاجه. تقدّمك في كل مسار يُحفظ تلقائيًا.</p>
-          <ul class="pt-stats" aria-label="FAYBIT">
-            <li><b data-stat="tracks"></b><span data-i18n="pt.s.tracks">مسارًا</span></li>
-            <li><b data-stat="lessons"></b><span data-i18n="pt.s.lessons">درسًا</span></li>
-            <li><b class="pt-free" data-i18n="pt.s.free">مجاني بالكامل</b></li>
-          </ul>
+          <p class="pt-lead" data-i18n="pt.lead">اختر المسار الذي تحتاجه وابدأ. المراحل مرتّبة، لكن يمكنك الدخول من أي مسار.</p>
         </div>
       </section>
-      <nav class="pt-tabs" aria-label="المراحل" data-i18n-attr="aria-label:pt.tabs">
-        <div class="pt-wrap pt-tabs-in">
-          <a href="#stage-1" data-tab="1"><b>1</b><span data-i18n="st.1.s">الأساسيات</span></a>
-          <a href="#stage-2" data-tab="2"><b>2</b><span data-i18n="st.2.s">أساسيات الويب</span></a>
-          <a href="#stage-3" data-tab="3"><b>3</b><span data-i18n="st.3.s">تعمّق</span></a>
-          <a href="#stage-4" data-tab="4"><b>4</b><span data-i18n="st.4.s">أطر العمل</span></a>
-          <i class="pt-tab-ind" aria-hidden="true"></i>
-        </div>
-      </nav>
 
       
 
@@ -97,9 +84,9 @@
 
       <section class="pt-sec pt-stages" aria-label="المسارات">
         <div class="pt-wrap">
-        <section class="pt-stage rv" id="stage-1" aria-labelledby="stageT1">
+        <section class="pt-stage" id="stage-1" aria-labelledby="stageT1">
           <header class="pt-stage-h">
-            <span class="pt-stage-n" aria-hidden="true">1</span>
+            <span class="pt-stage-n"><span data-i18n="pt.stage">المرحلة</span> 1</span>
             <div>
               <h3 id="stageT1" data-i18n="st.1.s">الأساسيات</h3>
               <p data-i18n="st.1.d">افهم كيف يعمل الحاسوب وكيف يفكر المبرمج قبل أي لغة.</p>
@@ -107,7 +94,7 @@
             <span class="pt-stage-m" data-stage-meta="com,prg"></span>
           </header>
           <div class="pt-cards pt-cards-2">
-            <a class="pc" style="--i:0" href="/fundamentals/computer-basics/com.html" data-course="com" data-course-card="com">
+            <a class="pc" href="/fundamentals/computer-basics/com.html" data-course="com" data-course-card="com">
               <span class="pc-top"><span class="pc-glyph" data-ic="com" aria-hidden="true"></span><span class="pc-lv" data-i18n="lv.b">مبتدئ</span></span>
               <strong class="pc-title">Computer Fundamentals</strong>
               <span class="pc-oc" data-i18n="oc.com">تفهم كيف يعمل الحاسوب من العتاد إلى الشبكات والأمن السيبراني.</span>
@@ -116,7 +103,7 @@
               <span class="hm-progress-label" hidden></span>
               <span class="pc-go"><span data-i18n="rc.go">ابدأ الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
-<a class="pc" style="--i:1" href="/fundamentals/programming-basics/prg.html" data-course="prg" data-course-card="prg">
+<a class="pc" href="/fundamentals/programming-basics/prg.html" data-course="prg" data-course-card="prg">
               <span class="pc-top"><span class="pc-glyph" data-ic="prg" aria-hidden="true"></span><span class="pc-lv" data-i18n="lv.b">مبتدئ</span></span>
               <strong class="pc-title">Programming Fundamentals</strong>
               <span class="pc-oc" data-i18n="oc.prg">تفكّر كمبرمج: متغيرات وشروط وحلقات ودوال، وتحلّ مسائل صغيرة بنفسك.</span>
@@ -127,9 +114,9 @@
             </a>
           </div>
         </section>
-        <section class="pt-stage rv" id="stage-2" aria-labelledby="stageT2">
+        <section class="pt-stage" id="stage-2" aria-labelledby="stageT2">
           <header class="pt-stage-h">
-            <span class="pt-stage-n" aria-hidden="true">2</span>
+            <span class="pt-stage-n"><span data-i18n="pt.stage">المرحلة</span> 2</span>
             <div>
               <h3 id="stageT2" data-i18n="st.2.s">أساسيات الويب</h3>
               <p data-i18n="st.2.d">ابنِ الصفحة وصمّمها وأضف التفاعل: HTML وCSS وJavaScript.</p>
@@ -137,7 +124,7 @@
             <span class="pt-stage-m" data-stage-meta="html,css,js"></span>
           </header>
           <div class="pt-cards pt-cards-3">
-            <a class="pc" style="--i:2" href="/html-learning/html-learning.html" data-course="html" data-course-card="html">
+            <a class="pc" href="/html-learning/html-learning.html" data-course="html" data-course-card="html">
               <span class="pc-top"><span class="pc-glyph" data-ic="html" aria-hidden="true"></span><span class="pc-lv" data-i18n="lv.b">مبتدئ</span></span>
               <strong class="pc-title">HTML</strong>
               <span class="pc-oc" data-i18n="oc.html">تبني صفحة ويب سليمة البنية بعناصر دلالية ونماذج وجداول وإمكانية وصول.</span>
@@ -146,7 +133,7 @@
               <span class="hm-progress-label" hidden></span>
               <span class="pc-go"><span data-i18n="rc.go">ابدأ الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
-<a class="pc" style="--i:3" href="/css-learning/css-learning.html" data-course="css" data-course-card="css">
+<a class="pc" href="/css-learning/css-learning.html" data-course="css" data-course-card="css">
               <span class="pc-top"><span class="pc-glyph" data-ic="css" aria-hidden="true"></span><span class="pc-lv" data-i18n="lv.b">مبتدئ</span></span>
               <strong class="pc-title">CSS</strong>
               <span class="pc-oc" data-i18n="oc.css">تصمّم صفحات متجاوبة: المحددات والتتابع ونموذج الصندوق وFlexbox وGrid.</span>
@@ -155,7 +142,7 @@
               <span class="hm-progress-label" hidden></span>
               <span class="pc-go"><span data-i18n="rc.go">ابدأ الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
-<a class="pc" style="--i:0" href="/javascript-learning/javascript-learning.html" data-course="js" data-course-card="js">
+<a class="pc" href="/javascript-learning/javascript-learning.html" data-course="js" data-course-card="js">
               <span class="pc-top"><span class="pc-glyph" data-ic="js" aria-hidden="true"></span><span class="pc-lv" data-i18n="lv.i">متوسط</span></span>
               <strong class="pc-title">JavaScript</strong>
               <span class="pc-oc" data-i18n="oc.js">تجعل الصفحة تتفاعل: أساسيات اللغة وDOM والأحداث والوحدات وPromises وFetch.</span>
@@ -166,9 +153,9 @@
             </a>
           </div>
         </section>
-        <section class="pt-stage rv" id="stage-3" aria-labelledby="stageT3">
+        <section class="pt-stage" id="stage-3" aria-labelledby="stageT3">
           <header class="pt-stage-h">
-            <span class="pt-stage-n" aria-hidden="true">3</span>
+            <span class="pt-stage-n"><span data-i18n="pt.stage">المرحلة</span> 3</span>
             <div>
               <h3 id="stageT3" data-i18n="st.3.s">تعمّق</h3>
               <p data-i18n="st.3.d">JavaScript المتقدم وTypeScript، وأطر CSS الجاهزة لتسريع العمل.</p>
@@ -176,7 +163,7 @@
             <span class="pt-stage-m" data-stage-meta="ajs,ts,bs,tw"></span>
           </header>
           <div class="pt-cards pt-cards-4">
-            <a class="pc" style="--i:1" href="/advanced-javascript/advanced-javascript.html" data-course="ajs" data-course-card="ajs">
+            <a class="pc" href="/advanced-javascript/advanced-javascript.html" data-course="ajs" data-course-card="ajs">
               <span class="pc-top"><span class="pc-glyph" data-ic="ajs" aria-hidden="true"></span><span class="pc-lv" data-i18n="lv.a">متقدم</span></span>
               <strong class="pc-title">Advanced JavaScript</strong>
               <span class="pc-oc" data-i18n="oc.ajs">تفهم ما تحت الغطاء: النطاق والـ Closures وحلقة الأحداث والمولدات وأنماط التصميم.</span>
@@ -185,7 +172,7 @@
               <span class="hm-progress-label" hidden></span>
               <span class="pc-go"><span data-i18n="rc.go">ابدأ الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
-<a class="pc" style="--i:2" href="/typescript-learning/typescript-learning.html" data-course="ts" data-course-card="ts">
+<a class="pc" href="/typescript-learning/typescript-learning.html" data-course="ts" data-course-card="ts">
               <span class="pc-top"><span class="pc-glyph" data-ic="ts" aria-hidden="true"></span><span class="pc-lv" data-i18n="lv.a">متقدم</span></span>
               <strong class="pc-title">TypeScript</strong>
               <span class="pc-oc" data-i18n="oc.ts">اكتب JavaScript بأنواع آمنة: نظام الأنواع والـ generics والـ narrowing وربطها بالأطر.</span>
@@ -194,7 +181,7 @@
               <span class="hm-progress-label" hidden></span>
               <span class="pc-go"><span data-i18n="rc.go">ابدأ الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
-<a class="pc" style="--i:3" href="/bootstrap-learning/bootstrap-learning.html" data-course="bs" data-course-card="bs">
+<a class="pc" href="/bootstrap-learning/bootstrap-learning.html" data-course="bs" data-course-card="bs">
               <span class="pc-top"><span class="pc-glyph" data-ic="bs" aria-hidden="true"></span><span class="pc-lv" data-i18n="lv.b">مبتدئ</span></span>
               <strong class="pc-title">Bootstrap 5</strong>
               <span class="pc-oc" data-i18n="oc.bs">تبني واجهات جاهزة بسرعة بالشبكة والمكونات والأدوات المساعدة.</span>
@@ -203,7 +190,7 @@
               <span class="hm-progress-label" hidden></span>
               <span class="pc-go"><span data-i18n="rc.go">ابدأ الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
-<a class="pc" style="--i:0" href="/tailwind-learning/tailwind-learning.html" data-course="tw" data-course-card="tw">
+<a class="pc" href="/tailwind-learning/tailwind-learning.html" data-course="tw" data-course-card="tw">
               <span class="pc-top"><span class="pc-glyph" data-ic="tw" aria-hidden="true"></span><span class="pc-lv" data-i18n="lv.i">متوسط</span></span>
               <strong class="pc-title">Tailwind CSS</strong>
               <span class="pc-oc" data-i18n="oc.tw">تصمّم مباشرة في الـ HTML بفئات Utility، مع التجاوب والوضع الداكن والتخصيص.</span>
@@ -214,9 +201,9 @@
             </a>
           </div>
         </section>
-        <section class="pt-stage rv" id="stage-4" aria-labelledby="stageT4">
+        <section class="pt-stage" id="stage-4" aria-labelledby="stageT4">
           <header class="pt-stage-h">
-            <span class="pt-stage-n" aria-hidden="true">4</span>
+            <span class="pt-stage-n"><span data-i18n="pt.stage">المرحلة</span> 4</span>
             <div>
               <h3 id="stageT4" data-i18n="st.4.s">أطر العمل</h3>
               <p data-i18n="st.4.d">ابنِ واجهات كاملة بإطار حديث: اختر React أو Vue أو Angular.</p>
@@ -224,7 +211,7 @@
             <span class="pt-stage-m" data-stage-meta="angular,react,vue"></span>
           </header>
           <div class="pt-cards pt-cards-3">
-            <a class="pc" style="--i:1" href="/angular-learning/angular-learning.html" data-course="angular" data-course-card="angular">
+            <a class="pc" href="/angular-learning/angular-learning.html" data-course="angular" data-course-card="angular">
               <span class="pc-top"><span class="pc-glyph" data-ic="angular" aria-hidden="true"></span><span class="pc-lv" data-i18n="lv.a">متقدم</span></span>
               <strong class="pc-title">Angular</strong>
               <span class="pc-oc" data-i18n="oc.angular">تبني تطبيقًا منظمًا: مكونات وقوالب وخدمات وتوجيه ونماذج وRxJS.</span>
@@ -233,7 +220,7 @@
               <span class="hm-progress-label" hidden></span>
               <span class="pc-go"><span data-i18n="rc.go">ابدأ الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
-<a class="pc" style="--i:2" href="/react-learning/react-learning.html" data-course="react" data-course-card="react">
+<a class="pc" href="/react-learning/react-learning.html" data-course="react" data-course-card="react">
               <span class="pc-top"><span class="pc-glyph" data-ic="react" aria-hidden="true"></span><span class="pc-lv" data-i18n="lv.i">متوسط</span></span>
               <strong class="pc-title">React</strong>
               <span class="pc-oc" data-i18n="oc.react">تبني واجهات من مكونات: JSX وProps وState وHooks والتوجيه.</span>
@@ -242,7 +229,7 @@
               <span class="hm-progress-label" hidden></span>
               <span class="pc-go"><span data-i18n="rc.go">ابدأ الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
-<a class="pc" style="--i:3" href="/vue-learning/vue-learning.html" data-course="vue" data-course-card="vue">
+<a class="pc" href="/vue-learning/vue-learning.html" data-course="vue" data-course-card="vue">
               <span class="pc-top"><span class="pc-glyph" data-ic="vue" aria-hidden="true"></span><span class="pc-lv" data-i18n="lv.i">متوسط</span></span>
               <strong class="pc-title">Vue</strong>
               <span class="pc-oc" data-i18n="oc.vue">تبني واجهات تفاعلية بقوالب بسيطة وComposition API وVue Router.</span>
@@ -284,7 +271,7 @@
           <a class="ft-top" href="#top" data-i18n="ft.top">العودة للأعلى</a>
         </div>
       </div>
-      <div class="ft-word" aria-hidden="true"><span style="--i:0">F</span><span style="--i:1">A</span><span style="--i:2">Y</span><span style="--i:3">B</span><span style="--i:4">I</span><span style="--i:5">T</span></div>
+      <div class="ft-word" aria-hidden="true"><span>F</span><span>A</span><span>Y</span><span>B</span><span style="--i:4">I</span><span style="--i:5">T</span></div>
     </footer>
     <script src="/js/footer.js" defer></script>
   </body>

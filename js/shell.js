@@ -465,3 +465,21 @@
 })();
 
 ;(function () { var s = document.createElement("script"); s.src = "/js/nav-spy.js"; s.defer = true; document.head.appendChild(s); })();
+
+/* ===== course strip under the navbar (W3Schools-style): one tap to any course ===== */
+;(function () {
+  try {
+    var root = document.documentElement, bar = document.querySelector("header.navbar");
+    if (!bar || !root.classList.contains("fy-hasstrip") || bar.querySelector(".fy-strip")) return;
+    var C = [["html", "HTML", "/html-learning/html-learning.html"], ["css", "CSS", "/css-learning/css-learning.html"], ["js", "JavaScript", "/javascript-learning/javascript-learning.html"], ["ts", "TypeScript", "/typescript-learning/typescript-learning.html"], ["ajs", "Advanced JS", "/advanced-javascript/advanced-javascript.html"], ["bs", "Bootstrap", "/bootstrap-learning/bootstrap-learning.html"], ["tw", "Tailwind", "/tailwind-learning/tailwind-learning.html"], ["react", "React", "/react-learning/react-learning.html"], ["vue", "Vue", "/vue-learning/vue-learning.html"], ["angular", "Angular", "/angular-learning/angular-learning.html"], ["com", "Computer", "/fundamentals/computer-basics/com.html"], ["prg", "Programming", "/fundamentals/programming-basics/prg.html"]];
+    var nav = document.createElement("nav"); nav.className = "fy-strip"; nav.setAttribute("aria-label", "Courses");
+    var sc = document.createElement("div"); sc.className = "fy-strip-sc";
+    C.forEach(function (c) { var a = document.createElement("a"); a.href = c[2]; a.textContent = c[1]; a.setAttribute("data-strip", c[0]); a.dir = "ltr"; sc.appendChild(a); });
+    var nx = document.createElement("button"); nx.type = "button"; nx.className = "fy-strip-next"; nx.setAttribute("aria-label", "Next");
+    nx.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+    function upd() { var max = sc.scrollWidth - sc.clientWidth - 2, pos = Math.abs(sc.scrollLeft); nx.hidden = max <= 0 || pos >= max; }
+    nx.addEventListener("click", function () { var rtl = getComputedStyle(sc).direction === "rtl"; sc.scrollBy({ left: (rtl ? -1 : 1) * sc.clientWidth * 0.8, behavior: "smooth" }); });
+    sc.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd);
+    nav.append(sc, nx); bar.appendChild(nav); upd(); setTimeout(upd, 400);
+  } catch (e) {}
+})();

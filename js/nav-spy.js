@@ -46,13 +46,6 @@
     setActive(map.length ? map[0].link : start);
   } else setActive(start);
 
-  /* hover preview */
-  links.forEach(function (l) {
-    l.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") place(l); });
-    l.addEventListener("focus", function () { place(l); });
-    l.addEventListener("blur", function () { place(cur); });
-  });
-  bar.addEventListener("pointerleave", function () { place(cur); });
   window.addEventListener("resize", function () { place(cur, true); });
   document.addEventListener("fayad:langchange", function () { setTimeout(function () { place(cur, true); }, 80); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(cur, true); });

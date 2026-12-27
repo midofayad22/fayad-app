@@ -92,6 +92,7 @@
     <script src="/js/home-tracks.js" defer></script>
     <script src="/js/home-hero.js" defer></script>
     <script src="/js/nav-menu.js" defer></script>
+    <script src="/js/home-learn.js" defer></script>
     <script src="/js/motion.js" defer></script>
   
     <link rel="stylesheet" href="/css/editorial.css" />
@@ -99,6 +100,7 @@
     <link rel="stylesheet" href="/css/pixel-mascot.css" />
     <link rel="stylesheet" href="/css/home-back.css" />
     <link rel="stylesheet" href="/css/home-stage.css" />
+    <link rel="stylesheet" href="/css/w3.css" />
   </head>
   <body class="fayad-page has-bn">
     <a class="fy-skip" href="#main" data-i18n="common.skip">تخطي إلى المحتوى</a>
@@ -144,6 +146,7 @@
               <a class="hm-cta" id="heroSignup" href="/login.html?mode=signup"><span data-i18n="h.signup">ابدأ التعلم</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
               <a class="hm-cta2 hm-cta-ghost" id="heroSignin" href="/login.html"><span data-i18n="h.signin">تسجيل الدخول</span></a>
             </div>
+            <ul class="hm-checks" data-for="guest" aria-label="FAYBIT"><li data-i18n="hk.1">تتبّع تقدّمك</li><li data-i18n="hk.2">بدون إعلانات</li><li data-i18n="hk.3">أمثلة تشغّلها بنفسك</li><li data-i18n="hk.4">تمارين واختبارات</li><li data-i18n="hk.5">ألعاب للتدريب</li><li data-i18n="hk.6">مختبر كود بالذكاء الاصطناعي</li></ul>
             <div class="hm-actions" data-for="user">
               <a class="hm-cta" id="heroCta" href="fundamentals/computer-basics/com.html"><span data-i18n="h.cta">ابدأ من الأساسيات</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </div>
@@ -189,20 +192,26 @@
         </div>
       </section>
 
-      <section id="courses" class="rd" aria-labelledby="coursesTitle">
-        <div class="hm-wrap rd-grid">
-          <header class="rd-head rv">
-            <p class="rd-kicker" data-i18n="rd.kicker">ابدأ من الأساسيات</p>
-            <h2 id="coursesTitle" data-i18n="tk.title">اختر مسارك</h2>
-            <p class="rd-sub" data-i18n="tk.sub">ابدأ من الأساسيات أو انتقل مباشرة إلى ما تحتاجه. تقدمك في كل مسار يُحفظ تلقائيًا.</p>
-            <a class="rd-btn" href="/paths/index.html"><span data-i18n="rd.btn.all">استعرض كل المسارات</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <section id="courses" class="ln" aria-labelledby="coursesTitle">
+        <div class="hm-wrap">
+          <header class="ln-head rv">
+            <p class="ln-k" data-i18n="ln.k">الدروس</p>
+            <h2 id="coursesTitle" data-i18n="ln.t">ماذا تريد أن تتعلّم؟</h2>
+            <p class="ln-d" data-i18n="ln.d">اختر لغة أو أداة وابدأ فورًا. كل درس فيه أمثلة تعمل وتمارين واختبار.</p>
           </header>
-          <div class="rt-grid rv">
-            <a class="rt" href="/paths/index.html#stage-1"><span class="rt-n">1</span><span class="rt-tx"><strong data-i18n="st.1.s">الأساسيات</strong><small data-i18n="st.1.d">افهم كيف يعمل الحاسوب وكيف يفكر المبرمج قبل أي لغة.</small><em data-stage-meta="com,prg"></em></span><span class="rt-ics"><span class="rt-ic" data-course="com" data-ic="com" aria-hidden="true"></span><span class="rt-ic" data-course="prg" data-ic="prg" aria-hidden="true"></span></span></a>
-            <a class="rt" href="/paths/index.html#stage-2"><span class="rt-n">2</span><span class="rt-tx"><strong data-i18n="st.2.s">أساسيات الويب</strong><small data-i18n="st.2.d">ابنِ الصفحة وصمّمها وأضف التفاعل: HTML وCSS وJavaScript.</small><em data-stage-meta="html,css,js"></em></span><span class="rt-ics"><span class="rt-ic" data-course="html" data-ic="html" aria-hidden="true"></span><span class="rt-ic" data-course="css" data-ic="css" aria-hidden="true"></span><span class="rt-ic" data-course="js" data-ic="js" aria-hidden="true"></span></span></a>
-            <a class="rt" href="/paths/index.html#stage-3"><span class="rt-n">3</span><span class="rt-tx"><strong data-i18n="st.3.s">تعمّق</strong><small data-i18n="st.3.d">JavaScript المتقدم وTypeScript، وأطر CSS الجاهزة لتسريع العمل.</small><em data-stage-meta="ajs,ts,bs,tw"></em></span><span class="rt-ics"><span class="rt-ic" data-course="ajs" data-ic="ajs" aria-hidden="true"></span><span class="rt-ic" data-course="ts" data-ic="ts" aria-hidden="true"></span><span class="rt-ic" data-course="bs" data-ic="bs" aria-hidden="true"></span><span class="rt-ic" data-course="tw" data-ic="tw" aria-hidden="true"></span></span></a>
-            <a class="rt" href="/paths/index.html#stage-4"><span class="rt-n">4</span><span class="rt-tx"><strong data-i18n="st.4.s">أطر العمل</strong><small data-i18n="st.4.d">ابنِ واجهات كاملة بإطار حديث: اختر React أو Vue أو Angular.</small><em data-stage-meta="angular,react,vue"></em></span><span class="rt-ics"><span class="rt-ic" data-course="angular" data-ic="angular" aria-hidden="true"></span><span class="rt-ic" data-course="react" data-ic="react" aria-hidden="true"></span><span class="rt-ic" data-course="vue" data-ic="vue" aria-hidden="true"></span></span></a>
-            </div>
+          <div class="ln-bar rv">
+            <button type="button" class="ln-arrow ln-prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <div class="ln-chips" id="lnChips" role="tablist" dir="ltr"><a class="ln-chip" role="tab" data-c="html" data-course="html" href="/html-learning/html-learning.html"><span class="ln-ic" data-ic="html" aria-hidden="true"></span><span>HTML</span></a><a class="ln-chip" role="tab" data-c="css" data-course="css" href="/css-learning/css-learning.html"><span class="ln-ic" data-ic="css" aria-hidden="true"></span><span>CSS</span></a><a class="ln-chip" role="tab" data-c="js" data-course="js" href="/javascript-learning/javascript-learning.html"><span class="ln-ic" data-ic="js" aria-hidden="true"></span><span>JavaScript</span></a><a class="ln-chip" role="tab" data-c="ts" data-course="ts" href="/typescript-learning/typescript-learning.html"><span class="ln-ic" data-ic="ts" aria-hidden="true"></span><span>TypeScript</span></a><a class="ln-chip" role="tab" data-c="ajs" data-course="ajs" href="/advanced-javascript/advanced-javascript.html"><span class="ln-ic" data-ic="ajs" aria-hidden="true"></span><span>Advanced JS</span></a><a class="ln-chip" role="tab" data-c="bs" data-course="bs" href="/bootstrap-learning/bootstrap-learning.html"><span class="ln-ic" data-ic="bs" aria-hidden="true"></span><span>Bootstrap</span></a><a class="ln-chip" role="tab" data-c="tw" data-course="tw" href="/tailwind-learning/tailwind-learning.html"><span class="ln-ic" data-ic="tw" aria-hidden="true"></span><span>Tailwind</span></a><a class="ln-chip" role="tab" data-c="react" data-course="react" href="/react-learning/react-learning.html"><span class="ln-ic" data-ic="react" aria-hidden="true"></span><span>React</span></a><a class="ln-chip" role="tab" data-c="vue" data-course="vue" href="/vue-learning/vue-learning.html"><span class="ln-ic" data-ic="vue" aria-hidden="true"></span><span>Vue</span></a><a class="ln-chip" role="tab" data-c="angular" data-course="angular" href="/angular-learning/angular-learning.html"><span class="ln-ic" data-ic="angular" aria-hidden="true"></span><span>Angular</span></a><a class="ln-chip" role="tab" data-c="com" data-course="com" href="/fundamentals/computer-basics/com.html"><span class="ln-ic" data-ic="com" aria-hidden="true"></span><span>Computer</span></a><a class="ln-chip" role="tab" data-c="prg" data-course="prg" href="/fundamentals/programming-basics/prg.html"><span class="ln-ic" data-ic="prg" aria-hidden="true"></span><span>Programming</span></a></div>
+            <button type="button" class="ln-arrow ln-next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="ln-card rv" id="lnCard">
+            <div class="ln-win" dir="ltr"><span class="ln-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ln-file" id="lnFile">HTML example</span></div>
+            <pre class="ln-code" dir="ltr" id="lnCode" tabindex="0"><code></code></pre>
+          </div>
+          <div class="ln-act rv">
+            <a class="ln-go" id="lnGo" href="/html-learning/html-learning.html"><span id="lnGoT"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="ln-all" href="/paths/index.html"><span data-i18n="ln.all">خريطة المسارات الكاملة</span></a>
+          </div>
         </div>
       </section>
 

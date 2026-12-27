@@ -56,7 +56,7 @@
  "rc.go": "ابدأ الآن",
  "pt.kicker": "خريطة التعلّم",
  "pt.h1": "المسارات",
- "pt.lead": "ابدأ من المرحلة الأولى أو ادخل مباشرة على المسار الذي تحتاجه. تقدّمك في كل مسار يُحفظ تلقائيًا.",
+ "pt.lead": "اختر المسار الذي تحتاجه وابدأ. المراحل مرتّبة، لكن يمكنك الدخول من أي مسار.",
  "pt.tabs": "المراحل",
  "pt.s.tracks": "مسارًا",
  "pt.s.lessons": "درسًا",
@@ -160,7 +160,7 @@
  "nav.label": "Main navigation",
  "pt.kicker": "Learning map",
  "pt.h1": "Courses",
- "pt.lead": "Start at the first stage or jump straight to the course you need. Your progress in each course is saved automatically.",
+ "pt.lead": "Pick the course you need and start. The stages are ordered, but you can enter at any course.",
  "pt.tabs": "Stages",
  "pt.s.tracks": "courses",
  "pt.s.lessons": "lessons",
@@ -236,31 +236,6 @@
   function paint() { fill(); progress(); }
   paint();
 
-  /* stage spy + entrance animation: one IntersectionObserver, indicator moves by transform only */
-  var tabs = $$(".pt-tabs a"), ind = document.querySelector(".pt-tab-ind"), stages = $$(".pt-stage"), tabsIn = document.querySelector(".pt-tabs-in");
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var current = 0;
-  function moveInd(a) {
-    if (!a || !ind) return;
-    ind.style.width = a.offsetWidth + "px";
-    ind.style.transform = "translateX(" + a.offsetLeft + "px)";
-    if (tabsIn.scrollWidth > tabsIn.clientWidth) a.scrollIntoView({ inline: "center", block: "nearest", behavior: reduce ? "auto" : "smooth" });
-  }
-  function setOn(n) {
-    if (n === current) return; current = n;
-    tabs.forEach(function (a) { var on = a.getAttribute("data-tab") === String(n); a.classList.toggle("is-on", on); if (on) { a.setAttribute("aria-current", "true"); moveInd(a); } else a.removeAttribute("aria-current"); });
-  }
-  if (!reduce && "IntersectionObserver" in window) document.documentElement.classList.add("pt-anim");
-  if ("IntersectionObserver" in window) {
-    var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); seen.unobserve(e.target); } }); }, { rootMargin: "0px 0px -12% 0px", threshold: 0.05 });
-    var spy = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) setOn(+e.target.id.replace("stage-", "")); });
-    }, { rootMargin: "-35% 0px -55% 0px" });
-    stages.forEach(function (s) { seen.observe(s); spy.observe(s); });
-  } else stages.forEach(function (s) { s.classList.add("is-in"); });
-  window.addEventListener("resize", function () { var a = tabs[current - 1]; if (a) moveInd(a); });
-  document.addEventListener("fayad:langchange", function () { setTimeout(function () { var a = tabs[current - 1]; if (a) moveInd(a); }, 60); });
-  setOn(1); var first = tabs[0]; if (first) setTimeout(function () { moveInd(first); }, 0);
   document.addEventListener("fayad:langchange", function () { setTimeout(paint, 0); });
   window.addEventListener("pageshow", progress);
 })();

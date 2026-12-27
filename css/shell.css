@@ -610,3 +610,20 @@ header.navbar .nav-link, header.navbar .nav-link span { white-space: nowrap; }
   header.navbar .nav-link::after, header.navbar .nav-link:hover::after, header.navbar .nav-link.active::after { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) { header.navbar .nav-links > .nv-ind { transition: none; } }
+
+/* ===== course strip (shell): dark slate band under the navbar, same in both themes ===== */
+html.fy-hasstrip { --nav-bar: 60px; --nav-height: 104px !important; }
+@media (min-width: 900px) { html.fy-hasstrip { --nav-bar: 64px; --nav-height: 108px !important; } }
+html.fy-hasstrip header.navbar { height: var(--nav-bar) !important; min-height: 0; }
+.fy-strip { position: absolute; inset-inline: 0; top: 100%; height: 44px; display: flex; align-items: stretch; background: #0f2a30; border-bottom: 1px solid rgba(255,255,255,.06); direction: ltr; z-index: 1; }
+html[dir="rtl"] .fy-strip { direction: ltr; }
+.fy-strip-sc { flex: 1; display: flex; align-items: stretch; overflow-x: auto; scrollbar-width: none; padding-inline: max(8px, calc((100vw - 1280px) / 2 + 12px)); }
+.fy-strip-sc::-webkit-scrollbar { display: none; }
+.fy-strip a { flex: none; display: inline-flex; align-items: center; padding: 0 16px; color: #e7e9f0; font: 600 .8125rem/1 var(--fy-font-en, system-ui, sans-serif); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; position: relative; transition: background-color .16s ease, color .16s ease; }
+.fy-strip a:hover { background: #1a424b; color: #fff; }
+.fy-strip a.on, .fy-strip a[aria-current] { color: #2dd4bf; }
+.fy-strip a:focus-visible { outline: 2px solid #2dd4bf; outline-offset: -2px; }
+.fy-strip-next { position: absolute; inset-block: 0; right: 0; width: 44px; border: 0; background: linear-gradient(to right, transparent, #0f2a30 40%); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.fy-strip-next[hidden] { display: none; }
+@media (max-width: 899px) { .fy-strip a { padding: 0 13px; font-size: .75rem; } }
+@media print { .fy-strip { display: none; } }
