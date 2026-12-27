@@ -99,10 +99,17 @@ test("Layout Harbor: two parts on the map, and the simulator writes copyable cod
   assert.equal(await page.locator(".fqg-part").count(), 2);
   assert.match(await page.locator("h1").textContent(), /Layout Harbor/);
   await page.click("#fqTabLab");
-  await page.selectOption("#lf-jc", "space-between"); await page.selectOption("#lf-dir", "column");
+  await page.click('[data-prop="jc"][data-v="space-between"]'); await page.click('[data-prop="dir"][data-v="column"]');
   let code = await page.locator(".lab-pane:not([hidden]) .lab-code").first().textContent();
   assert.match(code, /display: flex;/); assert.match(code, /flex-direction: column;/); assert.match(code, /justify-content: space-between;/);
+  // limits and pickers: 30 items, a fixed number per line, 12 grid columns
+  await page.click('[data-prop="per"][data-v="4"]');
+  await page.locator(".lab-pane:not([hidden]) .lab-slider input").first().fill("30");
+  assert.equal(await page.locator(".lab-flexstage .lab-box").count(), 30);
+  assert.match(await page.locator(".lab-pane:not([hidden]) .lab-code").first().textContent(), /flex: 0 0 calc\(\(100% - 30px\) \/ 4\);/);
   await page.click('.lab-tab[data-k="grid"]');
+  await page.click('.lab-chip[data-p="twelve"]');
+  assert.match(await page.locator(".lab-pane:not([hidden]) .lab-code").first().textContent(), /repeat\(12, 1fr\)/);
   await page.click('.lab-chip[data-p="grail"]');
   code = await page.locator(".lab-pane:not([hidden]) .lab-code").first().textContent();
   assert.match(code, /display: grid;/); assert.match(code, /grid-template-areas:/); assert.match(code, /"head head head"/); assert.match(code, /"nav main side"/); assert.match(code, /grid-area: foot;/);

@@ -142,9 +142,9 @@ export function boardHtml(level) {
   return `<div class="dock">${Array.from({ length: level.items }, (_, i) => `<div class="crate c${i + 1}">${L[i]}</div>`).join("")}</div>`;
 }
 export function baseCss(level) {
-  const colors = ["#22d3ee", "#f4c95d", "#f472b6", "#a3e635", "#fb923c", "#c4b5fd", "#5eead4", "#fda4af", "#93c5fd"];
-  return `*{box-sizing:border-box}html,body{margin:0}body{padding:10px;background:#0b1a2a}
-.dock{width:300px;height:180px;border:2px dashed #3d6c92;border-radius:10px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 20px,transparent 20px 40px)}
-.crate{display:grid;place-items:center;font:800 15px system-ui,sans-serif;color:#0b1a2a;border-radius:6px;box-shadow:inset 0 -5px rgba(0,0,0,.25),inset 0 2px rgba(255,255,255,.35)}
+  const colors = ["#2dd4bf", "#f4c95d", "#f472b6", "#a3e635", "#fb923c", "#c4b5fd", "#5eead4", "#fda4af", "#93c5fd"];
+  return `*{box-sizing:border-box}html,body{margin:0}body{padding:10px;background:#0b1317}
+.dock{width:300px;height:180px;border:2px dashed #2f6a6c;border-radius:10px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 20px,transparent 20px 40px)}
+.crate{display:grid;place-items:center;font:800 15px system-ui,sans-serif;color:#08171a;border-radius:6px;box-shadow:inset 0 -5px rgba(0,0,0,.25),inset 0 2px rgba(255,255,255,.35)}
 ${Array.from({ length: level.items }, (_, i) => { const [w, h] = (level.sizes && level.sizes[i]) || [null, null]; return `.c${i + 1}{${w != null ? `width:${w}px;` : ""}${h != null ? `height:${h}px;` : ""}background:${colors[i]}}`; }).join("")}`;
 }

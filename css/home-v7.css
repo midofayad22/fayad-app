@@ -1,16 +1,13 @@
-/* FAYBIT home v7: one section per screen, brand-coloured course picker, redesigned game cards. Loaded after w3.css (index only). */
+/* FAYBIT home v7: full-height first screen, brand-coloured course picker, redesigned game cards. Loaded after w3.css (index only). */
 
-/* ===== one screen per section ===== */
-html:has(#main > #home.hm-hero) { scroll-snap-type: y proximity; scroll-padding-top: var(--nav-height, 64px); }
-html body #main > :is(#home, #courses, #games, #lab) { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; scroll-snap-align: start; scroll-margin-top: var(--nav-height, 64px);
-  min-height: calc(100vh - var(--nav-height, 64px)); min-height: calc(100svh - var(--nav-height, 64px)); padding-block: clamp(24px, 4vh, 56px) !important; }
-html body #main > #home.hm-hero { padding-block-start: calc(var(--nav-height, 64px) + clamp(20px, 3vh, 40px)) !important; min-height: 100vh !important; min-height: 100svh !important; scroll-margin-top: 0; }
+/* ===== the first screen fills the window; every section after it is as tall as its content ===== */
+html body #main > #home.hm-hero { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; min-height: 100vh !important; min-height: 100svh !important; padding-block: calc(var(--nav-height, 64px) + clamp(20px, 3vh, 40px)) clamp(24px, 4vh, 56px) !important; }
+html body #main > :is(#courses, #games, #lab) { padding-block: clamp(48px, 7vw, 96px) !important; min-height: 0 !important; scroll-margin-top: var(--nav-height, 64px); }
 html body #main > section > .hm-wrap { width: min(1200px, 100% - 2 * clamp(16px, 4vw, 40px)); margin-inline: auto; padding-inline: 0; }
-.ft { scroll-snap-align: end; }
 
 /* ===== course picker: the chosen language keeps its own colour ===== */
 #courses .ln-head { margin-bottom: clamp(14px, 2.4vh, 28px); }
-#courses .ln-code { max-height: min(300px, 34svh); overflow: auto; }
+#courses .ln-code { overflow: auto; }
 html body #courses .ln-chip.is-on { background: color-mix(in srgb, var(--fy-course) 16%, var(--fy-surface)); border-color: var(--fy-course); color: var(--fy-text); box-shadow: 0 0 0 1px var(--fy-course) inset; }
 html body #courses .ln-chip.is-on .ln-ic { background: var(--fy-course); color: var(--fy-course-on, #fff); }
 #courses .ln-chip:hover { border-color: var(--fy-course); }
@@ -18,10 +15,15 @@ html body #courses .ln-chip.is-on .ln-ic { background: var(--fy-course); color: 
 #courses .ln-card { border-top: 3px solid var(--fy-course, var(--fy-brand)); transition: border-color .3s ease; }
 html body #courses .ln-go { background: var(--fy-course, var(--fy-brand)); color: var(--fy-course-on, var(--fy-on-brand)); transition: background-color .3s ease, color .3s ease, filter .3s ease; }
 #courses .ln-go:hover { filter: brightness(1.07); }
-#courses .ln-act { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 12px; }
-html body #courses .ln-all { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 1px solid var(--fy-border-strong); border-radius: 10px; background: var(--fy-surface); color: var(--fy-text); font-weight: 700; text-decoration: none; transition: border-color .3s ease, background-color .3s ease; }
-html body #courses .ln-all:hover { border-color: var(--fy-brand); background: color-mix(in srgb, var(--fy-brand) 8%, var(--fy-surface)); color: var(--fy-text); }
+#courses .ln-card { overflow: hidden; }
+html body #courses .ln-act { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 14px 16px; border-top: 1px solid var(--fy-border); background: var(--fy-surface-2); }
+html body #courses .ln-act > a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; margin: 0; padding: 0 22px; border-radius: 12px; font-weight: 700; text-decoration: none; }
+html body #courses .ln-all { border: 1px solid var(--fy-border-strong); background: transparent; color: var(--fy-text); transition: border-color .3s ease, background-color .3s ease; }
+html body #courses .ln-all:hover { border-color: var(--fy-brand); background: color-mix(in srgb, var(--fy-brand) 8%, transparent); color: var(--fy-text); }
 #courses .ln-all svg { width: 20px; height: 20px; color: var(--fy-brand); }
+
+/* one button shape on the whole page */
+html body #main :is(.rd-btn, .ln-go, .ln-all, .gc-play, .hm-btn) { border-radius: 12px !important; }
 
 /* ===== games: four wide cards, a picture panel beside the text ===== */
 html body #games .gm-grid { display: block !important; }
@@ -43,7 +45,6 @@ html body #games .gc .gc-play { grid-row: 5; justify-self: end; display: inline-
 
 /* ===== phones: each section is its own app screen ===== */
 @media (max-width: 899px) {
-  html body #main > :is(#courses, #games, #lab) { min-height: calc(100svh - var(--nav-height, 64px) - 66px); padding-block: 18px !important; }
   html body #main > #home.hm-hero { min-height: calc(100svh - 66px) !important; }
   html body #games .gm-cards { gap: 10px !important; }
   html body #games .gc { display: flex !important; flex-direction: column; gap: 4px; padding: 8px !important; }
@@ -55,41 +56,21 @@ html body #games .gc .gc-play { grid-row: 5; justify-self: end; display: inline-
   html body #games .gc .gc-title { order: 1; font-size: .92rem; padding-top: 4px; min-height: 2.5em; }
   html body #games .gc .gc-prog { order: 2; margin-top: auto !important; }
   html body #games .gc .gc-play { justify-self: stretch; align-self: stretch; justify-content: center; }
-  html body #games .gm-head .rd-sub { display: none; }
   html body #lab .lb-demo { display: none !important; }
   #courses .ln-d { font-size: .9rem; }
-  #courses .ln-code { max-height: 30svh; font-size: .8rem; }
+  #courses .ln-code { font-size: .8rem; }
 }
-@media (prefers-reduced-motion: reduce) { html:has(#main > #home.hm-hero) { scroll-snap-type: none; } }
 html body #games .gm-head .rd-kicker { justify-content: center; }
-@media (min-width: 900px) and (max-height: 860px) {
-  html body #games .gm-head h2 { font-size: 1.8rem; }
-  html body #games .gc .gc-vis { min-height: 130px; }
-  html body #games .gm-head { margin-bottom: 14px; }
-}
 @media (max-width: 899px) {
   html body .bt { display: none; } /* it sat on top of the buttons; the home tab already returns to the top */
   html body #games .gc .gc-desc, html body #games .gc .gc-lv { display: none !important; }
   html body #games .gm-head { margin-bottom: 12px; }
-  #courses .ln-d { display: none; }
   #courses .ln-head { margin-bottom: 10px; }
-  #courses .ln-code { max-height: 27svh; }
   #courses .ln-bar { margin-bottom: 10px; }
-  #courses .ln-act { margin-top: 12px; flex-direction: column; gap: 8px; }
-  html body #courses .ln-go, html body #courses .ln-all { justify-content: center; min-height: 44px; margin: 0; }
+  html body #courses .ln-act { flex-direction: column; align-items: stretch; gap: 10px; }
 }
-@media (max-width: 420px) and (max-height: 700px) { #courses .ln-code { max-height: 22svh; } html body #games .gc .gc-vis { display: none !important; } }
 html body #games .gc .gc-prog, html body #games .gc .gc-prog * { color: var(--fy-text-soft) !important; }
-@media (min-width: 900px) and (max-height: 860px) {
-  html body #main > #lab { padding-block: 14px !important; }
-  html body #lab .lb-head h2 { font-size: 2rem; line-height: 1.2; }
-  html body #lab .lb-feat { gap: 8px; margin-block: 12px; }
-}
 html body #games .gc .gc-prog > * { margin-inline: 0 !important; padding-inline: 0 !important; }
-@media (min-width: 900px) and (max-height: 860px) {
-  html body #games .gm-head .rd-sub { margin-block: 0 6px; }
-  html body #games .gm-head .rd-kicker { margin-bottom: 4px; }
-  html body #games .gm-head .rd-btn { min-height: 38px; padding-block: 6px; }
-  html body #games .gc .gc-vis { min-height: 112px; }
-  html body #main > #games { padding-block: 12px !important; }
-}
+html body #games .gm-head { display: flex !important; flex-direction: column; align-items: center; }
+html body #games .gm-head .rd-btn { align-self: center; margin-inline: auto; }
+@media (max-width: 899px) { html body #games .gc .gc-title, html body #games .gc .gc-prog { text-align: center; } html body #games .gm-head .rd-sub { display: block; } }
