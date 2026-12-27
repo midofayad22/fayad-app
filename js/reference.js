@@ -12,8 +12,8 @@
       "rf.kicker": "مختبر الكود", "rf.chat.t": "المحادثة", "rf.chat.new": "محادثة جديدة", "rf.h1": "ابحث، اطلب، وخُذ الكود جاهزًا",
       "rf.lead": "مرجع HTML وCSS وJavaScript بأمثلة تعمل، ومساعد يكتب لك الكود حسب طلبك مع معاينة ونسخ بضغطة.",
       "rf.m.ref": "المرجع السريع", "rf.m.ask": "اطلب كود", "rf.m.ask.s": "صف ما تريده بالعربية أو الإنجليزية ويكتب لك المساعد الكود مع معاينة حيّة", "rf.m.ref.s": "ابحث عن أي وسم أو خاصية أو دالة، واحصل على شرح قصير ومثال تشغّله",
-      "rf.search.l": "ابحث في المرجع", "rf.search.p": "ابحث: flex, fetch, <a>, margin…", "rf.clear": "مسح",
-      "rf.idle.h": "ابدأ من قسم أو اكتب ما تبحث عنه", "rf.cat.n": "{n} مدخلًا", "rf.pop": "الأكثر بحثًا", "rf.chat.h": "ماذا تريد أن تبني اليوم؟", "rf.chat.sub": "صف الشكل أو الوظيفة بالعربية أو الإنجليزية، وسأكتب لك الكود مع معاينة حيّة.", "rf.send": "إرسال", "rf.mic": "إدخال صوتي", "rf.mic.on": "أتحدث الآن… أنا أسمعك", "rf.thinking": "أكتب الكود…", "rf.done": "تفضّل، هذا ما طلبته.", "rf.done.local": "هذا قالب جاهز من FAYBIT يناسب طلبك.", "rf.game.t": "تتعلم Grid وFlexbox بالتجربة؟", "rf.game.d": "العب Layout Harbor: 58 مرحلة ومحاكي يكتب لك الكود.", "rf.game.go": "افتح اللعبة",
+      "rf.search.l": "ابحث في المرجع", "rf.search.p": "ابحث عن وسم أو خاصية أو دالة…", "rf.clear": "مسح",
+      "rf.idle.h": "ابدأ من قسم أو اكتب ما تبحث عنه", "rf.cat.n": "{n} مدخلًا", "rf.pop": "الأكثر بحثًا", "rf.chat.h": "ماذا تريد أن تبني اليوم؟", "rf.chat.sub": "صف الشكل أو الوظيفة بالعربية أو الإنجليزية، وسأكتب لك الكود مع معاينة حيّة.", "rf.send": "إرسال", "rf.mic": "إدخال صوتي", "rf.mic.on": "أتحدث الآن… أنا أسمعك", "rf.thinking": "أكتب الكود…", "rf.done": "تفضّل، هذا ما طلبته.", "rf.done.local": "هذا قالب جاهز من FAYBIT يناسب طلبك.", "rf.game.t": "محاكي Flexbox وGrid يكتب لك الكود", "rf.game.d": "غيّر الإعدادات، شاهد الصناديق تتحرك فورًا، وانسخ كود CSS الجاهز.", "rf.game.go": "افتح المحاكي",
       "rf.cat.html": "وسوم الصفحة وهيكلها", "rf.cat.css": "الشكل والتخطيط والحركة", "rf.cat.js": "المنطق والبيانات والتفاعل",
       "rf.count": "{n} نتيجة", "rf.back": "كل الأقسام", "rf.copy": "نسخ الكود", "rf.copied": "تم النسخ ✓", "rf.run": "تشغيل", "rf.preview": "معاينة", "rf.noout": "(لا يوجد ناتج)",
       "rf.close": "إغلاق", "rf.dev.d": "كمبيوتر", "rf.dev.p": "هاتف", "rf.quota": "متبقي {n} من {m} رسالة اليوم", "rf.quota.t": "رصيدك المجاني اليومي من رسائل المساعد. يتجدد كل يوم.", "rf.quota.out": "انتهى رصيد المساعد اليوم، وهذا قالب جاهز من FAYBIT. يتجدد رصيدك غدًا.", "rf.rate": "طلبات كثيرة في وقت قصير. انتظر دقيقة ثم أعد المحاولة.",
@@ -29,8 +29,8 @@
       "rf.kicker": "Code Lab", "rf.chat.t": "Conversation", "rf.chat.new": "New chat", "rf.h1": "Search, ask, and take the code ready-made",
       "rf.lead": "An HTML, CSS and JavaScript reference with working examples, and an assistant that writes code from your request, with a preview and one-click copy.",
       "rf.m.ref": "Quick reference", "rf.m.ask": "Ask for code", "rf.m.ask.s": "Describe it in Arabic or English and the assistant writes the code with a live preview", "rf.m.ref.s": "Look up any tag, property or function and get a short explanation with a runnable example",
-      "rf.search.l": "Search the reference", "rf.search.p": "Search: flex, fetch, <a>, margin…", "rf.clear": "Clear",
-      "rf.idle.h": "Pick a section or type what you need", "rf.cat.n": "{n} entries", "rf.pop": "Popular", "rf.chat.h": "What do you want to build today?", "rf.chat.sub": "Describe the look or the behaviour in Arabic or English and I will write the code with a live preview.", "rf.send": "Send", "rf.mic": "Voice input", "rf.mic.on": "Listening… go ahead", "rf.thinking": "Writing the code…", "rf.done": "Here you go.", "rf.done.local": "A ready-made FAYBIT template that matches your request.", "rf.game.t": "Learning Grid and Flexbox by doing?", "rf.game.d": "Play Layout Harbor: 58 levels and a simulator that writes the code for you.", "rf.game.go": "Open the game",
+      "rf.search.l": "Search the reference", "rf.search.p": "Search a tag, property or method…", "rf.clear": "Clear",
+      "rf.idle.h": "Pick a section or type what you need", "rf.cat.n": "{n} entries", "rf.pop": "Popular", "rf.chat.h": "What do you want to build today?", "rf.chat.sub": "Describe the look or the behaviour in Arabic or English and I will write the code with a live preview.", "rf.send": "Send", "rf.mic": "Voice input", "rf.mic.on": "Listening… go ahead", "rf.thinking": "Writing the code…", "rf.done": "Here you go.", "rf.done.local": "A ready-made FAYBIT template that matches your request.", "rf.game.t": "A Flexbox & Grid simulator that writes the code", "rf.game.d": "Change the settings, watch the boxes move, and copy the ready CSS.", "rf.game.go": "Open the simulator",
       "rf.cat.html": "Page elements and structure", "rf.cat.css": "Look, layout and motion", "rf.cat.js": "Logic, data and interaction",
       "rf.count": "{n} results", "rf.back": "All sections", "rf.copy": "Copy code", "rf.copied": "Copied ✓", "rf.run": "Run", "rf.preview": "Preview", "rf.noout": "(no output)",
       "rf.close": "Close", "rf.dev.d": "Desktop", "rf.dev.p": "Phone", "rf.quota": "{n} of {m} messages left today", "rf.quota.t": "Your free daily allowance of assistant messages. It resets every day.", "rf.quota.out": "Today's assistant allowance is used up, so this is a ready-made FAYBIT template. It resets tomorrow.", "rf.rate": "Too many requests in a short time. Wait a minute and try again.",
@@ -148,8 +148,8 @@
         c.appendChild(pop); grid.appendChild(c);
       });
       r.idle.appendChild(grid);
-      var g = el("a", "rf-game"); g.href = "/play/flex-quest.html";
-      var gt = el("span", "rf-game-t"); gt.append(el("strong", null, tr("rf.game.t")), el("span", null, tr("rf.game.d")));
+      var g = el("a", "rf-game"); g.href = "/play/flex-quest.html#lab";
+      var gi = el("span", "rf-game-ic"); gi.setAttribute("aria-hidden", "true"); gi.innerHTML = "<i></i><i></i><i></i><i></i>"; g.appendChild(gi); var gt = el("span", "rf-game-t"); gt.append(el("strong", null, tr("rf.game.t")), el("span", null, tr("rf.game.d")));
       g.append(gt, el("span", "rf-game-go", tr("rf.game.go"))); r.idle.appendChild(g); return;
     }
     var items = DATA.filter(matches);
@@ -180,6 +180,7 @@
   }
   function ico(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
   var IC = {
+    btn: '<rect x="3" y="8" width="18" height="8" rx="4"/><path d="M8 12h8"/>', card: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 12h14M8 16h5"/>', nav: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9.5h18M6 7.3h1"/>', form: '<path d="M4 6h16M4 12h16M4 18h9"/><circle cx="18" cy="18" r="2"/>',
     mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', up: '<path d="M12 19V5M6 11l6-6 6 6"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
     code: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>', desk: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>', phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
     copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>', dl: '<path d="M12 4v11m-5-4l5 5 5-5M5 20h14"/>', spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>', chev: '<path d="M9 6l6 6-6 6"/>', eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', check: '<path d="M5 12.5l4.5 4.5L19 7"/>'
@@ -200,7 +201,7 @@
     var row = el("div", "cl-row"), meter = el("div", "cl-meter"); meter.innerHTML = '<span class="cl-mt"></span><i><b></b></i>';
     var mic = iconBtn("cl-ib cl-mic", IC.mic, tr("rf.mic")), go = iconBtn("cl-ib cl-send rf-go", IC.up, tr("rf.send")); go.type = "submit";
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) mic.hidden = true;
-    row.append(meter, mic, go); var hintEl = el("p", "cl-hint"); hintEl.hidden = true; hintEl.setAttribute("role", "status"); comp.append(ta, hintEl, row);
+    row.append(mic, meter, go); var hintEl = el("p", "cl-hint"); hintEl.hidden = true; hintEl.setAttribute("role", "status"); comp.append(ta, hintEl, row);
     var sug = el("div", "cl-sug"), foot = el("p", "cl-foot", tr("rf.ask.note"));
     var top = el("div", "cl-top"), topT = el("span", "cl-top-t", tr("rf.chat.t")), nw = el("button", "cl-new"); nw.type = "button"; nw.innerHTML = ico('<path d="M12 5v14M5 12h14"/>') + '<span></span>'; nw.querySelector("span").textContent = tr("rf.chat.new");
     top.append(topT, nw);
@@ -249,7 +250,7 @@
   }
   function renderSug() {
     ui.sug.textContent = "";
-    TL.examples[L()].slice(0, 4).forEach(function (x) { var b = el("button", "cl-chip"); b.type = "button"; b.innerHTML = '<span class="cl-ci">' + ico(IC.spark) + "</span><span></span>"; b.lastChild.textContent = x; b.addEventListener("click", function () { send(x); }); ui.sug.appendChild(b); });
+    TL.examples[L()].slice(0, 4).forEach(function (x, i) { var b = el("button", "cl-chip"); b.type = "button"; b.innerHTML = '<span class="cl-ci">' + ico([IC.btn, IC.card, IC.nav, IC.form][i] || IC.spark) + "</span><span></span>"; b.lastChild.textContent = x; b.addEventListener("click", function () { send(x); }); ui.sug.appendChild(b); });
   }
   function setView(v) { chat.view = v; ui.bp.setAttribute("aria-selected", v === "p" ? "true" : "false"); ui.bc.setAttribute("aria-selected", v === "c" ? "true" : "false"); ui.prev.hidden = v !== "p"; ui.cv.hidden = v !== "c"; ui.art.setAttribute("data-view", v); }
   function setDev(d) { chat.dev = d; ui.bd.setAttribute("aria-pressed", d === "d" ? "true" : "false"); ui.bph.setAttribute("aria-pressed", d === "p" ? "true" : "false"); ui.prev.setAttribute("data-dev", d); }

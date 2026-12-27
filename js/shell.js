@@ -213,6 +213,11 @@
   function preloadSearch() { loadSearch().then(function (m) { m.preload().catch(function () {}); }); }
   function openSearch(query) { return loadSearch().then(function (m) { return m.open({ query: query || "" }); }); }
   window.FAYAD.openSearch = openSearch;
+  /* fetch the (small) palette code when the browser is idle, so the first press dims the page and opens at once; the index still waits for intent */
+  (function idleSearch() {
+    function run() { (window.requestIdleCallback || function (f) { setTimeout(f, 900); })(function () { loadSearch().catch(function () { searchMod = null; }); }); }
+    if (document.readyState === "complete") run(); else window.addEventListener("load", run, { once: true });
+  })();
   document.addEventListener("keydown", function (e) {
     var k = e.key;
     var typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "") || (e.target && e.target.isContentEditable);
@@ -482,4 +487,20 @@
     sc.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd);
     nav.append(sc, nx); bar.appendChild(nav); upd(); setTimeout(upd, 400);
   } catch (e) {}
+})();
+
+/* ---- warm the next page: fetch a same-origin page as soon as the pointer or finger lands on its link ---- */
+(function () {
+  var seen = {}, n = 0, c = navigator.connection;
+  if (c && (c.saveData || /2g/.test(c.effectiveType || ""))) return;
+  function warm(e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || a.target === "_blank" || a.hasAttribute("download") || a.origin !== location.origin) return;
+    var url = a.pathname + a.search;
+    if (seen[url] || n >= 12 || a.pathname === location.pathname || !/(\.html|\/)$/.test(a.pathname)) return;
+    seen[url] = 1; n++;
+    var l = document.createElement("link"); l.rel = "prefetch"; l.href = url; document.head.appendChild(l);
+  }
+  document.addEventListener("pointerover", warm, { passive: true });
+  document.addEventListener("touchstart", warm, { passive: true });
 })();

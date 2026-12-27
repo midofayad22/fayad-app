@@ -150,11 +150,30 @@ function onKey(e) {
   else if (e.key === "Tab") { const f = [...root.querySelectorAll("input, button:not([hidden])")].filter((n) => n.offsetParent !== null); if (!f.length) return; const first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
 }
 
+/* Desktop: the palette grows out of the header search field itself (same place, then widens). Phones keep the full-screen sheet. */
+function visibleField() {
+  if (window.innerWidth <= 640) return null;
+  return [...document.querySelectorAll(".fy-search-field")].find((n) => { const r = n.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight; }) || null;
+}
+function place(animate) {
+  const field = root && visibleField(); if (!root) return;
+  const panel = root.querySelector(".sx-panel");
+  root.classList.toggle("sx-drop", !!field);
+  if (!field) { panel.removeAttribute("style"); return; }
+  const r = field.getBoundingClientRect(), vw = document.documentElement.clientWidth, width = Math.min(Math.max(r.width, 640), vw - 24);
+  const left = Math.min(Math.max(12, r.left + r.width / 2 - width / 2), vw - width - 12), top = Math.max(6, r.top - 4);
+  const set = (l, w) => { panel.style.left = l + "px"; panel.style.width = w + "px"; };
+  panel.style.top = top + "px"; panel.style.maxHeight = Math.min(640, window.innerHeight - top - 12) + "px";
+  if (animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) { panel.style.transition = "none"; set(r.left, r.width); panel.getBoundingClientRect(); panel.style.transition = ""; }
+  set(left, width);
+}
+window.addEventListener("resize", () => place(false));
+
 export async function open(opts = {}) {
   if (root) return;
   lastFocus = document.activeElement; ui = build(); document.body.classList.add("sx-lock"); state = { q: "", filter: "all", items: [], active: -1 };
+  root.classList.add("on"); place(true);
   ui.input.value = opts.query || ""; ui.clr.hidden = !ui.input.value; ui.input.focus({ preventScroll: true });
-  requestAnimationFrame(() => root && root.classList.add("on"));
   const t = S();
   if (!engine) {
     ui.body.replaceChildren(message(t.loading, "")); ui.body.firstChild.classList.add("sx-loading"); ui.status.textContent = t.loading;

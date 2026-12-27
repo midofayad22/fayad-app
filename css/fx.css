@@ -6,13 +6,10 @@ html[dir="rtl"] .fx-pre:not(.fx-in) { opacity: 0; transform: translateY(22px); }
 .fx-ripple-host { position: relative; overflow: hidden; }
 .fx-ripple { position: absolute; border-radius: 50%; background: currentColor; opacity: .22; transform: scale(0); pointer-events: none; animation: fx-rip .6s ease-out forwards; }
 @keyframes fx-rip { to { transform: scale(1); opacity: 0; } }
-/* Cross-page view transitions are off: they keep the PREVIOUS page frozen on screen until the next one is ready, which reads as a wrong UI for seconds on slow networks. */
-@view-transition { navigation: none; }
 @media (prefers-reduced-motion: reduce) {
   .fx-top { display: none; }
   .fx-pre { opacity: 1; transform: none; }
   .fx-in, .fx-lift { transition: none; }
-  @view-transition { navigation: none; }
 }
 
 
