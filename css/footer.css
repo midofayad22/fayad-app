@@ -1,76 +1,45 @@
-/* Footer v2 — modern, product-style: brand + three link columns, a quiet legal row, and the FAYBIT wordmark filling the base.
-   Loaded after home.css on pages that use the shared footer. Colours: brand teal + neutrals only. */
-.ft { position: relative; overflow: hidden; background: var(--fy-bg-soft); border-block-start: 1px solid var(--fy-border); padding: clamp(40px, 6vw, 72px) 0 0; }
-.ft-main { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); align-items: start; }
-.ft-brand { display: grid; gap: 16px; justify-items: start; }
-.ft-brand .ft-logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
-.ft-brand .ft-name { display: grid; gap: 2px; line-height: 1.2; }
-.ft-brand .ft-name small { font: 500 .74rem var(--fy-font-en); color: var(--fy-text-muted); letter-spacing: .06em; }
+/* Footer — one tidy system on every page that uses it: brand + three link columns on a shared baseline, then the pixel wordmark
+   whose letter pairs light up with "Learn. Build. Become.", then the rights line. Colours: brand teal + neutrals only. */
+.ft { background: var(--fy-bg-soft); border-block-start: 1px solid var(--fy-border); padding: clamp(36px, 5vw, 64px) 0 0; }
+.ft-main { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 28px clamp(20px, 3.5vw, 56px); align-items: start; text-align: start; }
+.ft-brand { display: grid; gap: 14px; justify-items: start; align-content: start; min-width: 0; }
+.ft-brand .ft-logo { display: inline-flex; align-items: center; gap: 10px; min-height: 36px; text-decoration: none; color: inherit; }
+.ft-brand .ft-name { line-height: 1.2; }
 .ft-tag { margin: 0; max-width: 34ch; color: var(--fy-text-soft); line-height: 1.8; font-size: var(--fy-text-sm); }
-.ft-social { display: flex; gap: 8px; }
-.ft-social a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--fy-border); background: var(--fy-surface); color: var(--fy-text-soft); transition: color .2s, border-color .2s, background-color .2s, transform .2s; }
+.ft-social { display: flex; flex-wrap: wrap; gap: 8px; }
+.ft-social a { --b: var(--fy-brand); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--fy-border); background: var(--fy-surface); color: var(--fy-text-soft); transition: color .3s ease, border-color .3s ease, background-color .3s ease, transform .3s ease; }
 .ft-social a svg { width: 18px; height: 18px; }
-.ft-social a:hover, .ft-social a:focus-visible { color: var(--fy-brand); border-color: var(--fy-brand); background: var(--fy-brand-soft); transform: translateY(-2px); outline: none; }
-.ft-col h3 { margin: 0 0 12px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--fy-text-muted); }
-.ft-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.ft-col a { display: inline-flex; align-items: center; min-height: 36px; color: var(--fy-text-soft); text-decoration: none; font-size: var(--fy-text-sm); border-radius: 8px; transition: color .15s, transform .2s; }
-.ft-col a:hover, .ft-col a:focus-visible { color: var(--fy-brand); transform: translateX(3px); outline: none; } html[dir="rtl"] .ft-col a:hover, html[dir="rtl"] .ft-col a:focus-visible { transform: translateX(-3px); }
+.ft-social a[aria-label="GitHub"] { --b: var(--fy-text); } .ft-social a[aria-label="LinkedIn"] { --b: #0a66c2; } .ft-social a[aria-label="Facebook"] { --b: #1877f2; } .ft-social a[aria-label="Instagram"] { --b: #c92a4b; }
+html[data-theme="dark"] .ft-social a[aria-label="LinkedIn"] { --b: #4aa3ff; } html[data-theme="dark"] .ft-social a[aria-label="Facebook"] { --b: #5b9cff; } html[data-theme="dark"] .ft-social a[aria-label="Instagram"] { --b: #ff7a93; }
+.ft-social a:hover, .ft-social a:focus-visible { color: var(--b); border-color: var(--b); background: color-mix(in srgb, var(--b) 12%, var(--fy-surface)); transform: translateY(-2px); outline: none; }
+.ft-col { min-width: 0; }
+.ft-col h3 { display: flex; align-items: center; min-height: 36px; margin: 0 0 8px; font-size: var(--fy-text-md); font-weight: 800; color: var(--fy-text); border-block-end: 1px solid var(--fy-border); }
+.ft-col ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.ft-col a { display: flex; align-items: center; min-height: 38px; color: var(--fy-text-soft); text-decoration: none; font-size: var(--fy-text-sm); line-height: 1.5; border-radius: 8px; transition: color .3s ease; }
+.ft-col a:hover, .ft-col a:focus-visible { color: var(--fy-brand); outline: none; }
 .ft a:focus-visible { box-shadow: var(--fy-focus); }
-.ft-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; margin-block-start: clamp(28px, 4vw, 48px); padding-block: 16px; border-block-start: 1px solid var(--fy-border); color: var(--fy-text-muted); font-size: var(--fy-text-xs, .8rem); }
+
+/* wordmark and motto share one 33-column grid (F5 · A5 · Y5 · B5 · I3 · T5), so every word sits exactly under its two letters */
+.ft-mark { width: min(560px, 100%); margin: clamp(32px, 4.5vw, 52px) auto 0; }
+.ft-word { display: grid; grid-template-columns: 5fr 5fr 5fr 5fr 3fr 5fr; column-gap: calc(100% / 33); }
+.ft-word span { display: block; min-width: 0; font: 800 clamp(2rem, 9vw, 4rem)/1 var(--fy-font-en, system-ui); text-align: center; color: var(--fy-brand); }
+.ft-word svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ft-word rect { fill: color-mix(in srgb, var(--fy-brand) 28%, var(--fy-bg-soft)); opacity: 0; transform: translateY(1.2px); transition: fill .45s ease, opacity .4s ease var(--d), transform .5s cubic-bezier(.2, .8, .2, 1) var(--d); }
+.ft-mark.is-in rect { opacity: 1; transform: none; }
+.ft-motto { display: grid; grid-template-columns: 11fr 11fr 9fr; column-gap: calc(100% / 33); margin: 12px 0 0; text-align: center; }
+.ft-motto b { font: 700 clamp(.85rem, 2.6vw, 1.05rem)/1.4 var(--fy-font-en, system-ui); color: var(--fy-text-muted); border-block-start: 2px solid var(--fy-border); padding-block-start: 8px; transition: color .45s ease, border-color .45s ease; }
+.ft-mark[data-on="0"] .ft-word span:nth-child(-n+2) rect, .ft-mark[data-on="1"] .ft-word span:nth-child(n+3):nth-child(-n+4) rect, .ft-mark[data-on="2"] .ft-word span:nth-child(n+5) rect, .ft-mark.is-still rect { fill: var(--fy-brand); }
+.ft-mark[data-on="0"] b:nth-child(1), .ft-mark[data-on="1"] b:nth-child(2), .ft-mark[data-on="2"] b:nth-child(3), .ft-mark.is-still b { color: var(--fy-brand); border-color: var(--fy-brand); }
+.ft-bottom { display: flex; justify-content: center; text-align: center; margin-block-start: clamp(24px, 3.5vw, 40px); padding-block: 18px; border-block-start: 1px solid var(--fy-border); color: var(--fy-text-muted); font-size: var(--fy-text-sm); }
 .ft-bottom p { margin: 0; }
-.ft-top { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--fy-border); border-radius: 999px; color: var(--fy-text-soft); text-decoration: none; transition: color .2s, border-color .2s; }
-.ft-top:hover, .ft-top:focus-visible { color: var(--fy-brand); border-color: var(--fy-brand); outline: none; }
-/* wordmark: outlined letters with a soft brand spotlight that follows the POINTER (pointermove, never :hover, so scrolling
-   under a still mouse can't trigger it) and plays one sweep when the footer first scrolls into view. */
-.ft-word { display: flex; justify-content: center; direction: ltr; margin: 0; padding: .02em 0 .06em; overflow: hidden; width: min(1120px, 100% - 32px); margin-inline: auto; font: 800 clamp(56px, 17vw, 236px)/.86 var(--fy-font-en, system-ui); letter-spacing: -.04em; user-select: none; cursor: default; }
-.ft-word span { --k: 0; --mx: 50%; --my: 50%; --r: .75em; display: inline-block; padding-inline: .01em; color: transparent; opacity: 0; transform: translateY(40%);
-  background-image:
-    radial-gradient(circle var(--r) at var(--mx) var(--my), color-mix(in srgb, var(--fy-brand) calc(var(--k) * 100%), transparent) 0, color-mix(in srgb, var(--fy-brand) calc(var(--k) * 45%), transparent) 45%, transparent 100%),
-    linear-gradient(180deg, color-mix(in srgb, var(--fy-brand) 20%, transparent), color-mix(in srgb, var(--fy-brand) 4%, transparent) 85%);
-  -webkit-background-clip: text; background-clip: text; will-change: transform; }
-.ft-word.is-in span { opacity: 1; transform: none; animation: ft-rise .85s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i) * 80ms); }
-@keyframes ft-rise { from { transform: translateY(40%); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ft-word span, .ft-word.is-in span { animation: none !important; transform: none; opacity: 1; } }
 @media (max-width: 900px) { .ft-main { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ft-brand { grid-column: 1 / -1; } }
 @media (max-width: 560px) {
   .ft { padding-top: 28px; }
-  .ft-main { grid-template-columns: 1fr; gap: 18px; }
-  .ft-brand { grid-column: auto; grid-template-columns: 1fr auto; align-items: center; gap: 10px; } .ft-tag { display: none; } .ft-brand .ft-social { grid-column: 2; grid-row: 1; }
-  .ft-col:nth-of-type(1), .ft-col:nth-of-type(2) { display: none; }
-  .ft-col h3 { display: none; } .ft-col ul { display: flex; flex-wrap: wrap; gap: 4px 6px; } .ft-col a { min-height: 44px; padding: 0 12px; border: 1px solid var(--fy-border); border-radius: 999px; background: var(--fy-surface); }
-  .ft-bottom { margin-block-start: 14px; padding-block: 12px; } .ft-top { display: none; }
-  .ft-word { font-size: 19.5vw; }
+  .ft-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+  .ft-brand { justify-items: center; text-align: center; gap: 10px; } .ft-social { justify-content: center; }
+  .ft-col:nth-of-type(3) { grid-column: 1 / -1; } .ft-col:nth-of-type(3) ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .ft-col a { min-height: 44px; }
+  .ft-mark { width: min(320px, 100%); }
 }
+@media (prefers-reduced-motion: reduce) { .ft-word rect, .ft-motto b, .ft-social a { transition: none; } }
 @media (max-width: 720px) { html body.has-bn .ft { padding-bottom: calc(76px + env(safe-area-inset-bottom)); } }
-
-/* brand-coloured hover on social links */
-.ft-social a { --b: var(--fy-brand); }
-.ft-social a[aria-label="GitHub"] { --b: var(--fy-text); } .ft-social a[aria-label="LinkedIn"] { --b: #0a66c2; } .ft-social a[aria-label="Facebook"] { --b: #1877f2; } .ft-social a[aria-label="Instagram"] { --b: #e4405f; }
-html[data-theme="dark"] .ft-social a[aria-label="LinkedIn"] { --b: #4aa3ff; } html[data-theme="dark"] .ft-social a[aria-label="Facebook"] { --b: #5b9cff; } html[data-theme="dark"] .ft-social a[aria-label="Instagram"] { --b: #ff7a93; }
-.ft-social a:hover, .ft-social a:focus-visible { color: var(--b); border-color: var(--b); background: color-mix(in srgb, var(--b) 12%, var(--fy-surface)); }
-/* breathing room: copyright row -> wordmark */
-.ft-bottom { margin-block-end: clamp(18px, 3vw, 36px); }
-@media (max-width: 560px) {
-  .ft-main { display: block; }
-  .ft-brand { display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; }
-  .ft-brand .ft-name small { display: none; }
-  .ft-col { display: none !important; }
-  .ft-bottom { margin-block: 16px 22px; justify-content: center; border-block-start: 1px solid var(--fy-border); }
-  .ft-bottom p { text-align: center; }
-}
-
-@media (max-width: 380px) { .ft-social { flex-wrap: wrap; justify-content: flex-end; max-width: 100%; } .ft-social a { width: 36px; height: 36px; } }
-
-/* v3 alignment: a clean 4-track grid, columns start-aligned, floating back-to-top hidden where the footer has its own */
-.ft-main { grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); justify-items: stretch; column-gap: clamp(24px, 3.5vw, 56px); }
-.ft-col { justify-self: start; min-width: 0; text-align: start; }
-.ft-col h3 { margin-block: 4px 12px; }
-.ft-brand { align-content: start; text-align: start; }
-.ft-bottom { gap: 12px 20px; }
-.ft-word { margin-block-start: 0; line-height: 1; padding-block: 0 .1em; }
-@media (max-width: 900px) { .ft-main { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ft-brand { grid-column: 1 / -1; } }
-.ft > .hm-wrap { width: min(var(--container, 1200px), 100% - 48px); margin-inline: auto; }
-@media (max-width: 420px) { .ft > .hm-wrap { width: calc(100% - 32px); } }
-
-/* the floating Byte button is the only back-to-top control */
-.ft-top { display: none !important; }
