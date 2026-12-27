@@ -428,15 +428,11 @@
     var d = document, root = d.documentElement, p = location.pathname;
     if (!/^\/(?:(?:html|css|javascript|react|vue|angular|bootstrap|tailwind|typescript)-learning|advanced-javascript|fundamentals)\//.test(p) || !window.FY_READY) return;
     window.FY_READY.need("lesson", 2500);
-    var booting = root.classList.contains("fy-booting");
-    if (!booting) {
-      var st = d.createElement("style"); st.textContent = "html.fy-veil body{opacity:0}html.fy-veil-in body{animation:fy-veil-in .2s ease-out}@keyframes fy-veil-in{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){html.fy-veil-in body{animation:none}}";
-      (d.head || root).appendChild(st); root.classList.add("fy-veil");
-    }
+    if (!root.classList.contains("fy-booting")) veil(d, root);
     var finished = false;
     function release() {
       if (finished) return; finished = true; mo.disconnect();
-      if (root.classList.contains("fy-veil")) { root.classList.remove("fy-veil"); root.classList.add("fy-veil-in"); setTimeout(function () { root.classList.remove("fy-veil-in"); }, 260); }
+      if (root.classList.contains("fy-veil")) { root.classList.remove("fy-veil"); root.classList.add("fy-veil-in"); setTimeout(function () { root.classList.remove("fy-veil-in"); }, 360); }
       window.FY_READY.done("lesson");
     }
     function check() { var b = d.getElementById("lessonBody"), t = d.getElementById("lessonTitle"); if (b && b.children.length && t && t.textContent.trim()) release(); }
@@ -444,6 +440,26 @@
     setTimeout(release, 2500); check();
   } catch (e) { document.documentElement.classList.remove("fy-veil"); }
 })();
+
+/* ===== Page veil =====
+   While a page is being built only its content is held back: the background and the top bar paint at once, a light skeleton
+   stands in for the content (after a short delay, so fast loads never flash it) and the content then fades in once. */
+function veil(d, root) {
+  if (!d.getElementById("fy-veil-css")) {
+    var bar = "linear-gradient(var(--sk),var(--sk))";
+    var st = d.createElement("style"); st.id = "fy-veil-css";
+    st.textContent = "html.fy-veil main,html.fy-veil footer{opacity:0}"
+      + "html.fy-veil body::after{content:'';position:fixed;z-index:1;pointer-events:none;top:96px;left:50%;width:min(880px,calc(100% - 32px));height:380px;--sk:rgba(128,150,155,.16);opacity:0;"
+      + "translate:-50% 0;background:" + bar + " 100% 0/34% 18px," + bar + " 100% 44px/62% 34px," + bar + " 100% 104px/100% 12px," + bar + " 100% 128px/88% 12px," + bar + " 0 176px/100% 200px;background-repeat:no-repeat;"
+      + "animation:fy-sk-in .3s .2s ease forwards,fy-sk 1.1s .5s ease-in-out infinite alternate}"
+      + "html[dir=ltr].fy-veil body::after{scale:-1 1}"
+      + "@keyframes fy-sk-in{to{opacity:1}}@keyframes fy-sk{to{opacity:.5}}"
+      + "html.fy-veil-in main,html.fy-veil-in footer{animation:fy-veil-in .32s ease-out}@keyframes fy-veil-in{from{opacity:0}to{opacity:1}}"
+      + "@media (prefers-reduced-motion:reduce){html.fy-veil body::after{animation:fy-sk-in 0s .2s forwards}html.fy-veil-in main,html.fy-veil-in footer{animation:none}}";
+    (d.head || root).appendChild(st);
+  }
+  root.classList.add("fy-veil");
+}
 
 /* ===== Game pages: same rule, generic signal =====
    Arenas, the hub and the adventures are built by JS modules. Hide the page until every script has loaded (window "load")
@@ -453,15 +469,11 @@
     var d = document, root = d.documentElement;
     if (!/^\/play\//.test(location.pathname) || !window.FY_READY) return;
     window.FY_READY.need("game", 2600);
-    var booting = root.classList.contains("fy-booting");
-    if (!booting) {
-      if (!d.getElementById("fy-veil-css")) { var st = d.createElement("style"); st.id = "fy-veil-css"; st.textContent = "html.fy-veil body{opacity:0}html.fy-veil-in body{animation:fy-veil-in .2s ease-out}@keyframes fy-veil-in{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){html.fy-veil-in body{animation:none}}"; (d.head || root).appendChild(st); }
-      root.classList.add("fy-veil");
-    }
+    if (!root.classList.contains("fy-booting")) veil(d, root);
     var done = false, quiet = null;
     function release() {
       if (done) return; done = true; try { mo.disconnect(); } catch (e) {}
-      if (root.classList.contains("fy-veil")) { root.classList.remove("fy-veil"); root.classList.add("fy-veil-in"); setTimeout(function () { root.classList.remove("fy-veil-in"); }, 260); }
+      if (root.classList.contains("fy-veil")) { root.classList.remove("fy-veil"); root.classList.add("fy-veil-in"); setTimeout(function () { root.classList.remove("fy-veil-in"); }, 360); }
       window.FY_READY.done("game");
     }
     var loaded = d.readyState === "complete";

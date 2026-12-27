@@ -305,7 +305,8 @@ b, strong { font-weight: var(--fy-fw-strong); }
 @media (prefers-reduced-motion: reduce) { .fy-menu, .fy-toast, .fy-menu-item { transition: none; } .fy-menu-item:hover { transform: none; } }
 
 /* Smooth same-origin page-to-page transitions (progressive enhancement; off for reduced motion). */
-@view-transition { navigation: none; } /* no cross-page snapshot of the previous page (see fx.css) */
+/* short cross-fade between pages: the next page paints its bar and a skeleton right away, so the previous one is never held for long */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 
 /* ================= V3 navigation system ================= */
 .navbar { background: color-mix(in srgb, var(--fy-bg) 74%, transparent); -webkit-backdrop-filter: saturate(1.5) blur(18px); backdrop-filter: saturate(1.5) blur(18px); border-block-end: 1px solid transparent; }
@@ -391,10 +392,10 @@ b, strong { font-weight: var(--fy-fw-strong); }
   .navbar, .learning-navbar { view-transition-name: site-nav; }
   .bn { view-transition-name: site-bn; }
   ::view-transition-group(site-nav), ::view-transition-group(site-bn) { animation-duration: .3s; }
-  ::view-transition-old(root) { animation: fy-vt-out .26s ease both; }
-  ::view-transition-new(root) { animation: fy-vt-in .45s cubic-bezier(.2,.8,.2,1) .05s both; }
+  ::view-transition-old(root) { animation: fy-vt-out .18s ease both; }
+  ::view-transition-new(root) { animation: fy-vt-in .26s ease both; }
   @keyframes fy-vt-out { to { opacity: 0; } }
-  @keyframes fy-vt-in { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes fy-vt-in { from { opacity: 0; } }
 }
 
 /* ===== V9: installed app (iOS "Add to Home Screen", status-bar-style black-translucent) =====
@@ -470,16 +471,16 @@ html.fy-lang-in main, html.fy-lang-in footer, html.fy-lang-in .bn, html.fy-lang-
 .fy-bar-brand::after, .ac-brand::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 6px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--fy-brand), #eab308); transform: scaleX(0); transform-origin: left center; transition: transform .4s cubic-bezier(.16,.9,.24,1); }
 html[dir="rtl"] .fy-bar-brand::after, html[dir="rtl"] .ac-brand::after { transform-origin: right center; }
 @media (hover: hover) {
-  .fy-bar-brand:hover img, .ac-brand:hover img { transform: translateY(-2px) rotate(-8deg) scale(1.12); filter: drop-shadow(0 8px 14px color-mix(in srgb, var(--fy-brand) 55%, transparent)); }
-  .fy-bar-brand:hover span, .ac-brand:hover span { letter-spacing: .06em; color: var(--fy-brand); }
-  .fy-bar-brand:hover::after, .ac-brand:hover::after { transform: scaleX(1); }
+  
+  
+  
 }
 .fy-bar-brand:active img, .ac-brand:active img { transform: scale(.94); }
 .fy-bar-brand:focus-visible, .ac-brand:focus-visible { outline: 2px solid var(--fy-brand); outline-offset: 4px; border-radius: 10px; }
 @media (prefers-reduced-motion: reduce) { .fy-bar-brand, .ac-brand, .fy-bar-brand img, .ac-brand img, .fy-bar-brand::after, .ac-brand::after { transition: none; } }
 
 /* VS Code "Dark+" look for every in-page editor: neutral #1e1e1e surface, blue status bar, familiar token colours */
-.fy-cm { --fy-code-bg: #1e1e1e; --fy-code-surface: #252526; --fy-code-border: #333; --fy-code-line: #2a2d2e; --fy-code-text: #d4d4d4; --fy-code-muted: #858585; border-radius: 0; }
+.fy-cm { --fy-code-bg: #1e1e1e; --fy-code-surface: #252526; --fy-code-border: #333; --fy-code-line: #2a2d2e; --fy-code-text: #d4d4d4; --fy-code-muted: #9a9a9a; --fy-tok-tag: #6cb0e8; border-radius: 0; }
 .fy-cm .cm-activeLineGutter { color: #c6c6c6; } .fy-cm .cm-selectionBackground, .fy-cm.cm-focused .cm-selectionBackground { background: #264f78 !important; }
 .fy-cm .cm-cursor { border-left-color: #aeafad; }
 .fy-cm-status { background: #007acc; color: #fff; border-block-start: 0; font-weight: 500; }
@@ -528,26 +529,26 @@ html body .gnav-in { max-width: var(--container, 1440px); }
 }
 
 /* ===== navbar v4: wide search field + Code Lab link ===== */
-.fy-search-field { display: none; }
+.fy-controls .fy-search-field { display: none; }
 .navbar .nav-lab { gap: 6px; }
 .navbar .nav-lab svg { color: var(--fy-accent, #f0b45a); flex: none; }
 .navbar .nav-lab.active svg, .navbar .nav-lab:hover svg { color: inherit; }
 @media (min-width: 1180px) {
   .navbar .nav-actions { flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
   .navbar .fy-controls--inline { flex: 1 1 auto; justify-content: flex-end; min-width: 0; }
-  .navbar .fy-btn-search { display: none; }
-  .navbar .fy-search-field {
+  :is(.navbar, .learning-navbar) .fy-btn-search { display: none; }
+  :is(.navbar, .learning-navbar) .fy-search-field {
     display: flex; align-items: center; gap: 10px; flex: 1 1 220px; max-width: 360px; min-width: 180px; height: 42px; margin-inline-end: 10px;
     padding-inline: 14px 8px; border-radius: 12px; cursor: text; text-align: start;
     color: var(--fy-text-soft); font: 500 .875rem var(--fy-font); border: 1px solid var(--fy-border);
     background: color-mix(in srgb, var(--fy-surface) 78%, transparent);
     transition: border-color var(--fy-dur-fast), background-color var(--fy-dur-fast), box-shadow var(--fy-dur-fast);
   }
-  .navbar .fy-search-field:hover { border-color: var(--fy-border-strong); background: var(--fy-surface); }
-  .navbar .fy-search-field:focus-visible { outline: none; border-color: var(--fy-brand); box-shadow: var(--fy-focus); }
-  .navbar .fy-search-field svg { flex: none; color: var(--fy-text-muted, var(--fy-text-soft)); }
-  .navbar .fy-sf-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .navbar .fy-sf-k { flex: none; font: 600 .6875rem var(--fy-font-en); letter-spacing: .02em; padding: 3px 7px; border-radius: 7px; color: var(--fy-text-soft); border: 1px solid var(--fy-border); background: var(--fy-bg); }
+  :is(.navbar, .learning-navbar) .fy-search-field:hover { border-color: var(--fy-border-strong); background: var(--fy-surface); }
+  :is(.navbar, .learning-navbar) .fy-search-field:focus-visible { outline: none; border-color: var(--fy-brand); box-shadow: var(--fy-focus); }
+  :is(.navbar, .learning-navbar) .fy-search-field svg { flex: none; color: var(--fy-text-muted, var(--fy-text-soft)); }
+  :is(.navbar, .learning-navbar) .fy-sf-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  :is(.navbar, .learning-navbar) .fy-sf-k { flex: none; font: 600 .6875rem var(--fy-font-en); letter-spacing: .02em; padding: 3px 7px; border-radius: 7px; color: var(--fy-text-soft); border: 1px solid var(--fy-border); background: var(--fy-bg); }
 }
 @media (min-width: 900px) and (max-width: 1179px) { .navbar .nav-link { padding-inline: 12px; } }
 
@@ -592,12 +593,12 @@ header.navbar .nav-link, header.navbar .nav-link span { white-space: nowrap; }
 @media (min-width: 1180px) {
   header.navbar .nav-actions { flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
   header.navbar .fy-controls--inline { flex: 1 1 auto; justify-content: flex-end; min-width: 0; gap: 2px; }
-  header.navbar .fy-btn-search { display: none; }
-  header.navbar .fy-search-field { flex: 0 1 300px; min-width: 170px; height: 38px; margin-inline: 0 10px; margin-inline-start: auto; border-radius: 8px; background: color-mix(in srgb, var(--fy-bg) 60%, var(--fy-surface)); border-color: var(--fy-border); }
-  header.navbar .fy-search-field:hover { border-color: var(--fy-border-strong, var(--fy-text-muted)); background: var(--fy-bg); }
+  header:is(.navbar, .learning-navbar) .fy-btn-search { display: none; }
+  header:is(.navbar, .learning-navbar) .fy-search-field { flex: 0 1 300px; min-width: 170px; height: 38px; margin-inline: 0 10px; margin-inline-start: auto; border-radius: 8px; background: color-mix(in srgb, var(--fy-bg) 60%, var(--fy-surface)); border-color: var(--fy-border); }
+  header:is(.navbar, .learning-navbar) .fy-search-field:hover { border-color: var(--fy-border-strong, var(--fy-text-muted)); background: var(--fy-bg); }
 }
 @media (min-width: 900px) and (max-width: 1179px) { header.navbar .nav-link { padding-inline: 10px; font-size: .875rem; } header.navbar .logo { margin-inline-end: 8px; } }
-@media (min-width: 1180px) and (max-width: 1320px) { header.navbar .fy-sf-k { display: none; } header.navbar .nav-link { padding-inline: 11px; } header.navbar .fy-search-field { flex-basis: 220px; } }
+@media (min-width: 1180px) and (max-width: 1320px) { header:is(.navbar, .learning-navbar) .fy-sf-k { display: none; } header.navbar .nav-link { padding-inline: 11px; } header:is(.navbar, .learning-navbar) .fy-search-field { flex-basis: 220px; } }
 @media (prefers-reduced-motion: reduce) { header.navbar .nav-link, header.navbar .nav-link::after, header.navbar .fy-auth-in { transition: none; } }
 /* menu toggle: no divider line (it never lined up with the controls) */
 .fy-controls--inline .fy-btn-menu::before { display: none !important; }
@@ -627,3 +628,28 @@ html[dir="rtl"] .fy-strip { direction: ltr; }
 .fy-strip-next[hidden] { display: none; }
 @media (max-width: 899px) { .fy-strip a { padding: 0 13px; font-size: .75rem; } }
 @media print { .fy-strip { display: none; } }
+
+/* ---- logo: one quiet hover everywhere (no tilt, glow, underline or box) ---- */
+.logo, .learning-logo, .fy-bar-brand, .ac-brand { transition: opacity .3s ease; }
+@media (hover: hover) { .logo:hover, .learning-logo:hover, .fy-bar-brand:hover, .ac-brand:hover { opacity: .82; } }
+
+/* ---- desktop nav links: a small pill around the word, not a box as tall as the bar ---- */
+@media (min-width: 900px) {
+  html header.navbar .navbar-nav { align-items: center; }
+  html header.navbar .navbar-nav .nav-item { display: flex; align-items: center; }
+  html header.navbar .nav-link { display: flex; align-items: center; height: 36px !important; min-height: 0 !important; padding-block: 0 !important; border-radius: 999px !important; }
+}
+
+/* ---- lesson pages: the same single sign-in button as the rest of the site (phones use the account icon) ---- */
+.learning-actions .fy-auth .fy-auth-up { display: none; }
+.learning-actions .fy-auth .fy-auth-in { min-height: 38px; padding-inline: 18px; border: 0; border-radius: 8px; color: var(--fy-on-brand, #04201d); background: var(--fy-brand); font-weight: 700; }
+@media (max-width: 600px) {
+  .learning-actions .fy-auth { display: none; }
+  .learning-actions .fy-btn-account.is-guest { display: inline-flex; }
+}
+
+/* lesson bar: the search field sits with the controls, exactly as on the other pages */
+@media (min-width: 1180px) {
+  .learning-navbar .learning-actions { flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
+  .learning-navbar .learning-actions .nav-actions, .learning-navbar .fy-controls--inline { flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
+}
