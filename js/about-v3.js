@@ -20,7 +20,7 @@
       "ab3.me.name": "عبد الحميد فياض", "ab3.me.role": "مطوّر FAYBIT",
       "ab3.work.k": "كيف بُنيت المنصة", "ab3.work.d": "المنصة التي تتصفحها الآن مبنية بـ HTML وCSS وJavaScript عادية بلا إطار ثقيل، وتُقدَّم من Vercel.",
       "ab3.cta.p": "اختر مسارًا، أو ابدأ بلعبة. تقدمك محفوظ على جهازك.",
-      "a.mk.title": "من يقف وراء FAYBIT", "a.mk.p": "FAYBIT مشروع مستقل يطوّره عبد الحميد فياض. أعماله ومشاريعه الأخرى متاحة على الروابط التالية."
+      "a.mk.title": "من يقف وراء FAYBIT", "a.mk.p": "FAYBIT مشروع مستقل يطوّره عبد الحميد فياض. تابعه أو تواصل معه من هنا.", "a.mk.ig": "يوميات البناء والتعلّم", "a.mk.fb": "أخبار المنصة والتواصل", "a.mk.open": "زيارة الحساب"
     },
     en: {
       "nav.lab": "Code Lab",
@@ -36,7 +36,7 @@
       "ab3.me.name": "Abdelhamid Fayad", "ab3.me.role": "Developer of FAYBIT",
       "ab3.work.k": "How the platform is built", "ab3.work.d": "The platform you are browsing now is built with plain HTML, CSS and JavaScript and no heavy framework, served from Vercel.",
       "ab3.cta.p": "Pick a track or start with a game. Your progress is kept on your device.",
-      "a.mk.title": "Who builds FAYBIT", "a.mk.p": "FAYBIT is an independent project built by Abdelhamid Fayad. His other work and projects are linked here."
+      "a.mk.title": "Who builds FAYBIT", "a.mk.p": "FAYBIT is an independent project built by Abdullhamid Fayad. Follow him or get in touch here.", "a.mk.ig": "Behind the scenes of building and learning", "a.mk.fb": "Platform news and contact", "a.mk.open": "Visit profile"
     }
   });
 
