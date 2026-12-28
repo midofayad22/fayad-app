@@ -647,7 +647,7 @@
     av.textContent = "";
     if (u.avatar && /^https:\/\//.test(u.avatar)) { var im = document.createElement("img"); im.alt = ""; im.width = im.height = 44; im.referrerPolicy = "no-referrer"; im.src = u.avatar; av.appendChild(im); }
     else av.textContent = (name.charAt(0) || "?").toUpperCase();
-    $("#hmWelcomeHi", box).textContent = F.i18n.t("w.hi", { name: name || "" }).replace(/[،,]\s*$/, "");
+    $("#hmWelcomeHi", box).textContent = F.i18n.t("w.hi", { name: name.split(/\s+/)[0] || "" }).replace(/[،,]\s*$/, "");
     $("#hmWelcomeSum", box).textContent = done > 0 ? F.i18n.t("w.sum", { done: done, total: total }) : F.i18n.t("w.sumNone");
     $("#hmWelcomeMe", box).textContent = F.i18n.t("w.me");
     var started = 0; F.catalog.tracks.forEach(function (t) { if (p[t.id].done) started++; });

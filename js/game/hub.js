@@ -62,7 +62,7 @@ function render() {
     const n = solvedOf(d, g.id), r = g.refs; done += n; total += g.total;
     r.tag.textContent = g.arena ? T("gh.arena") : g.tag; r.p.textContent = g[lang()];
     r.fill.style.width = Math.round((n / g.total) * 100) + "%"; r.a.classList.toggle("is-started", n > 0); r.a.classList.toggle("is-done", n >= g.total);
-    r.meta.textContent = T("gh.levels", { n, t: g.total }); r.go.textContent = (n > 0 && n < g.total ? T("gh.resume") : T("gh.play")) + " →";
+    r.meta.textContent = T("gh.levels", { n, t: g.total }); r.go.textContent = (n > 0 && n < g.total ? T("gh.resume") : T("gh.play")) + (lang() === "en" ? " →" : " ←");
   }
   const dn = document.getElementById("ghDone"); if (dn) dn.textContent = `${done} / ${total}`;
 }

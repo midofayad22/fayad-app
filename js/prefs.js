@@ -323,49 +323,43 @@
 })();
 
 /* ===== FAYBIT boot loader (entrance) =====
-   First page of a visit only (sessionStorage). A short brand entrance, not a status screen: the mark assembles from pixels ("bits"),
-   resolves into the vector logo, the wordmark wipes in with a gradient sheen, then the screen cross-fades into the app.
+   Phones and small screens only (app-like splash), first page of a visit only (sessionStorage). The mark builds itself row by row
+   from pixels ("bits"), settles into the vector logo with the wordmark at the foot of the screen, then opens into the app.
    It is tied to REAL readiness (DOM parsed -> fonts -> window load -> two painted frames -> every FY_READY part) so the entrance
-   covers the time the page genuinely needs; it never lasts less than ~1.5s, and can never block forever (hard cap 5.5s, any error removes it).
+   covers the time the page genuinely needs; it never lasts less than ~1.4s, and can never block forever (hard cap 5.5s, any error removes it).
    Skipped for automation (navigator.webdriver) unless ?loader=1, and for bfcache restores. */
 (function () {
   try {
     var d = document, root = d.documentElement, ss = window.sessionStorage;
     var force = /[?&]loader=1\b/.test(location.search);
     if (!force && (navigator.webdriver || ss.getItem("fayad-boot") === "1")) return;
+    if (!force && !(window.matchMedia && window.matchMedia("(max-width: 899px)").matches)) return;   // laptops and desktops open straight into the page
     var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
     if (!force && nav && nav.type === "back_forward") return;
     ss.setItem("fayad-boot", "1");
     var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var E = "cubic-bezier(.2,.8,.2,1)";
     var css =
-      '#fy-boot{--bg:#101a1e;--fg:#ecf4f4;--mut:#879a9e;--ac:#2dd4bf;--ac2:#e5a45b;--tr:rgba(255,255,255,.12);--fyr:0%;position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;color:var(--fg);font-family:system-ui,sans-serif;background:var(--bg)}' +
-      'html[data-theme=light] #fy-boot{--bg:#edf2f2;--fg:#162126;--mut:#5b6b6e;--ac:#0f766e;--ac2:#85560f;--tr:rgba(48,38,22,.14)}' +
-      '@media (prefers-color-scheme:light){html:not([data-theme]) #fy-boot{--bg:#edf2f2;--fg:#162126;--mut:#5b6b6e;--ac:#0f766e;--ac2:#85560f;--tr:rgba(48,38,22,.14)}}' +
-      '#fy-boot{transition:opacity .75s cubic-bezier(.4,0,.2,1)}#fy-boot.is-open{opacity:0;pointer-events:none}' +
-      '#fy-boot .b-bg{position:absolute;inset:0;background:radial-gradient(55% 45% at 50% 44%,color-mix(in srgb,var(--ac) 18%,transparent),transparent 72%);opacity:0;animation:fyb-fade 1s .1s ease forwards}' +
-      '#fy-boot .b-grid{position:absolute;inset:0;background-image:linear-gradient(var(--tr) 1px,transparent 1px),linear-gradient(90deg,var(--tr) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle at 50% 46%,#000,transparent 62%);mask-image:radial-gradient(circle at 50% 46%,#000,transparent 62%);opacity:0;animation:fyb-fade 1.2s ease forwards}' +
-      '#fy-boot .b-wrap{position:relative;display:grid;justify-items:center;gap:26px;direction:ltr;padding:0 24px;transition:transform .8s ' + E + ',opacity .5s ease}' +
-      '#fy-boot.is-open .b-wrap{transform:scale(.94);opacity:0;transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .45s ease}' +
-      'html.fy-booted body{animation:fyb-app .8s cubic-bezier(.2,.8,.2,1) both}' +
-      '@keyframes fyb-app{from{opacity:.0;transform:scale(1.012)}to{opacity:1;transform:none}}' +
-      '#fy-boot .b-logo{position:relative;width:112px;height:112px}' +
+      '#fy-boot{--bg:#101a1e;--fg:#ecf4f4;--mut:#879a9e;--ac:#2dd4bf;--tr:rgba(255,255,255,.12);position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;background:var(--bg);color:var(--fg);direction:ltr;transition:opacity .45s cubic-bezier(.4,0,.2,1)}' +
+      'html[data-theme=light] #fy-boot{--bg:#edf2f2;--fg:#162126;--mut:#5b6b6e;--ac:#0f766e;--tr:rgba(22,33,38,.14)}' +
+      '@media (prefers-color-scheme:light){html:not([data-theme]) #fy-boot{--bg:#edf2f2;--fg:#162126;--mut:#5b6b6e;--ac:#0f766e;--tr:rgba(22,33,38,.14)}}' +
+      '#fy-boot.is-open{opacity:0;pointer-events:none}' +
+      'html.fy-booted body{animation:fyb-app .45s ease both}@keyframes fyb-app{from{opacity:0}to{opacity:1}}' +
+      '#fy-boot .b-logo{position:relative;width:104px;height:104px;transition:transform .5s cubic-bezier(.4,0,.2,1),opacity .35s ease}' +
+      '#fy-boot.is-open .b-logo{transform:scale(1.18);opacity:0}' +
       '#fy-boot .b-px,#fy-boot .b-vec{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}' +
-      '#fy-boot .b-px rect{shape-rendering:crispEdges;opacity:0;transform-box:fill-box;transform-origin:center;animation:fyb-bit .5s var(--d) cubic-bezier(.2,.9,.3,1.2) forwards}' +
-      '#fy-boot .b-px{animation:fyb-pxout .35s .95s ease forwards}' +
-      '#fy-boot .b-vec{opacity:0;transform:scale(.94);animation:fyb-vec .6s .85s ' + E + ' forwards;filter:drop-shadow(0 10px 26px color-mix(in srgb,var(--ac) 35%,transparent))}' +
-      '#fy-boot .b-word{position:relative;font:800 clamp(1.9rem,8vw,2.7rem)/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.26em;text-indent:.26em;white-space:nowrap;color:transparent;background:linear-gradient(100deg,var(--fg) 0%,var(--fg) 30%,var(--ac) 48%,var(--ac2) 56%,var(--fg) 72%,var(--fg) 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;clip-path:inset(-10% 100% -10% 0);animation:fyb-wipe .8s 1s ' + E + ' forwards,fyb-sheen 1.5s 1s ease-in-out forwards}' +
-      '#fy-boot .b-sub{margin:-8px 0 0;font:600 .66rem/1 system-ui,sans-serif;letter-spacing:.34em;text-indent:.34em;color:var(--mut);opacity:0;animation:fyb-fade .7s 1.45s ease forwards}' +
-      '#fy-boot .b-line{width:min(150px,40vw);height:2px;border-radius:2px;background:var(--tr);overflow:hidden;opacity:0;animation:fyb-fade .5s 1.2s ease forwards}' +
-      '#fy-boot .b-fill{display:block;height:100%;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:2px}' +
-      '@keyframes fyb-bit{from{opacity:0;transform:translate(var(--x),var(--y)) scale(.2)}60%{opacity:1}to{opacity:1;transform:none}}' +
-      '@keyframes fyb-pxout{to{opacity:0;transform:scale(1.04)}}' +
-      '@keyframes fyb-vec{to{opacity:1;transform:none}}' +
-      '@keyframes fyb-wipe{to{clip-path:inset(-10% 0 -10% 0)}}' +
-      '@keyframes fyb-sheen{to{background-position:0% 0}}' +
-      '@keyframes fyb-fade{to{opacity:1}}' +
-      '@media (max-width:420px){#fy-boot .b-logo{width:96px;height:96px}#fy-boot .b-word{letter-spacing:.2em;text-indent:.2em}}' +
-      '@media (prefers-reduced-motion:reduce){#fy-boot,#fy-boot *{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.2s!important}}';
+      '#fy-boot .b-px rect{shape-rendering:crispEdges;opacity:0;animation:fyb-bit .34s var(--d) ' + E + ' forwards}' +
+      '#fy-boot .b-px{animation:fyb-out .25s .95s ease forwards}' +
+      '#fy-boot .b-vec{opacity:0;animation:fyb-fade .35s .85s ease forwards}' +
+      '#fy-boot .b-foot{position:absolute;inset-inline:0;bottom:calc(34px + env(safe-area-inset-bottom));display:grid;justify-items:center;gap:10px;opacity:0;animation:fyb-fade .5s .55s ease forwards}' +
+      '#fy-boot .b-word{font:800 1.25rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.3em;text-indent:.3em}' +
+      '#fy-boot .b-sub{margin:0;font:600 .66rem/1 system-ui,sans-serif;letter-spacing:.22em;text-indent:.22em;color:var(--mut)}' +
+      /* the thin bar only shows up when the page is slow */
+      '#fy-boot .b-line{width:96px;height:2px;margin-top:6px;border-radius:2px;background:var(--tr);overflow:hidden;opacity:0;animation:fyb-fade .4s 1.8s ease forwards}' +
+      '#fy-boot .b-fill{display:block;height:100%;transform-origin:left center;transform:scaleX(0);background:var(--ac)}' +
+      '@keyframes fyb-bit{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}' +
+      '@keyframes fyb-out{to{opacity:0}}@keyframes fyb-fade{to{opacity:1}}' +
+      '@media (prefers-reduced-motion:reduce){#fy-boot,#fy-boot *{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.2s!important}}';
     var st = d.createElement("style"); st.id = "fy-boot-css"; st.textContent = css; (d.head || root).appendChild(st);
     root.classList.add("fy-booting");
     /* the logo mark, rasterised to a 25x25 grid of "bits" (each cell takes its real colour) */
@@ -380,16 +374,16 @@
       var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
       for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
         var o = (y * N + x) * 4; if (img[o + 3] < 120) continue;
-        var ang = rnd() * 6.283, dist = 40 + rnd() * 60, delay = (x * 0.012 + y * 0.016 + rnd() * 0.22).toFixed(2);
-        px += '<rect x="' + x + '" y="' + y + '" width="1.04" height="1.04" fill="rgb(' + img[o] + "," + img[o + 1] + "," + img[o + 2] + ')" style="--x:' + (Math.cos(ang) * dist).toFixed(0) + "px;--y:" + (Math.sin(ang) * dist).toFixed(0) + "px;--d:" + delay + 's"/>';
+        var delay = ((N - 1 - y) * 0.022 + x * 0.006 + rnd() * 0.05).toFixed(2);   // a calm wave that builds the mark from the bottom up
+        px += '<rect x="' + x + '" y="' + y + '" width="1.04" height="1.04" fill="rgb(' + img[o] + "," + img[o + 1] + "," + img[o + 2] + ')" style="--d:' + delay + 's"/>';
       }
     } catch (e) { px = ""; }
     var vec = '<svg class="b-vec" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="bma" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0F766E"/><stop offset="1" stop-color="#0D9488"/></linearGradient><linearGradient id="bmb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D9488"/><stop offset="1" stop-color="#0B5F59"/></linearGradient></defs><path fill="url(#bma)" d="' + P[0][0] + '"/><path fill="url(#bmb)" d="' + P[1][0] + '"/><path fill="#14B8A6" stroke="#14B8A6" stroke-width="3" stroke-linejoin="round" d="' + P[2][0] + '"/>' + R.map(function (r) { return '<rect x="' + r[0] + '" y="' + r[1] + '" width="' + r[2] + '" height="' + r[3] + '" fill="' + r[4] + '"/>'; }).join("") + "</svg>";
     var el = d.createElement("div"); el.id = "fy-boot"; el.setAttribute("role", "progressbar"); el.setAttribute("aria-label", "FAYBIT"); el.setAttribute("aria-valuemin", "0"); el.setAttribute("aria-valuemax", "100"); el.setAttribute("aria-valuenow", "0");
-    el.innerHTML = '<div class="b-bg"></div><div class="b-grid"></div><div class="b-wrap"><div class="b-logo">' + (px ? '<svg class="b-px" viewBox="0 0 25 25" aria-hidden="true">' + px + "</svg>" : "") + vec + '</div><div class="b-word" aria-hidden="true">FAYBIT</div><p class="b-sub" aria-hidden="true">LEARN · BUILD · BECOME</p><div class="b-line" aria-hidden="true"><i class="b-fill"></i></div></div>';
+    el.innerHTML = '<div class="b-logo">' + (px ? '<svg class="b-px" viewBox="0 0 25 25" aria-hidden="true">' + px + "</svg>" : "") + vec + '</div><div class="b-foot" aria-hidden="true"><div class="b-word">FAYBIT</div><p class="b-sub">LEARN · BUILD · BECOME</p><div class="b-line"><i class="b-fill"></i></div></div>';
     root.appendChild(el);
     var fill = el.querySelector(".b-fill");
-    var t0 = Date.now(), target = 8, shown = 0, finished = false, MIN = calm ? 250 : 2200;
+    var t0 = Date.now(), target = 8, shown = 0, finished = false, MIN = calm ? 250 : 1400;
     var stages = { dom: false, fonts: false, load: false, paint: false };
     /* ---- readiness ---- */
     function app() { return window.FY_READY ? window.FY_READY.stats() : { total: 0, done: 0 }; }
@@ -405,8 +399,8 @@
     }
     function finish() {
       if (finished) return; finished = true; el.classList.add("is-done");
-      setTimeout(function () { root.classList.remove("fy-booting"); root.classList.add("fy-booted"); el.classList.add("is-open"); }, calm ? 0 : 260);
-      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); if (st.parentNode) st.parentNode.removeChild(st); }, calm ? 500 : 1300);
+      setTimeout(function () { root.classList.remove("fy-booting"); root.classList.add("fy-booted"); el.classList.add("is-open"); }, calm ? 0 : 80);
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); if (st.parentNode) st.parentNode.removeChild(st); }, calm ? 500 : 900);
     }
     function mark(kx) { stages[kx] = true; bump(); }
     if (d.readyState !== "loading") mark("dom"); else d.addEventListener("DOMContentLoaded", function () { mark("dom"); });

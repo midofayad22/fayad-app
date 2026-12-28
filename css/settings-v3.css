@@ -241,3 +241,10 @@ html[data-motion="reduce"] .st-skel i { animation: none; }
 .st-sw-row { flex-wrap: wrap; }
 .st-sw-b { width: 40px; height: 40px; } .st-sw-b i { width: 28px; height: 28px; }
 .st-savebar { margin-block-start: 32px !important; }
+
+/* narrow phones: segmented choices keep their labels inside the track */
+@media (max-width: 360px) {
+  .st-seg button { min-width: 0; padding-inline: 4px; font-size: .8rem; white-space: normal; line-height: 1.35; }
+  .st-seg.st-seg-cards { gap: 6px; }
+  .st-seg-cards button { padding-inline: 4px; }
+}

@@ -74,3 +74,59 @@ html body #games .gc .gc-prog > * { margin-inline: 0 !important; padding-inline:
 html body #games .gm-head { display: flex !important; flex-direction: column; align-items: center; }
 html body #games .gm-head .rd-btn { align-self: center; margin-inline: auto; }
 @media (max-width: 899px) { html body #games .gc .gc-title, html body #games .gc .gc-prog { text-align: center; } html body #games .gm-head .rd-sub { display: block; } }
+
+/* ===== small phones: the signed-in home ===== */
+@media (max-width: 560px) {
+  /* greeting: Byte beside the name, three equal stats, one full-width button */
+  html.hero-back body #home .hm-welcome:not([hidden]) { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; align-items: center; justify-items: stretch; padding: 14px; text-align: start; }
+  html.hero-back body #home .hm-welcome-body { display: contents; }
+  html.hero-back body #home .hm-welcome-stage { grid-column: 1; grid-row: 1; --pm-s: .42; width: 58px; min-width: 0; justify-self: center; }
+  html.hero-back body #home .hm-welcome-stage :is(.pm-say, .pm-bubble) { display: none; }
+  html.hero-back body #home .hm-welcome-id { grid-column: 2; grid-row: 1; min-width: 0; }
+  html.hero-back body #home .hm-welcome-t strong { font-size: 1.2rem; line-height: 1.4; overflow-wrap: anywhere; }
+  html.hero-back body #home .hm-welcome-chips { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; }
+  html.hero-back body #home .hm-welcome-chips li { display: grid; justify-items: center; align-content: start; gap: 2px; padding: 8px 4px; text-align: center; }
+  html.hero-back body #home .hm-welcome-chips span { font-size: .72rem; line-height: 1.45; }
+  html.hero-back body #home .hm-welcome-act { grid-column: 1 / -1; }
+  html.hero-back body #home .hm-welcome-me { width: 100%; justify-content: center; }
+  /* continue card: the course badge holds its label */
+  html.hero-back body #home .hm-next .hm-badge-lg { width: 52px; min-width: 52px; height: 52px; padding: 0; font-size: .8rem; border-radius: 14px; }
+  html.hero-back body #home .hm-next-head strong { font-size: 1.25rem; overflow-wrap: anywhere; }
+}
+@media (max-width: 640px) {
+  /* activity calendar: all eighteen weeks fit the card, whatever its width */
+  html body .hm-act-table { grid-template-columns: minmax(0, 1fr); }
+  html body .hm-act-corner, html body .hm-act-days { display: none; }
+  html body .hm-act-months { grid-auto-flow: row; grid-template-columns: repeat(18, minmax(0, 1fr)); column-gap: 2px; font-size: .66rem; overflow: hidden; }
+  html body .hm-act-months span { grid-row: 1; min-width: 0; }
+  html body .hm-act-cells { grid-template-rows: repeat(7, auto); grid-auto-columns: minmax(0, 1fr); gap: 2px; overflow: hidden; }
+  html body .hm-act-cells i { width: 100%; aspect-ratio: 1; border-radius: 2px; }
+}
+/* narrow phones: one game per row, picture beside the text, so nothing is squeezed */
+@media (max-width: 480px) {
+  html body #games .gm-cards { grid-template-columns: minmax(0, 1fr) !important; grid-auto-rows: auto; }
+  html body #games .gc { display: grid !important; grid-template-columns: 84px minmax(0, 1fr); column-gap: 12px; row-gap: 4px; padding: 10px !important; }
+  html body #games .gc > * { grid-column: 2; order: 0; }
+  html body #games .gc .gc-vis { grid-column: 1; grid-row: 1 / span 3; height: auto !important; align-self: stretch; min-height: 96px !important; }
+  html body #games .gc .gc-vis svg { width: 84% !important; height: auto; }
+  html body #games .gc .gc-chip { position: static; grid-column: 2; grid-row: 4; display: none; }
+  html body #games .gc .gc-title { grid-row: 1; min-height: 0; padding: 0; text-align: start; font-size: .98rem; }
+  html body #games .gc .gc-prog { grid-row: 2; margin: 0 !important; padding: 0 !important; text-align: start; }
+  html body #games .gc .gc-play { grid-row: 3; justify-self: start; align-self: end; min-height: 40px; white-space: nowrap; }
+}
+
+/* each game card wears the same accent as the game it opens */
+html body #games .gc-arena { --gc: #946200; } html body #games .gc-flex { --gc: #0f766e; } html body #games .gc-adv { --gc: #166534; } html body #games .gc-zombie { --gc: #be123c; }
+html[data-theme="dark"] body #games .gc-arena { --gc: #facc15; } html[data-theme="dark"] body #games .gc-flex { --gc: #2dd4bf; } html[data-theme="dark"] body #games .gc-adv { --gc: #4ade80; } html[data-theme="dark"] body #games .gc-zombie { --gc: #fb7185; }
+@media (max-width: 480px) {
+  html body #games .gc { column-gap: 12px !important; row-gap: 6px !important; }
+  /* signed-in shortcuts: two compact rows instead of two tall, mostly empty tiles */
+  html.hero-back body #home .hm-quick .hm-q { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 12px; align-items: center; min-height: 0; padding: 12px 14px; padding-inline-end: 44px; }
+  html.hero-back body #home .hm-quick .hm-q > .hm-q-ic { grid-row: 1 / span 2; width: 44px; height: 44px; margin: 0; }
+  html.hero-back body #home .hm-quick .hm-q > :is(strong, small) { min-width: 0; text-align: start; }
+}
+/* guest hero on narrow phones: two full-width actions */
+@media (max-width: 480px) {
+  html:not(.hero-back) body #home .hm-actions[data-for="guest"] { align-self: stretch; justify-self: stretch; width: 100%; grid-template-columns: minmax(0, 1fr); }
+  html:not(.hero-back) body #home .hm-actions[data-for="guest"] > :is(.hm-cta, .hm-cta2) { width: 100%; max-width: none; justify-content: center; box-sizing: border-box; }
+}
