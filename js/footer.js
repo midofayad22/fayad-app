@@ -1,4 +1,4 @@
-/* Footer: translations for the link columns + the pixel FAYBIT wordmark. Its three letter pairs light up in step with "Learn. Build. Become." */
+/* Footer: translations for the link columns + the pixel FAYBIT wordmark. It rests unlit; pointing lights a letter pair with its word of "Learn. Build. Become." */
 (function () {
   "use strict";
   var F = (window.FAYAD = window.FAYAD || {});
@@ -17,7 +17,7 @@
     Y: ["10001", "10001", "01010", "00100", "00100", "00100", "00100"], B: ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
     I: ["111", "010", "010", "010", "010", "010", "111"], T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"]
   };
-  var NS = "http://www.w3.org/2000/svg", STEP = 2200;
+  var NS = "http://www.w3.org/2000/svg";
   function draw(span, offset) {
     var rows = GLYPHS[span.textContent.trim()]; if (!rows) return 0;
     var svg = document.createElementNS(NS, "svg"), w = rows[0].length; svg.setAttribute("viewBox", "0 0 " + w + " 7");
@@ -35,19 +35,18 @@
     var letters = [].slice.call(mark.querySelectorAll(".ft-word span")), words = [].slice.call(mark.querySelectorAll(".ft-motto b"));
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     letters.reduce(function (col, l) { return col + draw(l, col) + 1; }, 0);
-    var on = 0, timer = 0, visible = false, held = false;
-    function set(i) { on = i; mark.setAttribute("data-on", String(i)); }
-    function run() { clearInterval(timer); if (visible && !held && !reduce) timer = setInterval(function () { set((on + 1) % 3); }, STEP); }
-    /* pointing at a word or at its letters holds that pair */
+    /* everything rests unlit: pointing at a word or its letters lights that pair, and leaving turns it off again */
+    var off = 0;
+    function light(i) { clearTimeout(off); if (i < 0) mark.removeAttribute("data-on"); else mark.setAttribute("data-on", String(i)); }
     letters.concat(words).forEach(function (node) {
       var i = node.tagName === "B" ? words.indexOf(node) : Math.floor(letters.indexOf(node) / 2);
-      node.addEventListener("pointerenter", function () { held = true; set(i); run(); });
-      node.addEventListener("pointerleave", function () { held = false; run(); });
+      node.addEventListener("pointerenter", function () { light(i); });
+      node.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") light(-1); });
+      /* a finger cannot "leave", so a tap lights the pair for a moment */
+      node.addEventListener("pointerup", function (e) { if (e.pointerType === "touch") off = setTimeout(function () { light(-1); }, 1200); });
     });
-    if (reduce || !("IntersectionObserver" in window)) { mark.classList.add("is-in", "is-still"); return; }
-    new IntersectionObserver(function (es) {
-      es.forEach(function (e) { visible = e.isIntersecting; if (visible) mark.classList.add("is-in"); run(); });
-    }, { threshold: 0.3 }).observe(mark);
+    if (reduce || !("IntersectionObserver" in window)) { mark.classList.add("is-in"); return; }
+    new IntersectionObserver(function (es, io) { if (es.some(function (e) { return e.isIntersecting; })) { mark.classList.add("is-in"); io.disconnect(); } }, { threshold: 0.3 }).observe(mark);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

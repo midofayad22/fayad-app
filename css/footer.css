@@ -1,5 +1,5 @@
 /* Footer — one tidy system on every page that uses it: brand + three link columns on a shared baseline, then the pixel wordmark
-   whose letter pairs light up with "Learn. Build. Become.", then the rights line. Colours: brand teal + neutrals only. */
+   whose letter pairs light on hover together with "Learn. Build. Become.", then the rights line. Colours: brand teal + neutrals only. */
 .ft { background: var(--fy-bg-soft); border-block-start: 1px solid var(--fy-border); padding: clamp(36px, 5vw, 64px) 0 0; }
 .ft-main { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 28px clamp(20px, 3.5vw, 56px); align-items: start; text-align: start; }
 .ft-brand { display: grid; gap: 14px; justify-items: start; align-content: start; min-width: 0; }
@@ -24,12 +24,12 @@ html[data-theme="dark"] .ft-social a[aria-label="LinkedIn"] { --b: #4aa3ff; } ht
 .ft-word { display: grid; grid-template-columns: 5fr 5fr 5fr 5fr 3fr 5fr; column-gap: calc(100% / 33); }
 .ft-word span { display: block; min-width: 0; font: 800 clamp(2rem, 9vw, 4rem)/1 var(--fy-font-en, system-ui); text-align: center; color: var(--fy-brand); }
 .ft-word svg { display: block; width: 100%; height: auto; overflow: visible; }
-.ft-word rect { fill: color-mix(in srgb, var(--fy-brand) 28%, var(--fy-bg-soft)); opacity: 0; transform: translateY(1.2px); transition: fill .45s ease, opacity .4s ease var(--d), transform .5s cubic-bezier(.2, .8, .2, 1) var(--d); }
+.ft-word rect { fill: color-mix(in srgb, var(--fy-brand) 30%, var(--fy-bg-soft)); opacity: 0; transform: translateY(1.2px); transition: fill .45s ease, opacity .4s ease var(--d), transform .5s cubic-bezier(.2, .8, .2, 1) var(--d); }
 .ft-mark.is-in rect { opacity: 1; transform: none; }
 .ft-motto { display: grid; grid-template-columns: 11fr 11fr 9fr; column-gap: calc(100% / 33); margin: 12px 0 0; text-align: center; }
 .ft-motto b { font: 700 clamp(.85rem, 2.6vw, 1.05rem)/1.4 var(--fy-font-en, system-ui); color: var(--fy-text-muted); border-block-start: 2px solid var(--fy-border); padding-block-start: 8px; transition: color .45s ease, border-color .45s ease; }
-.ft-mark[data-on="0"] .ft-word span:nth-child(-n+2) rect, .ft-mark[data-on="1"] .ft-word span:nth-child(n+3):nth-child(-n+4) rect, .ft-mark[data-on="2"] .ft-word span:nth-child(n+5) rect, .ft-mark.is-still rect { fill: var(--fy-brand); }
-.ft-mark[data-on="0"] b:nth-child(1), .ft-mark[data-on="1"] b:nth-child(2), .ft-mark[data-on="2"] b:nth-child(3), .ft-mark.is-still b { color: var(--fy-brand); border-color: var(--fy-brand); }
+.ft-mark[data-on="0"] .ft-word span:nth-child(-n+2) rect, .ft-mark[data-on="1"] .ft-word span:nth-child(n+3):nth-child(-n+4) rect, .ft-mark[data-on="2"] .ft-word span:nth-child(n+5) rect { fill: var(--fy-brand); }
+.ft-mark[data-on="0"] b:nth-child(1), .ft-mark[data-on="1"] b:nth-child(2), .ft-mark[data-on="2"] b:nth-child(3) { color: var(--fy-brand); border-color: var(--fy-brand); }
 .ft-bottom { display: flex; justify-content: center; text-align: center; margin-block-start: clamp(24px, 3.5vw, 40px); padding-block: 18px; border-block-start: 1px solid var(--fy-border); color: var(--fy-text-muted); font-size: var(--fy-text-sm); }
 .ft-bottom p { margin: 0; }
 @media (max-width: 900px) { .ft-main { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ft-brand { grid-column: 1 / -1; } }
