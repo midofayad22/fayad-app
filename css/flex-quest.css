@@ -231,3 +231,20 @@ html .fqg .lab-tab[aria-selected="true"] { background: var(--fq-accent); color: 
   .lab-tracks { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .fqg-win, .gk-apply-btn.is-ran { animation: none; } .fqg :is(.fqg-node, .fqg-part, .fqg-chips i, .lab-box, .lab-opt, .lab-chip) { transition: none; } }
+/* narrow phones: nothing overlaps and no option word breaks mid-letter */
+@media (max-width: 420px) {
+  .fqg-bar .fqg-title { grid-column: 1 / 3; grid-row: 2; }
+  .fqg-bar .fqg-stars { grid-column: 3; grid-row: 2; justify-self: end; }
+  .fqg-bar .fqg-pager { grid-column: 3; grid-row: 1; justify-self: end; }
+}
+@media (max-width: 380px) {
+  .fqg-lab .lab-opts[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fqg-lab .lab-opt code { font-size: .7rem; }
+}
+@media (max-width: 340px) {
+  .fqg-lab .lab-presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 380px) {
+  .fqg-stage { grid-template-columns: minmax(0, 1fr); } /* one full-width board each, so the crates stay readable */
+  .fqg .fy-cm-status > :last-child { display: none; } /* keyboard shortcut hint means nothing on a phone */
+}
