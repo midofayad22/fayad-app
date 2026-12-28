@@ -14,7 +14,7 @@ test("every indexable page: title, description, 1 h1, canonical on the new origi
   for (const f of pages) {
     const s = read(f); if (!indexable(s)) continue; n++;
     const canon = meta(s, /rel="canonical" href="([^"]+)"/); assert.ok(canon.startsWith(ORIGIN + "/"), `${f} canonical ${canon}`);
-    assert.ok(meta(s, /<title>([^<]{8,})<\/title>/), `${f} title`);
+    assert.ok(f === "index.html" ? meta(s, /<title>(FAYBIT)<\/title>/) : meta(s, /<title>([^<]{8,})<\/title>/), `${f} title`);   // the home tab is just the brand name
     assert.ok((meta(s, /name="description"\s+content="([^"]+)"/) || "").length >= 40, `${f} description too short`);
     assert.equal((s.match(/<h1[\s>]/g) || []).length, 1, `${f} h1 count`);
     for (const k of ["og:title", "og:description", "og:url", "og:image", "twitter:card"]) assert.ok(s.includes(k), `${f} ${k}`);

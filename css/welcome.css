@@ -1,0 +1,18 @@
+/* Byte's first-visit hello: a sheet above the phone bottom bar. */
+.wl { --pm-o: #14103a; --pm-t: #2fd6c4; --pm-d: #1a8f95; --pm-v: #1b2a5e; --pm-g: #aef7ff; --pm-w: #f3fbff; --pm-y: #ffd23f; --pm-c: #ff6b8b; }
+html[data-theme="light"] .wl { --pm-t: #19b8a8; --pm-d: #0f7a82; }
+.wl { position: fixed; z-index: 1500; inset-inline: 10px; bottom: calc(82px + env(safe-area-inset-bottom)); max-width: 440px; margin-inline: auto; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 12px; align-items: center; padding: 14px; border-radius: 20px; background: var(--fy-surface); color: var(--fy-text); border: 1px solid var(--fy-border-strong); box-shadow: 0 18px 44px rgba(0, 0, 0, .35); opacity: 0; transform: translateY(24px); transition: opacity .3s ease, transform .35s cubic-bezier(.2, .8, .2, 1); }
+.wl.is-in { opacity: 1; transform: none; }
+.wl-byte { width: 58px; } .wl-byte svg { display: block; width: 100%; height: auto; }
+.wl-byte .pm-arm-wave { transform-box: fill-box; transform-origin: bottom center; animation: wl-wave .9s .5s ease-in-out 3; }
+@keyframes wl-wave { 50% { transform: rotate(-18deg); } }
+.wl-text { min-width: 0; padding-inline-end: 34px; }
+.wl-hi { margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; color: var(--fy-text); }
+.wl-body { margin: 0; font-size: .9rem; line-height: 1.7; color: var(--fy-text-soft); }
+.wl-act { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.wl .wl-act a { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 4px 8px; border-radius: 12px; text-align: center; font-weight: 800; font-size: .9rem; line-height: 1.4; text-decoration: none; }
+.wl .wl-go { background: var(--fy-brand); color: #fff; border: 1px solid var(--fy-brand); }
+html[data-theme="dark"] .wl .wl-go { color: #04201d; }
+.wl .wl-sign { color: var(--fy-text); border: 1px solid var(--fy-border-strong); }
+.wl-x { position: absolute; top: 4px; inset-inline-end: 4px; width: 44px; height: 44px; border: 0; background: none; color: var(--fy-text-muted); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .wl { transition: none; } .wl-byte .pm-arm-wave { animation: none; } }

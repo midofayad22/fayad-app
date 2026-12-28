@@ -108,3 +108,6 @@ body.gh-leaving .gh-card:not(.is-opening) { opacity: .55; pointer-events: none; 
   .gh-card .gh-foot { flex-wrap: wrap; gap: 6px; }
   .gh-card .gh-go { width: auto; height: auto; min-height: 36px; padding: 0 14px; border-radius: 99px; aspect-ratio: auto; }
 }
+
+/* narrow phones: one tile per row */
+@media (max-width: 380px) { .gh-grid { grid-template-columns: minmax(0, 1fr); } }

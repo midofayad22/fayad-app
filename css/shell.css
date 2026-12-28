@@ -653,3 +653,18 @@ html[dir="rtl"] .fy-strip { direction: ltr; }
   .learning-navbar .learning-actions { flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
   .learning-navbar .learning-actions .nav-actions, .learning-navbar .fy-controls--inline { flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
 }
+
+/* ===== one top bar on small screens =====
+   Phones work like an app: a single header row, navigation lives in the bottom bar and the drawer. */
+@media (max-width: 720px) {
+  html.fy-hasstrip { --nav-height: 60px !important; }
+  html body .fy-strip { display: none; }
+}
+@media (max-width: 1023px) {
+  /* game, dashboard, profile and settings headers: their text links used to wrap onto a second line */
+  html body .ac-top .ac-nav { display: none; }
+  html body .ac-top .ac-top-in { flex-wrap: nowrap; min-height: 56px; padding-block: 0; }
+}
+@media (max-width: 720px) {
+  html body .bt { display: none; } /* the floating back-to-top sat over content; the bottom bar already gets you around */
+}
