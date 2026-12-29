@@ -41,7 +41,7 @@ for (const lang of ["ar", "en"]) for (const [k, url, n] of PAGES) {
 
 for (const [k, url] of PAGES) test(`${k}: logo is the home button (link, focus ring, hover feedback) and no separate Back button`, async () => {
   const { ctx, page } = await open(url, "en", { width: 390, height: 800 });
-  const logo = page.locator(".fy-bar-brand, .learning-logo").first();
+  const logo = page.locator("header.navbar .logo:visible, .fy-bar-brand:visible, .learning-logo:visible").first(); // the shared navbar carries the brand
   assert.equal(await logo.getAttribute("href"), "/index.html"); assert.equal(await logo.getAttribute("aria-label"), "FAYBIT");
   assert.equal(await page.locator(".back-btn:visible").count(), 0, "Back button visible");
   await logo.focus(); await page.keyboard.press("Tab"); await logo.focus();
