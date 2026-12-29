@@ -44,15 +44,12 @@ test("the homepage presents the real tracks, with no 18-week roadmap or timeline
   await ctx.close();
 });
 
-test("nav dropdowns open on click, list every real track, and close with Escape", async () => {
+test("Courses and Games are plain links: no dropdown panels that can leave the screen", async () => {
   const { ctx, page } = await open({}, "en");
   await page.setViewportSize({ width: 1280, height: 800 });
-  const btn = page.locator("#ddPaths").locator("xpath=..").locator(".nav-dd-btn");
-  await btn.click();
-  assert.equal(await btn.getAttribute("aria-expanded"), "true");
-  assert.ok(await page.locator("#ddPaths a[href]").count() >= 11, "all 11 tracks in the menu");
-  await page.keyboard.press("Escape");
-  assert.equal(await btn.getAttribute("aria-expanded"), "false");
+  assert.equal(await page.locator(".nav-dd, .nav-menu").count(), 0);
+  assert.equal(await page.locator('.navbar .nav-link[href$="paths/index.html"]').count(), 1);
+  assert.equal(await page.locator('.navbar .nav-link[href$="play/index.html"]').count(), 1);
   await ctx.close();
 });
 

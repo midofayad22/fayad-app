@@ -665,7 +665,12 @@ html[dir="rtl"] .fy-strip { direction: ltr; }
   html body .bt { display: none; } /* the floating back-to-top sat over content; the bottom bar already gets you around */
 }
 
-/* ===== navbar hover = the scroll-spy look: teal word + teal underline, never a filled blob ===== */
+/* ===== navbar hover: the word turns teal and a short underline grows from its middle; never a filled blob ===== */
+html header.navbar .nav-links .nav-link { position: relative; transition: color .3s ease; }
+@media (hover: hover) and (min-width: 900px) {
+  html header.navbar .nav-links .nav-link:not(.active)::before { content: ""; position: absolute; inset-inline: 14px; inset-block-end: 2px; height: 2px; border-radius: 2px; background: currentColor; opacity: .55; transform: scaleX(0); transition: transform .3s ease; }
+  html header.navbar .nav-links .nav-link:not(.active):hover::before { transform: scaleX(1); }
+}
 @media (hover: hover) {
   html header.navbar .nav-links .nav-link:hover, html .ac-top .ac-nav a:hover { color: var(--fy-brand); background: none; }
   html .ac-top .ac-nav a:hover { box-shadow: inset 0 -2px 0 var(--fy-brand); border-radius: 0; }
@@ -673,4 +678,26 @@ html[dir="rtl"] .fy-strip { direction: ltr; }
   html body :is(header.navbar, .learning-navbar, .ac-top) .fy-btn:not(.fy-btn-account):not([data-unread])::after { content: ""; position: absolute; inset-inline: 9px; inset-block-end: 1px; height: 2px; border-radius: 2px; background: var(--fy-brand); transform: scaleX(0); transition: transform .3s ease; pointer-events: none; }
   html body :is(header.navbar, .learning-navbar, .ac-top) .fy-btn:not(.fy-btn-account):not([data-unread]):hover::after { transform: scaleX(1); }
   html body :is(header.navbar, .learning-navbar, .ac-top) .fy-btn:hover { color: var(--fy-brand); border-color: transparent; }
+}
+
+/* ===== one navbar everywhere: page-specific headers become a sub-bar under it ===== */
+html.fy-sub header.navbar { position: sticky; inset-block-start: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; }
+html.fy-sub :is(.ac-top, .learning-navbar, .gnav) { position: static; view-transition-name: none; }
+html.fy-sub .ac-top .ac-brand, html.fy-sub .learning-navbar .learning-logo, html.fy-sub .learning-navbar .learning-actions, html.fy-sub .fy-bar { display: none; }
+html.fy-sub body[data-page] .ac-top { margin-block-start: 44px; }
+html.fy-sub .ac-top-in { justify-content: center; min-height: 48px; }
+html.fy-sub .learning-navbar { height: auto; min-height: 48px; margin-block-start: 44px; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.fy-sub .learning-navbar .learning-title { border: 0; padding: 0; justify-content: center; }
+@media (max-width: 720px) {
+  html.fy-sub body[data-page] .ac-top, html.fy-sub .learning-navbar { margin-block-start: 0; }
+  html.fy-sub .learning-navbar { min-height: 44px; }
+}
+html.fy-sub header.navbar :is(.logo, .nav-link) { text-decoration: none; }
+html.fy-sub header.navbar .logo-mark { display: grid; place-items: center; }
+html.fy-sub header.navbar .logo-mark img { width: 36px; height: 36px; }
+@media (min-width: 900px) { html.fy-sub header.navbar .nav-links { display: flex; } }
+header.navbar .logo .logo-text { background: none; color: var(--fy-text); -webkit-text-fill-color: currentColor; }
+header.navbar .logo .logo-text::after { display: none; }
+@media (max-width: 720px) {
+  html.fy-sub .learning-navbar { position: absolute; width: 1px; height: 1px; min-height: 0; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
 }

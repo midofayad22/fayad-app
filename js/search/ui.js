@@ -5,7 +5,7 @@ const STR = {
   ar: {
     label: "بحث في FAYBIT", placeholder: "ابحث عن درس أو مفهوم أو تمرين أو لعبة…", clear: "مسح", close: "إغلاق البحث", loading: "جارٍ تحميل فهرس البحث…",
     errTitle: "تعذّر تحميل فهرس البحث", errBody: "تحقق من اتصالك ثم حاول مرة أخرى.", retry: "إعادة المحاولة",
-    recent: "عمليات البحث الأخيرة", clearRecent: "مسح السجل", popular: "ابدأ من هنا", none: "لا توجد نتائج لـ «{q}»", noneHint: "جرّب كلمة أخرى، أو اكتب بالعربية أو الإنجليزية، أو تصفّح المسارات.",
+    recent: "عمليات البحث الأخيرة", clearRecent: "مسح السجل", start: "اكتب اسم درس أو مفهوم أو لعبة، وستظهر النتائج هنا.", none: "لا توجد نتائج لـ «{q}»", noneHint: "جرّب كلمة أخرى، أو اكتب بالعربية أو الإنجليزية، أو تصفّح المسارات.",
     didYou: "هل تقصد:", browse: "تصفّح كل المسارات", count: "{n} نتيجة", count1: "نتيجة واحدة", all: "الكل", more: "نتائج مقاربة",
     hint: "↑↓ للتنقل · Enter للفتح · Esc للإغلاق", kNav: "تنقّل", kOpen: "افتح", kClose: "أغلق", open: "بحث", openTitle: "بحث (Ctrl+K)",
     type: { course: "مسار", module: "وحدة", lesson: "درس", topic: "موضوع", exercise: "تمرين", game: "لعبة", page: "صفحة" },
@@ -14,7 +14,7 @@ const STR = {
   en: {
     label: "Search FAYBIT", placeholder: "Search lessons, concepts, exercises, games…", clear: "Clear", close: "Close search", loading: "Loading the search index…",
     errTitle: "Could not load the search index", errBody: "Check your connection and try again.", retry: "Try again",
-    recent: "Recent searches", clearRecent: "Clear history", popular: "Start here", none: "No results for “{q}”", noneHint: "Try another word, search in Arabic or English, or browse the courses.",
+    recent: "Recent searches", clearRecent: "Clear history", start: "Type a lesson, concept or game. Results appear here.", none: "No results for “{q}”", noneHint: "Try another word, search in Arabic or English, or browse the courses.",
     didYou: "Did you mean:", browse: "Browse all courses", count: "{n} results", count1: "1 result", all: "All", more: "Related results",
     hint: "↑↓ to move · Enter to open · Esc to close", kNav: "Navigate", kOpen: "Open", kClose: "Close", open: "Search", openTitle: "Search (Ctrl+K)",
     type: { course: "Course", module: "Module", lesson: "Lesson", topic: "Topic", exercise: "Exercise", game: "Game", page: "Page" },
@@ -102,15 +102,14 @@ function row(doc, q, idx, extraCls) {
 function message(title, body, actions = []) { const box = el("div", "sx-msg"); box.appendChild(el("strong", "", title)); if (body) box.appendChild(el("p", "", body)); for (const a of actions) box.appendChild(a); return box; }
 
 function renderIdle() {
-  const t = S(), frag = document.createDocumentFragment(); let n = 0;
+  const t = S(), frag = document.createDocumentFragment();
   const rec = recent.get();
   if (rec.length) {
     const sec = el("section", "sx-group"); const h = el("h3", "", t.recent); const clr = el("button", "sx-link", t.clearRecent); clr.type = "button"; clr.addEventListener("click", () => { recent.clear(); update(""); }); h.appendChild(clr); sec.appendChild(h);
     const wrap = el("div", "sx-recent"); for (const q of rec) { const b = el("button", "sx-pill", q); b.type = "button"; b.addEventListener("click", () => { ui.input.value = q; update(q); ui.input.focus({ preventScroll: true }); }); wrap.appendChild(b); } sec.appendChild(wrap); frag.appendChild(sec);
   }
-  const sec = el("section", "sx-group"); sec.appendChild(el("h3", "", t.popular));
-  for (const d of engine.docsOf(["course"])) sec.appendChild(row(d, "", n++));
-  frag.appendChild(sec); ui.body.replaceChildren(frag); ui.status.textContent = ""; setActive(-1);
+  if (!rec.length) frag.appendChild(el("p", "sx-start", t.start));
+  ui.body.replaceChildren(frag); ui.status.textContent = ""; setActive(-1);
 }
 function renderResults(q) {
   const t = S(); const f = FILTERS.find((x) => x[0] === state.filter); const res = engine.search(q, { limit: 40, types: f[1], lang: lang() });
@@ -131,7 +130,7 @@ function renderResults(q) {
 }
 let frame = 0, debounce = 0;
 function update(q) {
-  state.q = q; ui.clr.hidden = !q; cancelAnimationFrame(frame);
+  state.q = q; ui.clr.hidden = !q; root.classList.toggle("sx-idle", !q.trim()); cancelAnimationFrame(frame);
   if (!engine) return;
   /* The index is searched in memory (no network, no database), but typing still must not re-render on every keystroke:
      a short debounce lets fast typists finish a word first; clearing the box and Enter (see flush) act immediately. */
@@ -150,29 +149,10 @@ function onKey(e) {
   else if (e.key === "Tab") { const f = [...root.querySelectorAll("input, button:not([hidden])")].filter((n) => n.offsetParent !== null); if (!f.length) return; const first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
 }
 
-/* Desktop: the palette grows out of the header search field itself (same place, then widens). Phones keep the full-screen sheet. */
-function visibleField() {
-  if (window.innerWidth <= 640) return null;
-  return [...document.querySelectorAll(".fy-search-field")].find((n) => { const r = n.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight; }) || null;
-}
-function place(animate) {
-  const field = root && visibleField(); if (!root) return;
-  const panel = root.querySelector(".sx-panel");
-  root.classList.toggle("sx-drop", !!field);
-  if (!field) { panel.removeAttribute("style"); return; }
-  const r = field.getBoundingClientRect(), vw = document.documentElement.clientWidth, width = Math.min(Math.max(r.width, 640), vw - 24);
-  const left = Math.min(Math.max(12, r.left + r.width / 2 - width / 2), vw - width - 12), top = Math.max(6, r.top - 4);
-  const set = (l, w) => { panel.style.left = l + "px"; panel.style.width = w + "px"; };
-  panel.style.top = top + "px"; panel.style.maxHeight = Math.min(640, window.innerHeight - top - 12) + "px";
-  if (animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) { panel.style.transition = "none"; set(r.left, r.width); panel.getBoundingClientRect(); panel.style.transition = ""; }
-  set(left, width);
-}
-window.addEventListener("resize", () => place(false));
-
 export async function open(opts = {}) {
   if (root) return;
   lastFocus = document.activeElement; ui = build(); document.body.classList.add("sx-lock"); state = { q: "", filter: "all", items: [], active: -1 };
-  root.classList.add("on"); place(true);
+  root.classList.add("on");
   ui.input.value = opts.query || ""; ui.clr.hidden = !ui.input.value; ui.input.focus({ preventScroll: true });
   const t = S();
   if (!engine) {

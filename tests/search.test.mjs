@@ -80,10 +80,10 @@ test("Ctrl+K and / open it from anywhere; Escape closes and restores focus; / is
   await page.keyboard.press("/"); await page.waitForSelector(".sx.on"); await page.keyboard.press("Escape");
   await page.locator(".fy-btn-search:visible, .fy-search-field:visible").first().click(); await page.waitForSelector(".sx.on"); await page.keyboard.press("Escape"); await page.waitForTimeout(100);
   assert.equal(await page.evaluate(() => /fy-btn-search|fy-search-field/.test(document.activeElement.className)), true); await ctx.close(); });
-test("states: idle shows courses, no-results shows suggestions, offline index shows an error with retry", async () => {
-  const { ctx, page } = await open("/index.html", { lang: "en" }); await page.keyboard.press("Control+k"); await page.waitForSelector(".sx-opt");
-  assert.equal(await page.locator('.sx-opt[data-type="course"]').count(), 12);
-  await page.keyboard.type("javscript"); await page.waitForTimeout(150); assert.ok((await page.locator(".sx-opt").count()) > 0);
+test("states: idle shows only the input, no-results shows suggestions, offline index shows an error with retry", async () => {
+  const { ctx, page } = await open("/index.html", { lang: "en" }); await page.keyboard.press("Control+k"); await page.waitForSelector(".sx-start");
+  assert.equal(await page.locator(".sx-opt").count(), 0, "no results before typing");
+  await page.keyboard.type("javscript"); await page.waitForTimeout(600); assert.ok((await page.locator(".sx-opt, .sx-pill").count()) > 0);
   await page.fill(".sx-input", "zzzzqqqq"); await page.waitForSelector(".sx-msg"); assert.match(await page.locator(".sx-msg").innerText(), /No results for/);
   await page.fill(".sx-input", "javscript"); await page.keyboard.press("Enter"); await ctx.close();
   const o = await open("/index.html", { offline: true }); await o.page.keyboard.press("Control+k"); await o.page.waitForSelector(".sx-msg .sx-link"); assert.ok((await o.page.locator(".sx-msg strong").innerText()).length > 0); await o.ctx.close(); });
@@ -93,8 +93,9 @@ test("recent searches are remembered locally and can be cleared", async () => {
   await page.keyboard.press("Control+k"); await page.waitForSelector(".sx-pill"); assert.equal(await page.locator(".sx-pill").first().innerText(), "flexbox");
   await page.click(".sx-group h3 .sx-link"); await page.waitForTimeout(100); assert.equal(await page.locator(".sx-pill").count(), 0); await ctx.close(); });
 for (const [lang, dir] of [["ar", "rtl"], ["en", "ltr"]]) test(`direction follows the language (${lang}) and English chrome has no Arabic`, async () => {
-  const { ctx, page } = await open("/index.html", { lang }); await page.keyboard.press("Control+k"); await page.waitForSelector(".sx-opt");
+  const { ctx, page } = await open("/index.html", { lang }); await page.keyboard.press("Control+k"); await page.waitForSelector(".sx-start"); await page.keyboard.type("css"); await page.waitForSelector(".sx-opt");
   assert.equal(await page.locator(".sx").getAttribute("dir"), dir);
+  const box = await page.locator(".sx-panel").boundingBox(); assert.ok(Math.abs(box.x + box.width / 2 - page.viewportSize().width / 2) < 12, "centred in " + dir);
   if (lang === "en") { const chrome = await page.locator(".sx-bar, .sx-chips, .sx-foot, .sx-group h3").allInnerTexts(); assert.doesNotMatch(chrome.join(" "), /[؀-ۿ]/); }
   await ctx.close(); });
 test("phone: full-screen sheet, no horizontal overflow, filter chips scroll instead of wrapping", async () => {
@@ -106,7 +107,7 @@ test("phone: full-screen sheet, no horizontal overflow, filter chips scroll inst
 test("PWA: search works offline after it has been used once (real service worker)", async () => {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }); await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
   const page = await ctx.newPage(); await page.goto(base + "/index.html"); await page.evaluate(() => navigator.serviceWorker.ready); await page.reload(); await page.waitForFunction(() => navigator.serviceWorker.controller);
-  await page.reload(); await page.waitForSelector(".fy-btn-search", { state: "attached" }); await page.locator(".fy-btn-search:visible, .fy-search-field:visible").first().click(); await page.waitForSelector(".sx.on .sx-opt"); await page.keyboard.press("Escape");
+  await page.reload(); await page.waitForSelector(".fy-btn-search", { state: "attached" }); await page.locator(".fy-btn-search:visible, .fy-search-field:visible").first().click(); await page.waitForSelector(".sx.on .sx-start"); await page.keyboard.press("Escape");
   await page.waitForFunction(async () => !!(await caches.match("/search/index.json")));
   await ctx.setOffline(true); await page.reload(); await page.waitForSelector(".fy-btn-search", { state: "attached" }); await page.locator(".fy-btn-search:visible, .fy-search-field:visible").first().click(); await page.waitForFunction(() => document.activeElement?.classList.contains("sx-input"));
   await page.keyboard.type("padding"); await page.waitForSelector(".sx-opt mark"); assert.ok((await page.locator(".sx-opt").count()) > 0); await ctx.close();

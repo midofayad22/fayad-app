@@ -372,8 +372,28 @@
     return null;
   }
 
+  // One navbar on every page: pages that ship their own header (courses, account, games) get the same site header on top;
+  // what was page-specific (course title, account tabs) stays underneath as a sub-bar.
+  var NAV = [["/index.html", "nav.home", "الرئيسية"], ["/paths/index.html", "nav.courses", "المسارات"], ["/play/index.html", "menu.game", "الألعاب"], ["/reference/index.html", "nav.lab", "مختبر الكود"], ["/about/about.html", "nav.about", "عن المنصة"]];
+  function unify() {
+    if (document.querySelector("header.navbar") || /^\/(login|offline)/.test(location.pathname)) return;
+    if (!document.querySelector("header.ac-top, header.learning-navbar, .app-header, header.gnav")) return;
+    var p = location.pathname, on = /^\/play\//.test(p) ? "/play/index.html" : /learning|fundamentals|javascript\/advanced|advanced-javascript/.test(p) ? "/paths/index.html" : "";
+    var h = document.createElement("header"); h.className = "navbar"; h.id = "navbar";
+    h.innerHTML = '<a href="/index.html" class="logo" aria-label="FAYBIT"><span class="logo-mark" aria-hidden="true"><img src="/assets/brand/logo-mark.svg" alt="" width="36" height="36" /></span><span class="logo-text">FAYBIT</span></a><nav class="nav-links" data-i18n-attr="aria-label:nav.label">' +
+      NAV.map(function (l) { return '<a href="' + l[0] + '" class="nav-link' + (l[0] === on ? ' active" aria-current="page' : "") + '" data-i18n="' + l[1] + '">' + l[2] + "</a>"; }).join("") + '</nav><div class="nav-actions"></div>';
+    document.body.insertBefore(h, document.body.firstChild);
+    document.documentElement.classList.add("fy-sub", "fy-hasstrip");
+    var words = { ar: {}, en: {} }, en = ["Home", "Courses", "Games", "Code Lab", "About"];
+    NAV.forEach(function (l, i) { words.ar[l[1]] = l[2]; words.en[l[1]] = en[i]; });
+    words.ar["nav.label"] = "التنقل الرئيسي"; words.en["nav.label"] = "Main navigation";
+    i18n.extend(words);
+    i18n.apply(h);
+  }
+
   if (window.FY_READY) window.FY_READY.need("navigation");
   function mount() {
+    unify();
     var group = build();
     var navActions = findSlot();
     var authTools = document.getElementById("auTools"); // login/signup: no floating dock, only a quiet language + theme pair inside the card
@@ -389,6 +409,7 @@
     }
     i18n.apply(group);
     refresh();
+    addStrip();
     if (window.FY_READY) window.FY_READY.done("navigation");
   }
 
@@ -476,7 +497,7 @@
 ;(function () { var s = document.createElement("script"); s.src = "/js/nav-spy.js"; s.defer = true; document.head.appendChild(s); })();
 
 /* ===== course strip under the navbar (W3Schools-style): one tap to any course ===== */
-;(function () {
+function addStrip() {
   try {
     var root = document.documentElement, bar = document.querySelector("header.navbar");
     if (!bar || !root.classList.contains("fy-hasstrip") || bar.querySelector(".fy-strip")) return;
@@ -491,7 +512,7 @@
     sc.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd);
     nav.append(sc, nx); bar.appendChild(nav); upd(); setTimeout(upd, 400);
   } catch (e) {}
-})();
+}
 
 /* ---- warm the next page: fetch a same-origin page as soon as the pointer or finger lands on its link ---- */
 (function () {
