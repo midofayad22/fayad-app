@@ -69,13 +69,13 @@ test("empty state is honest; guest sees sign-in, not notifications", async () =>
 });
 test("mark read / mark all / delete / clear update the store and the unread counter", async () => {
   const { ctx, page } = await open(SEED);
-  await page.locator(".st-notif.unread button[data-act=read]").first().click(); await page.waitForTimeout(150);
+  await page.locator(".st-notif.unread .nt-kebab").first().click(); await page.locator(".st-notif.unread button[data-act=read]:visible").first().click(); await page.waitForTimeout(150);
   assert.equal(await page.locator(".st-notif.unread").count(), 2);
-  await page.locator(".st-notif button[data-act=del]").first().click(); await page.waitForTimeout(150);
+  await page.locator(".st-notif .nt-kebab").first().click(); await page.locator(".st-notif button[data-act=del]:visible").first().click(); await page.waitForTimeout(150);
   assert.equal(await page.locator(".st-notif").count(), 3);
   await page.getByRole("button", { name: "Mark all as read" }).click(); await page.waitForTimeout(150);
   assert.equal(await page.locator(".st-notif.unread").count(), 0); assert.equal(await page.evaluate(() => __db.n.every((n) => n.read_at)), true);
-  page.once("dialog", (d) => d.accept()); await page.getByRole("button", { name: "Clear history" }).click(); await page.waitForTimeout(150);
+  page.once("dialog", (d) => d.accept()); await page.locator(".nt-opts").click(); await page.getByRole("menuitem", { name: "Clear history" }).click(); await page.waitForTimeout(150);
   assert.equal(await page.evaluate(() => __db.n.length), 0); assert.equal(await page.locator(".st-empty").count(), 1);
   await ctx.close();
 });

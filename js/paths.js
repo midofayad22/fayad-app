@@ -214,7 +214,9 @@
     $$("[data-stage-meta]").forEach(function (el) {
       var ids = el.getAttribute("data-stage-meta").split(","), lessons = 0;
       ids.forEach(function (id) { if (tracksById[id]) lessons += tracksById[id].total; });
-      el.textContent = F.i18n.t("st.meta", { c: ids.length, l: lessons });
+      var txt = F.i18n.t("st.meta", { c: ids.length, l: lessons });
+      if (document.documentElement.lang !== "en") txt = txt.replace(/^2 مسار(ات)?/, "مساران").replace(/^([3-9]|10) مسار(?!ات)/, "$1 مسارات"); // Arabic dual and plural
+      el.textContent = txt;
     });
   }
 

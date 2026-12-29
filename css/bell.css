@@ -36,13 +36,23 @@
 @media (prefers-reduced-motion: reduce) { .fy-btn-bell[data-n]::after { animation: none; } }
 
 /* new-notification pop-up */
-.fy-toastn { position: fixed; z-index: 2147483000; top: calc(72px + env(safe-area-inset-top, 0px)); inset-inline-end: 16px; display: grid; grid-template-columns: 40px minmax(0, 1fr) 36px; gap: 12px; align-items: start; width: min(380px, calc(100vw - 24px)); box-sizing: border-box; padding: 14px; border: 1px solid var(--fy-border-strong, #c9d4dc); border-radius: 16px; background: var(--fy-surface, #fff); color: var(--fy-text, #14232e); box-shadow: 0 24px 50px -20px rgba(3,12,16,.55); opacity: 0; transform: translateY(-12px); transition: opacity .22s ease, transform .25s cubic-bezier(.2,.8,.2,1); }
+/* pop-up: a small social-style card in the start corner (above the bottom bar on phones) */
+.fy-toastn { position: fixed; z-index: 2147483000; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); left: 20px; width: min(328px, calc(100vw - 24px)); box-sizing: border-box; padding: 6px 8px 8px; border: 1px solid var(--fy-border, #dbe3e8); border-radius: 12px; background: var(--fy-surface, #fff); color: var(--fy-text, #14232e); box-shadow: 0 12px 32px -10px rgba(3,12,16,.45); opacity: 0; transform: translateY(14px); transition: opacity .22s ease, transform .28s cubic-bezier(.2,.8,.2,1); }
 .fy-toastn.is-in { opacity: 1; transform: none; }
-.tn-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in srgb, var(--fy-brand, #0d9488) 15%, transparent); color: var(--fy-brand, #0d9488); }
-.tn-ic svg { width: 20px; height: 20px; }
-.tn-b { display: grid; gap: 2px; min-width: 0; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
-.tn-b strong { font-size: .95rem; line-height: 1.5; } .tn-b span { font-size: .85rem; line-height: 1.65; color: var(--fy-text-soft, #48606e); } .tn-b em { margin-block-start: 4px; font-style: normal; font-weight: 700; font-size: .82rem; color: var(--fy-brand, #0d9488); }
-.tn-x { width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--fy-text-muted, #5b6b78); font-size: 1.4rem; line-height: 1; cursor: pointer; }
-.tn-x:hover { color: var(--fy-text, #14232e); }
-@media (max-width: 720px) { .fy-toastn { inset-inline: 12px; width: auto; } }
+.tn-h { display: flex; align-items: center; justify-content: space-between; padding-inline-start: 6px; }
+.tn-h b { font-size: .85rem; }
+.tn-x { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--fy-text-soft, #48606e); font-size: 1.25rem; line-height: 1; cursor: pointer; }
+.tn-x:hover { background: var(--fy-surface-2, #f1f5f9); }
+.tn-a { display: grid; grid-template-columns: 48px minmax(0, 1fr) 10px; gap: 10px; align-items: center; padding: 6px; border-radius: 8px; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.tn-a:hover { background: var(--fy-surface-2, #f1f5f9); color: inherit; }
+.tn-ic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: color-mix(in srgb, var(--fy-brand, #0d9488) 15%, transparent); color: var(--fy-brand, #0d9488); }
+.tn-ic svg { width: 22px; height: 22px; }
+.tn-b { display: grid; min-width: 0; }
+.tn-b strong, .tn-b span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.tn-b strong { font-size: .875rem; line-height: 1.55; } .tn-b span { font-size: .8rem; line-height: 1.55; color: var(--fy-text-soft, #48606e); }
+.tn-b em { font-style: normal; font-weight: 700; font-size: .72rem; color: var(--fy-brand, #0d9488); }
+.tn-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--fy-brand, #0d9488); }
+.bp-ic { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in srgb, var(--fy-brand, #0d9488) 15%, transparent); color: var(--fy-brand, #0d9488); }
+.bp-ic svg { width: 19px; height: 19px; }
+@media (max-width: 720px) { .fy-toastn { left: 12px; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
 @media (prefers-reduced-motion: reduce) { .fy-toastn { transition: none; } }
