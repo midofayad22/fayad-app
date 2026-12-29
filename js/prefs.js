@@ -87,7 +87,7 @@
     reading: ["comfortable", "compact"],
     sections: ["expanded", "collapsed"],
     explainLang: ["auto", "ar", "en"],
-    editorTheme: ["dark", "light"],
+    editorTheme: ["dark", "light", "one-dark", "dracula", "monokai", "night-owl", "github-light", "solarized"],
   };
   var RANGES = { fontScale: [90, 130], editorSize: [11, 22] };
   var HEXES = { accentHex: 1, accent2Hex: 1 }; // "" or #rrggbb

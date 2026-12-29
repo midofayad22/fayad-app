@@ -438,6 +438,10 @@
     try { localStorage.setItem("fayad-last-track", JSON.stringify({ id: track, ts: Date.now() })); } catch (e) {}
   }
   // site-wide interaction layer (progress bar, reveals, ripple, back-to-top); loaded once, never blocks rendering
+  (function loadCodeThemes() {
+    if (document.querySelector("link[data-code-themes]")) return;
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/css/code-themes.css"; l.setAttribute("data-code-themes", ""); document.head.appendChild(l);
+  })();
   (function loadFx() {
     if (document.querySelector("link[data-fx]")) return;
     var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/css/fx.css"; l.setAttribute("data-fx", "");
