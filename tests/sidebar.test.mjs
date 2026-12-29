@@ -15,7 +15,7 @@ async function open(path, { w = 1280, h = 800, lang = "ar" } = {}) {
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
   const page = await ctx.newPage(); await page.goto(base + path); await page.waitForTimeout(700); return { ctx, page };
 }
-const menu = (p) => p.locator(".fy-btn-menu").first();
+const menu = (p) => p.locator(".fy-btn-menu:visible, #bnMenu:visible").first();
 const openMenu = async (p) => { await menu(p).click(); await p.waitForSelector(".nd.on"); await p.waitForTimeout(350); };
 
 test("structure: compact list, expandable courses with real progress, every link resolves and has an icon", async () => {
@@ -109,17 +109,17 @@ for (const [lang, dir] of [["ar", "rtl"], ["en", "ltr"]]) test(`navbar: balanced
     const { ctx, page } = await open("/index.html", { w, lang });
     const r = await page.evaluate(() => { const bs = [...document.querySelectorAll(".navbar .fy-controls .fy-btn")].map((b) => { const x = b.getBoundingClientRect(); return { c: b.className.replace("fy-btn ", ""), l: Math.round(x.left), r: Math.round(x.right), w: Math.round(x.width), h: Math.round(x.height), t: Math.round(x.top) }; });
       const nav = document.querySelector(".navbar").getBoundingClientRect(); return { bs, signin: document.querySelectorAll(".navbar .nav-signin-btn, .navbar a[href*='login']:not(.fy-btn-account)").length, navL: nav.left, navR: nav.right, dir: document.documentElement.dir, over: document.documentElement.scrollWidth - innerWidth }; });
-    if (w <= 720) { // phones: the menu toggle moves to the bottom navigation bar (#bnMenu), the header keeps only search (theme + language move into the drawer)
+    if (w <= 720) { // phones: the menu toggle moves to the bottom navigation bar (#bnMenu), the header keeps only search (search, language, theme and the account icon stay)
       assert.equal(await page.locator(".bn #bnMenu").count(), 1, `${w}: bottom-bar menu present`);
       assert.equal(r.bs.find((b) => b.c === "fy-btn-menu").w, 0, `${w}: header menu toggle hidden`);
       r.bs = r.bs.filter((b) => b.c !== "fy-btn-menu");
     }
-    r.bs = r.bs.map((b) => ({ ...b, c: b.c.replace(" is-guest", "") })).filter((b) => b.w > 0); // desktop guests get the Sign in / Sign up pair, the account icon is hidden
-    assert.deepEqual(r.bs.map((b) => b.c), w <= 720 ? ["fy-btn-search"] : w >= 1180 ? ["fy-btn-lang", "fy-btn-theme", "fy-btn-menu"] : ["fy-btn-search", "fy-btn-lang", "fy-btn-theme", "fy-btn-menu"], `${w}: order`);
+    r.bs = r.bs.map((b) => ({ ...b, c: b.c.replace(" is-guest", "").replace(" has-avatar", "") })).filter((b) => b.w > 0); // desktop guests get the Sign in / Sign up pair, the account icon is hidden
+    assert.deepEqual(r.bs.map((b) => b.c), w <= 720 ? ["fy-btn-search", "fy-btn-lang", "fy-btn-theme", "fy-btn-account"] : w >= 1180 ? ["fy-btn-lang", "fy-btn-theme", "fy-btn-menu"] : ["fy-btn-search", "fy-btn-lang", "fy-btn-theme", "fy-btn-menu"], `${w}: order`);
     assert.equal(new Set(r.bs.map((b) => b.w)).size, 1, `${w}: equal widths`); assert.equal(new Set(r.bs.map((b) => b.h)).size, 1); assert.equal(new Set(r.bs.map((b) => b.t)).size, 1, `${w}: aligned`);
     const icons = r.bs.filter((b) => b.c !== "fy-btn-menu"); const gaps = icons.slice(1).map((b, i) => (dir === "ltr" ? b.l - icons[i].r : icons[i].l - b.r)); assert.ok(gaps.every((g) => g >= 0 && g <= 12), `${w}: gaps ${gaps}`);
     const menu = r.bs[r.bs.length - 1]; if (dir === "ltr") assert.ok(r.bs.every((b) => b.r <= menu.r)); else assert.ok(r.bs.every((b) => b.l >= menu.l)); // toggle is the last control in reading order
-    assert.equal(await page.locator(".navbar .fy-auth-in").isVisible(), true, `${w}: guest Sign in is visible`); assert.equal(await page.locator(".navbar .fy-auth-up").isVisible(), false, `${w}: one sign-in button only (sign-up lives on the login page)`); assert.ok(r.bs.every((b) => b.l >= 0 && b.r <= w), `${w}: controls inside viewport`); assert.ok(r.over <= 0, `${w}: overflow`); await ctx.close();
+    assert.equal(await page.locator(".navbar .fy-auth-in").isVisible(), w > 720, `${w}: guest Sign in (phones use the account icon)`); assert.equal(await page.locator(".navbar .fy-auth-up").isVisible(), false, `${w}: one sign-in button only (sign-up lives on the login page)`); assert.ok(r.bs.every((b) => b.l >= 0 && b.r <= w), `${w}: controls inside viewport`); assert.ok(r.over <= 0, `${w}: overflow`); await ctx.close();
   }
 });
 

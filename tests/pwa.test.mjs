@@ -26,5 +26,5 @@ test("safe areas: status-bar strip and sticky bars sit below the notch; service 
   assert.match(css, /html \.ac-top[^{]*\{[^}]*top: env\(safe-area-inset-top/);
   assert.match(read("css/lesson-page.css"), /\.lp-top[^}]*env\(safe-area-inset-top/);
   const sw = read("service-worker.js");
-  assert.match(sw, /fetch\(request\)[\s\S]*caches\.match\(OFFLINE_URL\)/);
+  assert.match(sw, /fetch\(request, revalidate\)[\s\S]*caches\.match\(OFFLINE_URL\)/);
 });

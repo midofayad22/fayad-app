@@ -11,7 +11,7 @@
   - Bump CACHE_VERSION on any change to this strategy; old caches are deleted.
 */
 
-const CACHE_VERSION = "v4"; // v4: FAYBIT brand assets
+const CACHE_VERSION = "v5"; // v5: styles and scripts are always revalidated with the server
 const CACHE_NAME = `fayad-static-${CACHE_VERSION}`;
 const OFFLINE_URL = "/offline.html";
 const PRECACHE = [OFFLINE_URL, "/icons/icon-192.png"];
@@ -63,8 +63,11 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.startsWith("/_vercel/")) return;
   if (request.headers.has("range") || request.headers.has("authorization")) return;
 
+  // Styles and scripts must match the HTML of the same release: skip the HTTP cache's stale copy and revalidate.
+  const revalidate = request.destination === "style" || request.destination === "script" ? { cache: "no-cache" } : undefined;
+
   event.respondWith(
-    fetch(request)
+    fetch(request, revalidate)
       .then((response) => {
         if (isCacheable(request, response)) {
           const copy = response.clone();

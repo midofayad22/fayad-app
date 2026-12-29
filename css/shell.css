@@ -520,12 +520,12 @@ html body .gnav-in { max-width: var(--container, 1440px); }
 
 /* ===== Phone app shell: with the bottom app bar present, the header keeps only what is not duplicated there ===== */
 @media (max-width: 720px) {
-  body.has-bn .navbar .fy-btn-theme, body.has-bn .navbar .fy-btn-lang, body.has-bn .navbar .fy-btn-menu,
-  body.has-bn .fy-controls--inline .fy-btn-theme, body.has-bn .fy-controls--inline .fy-btn-lang { display: none; }
+  /* one quiet row: logo · search · language · theme · (bell when signed in) · account. The menu lives in the bottom bar. */
+  body.has-bn .navbar .fy-btn-menu, body.has-bn .fy-controls--inline .fy-btn-menu,
+  html body.has-bn :is(.fy-hud, .fy-auth) { display: none; }
   body.has-appbar { padding-block-end: calc(76px + env(safe-area-inset-bottom, 0px)); }
-  body.has-bn .fy-auth .fy-auth-in { min-height: 36px; padding: 0 16px; font-weight: 700; }
-  /* a guest never needs the header account icon next to the bottom-bar one */
-  body.has-bn .fy-btn-account.is-guest { display: none; }
+  html body.has-bn .fy-controls--inline :is(.fy-btn-theme, .fy-btn-lang, .fy-btn-search, .fy-btn-account) { display: inline-flex; }
+  html body.has-bn .fy-controls--inline .fy-btn-account { order: 9; }
 }
 
 /* ===== navbar v4: wide search field + Code Lab link ===== */
@@ -667,4 +667,14 @@ html[dir="rtl"] .fy-strip { direction: ltr; }
 }
 @media (max-width: 720px) {
   html body .bt { display: none; } /* the floating back-to-top sat over content; the bottom bar already gets you around */
+}
+
+/* ===== navbar hover = the scroll-spy look: teal word + teal underline, never a filled blob ===== */
+@media (hover: hover) {
+  html header.navbar .nav-links .nav-link:hover, html .ac-top .ac-nav a:hover { color: var(--fy-brand); background: none; }
+  html .ac-top .ac-nav a:hover { box-shadow: inset 0 -2px 0 var(--fy-brand); border-radius: 0; }
+  html body :is(header.navbar, .learning-navbar, .ac-top) :is(.fy-btn, .fy-btn:hover) { background-color: transparent; }
+  html body :is(header.navbar, .learning-navbar, .ac-top) .fy-btn:not(.fy-btn-account):not([data-unread])::after { content: ""; position: absolute; inset-inline: 9px; inset-block-end: 1px; height: 2px; border-radius: 2px; background: var(--fy-brand); transform: scaleX(0); transition: transform .3s ease; pointer-events: none; }
+  html body :is(header.navbar, .learning-navbar, .ac-top) .fy-btn:not(.fy-btn-account):not([data-unread]):hover::after { transform: scaleX(1); }
+  html body :is(header.navbar, .learning-navbar, .ac-top) .fy-btn:hover { color: var(--fy-brand); border-color: transparent; }
 }

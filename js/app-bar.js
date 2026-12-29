@@ -1,9 +1,9 @@
 /* Phone app shell: on phones the inner pages get the same bottom app bar the home page has (Home · Paths · Games · Account · Menu),
-   so the top bar can stay minimal (logo, search, status, account). Phones only; lessons and games keep their own immersive UI. */
+   so the top bar can stay minimal (logo, search, language, theme, account). Phones only; running games keep their own immersive UI. */
 (function () {
   if (!window.matchMedia || !matchMedia("(max-width: 720px)").matches || document.querySelector(".bn")) return;
-  var p = location.pathname.replace(/\/index\.html$/, "/");
-  if (!/^\/(dashboard|profile|leaderboard)\.html$|^\/(settings|about|reference)\/|^\/play\/(index\.html)?$/.test(p) && p !== "/play/") return;
+  var p = location.pathname;
+  if (/^\/(login|offline)(\.html)?$/.test(p) || /^\/play\/(?!index)[^/]+/.test(p)) return; // sign-in and running games stay full screen
   var S = {
     ar: { label: "التنقل السريع", home: "الرئيسية", paths: "المسارات", games: "الألعاب", acc: "حسابي", login: "دخول", menu: "القائمة" },
     en: { label: "Quick navigation", home: "Home", paths: "Paths", games: "Games", acc: "Account", login: "Sign in", menu: "Menu" }
@@ -24,7 +24,7 @@
   m.addEventListener("click", function () { var b = document.querySelector(".fy-btn-menu"); if (b) b.click(); });
   function active() {
     var q = location.pathname;
-    var k = /^\/paths\//.test(q) ? "paths" : /^\/play\//.test(q) ? "games" : /^\/(dashboard|profile|leaderboard)\.html$|^\/settings\//.test(q) ? "acc" : null;
+    var k = /^\/paths\/|-(learning|javascript)\/|^\/(en\/)?fundamentals\//.test(q) ? "paths" : /^\/play\//.test(q) ? "games" : /^\/(dashboard|profile|leaderboard)\.html$|^\/settings\//.test(q) ? "acc" : null;
     [].forEach.call(nav.querySelectorAll("a"), function (a) { a.classList.toggle("active", a.dataset.k === k); if (a.classList.contains("active")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   }
   function paint() {
