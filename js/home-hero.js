@@ -20,30 +20,48 @@
   window.addEventListener("load", function () { setTimeout(setView, 120); }); // progress is filled in after the catalog is ready
 })();
 
-/* Live editor card: the tabs really switch files, "Run" replays the preview, and in main.js mode the preview button counts clicks. */
+/* Live editor card: three editable files, the result runs in a sandboxed frame (demo-frame.html) as you type or on Run. */
 (function () {
   var win = document.getElementById("hmWin"); if (!win) return;
-  var tabs = [].slice.call(win.querySelectorAll(".hm-tab")), run = document.getElementById("hmRun"), code = win.querySelector(".hm-win-code code"), btn = document.getElementById("hmBtn");
-  if (!tabs.length || !code || !btn) return;
-  var esc = function (t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
-  var FILES = {
-    html: ['<b>&lt;h1</b> <em>class</em>=<u>"title"</u><b>&gt;</b>', "  Hello, @", '<b>&lt;/h1&gt;</b>', '<b>&lt;button</b> <em>id</em>=<u>"btn"</u><b>&gt;</b>', "  Click me", '<b>&lt;/button&gt;</b>'],
-    css: ['<b>.title</b> {', "  <em>color</em>: <u>teal</u>;", "  <em>font-size</em>: <u>1.6rem</u>;", "}", '<b>#btn</b> {', "  <em>border-radius</em>: <u>99px</u>;", "  <em>background</em>: <u>teal</u>;", "}"],
-    js: ['<em>let</em> n = <u>0</u>;', '<b>btn</b>.onclick = () =&gt; {', "  n++;", '  <b>btn</b>.textContent = n;', "};"]
+  var tabs = [].slice.call(win.querySelectorAll(".hm-tab")), run = document.getElementById("hmRun"), reset = document.getElementById("hmReset");
+  var input = document.getElementById("hmCode"), out = win.querySelector(".hm-ed-hl code"), frame = document.getElementById("hmFrame");
+  if (!tabs.length || !input || !out || !frame) return;
+  var START = {
+    html: '<h1 class="title">\n  Hello, FAYBIT\n</h1>\n<button id="btn">\n  Click me\n</button>',
+    css: '.title {\n  color: teal;\n}\n#btn {\n  padding: 8px 22px;\n  border: 0;\n  border-radius: 99px;\n  background: teal;\n  color: white;\n}',
+    js: 'const btn = document.querySelector("#btn");\nlet n = 0;\n\nbtn.onclick = () => {\n  n++;\n  btn.textContent = n;\n};'
   };
-  var hello = function () { var h = win.querySelector(".hm-win-out [data-hello]"); return esc((h && h.textContent) || "FAYBIT"); };
-  var count = 0, current = "html", reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var files = { html: START.html, css: START.css, js: START.js }, current = "html", timer = 0;
+  var esc = function (t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var RULES = {
+    html: [/(&lt;\/?[\w-]+|\/?&gt;)|([\w-]+)(?==")|("[^"\n]*")/g, ["b", "em", "u"]],
+    css: [/([.#]?[\w-]+(?=\s*\{))|([\w-]+(?=\s*:))|(:[^;{}\n]+)/g, ["b", "em", "u"]],
+    js: [/\b(const|let|var|function|return|if|else|for|while|new)\b|(\b\d+\b)|("[^"\n]*"|'[^'\n]*')/g, ["em", "u", "u"]]
+  };
+  function paint() {
+    var rule = RULES[current];
+    out.innerHTML = esc(input.value).replace(rule[0], function (m, a, b, c) { var t = a !== undefined ? rule[1][0] : b !== undefined ? rule[1][1] : rule[1][2]; return "<" + t + ">" + m + "</" + t + ">"; }) + "\n";
+    sync();
+  }
+  function sync() { out.parentNode.scrollTop = input.scrollTop; out.parentNode.scrollLeft = input.scrollLeft; }
+  // a fresh document for every run, so old listeners and styles never pile up
+  function preview() { clearTimeout(timer); frame.src = "/demo-frame.html?r=" + Date.now(); }
+  window.addEventListener("message", function (e) {
+    if (e.source === frame.contentWindow && e.data && e.data.type === "fy-demo-ready") frame.contentWindow.postMessage({ type: "fy-demo", html: files.html, css: files.css, js: files.js }, "*");
+  });
   function show(name) {
-    current = name; count = 0; btn.textContent = "Click me";
-    code.innerHTML = FILES[name].map(function (l) { return '<span class="l">' + l.replace("@", '<span data-hello>' + hello() + "</span>") + "</span>"; }).join("");
+    current = name; input.value = files[name]; input.scrollTop = input.scrollLeft = 0; paint();
     tabs.forEach(function (t) { var on = t.getAttribute("data-tab") === name; t.classList.toggle("on", on); t.setAttribute("aria-selected", String(on)); });
     win.setAttribute("data-state", name);
-    btn.tabIndex = name === "js" ? 0 : -1; btn.setAttribute("aria-hidden", name === "js" ? "false" : "true");
   }
-  function flash() { if (reduce) return; win.classList.remove("is-ran"); void win.offsetWidth; win.classList.add("is-ran"); }
-  tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.getAttribute("data-tab")); flash(); }); });
-  if (run) run.addEventListener("click", function () { if (current === "js") { count++; btn.textContent = String(count); } flash(); });
-  btn.addEventListener("click", function () { if (current !== "js") return; count++; btn.textContent = String(count); });
+  input.addEventListener("input", function () { files[current] = input.value; paint(); clearTimeout(timer); timer = setTimeout(preview, 600); });
+  input.addEventListener("scroll", sync, { passive: true });
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); preview(); }
+  });
+  tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.getAttribute("data-tab")); }); });
+  if (run) run.addEventListener("click", preview);
+  if (reset) reset.addEventListener("click", function () { files = { html: START.html, css: START.css, js: START.js }; show(current); preview(); });
   tabs.forEach(function (t, i) { t.addEventListener("keydown", function (e) { var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return; var n = tabs[(i + (document.documentElement.dir === "rtl" ? -d : d) + tabs.length) % tabs.length]; n.focus(); n.click(); }); });
+  show("html"); preview();
 })();
-

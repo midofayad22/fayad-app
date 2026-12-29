@@ -174,9 +174,13 @@
           <div class="hm-win" id="hmWin" data-state="html">
             <div class="hm-win-bar" role="tablist" aria-label="Files"><span class="hm-dots"><i></i><i></i><i></i></span><button type="button" role="tab" class="hm-tab on" aria-selected="true" data-tab="html"><b class="hf hf-html">H</b>index.html</button><button type="button" role="tab" class="hm-tab" aria-selected="false" data-tab="css"><b class="hf hf-css">C</b>style.css</button><button type="button" role="tab" class="hm-tab" aria-selected="false" data-tab="js"><b class="hf hf-js">JS</b>main.js</button><button type="button" class="hm-run" id="hmRun"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span data-i18n="win.run">تشغيل</span></button></div>
             <div class="hm-win-body">
-              <pre class="hm-win-code" dir="ltr"><code><span class="l"><b>&lt;h1</b> <em>class</em>=<u>"title"</u><b>&gt;</b></span><span class="l">  Hello, <span data-hello>FAYBIT</span></span><span class="l"><b>&lt;/h1&gt;</b></span><span class="l"><b>&lt;style&gt;</b></span><span class="l">  .title { <em>color</em>: <u>teal</u>; }</span><span class="l"><b>&lt;/style&gt;</b></span></code></pre>
-              <div class="hm-win-out"><span class="hm-win-tag" data-i18n="win.live">معاينة حيّة</span><img class="hm-win-logo" src="/assets/brand/logo-mark.svg" alt="" width="44" height="44" /><strong dir="ltr">Hello, <span data-hello>FAYBIT</span></strong><button type="button" class="hm-demo-btn" id="hmBtn" tabindex="-1" aria-hidden="true">Click me</button><small data-i18n="win.cap">تعلّم، جرّب، وطوّر مهاراتك</small></div>
+              <div class="hm-ed" dir="ltr">
+                <pre class="hm-ed-hl" aria-hidden="true"><code></code></pre>
+                <textarea class="hm-ed-in" id="hmCode" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="محرر الكود" data-i18n-attr="aria-label:win.edit"></textarea>
+              </div>
+              <div class="hm-win-out"><span class="hm-win-tag" data-i18n="win.live">معاينة حيّة</span><iframe class="hm-frame" id="hmFrame" sandbox="allow-scripts" title="معاينة حيّة" data-i18n-attr="title:win.live"></iframe></div>
             </div>
+            <p class="hm-win-hint"><span data-i18n="win.hint">عدّل الكود وشاهد النتيجة فورًا</span><button type="button" class="hm-reset" id="hmReset" data-i18n="win.reset">إعادة الأصل</button></p>
             <ol class="hm-win-steps"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/></svg><span data-i18n="pk.s1">اقرأ الدرس</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><span data-i18n="pk.s2">جرّب الكود</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"/></svg><span data-i18n="pk.s3">اختبر نفسك</span></li></ol>
           </div>
           <aside class="hm-next" id="nextStep" aria-labelledby="nextLabel" data-course="com">
@@ -311,6 +315,22 @@
               </span>
             </span>
           </a>
+        </div>
+      </section>
+
+      <section id="about" class="hm-about" aria-labelledby="aboutTitle">
+        <div class="hm-about-in">
+          <div class="hm-about-copy">
+            <p class="hm-about-k" data-i18n="abs.k">عن المنصة</p>
+            <h2 id="aboutTitle" data-i18n="abs.t">منصة مستقلة لتعلّم تطوير الويب بلغتين</h2>
+            <p data-i18n="abs.d">FAYBIT يجمع الدرس والمحرر والاختبار في مكان واحد، بالعربية والإنجليزية، حتى تتعلّم بالتجربة لا بالقراءة فقط.</p>
+            <a class="hm-about-btn" href="about/about.html" data-i18n="abs.cta">اعرف أكثر عن المنصة</a>
+          </div>
+          <ul class="hm-about-list">
+            <li><b dir="ltr">12</b><span data-i18n="abs.1">مسارًا تعليميًا من الأساسيات إلى أطر العمل</span></li>
+            <li><b dir="ltr">&lt;/&gt;</b><span data-i18n="abs.2">محرر يشغّل الكود داخل الصفحة</span></li>
+            <li><b dir="ltr">AR · EN</b><span data-i18n="abs.3">كل محتوى الدروس باللغتين</span></li>
+          </ul>
         </div>
       </section>
 
