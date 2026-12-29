@@ -426,8 +426,9 @@
     document.body.appendChild(bar);
     i18n.apply(bar);
     bar.querySelector(".fy-update-go").addEventListener("click", function () {
+      if (!worker) { window.location.reload(); return; } // a newer release, no waiting service worker
       navigator.serviceWorker.addEventListener("controllerchange", function () { window.location.reload(); }, { once: true });
-      if (worker) worker.postMessage({ type: "SKIP_WAITING" });
+      worker.postMessage({ type: "SKIP_WAITING" });
     });
     bar.querySelector(".fy-update-later").addEventListener("click", function () { bar.remove(); });
   }
