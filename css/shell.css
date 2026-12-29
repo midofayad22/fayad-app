@@ -485,14 +485,10 @@ html[dir="rtl"] .fy-bar-brand::after, html[dir="rtl"] .ac-brand::after { transfo
 .fy-cm .cm-cursor { border-left-color: #aeafad; }
 .fy-cm-status { background: #007acc; color: #fff; border-block-start: 0; font-weight: 500; }
 
-/* ===== V10: no-jolt loading — JS-filled areas reserve their space and ease in instead of popping, and each page's content fades in once ===== */
+/* ===== V10: no-jolt loading — JS-filled areas reserve their space ===== */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes fy-fill { from { opacity: 0; transform: translateY(6px); } }
-  @keyframes fy-page-in { from { opacity: 0; } }
   @keyframes fy-shimmer { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
-  main { animation: fy-page-in .3s ease backwards; }
-  .nav-actions > *, #dStats > *, #dTracks > *, #dGame > *, #dRecent > *, #dAch > *, #dPoints > *, #dContinue > *,
-  #pSummary > *, #pCourses > *, #pAch > *, #stRoot > :not(.st-skel), #lbBody > *, #hmTracks > * { animation: fy-fill .38s cubic-bezier(.2,.7,.2,1) backwards; }
+  /* no entrance fade on <main> or on JS-filled lists: a second animation replayed after the loading veil and after every re-render, which read as the page vanishing for a moment */
   /* while still empty: a quiet shimmer block instead of a hole that collapses and then jumps */
   #dStats:empty, #dTracks:empty, #dGame:empty, #dRecent:empty, #dAch:empty, #pSummary:empty, #pCourses:empty, #pAch:empty {
     border-radius: 16px; background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--fy-brand) 9%, transparent) 50%, transparent 70%) 0 0 / 240% 100%, var(--fy-surface-2, color-mix(in srgb, var(--fy-text) 4%, transparent)); animation: fy-shimmer 1.4s linear infinite; }
