@@ -39,7 +39,7 @@ for (const [dir, t] of Object.entries(T)) for (const lang of ["ar", "en"]) {
   const name = t[lang], kws = [...(lang === "ar" ? [`تعلم ${name}`, `تعلم ${name} من الصفر`, `دورة ${name} بالعربي`, `دروس ${name}`] : [`learn ${name}`, `${name} tutorial`, `${name} course free`, `${name} lessons`]), ...t.kw[lang], "FAYBIT"].join(", ");
   const idx = path.join(base, "index.html"), idxHtml = fs.readFileSync(idx, "utf8"), count = (idxHtml.match(/<li><a href=/g) || []).length;
   if (lang === "ar") {
-    n += apply(idx, { title: `تعلم ${name} بالعربي: ${count} درسًا مجانيًا بأمثلة واختبارات | FAYBIT`, desc: `دورة تعلم ${name} المجانية بالعربي من الصفر: ${count} درسًا مرتبة مع أمثلة تعمل في المتصفح وتمارين واختبارات تفاعلية وتتبع لتقدمك على منصة FAYBIT.`, h1: `تعلم ${name} بالعربي — فهرس الدروس` }, kws);
+    n += apply(idx, { title: `تعلم ${name} بالعربي: ${count} درسًا بأمثلة واختبارات | FAYBIT`, desc: `دورة تعلم ${name} بالعربي من الصفر: ${count} درسًا مرتبة مع أمثلة تعمل في المتصفح وتمارين واختبارات تفاعلية وتتبع لتقدمك على منصة FAYBIT.`, h1: `تعلم ${name} بالعربي — فهرس الدروس` }, kws);
   } else {
     n += apply(idx, { title: `Learn ${name} free: ${count} step-by-step lessons with quizzes | FAYBIT`, desc: `Free ${name} course from zero: ${count} ordered lessons with runnable examples, exercises and interactive quizzes, plus progress tracking, on FAYBIT.`, h1: `Learn ${name} — all ${count} lessons` }, kws);
   }
@@ -49,7 +49,7 @@ for (const [dir, t] of Object.entries(T)) for (const lang of ["ar", "en"]) {
     n += apply(f, { title: lang === "ar" ? `${h1} — تعلم ${name} بالعربي | FAYBIT` : `${h1} — Learn ${name} | FAYBIT` }, kws);
   }
   if (lang === "ar" && fs.existsSync(t.landing)) {
-    n += apply(t.landing, { title: `تعلم ${name} من الصفر بالعربي — دورة مجانية تفاعلية | FAYBIT`, desc: `ابدأ تعلم ${name} مجانًا بالعربي: ${count} درسًا مرتبة، أمثلة تعمل داخل الصفحة، تمارين واختبارات، وتقدمك يُحفظ تلقائيًا على FAYBIT.` }, kws);
+    n += apply(t.landing, { title: `تعلم ${name} من الصفر بالعربي — دورة تفاعلية | FAYBIT`, desc: `ابدأ تعلم ${name} بالعربي: ${count} درسًا مرتبة، أمثلة تعمل داخل الصفحة، تمارين واختبارات، وتقدمك يُحفظ تلقائيًا على FAYBIT.` }, kws);
   }
 }
 console.log("files changed:", n);

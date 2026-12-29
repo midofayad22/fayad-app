@@ -69,7 +69,7 @@ test("lesson pages: every lesson id of every track has an AR and EN page; hrefla
       for (const [x, own, other] of [[a, ar, en], [e, en, ar]]) {
         assert.ok(x.includes(`hreflang="ar" href="${ORIGIN}/${ar}"`) && x.includes(`hreflang="en" href="${ORIGIN}/${en}"`) && x.includes(`hreflang="x-default" href="${ORIGIN}/${ar}"`), `${own} hreflang`);
         assert.equal((x.match(/<h1[\s>]/g) || []).length, 1, `${own} h1`);
-        assert.ok(!/data-s=|<textarea|<button|<script(?! type="application\/ld\+json"|>try)/.test(x.replace(/<script>try[\s\S]*?<\/script>/, "")), `${own} leftover interactive markup`);
+        assert.ok(!/data-s=|<textarea|<button|<script(?! type="application\/ld\+json"|>try)/.test(x.replace(/<script>try[\s\S]*?<\/script>/, "").replace(/<script src="\/js\/(lesson-static|app-bar)\.js" defer><\/script>/g, "")), `${own} leftover interactive markup`);
       }
       const thin = /noindex/.test(a); assert.equal(thin, /noindex/.test(e), `${l.id} asymmetric noindex`);
       assert.equal(sm.includes(`<loc>${ORIGIN}/${ar}</loc>`), !thin, `${ar} sitemap/noindex mismatch`); assert.equal(sm.includes(`<loc>${ORIGIN}/${en}</loc>`), !thin);

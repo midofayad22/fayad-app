@@ -71,7 +71,7 @@
     },
     accordion: function (a) {
       return ["details {\n  max-width: 520px;\n  margin: 8px auto;\n  border: 1px solid #e2e8f0;\n  border-radius: 12px;\n  padding: 12px 16px;\n}\nsummary { cursor: pointer; font-weight: 600; }\ndetails[open] summary { margin-bottom: 8px; color: #0d9488; }",
-        "<details>\n  <summary>" + (a ? "ما هو FAYBIT؟" : "What is FAYBIT?") + "</summary>\n  <p>" + (a ? "منصة مجانية لتعلم تطوير الويب بالممارسة." : "A free platform for learning web development by practice.") + "</p>\n</details>\n<details>\n  <summary>" + (a ? "هل هو مجاني؟" : "Is it free?") + "</summary>\n  <p>" + (a ? "نعم، بالكامل." : "Yes, completely.") + "</p>\n</details>"];
+        "<details>\n  <summary>" + (a ? "ما هو FAYBIT؟" : "What is FAYBIT?") + "</summary>\n  <p>" + (a ? "منصة لتعلم تطوير الويب بالممارسة." : "A free platform for learning web development by practice.") + "</p>\n</details>\n<details>\n  <summary>" + (a ? "هل هو مجاني؟" : "Is it free?") + "</summary>\n  <p>" + (a ? "نعم، بالكامل." : "Yes, completely.") + "</p>\n</details>"];
     },
     table: function (a) {
       var H = a ? ["الاسم", "المسار", "المستوى"] : ["Name", "Track", "Level"];
