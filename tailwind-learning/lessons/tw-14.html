@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Tailwind CSS"><a href="/tailwind-learning/lessons/index.html">الدروس</a><a href="/en/tailwind-learning/lessons/tw-14.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="Tailwind CSS"><a href="/en/tailwind-learning/lessons/tw-14.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/tailwind-learning/lessons/index.html">Tailwind CSS</a></nav>
       <p class="lp-eyebrow">الدرس 14 من 20</p>
       <h1 class="lp-h1">الوضع الداكن</h1>
       <p class="lp-lead">dark: بصيغتيه (حسب النظام أو بفئة) وتصميم ألوان يتكيف مع الوضعين.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-14">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-14">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>الافتراضي</h2><p>البادئة <code>dark:</code> تنطبق افتراضيًا عندما يفضّل النظام الوضع الداكن (<code>prefers-color-scheme: dark</code>).</p></article><article class="content-card"><h2>التحكم اليدوي</h2><p>لتبديل يدوي بفئة <code>.dark</code> عرّف المتغير: <code>@custom-variant dark (&amp;:where(.dark, .dark *));</code> داخل <code>&lt;style type="text/tailwindcss"&gt;</code> (أو ملف CSS). ثم أضف الفئة <code>dark</code> للأب لتفعيله.</p></article></div>
 <article class="body-card key-card"><p>اكتب الألوان للوضعين معًا: bg-white dark:bg-slate-900.</p></article>
@@ -77,12 +77,14 @@
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>متى تنطبق dark: افتراضيًا؟</strong></p><ul><li>عندما يفضل النظام الوضع الداكن</li><li>دائمًا</li><li>أبدًا</li><li>في الطباعة فقط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>عندما يفضل النظام الوضع الداكن</strong></p></details></li><li><p><strong>كيف نربط dark: بفئة يدوية؟</strong></p><ul><li>@custom-variant dark (&amp;:where(.dark, .dark *));</li><li>dark: true</li><li>data-dark</li><li>&lt;dark&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>@custom-variant dark (&amp;:where(.dark, .dark *));</strong></p></details></li><li><p><strong>أي ثنائي يدعم الوضعين؟</strong></p><ul><li>bg-white dark:bg-slate-900</li><li>bg-white فقط</li><li>dark:bg-white فقط</li><li>text-black فقط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>bg-white dark:bg-slate-900</strong></p></details></li><li><p><strong>مستخدم نظامه في الوضع الفاتح. ماذا يحدث لفئات dark: افتراضياً؟</strong></p><ul><li>لا تُطبق</li><li>تُطبق دائماً</li><li>تُطبق بنصف الشدة</li><li>تسبب خطأ</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لا تُطبق</strong></p><p>dark: يتبع prefers-color-scheme ما لم نعرّف متغيراً يدوياً.</p></details></li><li><p><strong>بعد تعريف @custom-variant بفئة dark، أين نضع الفئة dark لتفعيل الوضع؟</strong></p><ul><li>على كل عنصر ابن وحده</li><li>داخل ملف JavaScript فقط</li><li>على عنصر أب مثل html</li><li>في وسم title</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>على عنصر أب مثل html</strong></p><p>الأبناء يرثون التفعيل من الأب الذي يحمل dark.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-14">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-14">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/tailwind-learning/lessons/tw-13.html"><small>الدرس السابق</small><strong>group و peer وبقية الـ variants</strong></a>
         <a rel="next" href="/tailwind-learning/lessons/tw-15.html"><small>الدرس التالي</small><strong>الانتقالات والتحويلات والحركة</strong></a>
       </nav>
       <p class="lp-all"><a href="/tailwind-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

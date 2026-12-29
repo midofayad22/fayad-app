@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript"><a href="/javascript-learning/lessons/index.html">الدروس</a><a href="/en/javascript-learning/lessons/js-12.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript"><a href="/en/javascript-learning/lessons/js-12.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/javascript-learning/lessons/index.html">JavaScript</a></nav>
       <p class="lp-eyebrow">الدرس 12 من 25</p>
       <h1 class="lp-h1">دوال المصفوفات</h1>
       <p class="lp-lead">تعلّم بعض أهم الدوال المستخدمة للتعامل مع Arrays مثل push وpop وmap وfilter.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-12">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-12">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="example-card">
 <div class="example-header">
@@ -80,12 +80,14 @@ numbers.join(", ");</code></pre>
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا تفعل push()؟</strong></p><ul><li>تضيف عنصرًا إلى نهاية Array</li><li>تحذف أول عنصر</li><li>تحذف Array</li><li>تنشئ Function</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تضيف عنصرًا إلى نهاية Array</strong></p></details></li><li><p><strong>أي Method تحذف آخر عنصر؟</strong></p><ul><li>pop()</li><li>push()</li><li>remove()</li><li>deleteLast()</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>pop()</strong></p></details></li><li><p><strong>ما الاستخدام الشائع لـ filter()؟</strong></p><ul><li>اختيار العناصر التي تحقق شرطًا</li><li>إضافة عنصر دائمًا</li><li>حذف كل العناصر</li><li>إنشاء HTML</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>اختيار العناصر التي تحقق شرطًا</strong></p></details></li><li><p><strong>ما ناتج الكود؟ const r = [1, 2, 3].forEach(n =&gt; n * 2); console.log(r);</strong></p><ul><li>[2, 4, 6]</li><li>[1, 2, 3]</li><li>undefined</li><li>12</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>undefined</strong></p><p>forEach تنفذ الدالة لكل عنصر لكنها تعيد undefined دائماً. إذا أردنا مصفوفة جديدة من النتائج نستخدم map.</p></details></li><li><p><strong>ما ناتج console.log([10, 1, 5].sort())؟</strong></p><ul><li>[1, 5, 10]</li><li>[10, 5, 1]</li><li>[1, 10, 5]</li><li>[10, 1, 5]</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>[1, 10, 5]</strong></p><p>sort بدون دالة مقارنة ترتب العناصر كنصوص، فيأتي &quot;10&quot; قبل &quot;5&quot; لأن الحرف 1 يسبق 5. للترتيب الرقمي نستخدم sort((a, b) =&gt; a - b).</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-12">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-12">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/javascript-learning/lessons/js-11.html"><small>الدرس السابق</small><strong>المصفوفات Arrays</strong></a>
         <a rel="next" href="/javascript-learning/lessons/js-13.html"><small>الدرس التالي</small><strong>الكائنات Objects</strong></a>
       </nav>
       <p class="lp-all"><a href="/javascript-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

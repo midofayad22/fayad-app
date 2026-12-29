@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript"><a href="/javascript-learning/lessons/index.html">الدروس</a><a href="/en/javascript-learning/lessons/js-16.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript"><a href="/en/javascript-learning/lessons/js-16.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/javascript-learning/lessons/index.html">JavaScript</a></nav>
       <p class="lp-eyebrow">الدرس 16 من 25</p>
       <h1 class="lp-h1">اختيار العناصر</h1>
       <p class="lp-lead">تعلّم الطرق الأساسية لاختيار عناصر HTML باستخدام JavaScript.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-16">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-16">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="example-card">
 <div class="example-header">
@@ -79,12 +79,14 @@ title.textContent;</code></pre>
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>أي Method تستخدم CSS Selector لاختيار عنصر؟</strong></p><ul><li>querySelector()</li><li>selectElement()</li><li>getCSS()</li><li>findCSS()</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>querySelector()</strong></p></details></li><li><p><strong>ما الذي يستخدمه getElementById()؟</strong></p><ul><li>ID العنصر</li><li>اسم CSS</li><li>اسم الملف</li><li>اسم المتصفح</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>ID العنصر</strong></p></details></li><li><p><strong>ماذا يعيد querySelector() عند وجود أكثر من عنصر مطابق؟</strong></p><ul><li>أول عنصر مطابق</li><li>كل العناصر</li><li>آخر عنصر فقط</li><li>لا شيء</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>أول عنصر مطابق</strong></p></details></li><li><p><strong>ما الخطأ في هذا الكود؟ document.getElementById(&quot;#title&quot;)</strong></p><ul><li>لا شيء، فالعلامة # مطلوبة دائماً</li><li>getElementById تتطلب CSS Selector كاملاً</li><li>تعيد مصفوفة بدل عنصر</li><li>getElementById تأخذ الـ id فقط بدون #، لذلك تعيد null</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>getElementById تأخذ الـ id فقط بدون #، لذلك تعيد null</strong></p><p>getElementById تبحث عن id مطابق نصاً، ولا يوجد id يبدأ بـ # فتعيد null. العلامة # تُستخدم مع querySelector فقط.</p></details></li><li><p><strong>في الصفحة ثلاثة عناصر لها class باسم item. ماذا يعيد document.querySelectorAll(&quot;.item&quot;).length؟</strong></p><ul><li>3</li><li>1</li><li>undefined</li><li>0</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>3</strong></p><p>querySelectorAll تعيد NodeList بكل العناصر المطابقة، وله خاصية length فتكون 3. أما querySelector فتعيد أول عنصر مطابق فقط.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-16">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-16">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/javascript-learning/lessons/js-15.html"><small>الدرس السابق</small><strong>مقدمة إلى DOM</strong></a>
         <a rel="next" href="/javascript-learning/lessons/js-17.html"><small>الدرس التالي</small><strong>تغيير المحتوى</strong></a>
       </nav>
       <p class="lp-all"><a href="/javascript-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

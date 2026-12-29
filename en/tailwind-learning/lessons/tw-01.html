@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Tailwind CSS"><a href="/en/tailwind-learning/lessons/index.html">Lessons</a><a href="/tailwind-learning/lessons/tw-01.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Tailwind CSS"><a href="/tailwind-learning/lessons/tw-01.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/tailwind-learning/lessons/index.html">Tailwind CSS</a></nav>
       <p class="lp-eyebrow">Lesson 1 of 20</p>
       <h1 class="lp-h1">Introduction: The Utility-First Philosophy and Setup Options</h1>
       <p class="lp-lead">What Tailwind CSS is, why we write small classes directly in HTML, and how to get started.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-1">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-1">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <div lang="en" dir="ltr"><article class="content-card"><h2>Utility-First</h2><p>Instead of writing a CSS file and naming classes, you build the interface from <strong>small single-purpose classes</strong>: <code>p-4</code> padding, <code>text-lg</code> font size, <code>bg-sky-600</code> background. Each class maps to roughly one CSS property, so designs stay consistent without leaving the HTML file.</p></article><article class="content-card"><h2>How to Get Started (Version 4)</h2><p>This course is based on <strong>Tailwind CSS v4</strong> (version 4.3.3 is installed in the preview). In real projects you install Tailwind and add the line <code>@import "tailwindcss";</code> to your CSS file (via the Vite plugin or the CLI). Here, the preview uses the <strong>browser</strong> build, which converts classes to CSS on the fly. It is for experimenting and learning only, not for production.</p></article></div>
 <article class="body-card key-card"><p>One small class per purpose, composed together in HTML. Version 4 starts with @import "tailwindcss".</p></article>
@@ -72,12 +72,14 @@
 </article>
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What is the idea behind Utility-First?</strong></p><ul><li>Building the interface from small single-purpose classes</li><li>Writing a huge CSS file for every page</li><li>Using JavaScript for every style</li><li>Avoiding HTML</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Building the interface from small single-purpose classes</strong></p></details></li><li><p><strong>Which line does Tailwind v4 start with in the CSS file?</strong></p><ul><li>@import &quot;tailwindcss&quot;;</li><li>@tailwind base;</li><li>import tailwind</li><li>&lt;tailwind&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>@import &quot;tailwindcss&quot;;</strong></p></details></li><li><p><strong>Why is the browser build suitable only for learning?</strong></p><ul><li>It converts classes in the browser on the fly, which is not ideal for performance in production</li><li>Because it never works</li><li>Because it is paid</li><li>Because it has no colors</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It converts classes in the browser on the fly, which is not ideal for performance in production</strong></p></details></li><li><p><strong>Which class gives a sky-blue background at shade 600?</strong></p><ul><li>bg-sky-600</li><li>text-sky-600</li><li>sky-600-bg</li><li>background-sky:600</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>bg-sky-600</strong></p><p>The syntax is bg-{color}-{shade}.</p></details></li><li><p><strong>Why does the design stay consistent with Tailwind classes?</strong></p><ul><li>Because Tailwind forbids changing colors</li><li>Because each class maps to about one property with values from a shared scale</li><li>Because every page needs a different CSS file</li><li>Because classes use random names</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Because each class maps to about one property with values from a shared scale</strong></p><p>Values come from a fixed scale, so spacing and sizes look alike everywhere.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-1">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-1">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <span></span>
         <a rel="next" href="/en/tailwind-learning/lessons/tw-02.html"><small>Next lesson</small><strong>Spacing: padding, margin, and gap</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/tailwind-learning/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Tailwind CSS"><a href="/en/tailwind-learning/lessons/index.html">Lessons</a><a href="/tailwind-learning/lessons/tw-19.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Tailwind CSS"><a href="/tailwind-learning/lessons/tw-19.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/tailwind-learning/lessons/index.html">Tailwind CSS</a></nav>
       <p class="lp-eyebrow">Lesson 19 of 20</p>
       <h1 class="lp-h1">Forms and Field States</h1>
       <p class="lp-lead">Tailwind doesn't style forms by default: design the fields, focus states, and error states yourself.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-19">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-19">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <div lang="en" dir="ltr"><article class="content-card"><h2>Field Basics</h2><p>Preflight removes default styling, so write: <code>w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 focus:outline-hidden</code>. For placeholder text use <code>placeholder:text-slate-400</code>.</p></article><article class="content-card"><h2>States</h2><p><code>invalid:border-rose-500</code> with <code>required</code>, <code>user-invalid:</code> (shown after the user interacts), <code>disabled:bg-slate-100</code>, and <code>accent-sky-600</code> for native checkboxes.</p></article></div>
 <article class="body-card key-card"><p>Tie every field to a label, and give focus a clear visual indicator.</p></article>
@@ -76,12 +76,14 @@ class="w-full rounded-lg border border-slate-300 px-3 py-2 placeholder:text-slat
 </article>
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>Why do we need to style fields manually?</strong></p><ul><li>Because Preflight removes the browser's default styles</li><li>Because Tailwind doesn't support fields</li><li>Because fields are removed</li><li>We don't need to</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Because Preflight removes the browser's default styles</strong></p></details></li><li><p><strong>What is user-invalid useful for?</strong></p><ul><li>It shows the error state after the user interacts</li><li>It disables the field</li><li>It deletes the field</li><li>It changes the language</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It shows the error state after the user interacts</strong></p></details></li><li><p><strong>What is the requirement when hiding a field's outline?</strong></p><ul><li>Provide a visible alternative such as ring</li><li>No requirement</li><li>Delete the label</li><li>Use a div</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Provide a visible alternative such as ring</strong></p></details></li><li><p><strong>Which class colors placeholder text?</strong></p><ul><li>text-placeholder-slate</li><li>hover:text-slate-400</li><li>placeholder:text-slate-400</li><li>ph-slate-400</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>placeholder:text-slate-400</strong></p><p>The placeholder: prefix targets the hint text inside the field.</p></details></li><li><p><strong>Which class changes the native checkbox color?</strong></p><ul><li>bg-sky-600</li><li>accent-sky-600</li><li>check-sky-600</li><li>ring-checkbox</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>accent-sky-600</strong></p><p>accent-* colors native form controls without rebuilding them.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-19">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-19">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/tailwind-learning/lessons/tw-18.html"><small>Previous lesson</small><strong>@apply, @layer, and Reuse</strong></a>
         <a rel="next" href="/en/tailwind-learning/lessons/tw-20.html"><small>Next lesson</small><strong>Project: Pricing Cards and Best Practices</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/tailwind-learning/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

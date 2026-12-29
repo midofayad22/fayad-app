@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Programming Basics"><a href="/en/fundamentals/programming-basics/lessons/index.html">Lessons</a><a href="/fundamentals/programming-basics/lessons/prg-12.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Programming Basics"><a href="/fundamentals/programming-basics/lessons/prg-12.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/fundamentals/programming-basics/lessons/index.html">Programming Basics</a></nav>
       <p class="lp-eyebrow">Lesson 12 of 31 · FUNCTIONS</p>
       <h1 class="lp-h1">Functions</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-12">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-12">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <!-- TOP BAR -->
 <!-- =================================================
@@ -106,12 +106,14 @@ NAVIGATION
 ================================================== -->
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What is the purpose of a Function?</strong></p><ul><li>Repeating and organizing a set of instructions</li><li>Changing the screen color</li><li>Increasing internet speed</li><li>Deleting the program</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Repeating and organizing a set of instructions</strong></p></details></li><li><p><strong>What does the code print? function double(n) { return n * 2; } console.log(double(double(3)));</strong></p><ul><li>6</li><li>12</li><li>9</li><li>undefined</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>12</strong></p><p>The inner call double(3) returns 6, which is passed to the outer call that returns 12. A returned value can be used directly as the input of the next call.</p></details></li><li><p><strong>The function: function add(a, b) { a + b; } then console.log(add(2, 3)). Why does it show undefined?</strong></p><ul><li>Because the function needs three parameters</li><li>Because addition does not work inside functions</li><li>Because the function has no return, so it returns undefined</li><li>Because the name add is reserved</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Because the function has no return, so it returns undefined</strong></p><p>The function computed the sum but never returned it. Without return, a function always returns undefined no matter what it does inside.</p></details></li><li><p><strong>You copied the tax calculation into five places in your program, then the tax rate changed. Why would a function have been better?</strong></p><ul><li>Because functions make the program five times faster</li><li>Because the calculation is written once and called where needed, so only one place must change</li><li>Because functions contain no bugs</li><li>Because copying is not allowed in JavaScript</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Because the calculation is written once and called where needed, so only one place must change</strong></p><p>A function avoids repetition and keeps changes in one place. Multiple copies leave forgotten outdated versions and cause inconsistent behavior.</p></details></li><li><p><strong>What does the code print? function f() { return 1; console.log(&quot;x&quot;); } console.log(f());</strong></p><ul><li>x then 1</li><li>1 then x</li><li>1 only</li><li>x only</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>1 only</strong></p><p>return ends the function immediately, so execution never reaches console.log(&quot;x&quot;). Only 1 is printed, by the outer call.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-12">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-12">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/fundamentals/programming-basics/lessons/prg-11.html"><small>Previous lesson</small><strong>Loops</strong></a>
         <a rel="next" href="/en/fundamentals/programming-basics/lessons/prg-13.html"><small>Next lesson</small><strong>Parameters &amp; Arguments</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/fundamentals/programming-basics/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

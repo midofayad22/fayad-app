@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Bootstrap 5"><a href="/bootstrap-learning/lessons/index.html">الدروس</a><a href="/en/bootstrap-learning/lessons/bs-16.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="Bootstrap 5"><a href="/en/bootstrap-learning/lessons/bs-16.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/bootstrap-learning/lessons/index.html">Bootstrap 5</a></nav>
       <p class="lp-eyebrow">الدرس 16 من 20</p>
       <h1 class="lp-h1">النوافذ Modal و Offcanvas</h1>
       <p class="lp-lead">نوافذ حوارية ولوحات جانبية بسمات data وبواجهة JavaScript.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/bootstrap-learning/bootstrap-learning.html#lesson-16">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/bootstrap-learning/bootstrap-learning.html#lesson-16">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>Modal</h2><p>زر <code>data-bs-toggle="modal" data-bs-target="#id"</code> يفتح العنصر <code>.modal</code> الذي بداخله <code>.modal-dialog &gt; .modal-content</code> مع <code>.modal-header</code> و<code>.modal-body</code> و<code>.modal-footer</code>. يتولى Bootstrap حبس التركيز وإغلاق Escape.</p></article><article class="content-card"><h2>Offcanvas</h2><p>لوحة تنزلق من الجانب: <code>.offcanvas.offcanvas-start|end|top|bottom</code> وتُفتح بنفس الطريقة بـ <code>data-bs-toggle="offcanvas"</code>.</p></article><article class="content-card"><h2>JavaScript API</h2><p><code>const m = new bootstrap.Modal(el); m.show(); m.hide();</code> وتصدر أحداث مثل <code>shown.bs.modal</code> و<code>hidden.bs.modal</code>.</p></article></div>
 <article class="body-card key-card"><p>استخدم aria-labelledby للنافذة، ودع Bootstrap يدير التركيز.</p></article>
@@ -84,12 +84,14 @@
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>أي سمتين تفتحان Modal من زر؟</strong></p><ul><li>data-bs-toggle=&quot;modal&quot; و data-bs-target</li><li>href و onclick</li><li>data-open و data-id</li><li>role و tabindex</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>data-bs-toggle=&quot;modal&quot; و data-bs-target</strong></p></details></li><li><p><strong>كيف تفتح Modal برمجيًا؟</strong></p><ul><li>new bootstrap.Modal(el).show()</li><li>el.openModal()</li><li>bootstrap.show(el)</li><li>modal(el)</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>new bootstrap.Modal(el).show()</strong></p></details></li><li><p><strong>أي فئة تجعل اللوحة تنزلق من اليمين في LTR؟</strong></p><ul><li>offcanvas-end</li><li>offcanvas-right</li><li>offcanvas-slide</li><li>offcanvas-open</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>offcanvas-end</strong></p></details></li><li><p><strong>ما العنصر الذي يحوي modal-header و modal-body و modal-footer؟</strong></p><ul><li>modal-backdrop</li><li>modal-trigger</li><li>modal-content</li><li>modal-root</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>modal-content</strong></p><p>الترتيب: modal ثم modal-dialog ثم modal-content ثم الأجزاء.</p></details></li><li><p><strong>أي حدث يُطلق بعد اكتمال ظهور الـ Modal؟</strong></p><ul><li>shown.bs.modal</li><li>hidden.bs.modal</li><li>open.bs.modal</li><li>load.bs.modal</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>shown.bs.modal</strong></p><p>shown تأتي بعد انتهاء الحركة، أما hidden فبعد الإخفاء.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/bootstrap-learning/bootstrap-learning.html#lesson-16">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/bootstrap-learning/bootstrap-learning.html#lesson-16">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/bootstrap-learning/lessons/bs-15.html"><small>الدرس السابق</small><strong>التنبيهات والشارات والتقدم والمؤشرات</strong></a>
         <a rel="next" href="/bootstrap-learning/lessons/bs-17.html"><small>الدرس التالي</small><strong>Collapse و Accordion و Dropdown</strong></a>
       </nav>
       <p class="lp-all"><a href="/bootstrap-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

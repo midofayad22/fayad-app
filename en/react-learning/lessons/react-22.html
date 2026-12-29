@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="React"><a href="/en/react-learning/lessons/index.html">Lessons</a><a href="/react-learning/lessons/react-22.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="React"><a href="/react-learning/lessons/react-22.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/react-learning/lessons/index.html">React</a></nav>
       <p class="lp-eyebrow">Lesson 22 of 30</p>
       <h1 class="lp-h1">React.memo</h1>
       <p class="lp-lead">Learn how React.memo can reduce some unnecessary re-renders.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-22">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-22">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <p>
@@ -80,12 +80,14 @@ return &lt;h2&gt;{name}&lt;/h2&gt;;
 </article>
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What can React.memo help reduce?</strong></p><ul><li>Unnecessary re-renders</li><li>HTML files</li><li>CSS files</li><li>Database tables</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Unnecessary re-renders</strong></p></details></li><li><p><strong>What does React.memo mainly rely on?</strong></p><ul><li>Comparing Props</li><li>The element's color</li><li>The CSS file name</li><li>The image size</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Comparing Props</strong></p></details></li><li><p><strong>Is React.memo required for every Component?</strong></p><ul><li>No</li><li>Yes</li><li>Only for images</li><li>Only for forms</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>No</strong></p></details></li><li><p><strong>Why does a memo-wrapped child still re-render? &lt;Child style={{a:1}} /&gt;</strong></p><ul><li>memo is disabled</li><li>style is forbidden</li><li>It cannot happen</li><li>A new object each render changes the reference</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>A new object each render changes the reference</strong></p><p>memo compares props shallowly, so a fresh object counts as a change.</p></details></li><li><p><strong>How do you wrap a component with memo?</strong></p><ul><li>Card.memo()</li><li>useMemo(Card)</li><li>const Card = React.memo(function Card(props){ ... })</li><li>const Card = memo.Card</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>const Card = React.memo(function Card(props){ ... })</strong></p><p>React.memo takes a component and returns a memoized one.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-22">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-22">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/react-learning/lessons/react-21.html"><small>Previous lesson</small><strong>Performance Optimization</strong></a>
         <a rel="next" href="/en/react-learning/lessons/react-23.html"><small>Next lesson</small><strong>useMemo and useCallback</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/react-learning/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Vue.js"><a href="/vue-learning/lessons/index.html">الدروس</a><a href="/en/vue-learning/lessons/vue-08.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="Vue.js"><a href="/en/vue-learning/lessons/vue-08.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/vue-learning/lessons/index.html">Vue.js</a></nav>
       <p class="lp-eyebrow">الدرس 8 من 22</p>
       <h1 class="lp-h1">v-if و v-else</h1>
       <p class="lp-lead">تعلّم كيف تعرض أو تخفي عناصر HTML بناءً على شروط معينة.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-8">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-8">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <h2>v-if و v-else</h2>
@@ -118,12 +118,14 @@ isLoggedIn: true
 &lt;span&gt;فاصل&lt;/span&gt;
 &lt;p v-else&gt;لا&lt;/p&gt;</strong></p><ul><li>v-else يجب أن يأتي مباشرة بعد عنصر v-if</li><li>لا يمكن استخدام p مع v-if</li><li>v-else لا يقبل نصاً</li><li>لا يوجد خطأ</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>v-else يجب أن يأتي مباشرة بعد عنصر v-if</strong></p><p>v-else يجب أن يلي v-if أو v-else-if مباشرة، وإلا لن يتعرف Vue عليه.</p></details></li><li><p><strong>إذا كانت قيمة الشرط في v-if خاطئة، ماذا يحدث للعنصر؟</strong></p><ul><li>يُخفى بـ display:none فقط</li><li>يتحول لونه إلى الرمادي</li><li>لا يُعرض في DOM</li><li>يُعرض مرتين</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لا يُعرض في DOM</strong></p><p>v-if يضيف العنصر إلى DOM أو يزيله بحسب الشرط، وليس مجرد إخفاء بصري.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-8">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-8">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/vue-learning/lessons/vue-07.html"><small>الدرس السابق</small><strong>v-bind</strong></a>
         <a rel="next" href="/vue-learning/lessons/vue-09.html"><small>الدرس التالي</small><strong>v-for</strong></a>
       </nav>
       <p class="lp-all"><a href="/vue-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

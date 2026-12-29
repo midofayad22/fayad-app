@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Advanced JavaScript"><a href="/en/advanced-javascript/lessons/index.html">Lessons</a><a href="/advanced-javascript/lessons/ajs-05.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Advanced JavaScript"><a href="/advanced-javascript/lessons/ajs-05.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/advanced-javascript/lessons/index.html">Advanced JavaScript</a></nav>
       <p class="lp-eyebrow">Lesson 5 of 22</p>
       <h1 class="lp-h1">Memoization, Debounce, and Throttle</h1>
       <p class="lp-lead">Practical performance techniques: caching results and limiting the number of calls.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-5">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-5">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <div lang="en" dir="ltr"><article class="content-card"><h2>Memoization</h2><p>Store the result of a <strong>pure</strong> function for each input so it is not computed twice. The key is usually derived from the inputs.</p></article><article class="content-card"><h2>Debounce and Throttle</h2><p><strong>Debounce</strong> runs the function after calls have stopped for a set period (such as search-as-you-type). <strong>Throttle</strong> runs it at most once per interval (such as scrolling).</p></article></div>
 <article class="body-card key-card"><p>Memoization is for pure functions only, and Debounce delays while Throttle limits.</p></article>
@@ -97,12 +97,14 @@ saved c</pre></div></div>
 </article>
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>When is Memoization safe?</strong></p><ul><li>With pure functions that do not depend on external state</li><li>With any function</li><li>With asynchronous functions only</li><li>It is never safe</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>With pure functions that do not depend on external state</strong></p></details></li><li><p><strong>What does Debounce do?</strong></p><ul><li>Delays execution until the calls stop</li><li>Runs every call immediately</li><li>Blocks the function permanently</li><li>Repeats the function</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Delays execution until the calls stop</strong></p></details></li><li><p><strong>Which technique suits the frequently firing scroll event?</strong></p><ul><li>Throttle</li><li>Memoization</li><li>Currying</li><li>Hoisting</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Throttle</strong></p></details></li><li><p><strong>A memoize helper caches results by args[0] only. What goes wrong when it wraps add(a, b)?</strong></p><ul><li>add(1, 2) then add(1, 5) returns the stale 3 from the cache for the second call</li><li>The cache cannot work with two-parameter functions</li><li>The function always becomes slower</li><li>No problem, the first argument is always enough</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>add(1, 2) then add(1, 5) returns the stale 3 from the cache for the second call</strong></p><p>The cache key must represent every input that affects the result, otherwise keys collide and stale wrong results are returned. Build the key from all args, for example JSON.stringify(args).</p></details></li><li><p><strong>A debounced function with a 200ms wait is called at 0, 50 and 100ms. When and how many times does the original run?</strong></p><ul><li>Three times at 200, 250 and 300</li><li>Once at 200ms</li><li>Once at 300ms</li><li>Twice at 0 and 100</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Once at 300ms</strong></p><p>Each new call cancels the previous timer and starts a fresh wait. The last call was at 100ms, so the function runs once, 200ms later, at 300ms.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-5">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-5">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/advanced-javascript/lessons/ajs-04.html"><small>Previous lesson</small><strong>Higher-Order Functions and Composition</strong></a>
         <a rel="next" href="/en/advanced-javascript/lessons/ajs-06.html"><small>Next lesson</small><strong>Prototypes and the Inheritance Chain</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/advanced-javascript/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

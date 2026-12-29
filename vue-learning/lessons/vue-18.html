@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Vue.js"><a href="/vue-learning/lessons/index.html">الدروس</a><a href="/en/vue-learning/lessons/vue-18.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="Vue.js"><a href="/en/vue-learning/lessons/vue-18.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/vue-learning/lessons/index.html">Vue.js</a></nav>
       <p class="lp-eyebrow">الدرس 18 من 22</p>
       <h1 class="lp-h1">watch</h1>
       <p class="lp-lead">تعلّم كيف تراقب تغير البيانات التفاعلية باستخدام watch.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-18">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-18">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <h2>watch</h2>
@@ -116,12 +116,14 @@ search
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا تراقب watch؟</strong></p><ul><li>تغيرات Reactive Data</li><li>تغيرات CSS فقط</li><li>HTML comments</li><li>صور الصفحة فقط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تغيرات Reactive Data</strong></p></details></li><li><p><strong>متى يعمل Callback الخاص بـ watch؟</strong></p><ul><li>عندما تتغير القيمة التي تتم مراقبتها</li><li>مرة واحدة فقط دائمًا</li><li>عند تغيير لون الصفحة</li><li>عند إغلاق المتصفح</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>عندما تتغير القيمة التي تتم مراقبتها</strong></p></details></li><li><p><strong>ما فائدة watch الأساسية؟</strong></p><ul><li>تنفيذ Logic إضافي عند تغير البيانات</li><li>إنشاء Components</li><li>إنشاء CSS</li><li>إنشاء Routes فقط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تنفيذ Logic إضافي عند تغير البيانات</strong></p></details></li><li><p><strong>ما الذي يطبعه هذا الكود عندما تتغير q من 'a' إلى 'ab'؟
 watch(q,(n,o)=&gt;console.log(o,n))</strong></p><ul><li>ab a</li><li>a ab</li><li>a</li><li>لا شيء</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>a ab</strong></p><p>الوسيط الأول للدالة هو القيمة الجديدة والثاني القديمة، لذا نطبع القديمة a ثم الجديدة ab.</p></details></li><li><p><strong>متى نفضّل watch على computed؟</strong></p><ul><li>لاشتقاق نص من بيانات أخرى</li><li>لتنفيذ عملية جانبية مثل طلب شبكة عند تغير قيمة</li><li>لعرض قيمة في القالب فقط</li><li>لتعريف دالة عند الضغط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لتنفيذ عملية جانبية مثل طلب شبكة عند تغير قيمة</strong></p><p>computed للقيم المشتقة، أما watch فمناسب للأعمال الجانبية عند حدوث التغيير.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-18">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-18">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/vue-learning/lessons/vue-17.html"><small>الدرس السابق</small><strong>ref و reactive</strong></a>
         <a rel="next" href="/vue-learning/lessons/vue-19.html"><small>الدرس التالي</small><strong>Lifecycle Hooks</strong></a>
       </nav>
       <p class="lp-all"><a href="/vue-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

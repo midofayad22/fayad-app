@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Programming Basics"><a href="/en/fundamentals/programming-basics/lessons/index.html">Lessons</a><a href="/fundamentals/programming-basics/lessons/prg-31.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Programming Basics"><a href="/fundamentals/programming-basics/lessons/prg-31.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/fundamentals/programming-basics/lessons/index.html">Programming Basics</a></nav>
       <p class="lp-eyebrow">Lesson 31 of 31 · FINAL PROJECT</p>
       <h1 class="lp-h1">Final Project: The Complete FAY Language</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-31">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-31">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <!-- TOP BAR -->
 <!-- =================================================
@@ -233,12 +233,14 @@ NAVIGATION
 ================================================== -->
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What is the correct order of the stages?</strong></p><ul><li>Tokenizer, then parser, then interpreter</li><li>Interpreter, then parser, then tokenizer</li><li>Parser, then tokenizer, then interpreter</li><li>There is no order</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Tokenizer, then parser, then interpreter</strong></p><p>Each stage takes the output of the one before.</p></details></li><li><p><strong>Which stage knows that print is a special statement?</strong></p><ul><li>The parser</li><li>The tokenizer</li><li>The screen</li><li>None</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The parser</strong></p><p>It sees an id with the value print at the start of a statement and produces a print node.</p></details></li><li><p><strong>To add # comments, which stage changes?</strong></p><ul><li>The tokenizer</li><li>The interpreter</li><li>Only the parser</li><li>All three</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The tokenizer</strong></p><p>A comment is dropped before the parser sees any token.</p></details></li><li><p><strong>Why do we store each token's position?</strong></p><ul><li>For precise error messages</li><li>To speed up the screen</li><li>To reduce memory</li><li>No need</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>For precise error messages</strong></p><p>The parser names the position of the offending token.</p></details></li><li><p><strong>You want FAY to support negative numbers like -5 + 2, and the lexer already produces the - token. Where is the minimal change?</strong></p><ul><li>The lexer, by adding a new token for negation</li><li>The interpreter only, not the parser</li><li>The parser (factor): if a factor starts with -, read the next factor and produce a negation node</li><li>No change is needed</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The parser (factor): if a factor starts with -, read the next factor and produce a negation node</strong></p><p>The token already exists; the problem is that the grammar does not accept - at the start of a factor, so the change belongs in the parser rules (and the interpreter then evaluates the negation node). Changing the lexer would not add a grammar rule.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-31">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-31">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/fundamentals/programming-basics/lessons/prg-30.html"><small>Previous lesson</small><strong>The Interpreter: Environment, Variables and Statements</strong></a>
         <span></span>
       </nav>
       <p class="lp-all"><a href="/en/fundamentals/programming-basics/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

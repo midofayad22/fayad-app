@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="React"><a href="/react-learning/lessons/index.html">الدروس</a><a href="/en/react-learning/lessons/react-06.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="React"><a href="/en/react-learning/lessons/react-06.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/react-learning/lessons/index.html">React</a></nav>
       <p class="lp-eyebrow">الدرس 6 من 30</p>
       <h1 class="lp-h1">State</h1>
       <p class="lp-lead">افهم مفهوم State وكيف تستخدمه React لتخزين البيانات التي يمكن أن تتغير أثناء تشغيل التطبيق.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-6">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-6">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <p>
@@ -86,12 +86,14 @@ return (
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا تمثل State؟</strong></p><ul><li>بيانات يمكن أن تتغير بمرور الوقت</li><li>CSS Selector</li><li>ملف HTML</li><li>جدول قاعدة بيانات فقط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>بيانات يمكن أن تتغير بمرور الوقت</strong></p></details></li><li><p><strong>ماذا يحدث عادة عند تحديث State؟</strong></p><ul><li>تُعاد معالجة الواجهة لعرض البيانات الجديدة</li><li>يتم حذف Component</li><li>يتم حذف CSS</li><li>يتوقف التطبيق</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تُعاد معالجة الواجهة لعرض البيانات الجديدة</strong></p></details></li><li><p><strong>أي Hook تستخدم لإدارة State البسيطة؟</strong></p><ul><li>useState</li><li>useHTML</li><li>useCSS</li><li>useDatabase</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>useState</strong></p></details></li><li><p><strong>أي مما يلي مناسب ليكون state؟</strong></p><ul><li>عدد العناصر في السلة الذي يتغير عند الضغط</li><li>اسم الدالة</li><li>اسم الملف</li><li>اسم الثابت PI</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>عدد العناصر في السلة الذي يتغير عند الضغط</strong></p><p>State للبيانات التي تتغير مع الوقت وتؤثر على ما يظهر.</p></details></li><li><p><strong>ما الخطأ؟ const [n,setN]=useState(0); n = n + 1;</strong></p><ul><li>useState لا تقبل صفر</li><li>يجب أن يكون n نصاً</li><li>لا يوجد خطأ</li><li>تغيير المتغير مباشرة لا يعيد الرسم؛ يجب استخدام setN</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تغيير المتغير مباشرة لا يعيد الرسم؛ يجب استخدام setN</strong></p><p>التغيير المباشر لا يخبر React، أما دالة التحديث فتطلب إعادة الرسم.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-6">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-6">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/react-learning/lessons/react-05.html"><small>الدرس السابق</small><strong>Props</strong></a>
         <a rel="next" href="/react-learning/lessons/react-07.html"><small>الدرس التالي</small><strong>الأحداث Events</strong></a>
       </nav>
       <p class="lp-all"><a href="/react-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="أساسيات البرمجة"><a href="/fundamentals/programming-basics/lessons/index.html">الدروس</a><a href="/en/fundamentals/programming-basics/lessons/prg-21.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="أساسيات البرمجة"><a href="/en/fundamentals/programming-basics/lessons/prg-21.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/fundamentals/programming-basics/lessons/index.html">أساسيات البرمجة</a></nav>
       <p class="lp-eyebrow">الدرس 21 من 31</p>
       <h1 class="lp-h1">التكرار الذاتي Recursion</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-21">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-21">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <!-- TOP BAR -->
 <!-- =================================================
@@ -143,12 +143,14 @@ NAVIGATION
 ================================================== -->
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما وظيفة الحالة الأساسية؟</strong></p><ul><li>إيقاف التكرار عند أبسط حالة</li><li>تسريع الكمبيوتر</li><li>حذف المتغيرات</li><li>طباعة النتيجة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>إيقاف التكرار عند أبسط حالة</strong></p><p>بدونها تستمر الاستدعاءات حتى ينفد المكدس.</p></details></li><li><p><strong>ماذا يحدث عند حذف الحالة الأساسية من factorial؟</strong></p><ul><li>RangeError: تجاوز حجم المكدس</li><li>يعود 0</li><li>يعود 1 دائمًا</li><li>لا شيء</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>RangeError: تجاوز حجم المكدس</strong></p><p>الاستدعاءات لا تنتهي فيمتلئ Call Stack.</p></details></li><li><p><strong>أي بنية بيانات تناسب Recursion طبيعيًا؟</strong></p><ul><li>الأشجار والمجلدات المتداخلة</li><li>رقم واحد</li><li>لون</li><li>صورة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>الأشجار والمجلدات المتداخلة</strong></p><p>كل عقدة تحوي أشجارًا أصغر، فيناسبها حل يكرر نفسه.</p></details></li><li><p><strong>ما sum([1,2]) بحسب الدالة؟</strong></p><ul><li>3</li><li>2</li><li>1</li><li>undefined</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>3</strong></p><p>1 + sum([2]) = 1 + (2 + sum([])) = 1 + 2 + 0.</p></details></li><li><p><strong>ما الناتج؟ function pow2(n) { if (n === 0) return 1; return 2 * pow2(n - 1); } console.log(pow2(5));</strong></p><ul><li>10</li><li>25</li><li>32</li><li>16</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>32</strong></p><p>الدالة تضرب 2 في نفسها خمس مرات قبل أن تصل للحالة الأساسية n === 0 التي تعيد 1، أي 2*2*2*2*2*1 = 32. القيمة 10 تنتج عن الجمع لا الضرب.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-21">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-21">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/fundamentals/programming-basics/lessons/prg-20.html"><small>الدرس السابق</small><strong>مراجعة شاملة</strong></a>
         <a rel="next" href="/fundamentals/programming-basics/lessons/prg-22.html"><small>الدرس التالي</small><strong>هياكل البيانات: Stack وQueue وMap وSet</strong></a>
       </nav>
       <p class="lp-all"><a href="/fundamentals/programming-basics/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

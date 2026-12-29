@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="React"><a href="/en/react-learning/lessons/index.html">Lessons</a><a href="/react-learning/lessons/react-20.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="React"><a href="/react-learning/lessons/react-20.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/react-learning/lessons/index.html">React</a></nav>
       <p class="lp-eyebrow">Lesson 20 of 30</p>
       <h1 class="lp-h1">Loading and Error States</h1>
       <p class="lp-lead">Learn how to show an appropriate UI while data is loading or when an error occurs.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-20">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-20">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <p>
@@ -84,12 +84,14 @@ return &lt;p&gt;An error occurred.&lt;/p&gt;;
 </article>
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>Why do we use a Loading state?</strong></p><ul><li>To tell the user the data is still loading</li><li>To change CSS</li><li>To delete a Component</li><li>To create a Database</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>To tell the user the data is still loading</strong></p></details></li><li><p><strong>When do we use an Error state?</strong></p><ul><li>When a problem occurs in the operation</li><li>Only when the request succeeds</li><li>When changing the color</li><li>When loading CSS</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>When a problem occurs in the operation</strong></p></details></li><li><p><strong>What is the main benefit of these states?</strong></p><ul><li>Improving the user experience</li><li>Deleting JavaScript</li><li>Cancelling APIs</li><li>Cancelling State</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Improving the user experience</strong></p></details></li><li><p><strong>Which render check order is sensible?</strong></p><ul><li>Always return &lt;List/&gt;</li><li>Show Err before the request begins</li><li>Hide everything</li><li>if (loading) return &lt;Spinner/&gt;; if (error) return &lt;Err/&gt;; return &lt;List/&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>if (loading) return &lt;Spinner/&gt;; if (error) return &lt;Err/&gt;; return &lt;List/&gt;</strong></p><p>Handle loading, then error, then success.</p></details></li><li><p><strong>What happens if we skip catch and checking res.ok?</strong></p><ul><li>The server fixes itself</li><li>Nothing ever changes</li><li>The screen may stay loading or show wrong data</li><li>The request gets faster</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The screen may stay loading or show wrong data</strong></p><p>Without error handling the user never learns what happened.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-20">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-20">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/react-learning/lessons/react-19.html"><small>Previous lesson</small><strong>API Requests</strong></a>
         <a rel="next" href="/en/react-learning/lessons/react-21.html"><small>Next lesson</small><strong>Performance Optimization</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/react-learning/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

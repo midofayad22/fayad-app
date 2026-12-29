@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Vue.js"><a href="/vue-learning/lessons/index.html">الدروس</a><a href="/en/vue-learning/lessons/vue-19.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="Vue.js"><a href="/en/vue-learning/lessons/vue-19.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/vue-learning/lessons/index.html">Vue.js</a></nav>
       <p class="lp-eyebrow">الدرس 19 من 22</p>
       <h1 class="lp-h1">Lifecycle Hooks</h1>
       <p class="lp-lead">تعلّم فكرة Lifecycle Hooks وكيف تنفذ كودًا في مراحل معينة من حياة Component.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-19">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-19">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <h2>Lifecycle Hooks</h2>
@@ -110,12 +110,14 @@ console.log("Component mounted!");
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>متى يعمل onMounted()؟</strong></p><ul><li>بعد Mount الـ Component</li><li>قبل تحميل JavaScript</li><li>عند تغيير CSS فقط</li><li>عند حذف HTML</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>بعد Mount الـ Component</strong></p></details></li><li><p><strong>ما وظيفة Lifecycle Hooks؟</strong></p><ul><li>تنفيذ Logic في مراحل معينة من حياة Component</li><li>إنشاء قواعد بيانات</li><li>تغيير نظام التشغيل</li><li>إنشاء الصور</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تنفيذ Logic في مراحل معينة من حياة Component</strong></p></details></li><li><p><strong>أي Hook تستخدم لتنفيذ Logic بعد Mount؟</strong></p><ul><li>onMounted()</li><li>onStarted()</li><li>onLoadedCSS()</li><li>afterVue()</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>onMounted()</strong></p></details></li><li><p><strong>أين نضع طلب جلب البيانات الذي نريده عند ظهور المكون على الصفحة؟</strong></p><ul><li>داخل onMounted</li><li>داخل &lt;style&gt;</li><li>بعد حذف المكون</li><li>داخل الـ props</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>داخل onMounted</strong></p><p>onMounted يعمل بعد إدخال المكون في DOM، وهو مكان شائع لجلب البيانات الأولية.</p></details></li><li><p><strong>أي hook مناسب لتنظيف مؤقت setInterval قبل إزالة المكون؟</strong></p><ul><li>onMounted</li><li>onUpdated</li><li>onBeforeUnmount</li><li>watch</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>onBeforeUnmount</strong></p><p>onBeforeUnmount يعمل قبل إزالة المكون فنوقف فيه المؤقتات والمستمعات لتجنب التسريب.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-19">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-19">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/vue-learning/lessons/vue-18.html"><small>الدرس السابق</small><strong>watch</strong></a>
         <a rel="next" href="/vue-learning/lessons/vue-20.html"><small>الدرس التالي</small><strong>النماذج والتحقق</strong></a>
       </nav>
       <p class="lp-all"><a href="/vue-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

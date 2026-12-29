@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/advanced-javascript/lessons/index.html">الدروس</a><a href="/en/advanced-javascript/lessons/ajs-05.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/en/advanced-javascript/lessons/ajs-05.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/advanced-javascript/lessons/index.html">JavaScript المتقدم</a></nav>
       <p class="lp-eyebrow">الدرس 5 من 22</p>
       <h1 class="lp-h1">Memoization و Debounce و Throttle</h1>
       <p class="lp-lead">تقنيات عملية للأداء: التخزين المؤقت للنتائج وضبط عدد الاستدعاءات.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-5">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-5">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>Memoization</h2><p>تخزين نتيجة دالة <strong>نقية</strong> لكل مدخل حتى لا تُحسب مرتين. المفتاح عادةً من المدخلات.</p></article><article class="content-card"><h2>Debounce و Throttle</h2><p><strong>Debounce</strong> ينفذ الدالة بعد توقف الاستدعاءات لمدة محددة (مثل البحث أثناء الكتابة). <strong>Throttle</strong> ينفذها بحد أقصى مرة كل فترة (مثل التمرير).</p></article></div>
 <article class="body-card key-card"><p>Memoization للدوال النقية فقط، وDebounce يؤخر بينما Throttle يحدّ.</p></article>
@@ -97,12 +97,14 @@ saved c</pre></div></div>
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>متى تكون Memoization آمنة؟</strong></p><ul><li>مع الدوال النقية التي لا تعتمد على حالة خارجية</li><li>مع أي دالة</li><li>مع الدوال غير المتزامنة فقط</li><li>لا تكون آمنة أبدًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>مع الدوال النقية التي لا تعتمد على حالة خارجية</strong></p></details></li><li><p><strong>ماذا يفعل Debounce؟</strong></p><ul><li>يؤخر التنفيذ حتى تتوقف الاستدعاءات</li><li>ينفذ كل استدعاء فورًا</li><li>يمنع الدالة نهائيًا</li><li>يكرر الدالة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يؤخر التنفيذ حتى تتوقف الاستدعاءات</strong></p></details></li><li><p><strong>أي تقنية تناسب حدث scroll المتكرر؟</strong></p><ul><li>Throttle</li><li>Memoization</li><li>Currying</li><li>Hoisting</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>Throttle</strong></p></details></li><li><p><strong>memoize تخزن النتيجة بمفتاح args[0] فقط. ما المشكلة عند استخدامها مع دالة add(a, b)؟</strong></p><ul><li>add(1, 2) ثم add(1, 5) يعيد الثانية نتيجة الأولى الخاطئة 3 من الذاكرة</li><li>لا تعمل الذاكرة مع دوال بوسيطين</li><li>تصبح الدالة أبطأ دائماً</li><li>لا مشكلة لأن الوسيط الأول يكفي دائماً</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>add(1, 2) ثم add(1, 5) يعيد الثانية نتيجة الأولى الخاطئة 3 من الذاكرة</strong></p><p>مفتاح التخزين يجب أن يمثل كل المدخلات التي تؤثر في النتيجة، وإلا تتشابه المفاتيح وتعود نتائج قديمة خاطئة. نبني المفتاح من كل args مثلاً JSON.stringify(args).</p></details></li><li><p><strong>دالة debounce بانتظار 200ms استُدعيت عند الزمن 0 و 50 و 100ms. متى وكم مرة تُنفذ الدالة الأصلية؟</strong></p><ul><li>ثلاث مرات عند 200 و 250 و 300</li><li>مرة واحدة عند 200ms</li><li>مرة واحدة عند 300ms</li><li>مرتان عند 0 و 100</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>مرة واحدة عند 300ms</strong></p><p>كل استدعاء جديد يلغي المؤقت السابق ويبدأ انتظاراً جديداً. آخر استدعاء كان عند 100ms فتُنفذ الدالة مرة واحدة بعد 200ms منه أي عند 300ms.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-5">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-5">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/advanced-javascript/lessons/ajs-04.html"><small>الدرس السابق</small><strong>الدوال عالية المرتبة والتركيب</strong></a>
         <a rel="next" href="/advanced-javascript/lessons/ajs-06.html"><small>الدرس التالي</small><strong>Prototypes وسلسلة الوراثة</strong></a>
       </nav>
       <p class="lp-all"><a href="/advanced-javascript/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

@@ -5,13 +5,13 @@
 import { list, markRead, markAllRead, render } from "/js/notifications.js";
 import { show as showSystem, state as pushState, enable as pushEnable } from "/js/notif-push.js";
 const lang = () => (document.documentElement.lang === "en" ? "en" : "ar");
-const T = { ar: { bell: "الإشعارات", title: "الإشعارات", none: "لا إشعارات جديدة", all: "عرض كل الإشعارات", mark: "تعليم الكل كمقروء", soundOn: "الصوت يعمل", soundOff: "الصوت متوقف", now: "الآن", push: "تفعيل إشعارات المتصفح", fail: "تعذّر تحميل الإشعارات", n: "إشعارات غير مقروءة" },
-  en: { bell: "Notifications", title: "Notifications", none: "You're all caught up", all: "View all notifications", mark: "Mark all as read", soundOn: "Sound on", soundOff: "Sound off", now: "Just now", push: "Enable browser notifications", fail: "Couldn't load notifications", n: "unread notifications" } };
+const T = { ar: { bell: "الإشعارات", title: "الإشعارات", none: "لا إشعارات جديدة", all: "عرض كل الإشعارات", mark: "تعليم الكل كمقروء", soundOn: "الصوت يعمل", soundOff: "الصوت متوقف", now: "الآن", push: "تفعيل إشعارات المتصفح", close: "إغلاق", show: "عرض التفاصيل", fail: "تعذّر تحميل الإشعارات", n: "إشعارات غير مقروءة" },
+  en: { bell: "Notifications", title: "Notifications", none: "You're all caught up", all: "View all notifications", mark: "Mark all as read", soundOn: "Sound on", soundOff: "Sound off", now: "Just now", push: "Enable browser notifications", close: "Close", show: "View details", fail: "Couldn't load notifications", n: "unread notifications" } };
 const SVG = { bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>', on: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>', off: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg>' };
-const KEY = "fayad-notif-sound", LAST = "fayad-notif-seen";
+const KEY = "fayad-notif-sound";
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 const soundOn = () => store.get(KEY) !== "off";
-let bell = null, panel = null, count = 0, known = null, ctx = null;
+let bell = null, panel = null, count = 0, ctx = null;
 
 if (!document.querySelector('link[href$="/css/bell.css"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/css/bell.css"; document.head.appendChild(l); }
 
@@ -82,18 +82,36 @@ function place() {
 }
 function close() { if (!panel) return; panel.classList.remove("is-in"); panel.hidden = true; bell && bell.setAttribute("aria-expanded", "false"); }
 
-/** A new notification appeared: when the person enabled browser notifications and is not looking at the page, show the newest one. */
-async function systemNotify() {
-  if (pushState() !== "on" || !document.hidden) return;
-  try { const [n] = (await list({ limit: 1 })) || []; if (!n || n.read_at) return; const r = render(n, lang(), n.ann); showSystem({ title: r.title, body: r.body, id: n.id, url: r.href && r.href !== "/" ? r.href : undefined }); } catch { /* never break the bell */ }
+/* One pop-up per notification: on screen as a card with the message, or as a system notification when the tab is in the background. */
+const TOASTED = "fayad-notif-toasted";
+let toast = null, hideAt = 0;
+function dismiss() { if (!toast) return; const el = toast; toast = null; clearTimeout(hideAt); el.classList.remove("is-in"); setTimeout(() => el.remove(), 250); }
+function popup(n, r) {
+  dismiss(); const t = T[lang()], href = r.href && r.href !== "/" ? r.href : "/settings/notifications.html";
+  const box = document.createElement("div"); box.className = "fy-toastn"; box.setAttribute("role", "status"); box.dir = lang() === "ar" ? "rtl" : "ltr";
+  box.innerHTML = '<i class="tn-ic" aria-hidden="true">' + SVG.bell + '</i><a class="tn-b"><strong></strong><span></span><em></em></a><button type="button" class="tn-x" aria-label="' + t.close + '">×</button>';
+  box.querySelector("strong").textContent = r.title; box.querySelector("span").textContent = r.body || ""; box.querySelector("em").textContent = t.show;
+  const a = box.querySelector("a"); a.href = href; a.addEventListener("click", () => { markRead([n.id]); });
+  box.querySelector(".tn-x").addEventListener("click", dismiss);
+  const arm = () => { clearTimeout(hideAt); hideAt = setTimeout(dismiss, 9000); };
+  box.addEventListener("pointerenter", () => clearTimeout(hideAt)); box.addEventListener("pointerleave", arm);
+  box.addEventListener("focusin", () => clearTimeout(hideAt)); box.addEventListener("focusout", arm);
+  document.body.appendChild(box); toast = box; requestAnimationFrame(() => box.classList.add("is-in")); arm();
 }
-/** Called by notif-badge.js with the server's unread count. A higher count than last time (same device) = a new notification. */
+async function announce() {
+  try {
+    const [n] = (await list({ limit: 1 })) || []; if (!n || n.read_at || store.get(TOASTED) === String(n.id)) return;
+    const r = render(n, lang(), n.ann);
+    if (document.hidden) { if (pushState() !== "on") return; await showSystem({ title: r.title, body: r.body, id: n.id, url: r.href && r.href !== "/" ? r.href : undefined }); }
+    else { ring(); chime(); if (!/\/settings\/notifications(\.html)?$/.test(location.pathname) && !(panel && !panel.hidden)) popup(n, r); }
+    store.set(TOASTED, String(n.id));
+  } catch { /* never break the bell */ }
+}
+/** Called by notif-badge.js with the server's unread count. */
 export function setCount(n) {
-  if (!ensure()) return; count = n;
-  const seen = Number(store.get(LAST)); const prev = known != null ? known : (Number.isFinite(seen) && store.get(LAST) != null ? seen : null);
-  label();
-  if (prev != null && n > prev) { ring(); chime(); if (panel && !panel.hidden) fill(); systemNotify(); }
-  else if (prev == null && n > 0) ring();
-  known = n; store.set(LAST, String(n));
+  if (!ensure()) return; const grew = count < n; count = n; label();
+  if (!n) { dismiss(); return; }
+  if (grew && panel && !panel.hidden) fill();
+  announce();
 }
 window.addEventListener("fayad:langchange", () => { label(); if (panel && !panel.hidden) open(); });

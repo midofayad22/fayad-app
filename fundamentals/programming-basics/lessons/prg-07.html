@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="أساسيات البرمجة"><a href="/fundamentals/programming-basics/lessons/index.html">الدروس</a><a href="/en/fundamentals/programming-basics/lessons/prg-07.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="أساسيات البرمجة"><a href="/en/fundamentals/programming-basics/lessons/prg-07.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/fundamentals/programming-basics/lessons/index.html">أساسيات البرمجة</a></nav>
       <p class="lp-eyebrow">الدرس 7 من 31</p>
       <h1 class="lp-h1">المتغيرات</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-7">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-7">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <!-- TOP BAR -->
 <!-- =================================================
@@ -145,12 +145,14 @@ NAVIGATION
 ================================================== -->
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>أي كلمة تستخدم لتعريف متغير يمكن تغيير قيمته؟</strong></p><ul><li>const</li><li>let</li><li>fixed</li><li>change</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>let</strong></p><p>let تسمح بإعادة إسناد قيمة جديدة لنفس الاسم، أما const فتثبّت الإسناد. fixed و change ليستا كلمتين محجوزتين في JavaScript.</p></details></li><li><p><strong>ماذا يحدث عند تنفيذ الكود: const a = 1; a = 2;</strong></p><ul><li>يطبع 2</li><li>يظهر خطأ TypeError</li><li>يبقى a يساوي 1 دون أي خطأ</li><li>لا شيء، السطر يُتجاهل</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يظهر خطأ TypeError</strong></p><p>المتغير المعرّف بـ const لا يقبل إعادة الإسناد، فتتوقف JavaScript وتُظهر: Assignment to constant variable.</p></details></li><li><p><strong>أي اسم متغير صالح ويتبع العُرف المتبع؟</strong></p><ul><li>2score</li><li>user-name</li><li>userName</li><li>let</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>userName</strong></p><p>userName صالح ومكتوب بنمط camelCase. 2score يبدأ برقم، وuser-name فيه شرطة تُفهم كعامل طرح، وlet كلمة محجوزة.</p></details></li><li><p><strong>ما قيمة x بعد: let x = 5; x = x + 3;</strong></p><ul><li>5</li><li>3</li><li>8</li><li>53</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>8</strong></p><p>يُحسب الطرف الأيمن أولًا (5 + 3 = 8) ثم تُخزَّن النتيجة في x.</p></details></li><li><p><strong>ما الذي يطبعه هذا الكود؟ let a = 1; let b = a; b = 5; console.log(a, b);</strong></p><ul><li>5 5</li><li>1 5</li><li>1 1</li><li>5 1</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>1 5</strong></p><p>عند b = a تُنسخ القيمة 1 إلى b، فيصبحان مستقلين. تغيير b إلى 5 لا يؤثر على a الذي يبقى 1.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-7">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-7">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/fundamentals/programming-basics/lessons/prg-06.html"><small>الدرس السابق</small><strong>Syntax</strong></a>
         <a rel="next" href="/fundamentals/programming-basics/lessons/prg-08.html"><small>الدرس التالي</small><strong>أنواع البيانات</strong></a>
       </nav>
       <p class="lp-all"><a href="/fundamentals/programming-basics/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

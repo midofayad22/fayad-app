@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="CSS"><a href="/css-learning/lessons/index.html">الدروس</a><a href="/en/css-learning/lessons/css-26.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="CSS"><a href="/en/css-learning/lessons/css-26.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/css-learning/lessons/index.html">CSS</a></nav>
       <p class="lp-eyebrow">الدرس 26 من 30</p>
       <h1 class="lp-h1">متغيرات CSS</h1>
       <p class="lp-lead">تعلم كيف تجعل المتغيرات المخصصة CSS أسهل في التنظيم والصيانة.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/css-learning/css-learning.html#lesson-26">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/css-learning/css-learning.html#lesson-26">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="example-card">
 <div class="example-header">
@@ -68,12 +68,14 @@ background: var(--primary);
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>أي صيغة تستخدم لإنشاء CSS Variable؟</strong></p><ul><li>--variable-name</li><li>$variable</li><li>@variable</li><li>#variable</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>--variable-name</strong></p></details></li><li><p><strong>أي دالة تستخدم لقراءة قيمة CSS Variable؟</strong></p><ul><li>var()</li><li>get()</li><li>css-var()</li><li>value()</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>var()</strong></p></details></li><li><p><strong>أين يتم تعريف CSS Variables العامة غالبًا؟</strong></p><ul><li>:root</li><li>:global-css</li><li>body-root-only</li><li>#variables</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>:root</strong></p></details></li><li><p><strong>عُرّف .card { --gap: 10px; } ثم استُخدم var(--gap) في body. ماذا يحدث؟</strong></p><ul><li>تعمل لأن المتغيرات عامة دائماً</li><li>لا تعمل لأن المتغير متاح فقط داخل .card وأبنائه</li><li>تعمل لكن بقيمة صفر</li><li>يحدث خطأ في الصفحة كلها</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لا تعمل لأن المتغير متاح فقط داخل .card وأبنائه</strong></p><p>المتغيرات تُورَّث لأبناء العنصر الذي عُرّفت فيه فقط. لذلك نعرّف العامة في :root.</p></details></li><li><p><strong>ماذا تعني var(--color, blue)؟</strong></p><ul><li>يعرّف المتغير color بقيمة blue</li><li>يستخدم blue دائماً</li><li>يستخدم --color، وإذا لم يكن معرفاً يستخدم blue</li><li>يدمج اللونين</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يستخدم --color، وإذا لم يكن معرفاً يستخدم blue</strong></p><p>الوسيط الثاني قيمة احتياطية تُستخدم فقط عندما لا يوجد المتغير الأول.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/css-learning/css-learning.html#lesson-26">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/css-learning/css-learning.html#lesson-26">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/css-learning/lessons/css-25.html"><small>الدرس السابق</small><strong>Animations</strong></a>
         <a rel="next" href="/css-learning/lessons/css-27.html"><small>الدرس التالي</small><strong>Specificity</strong></a>
       </nav>
       <p class="lp-all"><a href="/css-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

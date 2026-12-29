@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="أساسيات الكمبيوتر"><a href="/fundamentals/computer-basics/lessons/index.html">الدروس</a><a href="/en/fundamentals/computer-basics/lessons/com-22.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="أساسيات الكمبيوتر"><a href="/en/fundamentals/computer-basics/lessons/com-22.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/fundamentals/computer-basics/lessons/index.html">أساسيات الكمبيوتر</a></nav>
       <p class="lp-eyebrow">الدرس 22 من 30</p>
       <h1 class="lp-h1">العمليات والخيوط</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-22">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-22">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="lesson-card">
 <h2>العمليات والخيوط</h2>
@@ -94,12 +94,14 @@ kill -SIGTERM 4321   # ask process 4321 to exit politely</code></pre></figure>
 <!-- Navigation -->
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا يحدث عند تنفيذ System Call؟</strong></p><ul><li>ينتقل التنفيذ إلى النواة بصلاحيات أعلى ثم يعود</li><li>يُعاد تشغيل الجهاز</li><li>يُحذف البرنامج</li><li>يتجاوز البرنامج النظام ويصل للعتاد</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>ينتقل التنفيذ إلى النواة بصلاحيات أعلى ثم يعود</strong></p></details></li><li><p><strong>ما الدور الذي يؤديه الرقم 3 في الناتج openat(...) = 3؟</strong></p><ul><li>حجم الملف بالبايت</li><li>واصف ملف يمنحه النواة للملف المفتوح</li><li>رقم العملية PID</li><li>رمز الخطأ</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>واصف ملف يمنحه النواة للملف المفتوح</strong></p><p>الواصف مقبض تستعمله الاستدعاءات التالية مثل read وclose للإشارة إلى الملف.</p></details></li><li><p><strong>ما الخطأ في العبارة: الصدفة shell جزء من النواة؟</strong></p><ul><li>لا خطأ فيها</li><li>الصدفة برنامج عادي في User Space يطلب من النواة تشغيل البرامج</li><li>الصدفة عتاد</li><li>الصدفة تعمل في Kernel Mode دائماً</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>الصدفة برنامج عادي في User Space يطلب من النواة تشغيل البرامج</strong></p><p>الصدفة تطبيق مثل غيره، سواء نصية كـ Bash أو رسومية كسطح المكتب.</p></details></li><li><p><strong>أي ترتيب صحيح لقراءة ملف؟</strong></p><ul><li>النواة تقرأ ثم المكتبة تتصل ثم التطبيق</li><li>التطبيق يستدعي دالة مكتبة، ثم تعليمة trap، ثم تفحص النواة وتقرأ، ثم تعود البيانات</li><li>التطبيق يقرأ القرص مباشرة ثم يخبر النواة</li><li>trap أولاً ثم التطبيق ثم المكتبة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>التطبيق يستدعي دالة مكتبة، ثم تعليمة trap، ثم تفحص النواة وتقرأ، ثم تعود البيانات</strong></p><p>الانتقال إلى وضع النواة يتم بتعليمة معالج خاصة، والنواة تتحقق من الأذونات قبل القراءة.</p></details></li><li><p><strong>لماذا تجمّع المكتبات العمليات الصغيرة في دفعات (buffering)؟</strong></p><ul><li>لأن استدعاء النظام أبطأ من استدعاء دالة عادية فتقلّ مرات دخول النواة</li><li>لأن النواة لا تقبل أكثر من بايت واحد</li><li>لتخفي الملفات عن المستخدم</li><li>لتزيد عدد استدعاءات النظام</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لأن استدعاء النظام أبطأ من استدعاء دالة عادية فتقلّ مرات دخول النواة</strong></p><p>كل دخول للنواة له كلفة، فتجميع العمليات يخفضها.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-22">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-22">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/fundamentals/computer-basics/lessons/com-21.html"><small>الدرس السابق</small><strong>استدعاءات النظام والـ Shell</strong></a>
         <a rel="next" href="/fundamentals/computer-basics/lessons/com-23.html"><small>الدرس التالي</small><strong>جدولة المعالج</strong></a>
       </nav>
       <p class="lp-all"><a href="/fundamentals/computer-basics/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

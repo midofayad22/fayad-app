@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript"><a href="/javascript-learning/lessons/index.html">الدروس</a><a href="/en/javascript-learning/lessons/js-10.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript"><a href="/en/javascript-learning/lessons/js-10.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/javascript-learning/lessons/index.html">JavaScript</a></nav>
       <p class="lp-eyebrow">الدرس 10 من 25</p>
       <h1 class="lp-h1">Arrow Functions</h1>
       <p class="lp-lead">تعلّم الصيغة الحديثة لكتابة الدوال باستخدام Arrow Functions.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-10">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-10">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="example-card">
 <div class="example-header">
@@ -80,12 +80,14 @@ add(5, 3);</code></pre>
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>أي رمز يستخدم في Arrow Function؟</strong></p><ul><li>=&gt;</li><li>-&gt;</li><li>::</li><li>==&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>=&gt;</strong></p></details></li><li><p><strong>أي صيغة صحيحة؟</strong></p><ul><li>const add = (a, b) =&gt; a + b;</li><li>const add =&gt; (a, b)</li><li>arrow add(a, b)</li><li>function =&gt; add</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>const add = (a, b) =&gt; a + b;</strong></p></details></li><li><p><strong>ما فائدة Arrow Functions؟</strong></p><ul><li>كتابة الدوال بصيغة حديثة ومختصرة</li><li>إنشاء HTML</li><li>تغيير ألوان CSS</li><li>إدارة قواعد البيانات فقط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>كتابة الدوال بصيغة حديثة ومختصرة</strong></p></details></li><li><p><strong>ما ناتج الكود؟ const f = () =&gt; { a: 1 }; console.log(f());</strong></p><ul><li>{ a: 1 }</li><li>1</li><li>undefined</li><li>خطأ في الصياغة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>undefined</strong></p><p>الأقواس المعقوفة بعد السهم تُفسَّر كجسم دالة وليست كائناً، و a: 1 تصبح label، ولا يوجد return. لإعادة كائن نضعه بين أقواس عادية: () =&gt; ({ a: 1 }).</p></details></li><li><p><strong>ما ناتج الكود؟ const sq = n =&gt; n * n; console.log([1, 2, 3].map(sq));</strong></p><ul><li>[1, 4, 9]</li><li>[1, 2, 3]</li><li>14</li><li>[2, 4, 6]</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>[1, 4, 9]</strong></p><p>الدالة السهمية بدون أقواس معقوفة تعيد نتيجة التعبير تلقائياً، و map تطبقها على كل عنصر وتعيد مصفوفة جديدة بمربعاتها.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-10">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-10">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/javascript-learning/lessons/js-09.html"><small>الدرس السابق</small><strong>Return</strong></a>
         <a rel="next" href="/javascript-learning/lessons/js-11.html"><small>الدرس التالي</small><strong>المصفوفات Arrays</strong></a>
       </nav>
       <p class="lp-all"><a href="/javascript-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

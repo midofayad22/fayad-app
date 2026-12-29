@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="React"><a href="/react-learning/lessons/index.html">الدروس</a><a href="/en/react-learning/lessons/react-29.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="React"><a href="/en/react-learning/lessons/react-29.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/react-learning/lessons/index.html">React</a></nav>
       <p class="lp-eyebrow">الدرس 29 من 30</p>
       <h1 class="lp-h1">React + APIs</h1>
       <p class="lp-lead">اربط بين React وState وEffects وAPIs لبناء تطبيقات تعتمد على البيانات الحقيقية.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-29">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-29">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <p>
@@ -86,12 +86,14 @@ fetch("/api/users")
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا يمكن أن يوفر API لتطبيق React؟</strong></p><ul><li>بيانات خارجية</li><li>CSS فقط</li><li>HTML فقط</li><li>صور CSS</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>بيانات خارجية</strong></p></details></li><li><p><strong>أين يمكن تخزين البيانات القادمة من API؟</strong></p><ul><li>React State</li><li>CSS</li><li>HTML attribute</li><li>Class name فقط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>React State</strong></p></details></li><li><p><strong>ما Hook الشائعة لتنفيذ Fetch عند تحميل Component؟</strong></p><ul><li>useEffect</li><li>useHTML</li><li>useCSS</li><li>useDatabase</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>useEffect</strong></p></details></li><li><p><strong>لماذا نحتاج مصفوفة [] في useEffect عند الجلب؟</strong></p><ul><li>لتغيير CSS</li><li>لتشغيل الجلب مرة عند تحميل المكون</li><li>لتكرار الجلب بلا نهاية</li><li>لإلغاء المكون</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لتشغيل الجلب مرة عند تحميل المكون</strong></p><p>بدونها يعمل التأثير بعد كل رسم وقد يسبب حلقة.</p></details></li><li><p><strong>لماذا قد يتكرر هذا الكود بلا نهاية؟ useEffect(() =&gt; { fetch(u).then(r=&gt;r.json()).then(setData); });</strong></p><ul><li>لا مصفوفة اعتماديات فيعمل بعد كل رسم وsetData تسبب رسماً</li><li>fetch ممنوعة</li><li>json خطأ</li><li>لا حلقة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لا مصفوفة اعتماديات فيعمل بعد كل رسم وsetData تسبب رسماً</strong></p><p>أضف [] أو الاعتماديات الصحيحة.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-29">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-29">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/react-learning/lessons/react-28.html"><small>الدرس السابق</small><strong>أفضل الممارسات Best Practices</strong></a>
         <a rel="next" href="/react-learning/lessons/react-30.html"><small>الدرس التالي</small><strong>المشروع النهائي</strong></a>
       </nav>
       <p class="lp-all"><a href="/react-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

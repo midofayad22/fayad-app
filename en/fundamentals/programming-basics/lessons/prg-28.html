@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Programming Basics"><a href="/en/fundamentals/programming-basics/lessons/index.html">Lessons</a><a href="/fundamentals/programming-basics/lessons/prg-28.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Programming Basics"><a href="/fundamentals/programming-basics/lessons/prg-28.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/fundamentals/programming-basics/lessons/index.html">Programming Basics</a></nav>
       <p class="lp-eyebrow">Lesson 28 of 31 · PROJECT</p>
       <h1 class="lp-h1">Project: A Tiny Calculator Language</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-28">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-28">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <!-- TOP BAR -->
 <!-- =================================================
@@ -156,12 +156,14 @@ NAVIGATION
 ================================================== -->
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What are the three stages of the calculator interpreter?</strong></p><ul><li>Tokenize, parse, evaluate</li><li>Print, save, delete</li><li>Read, draw, play</li><li>Compile, ship, sell</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Tokenize, parse, evaluate</strong></p><p>Text to tokens to tree to value.</p></details></li><li><p><strong>Where do you put % in the grammar?</strong></p><ul><li>In the term level with * and /</li><li>In the expression level with +</li><li>Inside numbers</li><li>Outside the language</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>In the term level with * and /</strong></p><p>Remainder has the same precedence as multiplication and division.</p></details></li><li><p><strong>What happens if we add % to evaluate only?</strong></p><ul><li>It is never read because the tokenizer does not know it</li><li>It works automatically</li><li>The computer crashes</li><li>The language is deleted</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It is never read because the tokenizer does not know it</strong></p><p>The stages are linked: the symbol must pass through all three.</p></details></li><li><p><strong>What does calc(&quot;2 + 3 * (4 - 1)&quot;) return?</strong></p><ul><li>11</li><li>15</li><li>9</li><li>14</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>11</strong></p><p>(4 - 1) = 3, then 3 × 3 = 9, then 2 + 9 = 11.</p></details></li><li><p><strong>What does calc(&quot;8 - 3 - 2&quot;) return with the parser that uses a while loop in expression?</strong></p><ul><li>3</li><li>7</li><li>-3</li><li>13</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>3</strong></p><p>The loop builds the tree from the left: (8 - 3) - 2 = 3. A right-leaning tree would give 8 - (3 - 2) = 7, which is wrong because subtraction associates from the left.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-28">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-28">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/fundamentals/programming-basics/lessons/prg-27.html"><small>Previous lesson</small><strong>The Parser and the AST</strong></a>
         <a rel="next" href="/en/fundamentals/programming-basics/lessons/prg-29.html"><small>Next lesson</small><strong>Syntax Errors and Debugging a Parser</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/fundamentals/programming-basics/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Vue.js"><a href="/vue-learning/lessons/index.html">الدروس</a><a href="/en/vue-learning/lessons/vue-10.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="Vue.js"><a href="/en/vue-learning/lessons/vue-10.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/vue-learning/lessons/index.html">Vue.js</a></nav>
       <p class="lp-eyebrow">الدرس 10 من 22</p>
       <h1 class="lp-h1">v-on والأحداث</h1>
       <p class="lp-lead">تعلّم كيف تتعامل Vue مع أحداث المستخدم مثل click باستخدام v-on.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-10">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-10">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <h2>v-on والأحداث</h2>
@@ -113,12 +113,14 @@ count: 0
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما الاختصار لـ v-on:click؟</strong></p><ul><li>@click</li><li>:click</li><li>#click</li><li>$click</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>@click</strong></p></details></li><li><p><strong>ما وظيفة v-on؟</strong></p><ul><li>الاستماع إلى Events</li><li>إنشاء قاعدة بيانات</li><li>ربط الصور فقط</li><li>تغيير HTML بالكامل</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>الاستماع إلى Events</strong></p></details></li><li><p><strong>أي Event يحدث عند ضغط المستخدم على زر؟</strong></p><ul><li>click</li><li>hover-only</li><li>load-css</li><li>database</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>click</strong></p></details></li><li><p><strong>أي صيغة تنفّذ save عند الضغط على الزر فقط وليس عند عرض الصفحة؟</strong></p><ul><li>@click=&quot;save&quot;</li><li>click=&quot;save&quot;</li><li>{{ save() }}</li><li>v-if=&quot;save&quot;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>@click=&quot;save&quot;</strong></p><p>@click يربط الدالة بحدث الضغط، أما {{ save() }} فتُنفَّذ أثناء العرض وclick بدون @ مجرد خاصية.</p></details></li><li><p><strong>كيف نستمع لضغط مفتاح Enter في حقل إدخال؟</strong></p><ul><li>@keyup.enter=&quot;submit&quot;</li><li>@enter=&quot;submit&quot;</li><li>v-enter=&quot;submit&quot;</li><li>@press=&quot;enter&quot;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>@keyup.enter=&quot;submit&quot;</strong></p><p>المعدّلات مثل .enter تُضاف بعد اسم الحدث لتقييد الاستجابة بمفتاح معين.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-10">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-10">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/vue-learning/lessons/vue-09.html"><small>الدرس السابق</small><strong>v-for</strong></a>
         <a rel="next" href="/vue-learning/lessons/vue-11.html"><small>الدرس التالي</small><strong>v-model</strong></a>
       </nav>
       <p class="lp-all"><a href="/vue-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Bootstrap 5"><a href="/bootstrap-learning/lessons/index.html">الدروس</a><a href="/en/bootstrap-learning/lessons/bs-01.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="Bootstrap 5"><a href="/en/bootstrap-learning/lessons/bs-01.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/bootstrap-learning/lessons/index.html">Bootstrap 5</a></nav>
       <p class="lp-eyebrow">الدرس 1 من 20</p>
       <h1 class="lp-h1">مقدمة: ما هو Bootstrap وكيف نبدأ</h1>
       <p class="lp-lead">إطار CSS/JS جاهز لبناء واجهات متجاوبة بسرعة، مع الصفحة الأولى بخطوات الإعداد الصحيحة.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/bootstrap-learning/bootstrap-learning.html#lesson-1">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/bootstrap-learning/bootstrap-learning.html#lesson-1">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>ما هو Bootstrap؟</h2><p><strong>Bootstrap</strong> مكتبة مفتوحة المصدر توفر ملف CSS جاهزًا (أزرار، شبكة، نماذج، مكونات) وملف JavaScript للمكونات التفاعلية. تكتب <strong>فئات (classes)</strong> على عناصر HTML بدل كتابة CSS من الصفر. هذا الكورس مبني على الإصدار <strong>5.3</strong> (المثبت محليًا في المعاينة: 5.3.9).</p></article><article class="content-card"><h2>الإعداد الأساسي</h2><p>أي صفحة Bootstrap تحتاج: <code>&lt;!doctype html&gt;</code> و<code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> (أساس التجاوب)، ورابط ملف CSS، ثم ملف <code>bootstrap.bundle.min.js</code> في آخر الصفحة إن استخدمت المكونات التفاعلية. المعاينة هنا تضيف هذه الملفات لك تلقائيًا.</p></article></div>
 <article class="body-card key-card"><p>اكتب الفئات على العناصر، ولا تنسَ وسم viewport وإلا لن يتجاوب التصميم على الهاتف.</p></article>
@@ -72,12 +72,14 @@
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما الوسم الضروري لعمل التصميم المتجاوب على الهاتف؟</strong></p><ul><li>meta viewport</li><li>meta charset فقط</li><li>link rel=icon</li><li>script defer</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>meta viewport</strong></p></details></li><li><p><strong>كيف نستخدم Bootstrap أساسًا؟</strong></p><ul><li>بإضافة فئات جاهزة إلى عناصر HTML</li><li>بكتابة Sass يدويًا دائمًا</li><li>بتحويل HTML إلى PDF</li><li>بتثبيت برنامج على الجهاز</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>بإضافة فئات جاهزة إلى عناصر HTML</strong></p></details></li><li><p><strong>أي ملف يلزم للمكونات التفاعلية مثل Modal وDropdown؟</strong></p><ul><li>bootstrap.bundle.min.js</li><li>bootstrap.min.css فقط</li><li>favicon.ico</li><li>robots.txt</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>bootstrap.bundle.min.js</strong></p></details></li><li><p><strong>أين يُوضع ملف bootstrap.bundle.min.js في الصفحة عادة؟</strong></p><ul><li>في آخر الصفحة قبل إغلاق body</li><li>داخل وسم title</li><li>قبل وسم doctype</li><li>داخل ملف CSS</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>في آخر الصفحة قبل إغلاق body</strong></p><p>يوضع في آخر الصفحة ليعمل بعد تحميل العناصر التي سيتحكم بها.</p></details></li><li><p><strong>أي كود يحوّل عنصراً إلى زر أزرق جاهز؟</strong></p><ul><li>&lt;button class=&quot;button blue&quot;&gt;</li><li>&lt;button class=&quot;primary&quot;&gt;</li><li>&lt;button class=&quot;btn btn-primary&quot;&gt;</li><li>&lt;button style=&quot;btn-primary&quot;&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;button class=&quot;btn btn-primary&quot;&gt;</strong></p><p>الزر يحتاج الفئة الأساسية btn مع فئة اللون btn-primary.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/bootstrap-learning/bootstrap-learning.html#lesson-1">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/bootstrap-learning/bootstrap-learning.html#lesson-1">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <span></span>
         <a rel="next" href="/bootstrap-learning/lessons/bs-02.html"><small>الدرس التالي</small><strong>الحاويات والنقاط الفاصلة</strong></a>
       </nav>
       <p class="lp-all"><a href="/bootstrap-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

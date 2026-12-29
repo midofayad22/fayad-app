@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Advanced JavaScript"><a href="/en/advanced-javascript/lessons/index.html">Lessons</a><a href="/advanced-javascript/lessons/ajs-01.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Advanced JavaScript"><a href="/advanced-javascript/lessons/ajs-01.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/advanced-javascript/lessons/index.html">Advanced JavaScript</a></nav>
       <p class="lp-eyebrow">Lesson 1 of 22</p>
       <h1 class="lp-h1">Scope, Hoisting, and the TDZ</h1>
       <p class="lp-lead">Understand how the engine looks up variables, what actually happens during hoisting, and why the Temporal Dead Zone exists.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-1">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-1">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <div lang="en" dir="ltr"><article class="content-card"><h2>Scope Chain</h2><p>Every function and every <code>{ }</code> block (with <code>let</code> and <code>const</code>) creates a scope. When a variable is read, the engine looks in the current scope, then in the parent scope, and so on up to the global scope. This chain is called the <strong>Scope Chain</strong>.</p></article><article class="content-card"><h2>Hoisting and the TDZ</h2><p>Declarations are hoisted to the top of their scope, but in different states: <code>var</code> starts with the value <code>undefined</code>, while <code>let</code> and <code>const</code> stay uninitialized until the declaration line, and any access before it throws a <code>ReferenceError</code>. This period is called the <strong>Temporal Dead Zone</strong>.</p></article></div>
 <article class="body-card key-card"><p>var is hoisted with the value undefined, while let/const are hoisted but cannot be used before the declaration line.</p></article>
@@ -95,12 +95,14 @@ outer</pre></div></div>
 </article>
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What is the value of a hoisted var before its declaration line?</strong></p><ul><li>undefined</li><li>null</li><li>ReferenceError</li><li>0</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>undefined</strong></p></details></li><li><p><strong>What happens when you read a let variable before its declaration?</strong></p><ul><li>A ReferenceError is thrown</li><li>It is undefined</li><li>It is null</li><li>It is created automatically</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>A ReferenceError is thrown</strong></p></details></li><li><p><strong>What is meant by the Scope Chain?</strong></p><ul><li>The chain of scopes the engine searches for a variable, from nearest to farthest</li><li>The execution order of functions</li><li>The list of errors</li><li>The order of files</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The chain of scopes the engine searches for a variable, from nearest to farthest</strong></p></details></li><li><p><strong>What does this code print? console.log(typeof f, typeof g); function f() {} var g = function () {};</strong></p><ul><li>undefined undefined</li><li>function function</li><li>A ReferenceError at g</li><li>function undefined</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>function undefined</strong></p><p>The declaration f is hoisted with its whole body, so its type is function. g is a var, so only the declaration is hoisted with the value undefined, and the function is assigned only when execution reaches that line.</p></details></li><li><p><strong>What happens? let x = 1; { console.log(x); let x = 2; }</strong></p><ul><li>It prints 1 because it uses the outer x</li><li>It prints undefined</li><li>It throws a ReferenceError because the inner x is in the TDZ until its declaration line</li><li>It prints 2</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It throws a ReferenceError because the inner x is in the TDZ until its declaration line</strong></p><p>The inner let shadows the outer x for the whole block, but it cannot be read before its declaration, which is the TDZ. So the outer x is not used and the value is not undefined.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-1">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-1">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <span></span>
         <a rel="next" href="/en/advanced-javascript/lessons/ajs-02.html"><small>Next lesson</small><strong>Closures</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/advanced-javascript/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

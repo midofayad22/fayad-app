@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript"><a href="/javascript-learning/lessons/index.html">الدروس</a><a href="/en/javascript-learning/lessons/js-14.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript"><a href="/en/javascript-learning/lessons/js-14.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/javascript-learning/lessons/index.html">JavaScript</a></nav>
       <p class="lp-eyebrow">الدرس 14 من 25</p>
       <h1 class="lp-h1">دوال الكائنات</h1>
       <p class="lp-lead">تعلّم كيف يمكن للكائنات أن تحتوي على Functions تُعرف باسم Methods.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-14">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-14">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="example-card">
 <div class="example-header">
@@ -83,12 +83,14 @@ user.greet();</code></pre>
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما هي Method؟</strong></p><ul><li>Function داخل Object</li><li>خاصية CSS</li><li>HTML Attribute</li><li>Array</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>Function داخل Object</strong></p></details></li><li><p><strong>ما الذي تشير إليه this غالبًا داخل Method الخاصة بالكائن؟</strong></p><ul><li>الكائن الحالي</li><li>ملف CSS</li><li>المتصفح فقط</li><li>Array دائمًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>الكائن الحالي</strong></p></details></li><li><p><strong>كيف تستدعي greet داخل user؟</strong></p><ul><li>user.greet()</li><li>greet.user</li><li>user-&gt;greet</li><li>call.user</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>user.greet()</strong></p></details></li><li><p><strong>ما ناتج الكود؟ const c = { count: 0, inc() { this.count++; } }; c.inc(); c.inc(); console.log(c.count);</strong></p><ul><li>0</li><li>1</li><li>2</li><li>NaN</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>2</strong></p><p>عند استدعاء c.inc() يشير this إلى الكائن c، فيزيد count في كل استدعاء. بعد استدعاءين تصبح القيمة 2.</p></details></li><li><p><strong>ما المشكلة؟ const c = { count: 0, inc() { count++; } }; c.inc();</strong></p><ul><li>نسيان this فيبحث الكود عن متغير count منفصل غير موجود فيرمي ReferenceError</li><li>لا يمكن استخدام ++ داخل method</li><li>لا يمكن تعريف method داخل كائن بهذه الصيغة</li><li>count خاصية للقراءة فقط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>نسيان this فيبحث الكود عن متغير count منفصل غير موجود فيرمي ReferenceError</strong></p><p>خصائص الكائن لا تصبح متغيرات داخل الـ method، ويجب الوصول إليها عبر this.count. بدون this يُبحث عن متغير count في النطاق فلا يوجد.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-14">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-14">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/javascript-learning/lessons/js-13.html"><small>الدرس السابق</small><strong>الكائنات Objects</strong></a>
         <a rel="next" href="/javascript-learning/lessons/js-15.html"><small>الدرس التالي</small><strong>مقدمة إلى DOM</strong></a>
       </nav>
       <p class="lp-all"><a href="/javascript-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Advanced JavaScript"><a href="/en/advanced-javascript/lessons/index.html">Lessons</a><a href="/advanced-javascript/lessons/ajs-16.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Advanced JavaScript"><a href="/advanced-javascript/lessons/ajs-16.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/advanced-javascript/lessons/index.html">Advanced JavaScript</a></nav>
       <p class="lp-eyebrow">Lesson 16 of 22</p>
       <h1 class="lp-h1">Promise.all, allSettled, race, and any</h1>
       <p class="lp-lead">Coordinate several asynchronous operations with the right strategy for each case.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-16">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-16">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <div lang="en" dir="ltr"><article class="content-card"><h2>The Comparison</h2><ul><li><code>all</code>: waits for everyone and fails at the first failure.</li><li><code>allSettled</code>: waits for everyone and returns the status of each one.</li><li><code>race</code>: the first one to finish (success or failure).</li><li><code>any</code>: the first success, and fails only if all fail.</li></ul></article></div>
 <article class="body-card key-card"><p>Choose all when you need every result, and allSettled when some may fail.</p></article>
@@ -89,12 +89,14 @@ winner</pre></div></div>
 </article>
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>Which function fails at the first failure?</strong></p><ul><li>Promise.all</li><li>Promise.allSettled</li><li>Promise.any</li><li>None of them</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Promise.all</strong></p></details></li><li><p><strong>Which function gives you the status of every promise no matter what?</strong></p><ul><li>Promise.allSettled</li><li>Promise.race</li><li>Promise.all</li><li>Promise.resolve</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Promise.allSettled</strong></p></details></li><li><p><strong>What does Promise.any return when all fail?</strong></p><ul><li>It rejects with an AggregateError</li><li>It succeeds with an empty array</li><li>It returns undefined</li><li>It freezes</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It rejects with an AggregateError</strong></p></details></li><li><p><strong>What does this code print? Promise.allSettled([Promise.resolve(1), Promise.reject(&quot;x&quot;)]).then(r =&gt; console.log(r.map(i =&gt; i.status)));</strong></p><ul><li>[&quot;fulfilled&quot;, &quot;rejected&quot;]</li><li>[&quot;fulfilled&quot;]</li><li>Nothing, with an unhandled error</li><li>[1, &quot;x&quot;]</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>[&quot;fulfilled&quot;, &quot;rejected&quot;]</strong></p><p>allSettled never rejects because of one element and returns an object per promise with a status and a value or reason. So then runs and both statuses appear.</p></details></li><li><p><strong>One promise rejects after 10ms and another fulfills after 50ms. What do Promise.race and Promise.any give for them?</strong></p><ul><li>race fulfills with the second value and any rejects</li><li>Both race and any reject</li><li>Both race and any fulfill with the second value</li><li>race rejects because the first settled first, and any fulfills with the second value</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>race rejects because the first settled first, and any fulfills with the second value</strong></p><p>race follows the first promise to settle, whether it fulfills or rejects, and here the rejection comes at 10ms. any ignores rejections and waits for the first success, so it fulfills with the second value.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-16">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-16">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/advanced-javascript/lessons/ajs-15.html"><small>Previous lesson</small><strong>The Event Loop: Microtasks and Macrotasks</strong></a>
         <a rel="next" href="/en/advanced-javascript/lessons/ajs-17.html"><small>Next lesson</small><strong>Practical async/await Patterns</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/advanced-javascript/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

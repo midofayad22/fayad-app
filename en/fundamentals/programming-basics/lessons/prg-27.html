@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Programming Basics"><a href="/en/fundamentals/programming-basics/lessons/index.html">Lessons</a><a href="/fundamentals/programming-basics/lessons/prg-27.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Programming Basics"><a href="/fundamentals/programming-basics/lessons/prg-27.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/fundamentals/programming-basics/lessons/index.html">Programming Basics</a></nav>
       <p class="lp-eyebrow">Lesson 27 of 31 · PARSER</p>
       <h1 class="lp-h1">The Parser and the AST</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-27">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-27">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <!-- TOP BAR -->
 <!-- =================================================
@@ -170,12 +170,14 @@ NAVIGATION
 ================================================== -->
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What is an AST for?</strong></p><ul><li>It represents program structure and operator precedence</li><li>It stores images</li><li>It speeds up the internet</li><li>It deletes errors</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It represents program structure and operator precedence</strong></p><p>The tree is the representation an interpreter evaluates or a compiler translates.</p></details></li><li><p><strong>Where is the multiplication in the tree of 2 + 3 * 4?</strong></p><ul><li>Deeper than the addition</li><li>At the root</li><li>Outside the tree</li><li>Nowhere</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Deeper than the addition</strong></p><p>The deeper node is evaluated first.</p></details></li><li><p><strong>What is the result of evaluating (2 + 3) * 4?</strong></p><ul><li>20</li><li>14</li><li>24</li><li>9</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>20</strong></p><p>The brackets push the addition deeper: 5 × 4.</p></details></li><li><p><strong>Which programming concept does recursive descent use?</strong></p><ul><li>Recursion</li><li>Images</li><li>Sound</li><li>Disks</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Recursion</strong></p><p>Functions call each other and themselves for brackets.</p></details></li><li><p><strong>What is the root of the AST for 2 * 3 + 4 and what does it evaluate to?</strong></p><ul><li>The root is * and the value is 14</li><li>The root is + and the value is 10, with 2 * 3 as its left child</li><li>The root is + and the value is 9</li><li>The tree has no root</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The root is + and the value is 10, with 2 * 3 as its left child</strong></p><p>The lowest-precedence operation sits at the top because it runs last, so the root is + with left child 2*3 = 6, and 6 + 4 = 10. Putting * at the root would mean computing (3 + 4) first, a precedence mistake.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-27">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-27">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/fundamentals/programming-basics/lessons/prg-26.html"><small>Previous lesson</small><strong>The Tokenizer (Lexer)</strong></a>
         <a rel="next" href="/en/fundamentals/programming-basics/lessons/prg-28.html"><small>Next lesson</small><strong>Project: A Tiny Calculator Language</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/fundamentals/programming-basics/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

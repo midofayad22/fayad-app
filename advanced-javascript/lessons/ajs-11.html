@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/advanced-javascript/lessons/index.html">الدروس</a><a href="/en/advanced-javascript/lessons/ajs-11.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/en/advanced-javascript/lessons/ajs-11.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/advanced-javascript/lessons/index.html">JavaScript المتقدم</a></nav>
       <p class="lp-eyebrow">الدرس 11 من 22</p>
       <h1 class="lp-h1">Iterators و Iterables</h1>
       <p class="lp-lead">البروتوكول الذي يقف خلف for...of والـ spread والـ destructuring.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-11">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-11">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>البروتوكول</h2><p>الكائن <strong>Iterable</strong> يملك <code>[Symbol.iterator]()</code> التي تعيد <strong>Iterator</strong>، وهو كائن بدالة <code>next()</code> ترجع <code>{ value, done }</code>.</p></article><article class="content-card"><h2>لماذا يهم؟</h2><p>أي كائن Iterable يعمل مع <code>for...of</code> و<code>...spread</code> و<code>Array.from</code> و<code>new Set</code>. يمكنك جعل كائناتك قابلة للتكرار.</p></article></div>
 <article class="body-card key-card"><p>ابنِ Iterator عندما يكون التحميل كسولًا أو البيانات ضخمة.</p></article>
@@ -93,12 +93,14 @@ even 4
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا ترجع next()؟</strong></p><ul><li>كائنًا فيه value و done</li><li>رقمًا فقط</li><li>مصفوفة</li><li>Promise دائمًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>كائنًا فيه value و done</strong></p></details></li><li><p><strong>ما الذي يجعل الكائن Iterable؟</strong></p><ul><li>امتلاكه الدالة [Symbol.iterator]</li><li>امتلاكه خاصية length</li><li>كونه مصفوفة فقط</li><li>وجود next فيه</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>امتلاكه الدالة [Symbol.iterator]</strong></p></details></li><li><p><strong>أي من هذه تعمل مع الـ Iterables؟</strong></p><ul><li>spread وfor...of وdestructuring</li><li>typeof فقط</li><li>delete فقط</li><li>with فقط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>spread وfor...of وdestructuring</strong></p></details></li><li><p><strong>ما ناتج الكود؟ console.log([...&quot;a😀&quot;].length, &quot;a😀&quot;.length);</strong></p><ul><li>2 و 3</li><li>3 و 2</li><li>2 و 2</li><li>3 و 3</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>2 و 3</strong></p><p>النص iterable يمر على code points كاملة فيُعد الإيموجي عنصراً واحداً، فيكون الناتج 2. أما length فتعد وحدات UTF-16 والإيموجي يشغل وحدتين فيكون 3.</p></details></li><li><p><strong>ما نتيجة for (const x of { a: 1 }) { }؟</strong></p><ul><li>يمر على المفتاح a</li><li>يمر على القيمة 1</li><li>يرمي TypeError لأن الكائن العادي ليس iterable</li><li>لا يفعل شيئاً بصمت</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يرمي TypeError لأن الكائن العادي ليس iterable</strong></p><p>for...of تتطلب iterable أي كائناً له Symbol.iterator، والكائن العادي لا يملكه. لمرور مفاتيحه نستخدم Object.keys أو Object.entries.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-11">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-11">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/advanced-javascript/lessons/ajs-10.html"><small>الدرس السابق</small><strong>Proxy و Reflect</strong></a>
         <a rel="next" href="/advanced-javascript/lessons/ajs-12.html"><small>الدرس التالي</small><strong>Generators</strong></a>
       </nav>
       <p class="lp-all"><a href="/advanced-javascript/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

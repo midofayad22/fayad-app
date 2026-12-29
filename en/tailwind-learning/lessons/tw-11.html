@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Tailwind CSS"><a href="/en/tailwind-learning/lessons/index.html">Lessons</a><a href="/tailwind-learning/lessons/tw-11.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Tailwind CSS"><a href="/tailwind-learning/lessons/tw-11.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/tailwind-learning/lessons/index.html">Tailwind CSS</a></nav>
       <p class="lp-eyebrow">Lesson 11 of 20</p>
       <h1 class="lp-h1">Responsive Design</h1>
       <p class="lp-lead">mobile-first, breakpoints, and variants like md: and max-md:.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-11">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-11">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <div lang="en" dir="ltr"><article class="content-card"><h2>mobile-first</h2><p>A class without a prefix applies to all screens, and a prefix applies from that breakpoint <strong>and up</strong>: <code>sm</code> ≥640px, <code>md</code> ≥768px, <code>lg</code> ≥1024px, <code>xl</code> ≥1280px, <code>2xl</code> ≥1536px. Example: <code>text-sm md:text-lg</code>.</p></article><article class="content-card"><h2>Ranges and Containers</h2><p><code>max-md:hidden</code> hides below md. <code>md:max-lg:flex</code> targets a specific range. And <code>@container</code> with <code>@md:</code> makes a component respond to its container's size rather than the screen's.</p></article></div>
 <article class="body-card key-card"><p>Design for the phone first, then add md: and lg: to scale up.</p></article>
@@ -76,12 +76,14 @@
 </article>
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What does md:text-lg mean?</strong></p><ul><li>lg size from md and up</li><li>lg size up to md only</li><li>lg size always</li><li>Hides the text</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>lg size from md and up</strong></p></details></li><li><p><strong>How do we hide an element on phones and show it from md?</strong></p><ul><li>hidden md:block</li><li>md:hidden</li><li>block md:none</li><li>invisible md:visible</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>hidden md:block</strong></p></details></li><li><p><strong>What is @container useful for?</strong></p><ul><li>Making a component respond to its container's width</li><li>Changing the page color</li><li>Creating a library</li><li>Loading fonts</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Making a component respond to its container's width</strong></p></details></li><li><p><strong>What does max-md:hidden do?</strong></p><ul><li>Hides the element on screens smaller than md</li><li>Hides it from md and up</li><li>Always hides it</li><li>Hides it on hover</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Hides the element on screens smaller than md</strong></p><p>The max- prefix applies below the given breakpoint.</p></details></li><li><p><strong>The screen is 500px with text-sm md:text-lg. What is the font size?</strong></p><ul><li>text-lg</li><li>text-sm</li><li>text-base</li><li>text-md</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>text-sm</strong></p><p>md only starts at 768px, so the base class stays.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-11">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-11">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/tailwind-learning/lessons/tw-10.html"><small>Previous lesson</small><strong>Backgrounds, Gradients, and Images</strong></a>
         <a rel="next" href="/en/tailwind-learning/lessons/tw-12.html"><small>Next lesson</small><strong>States: hover, focus, active, and disabled</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/tailwind-learning/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

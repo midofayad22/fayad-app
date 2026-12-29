@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Programming Basics"><a href="/en/fundamentals/programming-basics/lessons/index.html">Lessons</a><a href="/fundamentals/programming-basics/lessons/prg-26.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Programming Basics"><a href="/fundamentals/programming-basics/lessons/prg-26.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/fundamentals/programming-basics/lessons/index.html">Programming Basics</a></nav>
       <p class="lp-eyebrow">Lesson 26 of 31 · TOKENIZER</p>
       <h1 class="lp-h1">The Tokenizer (Lexer)</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-26">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-26">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <!-- TOP BAR -->
 <!-- =================================================
@@ -149,12 +149,14 @@ NAVIGATION
 ================================================== -->
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What is a token?</strong></p><ul><li>A meaningful unit such as a number or operator</li><li>A password</li><li>A kind of error</li><li>A file</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>A meaningful unit such as a number or operator</strong></p><p>It has a type and a value and is produced by the lexer.</p></details></li><li><p><strong>Why do we read consecutive digits together?</strong></p><ul><li>So that 12 is one number, not two digits</li><li>Only to save memory</li><li>No reason</li><li>To change the colour</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>So that 12 is one number, not two digits</strong></p><p>A number is a single unit of meaning.</p></details></li><li><p><strong>What should the tokenizer do with an unknown character such as @?</strong></p><ul><li>Report an error naming the position</li><li>Always silently ignore it</li><li>Delete the program</li><li>Shut down the machine</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Report an error naming the position</strong></p><p>A clear error is better than a silent wrong result.</p></details></li><li><p><strong>How many tokens are in 8/2?</strong></p><ul><li>3</li><li>2</li><li>1</li><li>4</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>3</strong></p><p>8, / and 2.</p></details></li><li><p><strong>How many tokens does the lexer produce from the text: (10 - 4) * 2?</strong></p><ul><li>5</li><li>7</li><li>9</li><li>11</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>7</strong></p><p>The tokens are ( , 10 , - , 4 , ) , * , 2, which is 7. Multi-digit numbers like 10 count as one token and spaces are not counted.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-26">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-26">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/fundamentals/programming-basics/lessons/prg-25.html"><small>Previous lesson</small><strong>How Languages Work: Compilers and Interpreters</strong></a>
         <a rel="next" href="/en/fundamentals/programming-basics/lessons/prg-27.html"><small>Next lesson</small><strong>The Parser and the AST</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/fundamentals/programming-basics/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

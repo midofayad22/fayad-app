@@ -1,6 +1,6 @@
 /* Settings: ONE page. Account · Appearance & language · Learning · Notifications · Security.
    Everything here is wired to something real (prefs.js, Supabase profile/auth, the notifications table). */
-import { extend, T, el, mount, card, segmented, status, storageNote, F } from "/js/settings/ui.js";
+import { extend, T, el, mount, card, segmented, range, status, storageNote, F } from "/js/settings/ui.js";
 import { renderAccount } from "/js/settings/profile.js";
 import { renderSecurity } from "/js/settings/security.js";
 import * as N from "/js/notifications.js";
@@ -12,7 +12,7 @@ extend({
     "sx.theme": "الثيم", "sx.themeD": "«حسب النظام» يتبع إعداد جهازك.", "sx.light": "فاتح", "sx.dark": "داكن", "sx.system": "حسب النظام",
     "sx.lang": "لغة الواجهة", "sx.langD": "تغيّر القوائم والأزرار واتجاه الصفحة في كل المنصة.", "sx.ar": "العربية", "sx.en": "English",
     "sx.explain": "لغة شرح الدروس", "sx.explainD": "لغة نص الدروس والأسئلة، منفصلة عن لغة الواجهة.", "sx.auto": "مثل الواجهة",
-    "sx.editor": "ثيم المحرر والأكواد", "sx.editorD": "يُطبَّق على محرر الشيفرة وأمثلة الكود في الدروس.",
+    "sx.editor": "ستايل الكود", "sx.editorD": "اختر ألوان المحرر كما تفعل في VS Code. يُطبَّق على المحرر وكل أمثلة الكود.",
     "sx.nt": "ما الذي تريد أن يصلك؟", "sx.ntD": "إيقاف نوع يمنع إنشاء إشعاراته مستقبلًا.", "sx.inbox": "فتح مركز الإشعارات", "sx.unread": "غير مقروء",
     "sx.guestA": "سجّل الدخول لإدارة حسابك وإشعاراتك وأمانك", "sx.guestAD": "إعدادات المظهر واللغة والتعلّم تُحفظ على هذا الجهاز دون حساب.",
     "sx.primary": "اللون الأساسي", "sx.primaryD": "لون الأزرار والروابط والتمييز في كل المنصة.", "sx.secondary": "اللون الثانوي", "sx.secondaryD": "لون الشارات والإبراز الثانوي. «تلقائي» يستخدم ألوان FAYBIT الأصلية.",
@@ -34,7 +34,7 @@ extend({
     "sx.theme": "Theme", "sx.themeD": "“System” follows your device setting.", "sx.light": "Light", "sx.dark": "Dark", "sx.system": "System",
     "sx.lang": "Interface language", "sx.langD": "Changes menus, buttons and page direction across the platform.", "sx.ar": "العربية", "sx.en": "English",
     "sx.explain": "Lesson language", "sx.explainD": "The language of lesson text and questions, separate from the interface.", "sx.auto": "Same as interface",
-    "sx.editor": "Editor and code theme", "sx.editorD": "Applies to the code editor and code examples in lessons.",
+    "sx.editor": "Code style", "sx.editorD": "Pick editor colours as you would in VS Code. Applies to the editor and every code example.",
     "sx.nt": "What do you want to receive?", "sx.ntD": "Turning a type off stops new notifications of that type.", "sx.inbox": "Open notification center", "sx.unread": "unread",
     "sx.guestA": "Sign in to manage your account, notifications and security", "sx.guestAD": "Appearance, language and learning settings are saved on this device without an account.",
     "sx.primary": "Primary colour", "sx.primaryD": "Buttons, links and highlights across the platform.", "sx.secondary": "Secondary colour", "sx.secondaryD": "Badges and secondary emphasis. “Auto” keeps the original FAYBIT colours.",
@@ -115,13 +115,32 @@ mount("index", async (body, account) => {
   /* language: interface + lesson text */
   const explain = segmented({ label: T("sx.explain"), value: P.all.explainLang, onChange: (v) => P.set({ explainLang: v }), options: [{ value: "auto", label: T("sx.auto") }, { value: "ar", label: T("sx.ar") }, { value: "en", label: T("sx.en") }] });
 
+  /* code style, like picking a theme in VS Code: every card previews the real colours */
+  const ED = [["dark", "Dark+"], ["light", "Light+"], ["one-dark", "One Dark"], ["dracula", "Dracula"], ["monokai", "Monokai"], ["night-owl", "Night Owl"], ["github-light", "GitHub Light"], ["solarized", "Solarized Light"]];
+  const edGrid = el("div", { class: "st-ed-grid", role: "radiogroup", "aria-label": T("sx.editor") });
+  const markEd = () => edGrid.querySelectorAll(".st-ed").forEach((b) => { const on = b.dataset.ed === P.all.editorTheme; b.setAttribute("aria-checked", String(on)); b.tabIndex = on ? 0 : -1; });
+  for (const [v, name] of ED) {
+    const pre = el("pre", { "aria-hidden": "true" }); pre.innerHTML = '<em>// FAYBIT</em>\n<s>const</s> <i>name</i> = <u>"Byte"</u>;\n&lt;<b>h1</b>&gt;Hi&lt;/<b>h1</b>&gt;';
+    edGrid.append(el("button", { type: "button", role: "radio", class: "st-ed", "data-ed": v, onclick: () => { P.set({ editorTheme: v }); markEd(); } }, pre, el("span", {}, name)));
+  }
+  edGrid.addEventListener("keydown", (e) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!step) return; e.preventDefault();
+    const all = [...edGrid.children], rtl = document.documentElement.dir === "rtl" && /Left|Right/.test(e.key) ? -1 : 1;
+    const next = all[(all.indexOf(document.activeElement) + step * rtl + all.length) % all.length]; next.focus(); next.click();
+  });
+  markEd();
+  const edSize = range({ id: "stEdSize", label: T("sx.edSize"), min: 11, max: 22, step: 1, value: P.all.editorSize, fmt: (v) => v + "px", onInput: (v) => P.set({ editorSize: Number(v) }) });
+  const codeCard = card(T("sx.editor"), T("sx.editorD"), edGrid, edSize);
+  codeCard.classList.add("st-code-card"); codeCard.id = "code";
+
   L.className = "st-stack st-bento st-bento-look";
   L.append(
     card(T("sx.theme"), T("sx.themeD"), theme),
     card(T("sx.primary"), T("sx.primaryD"), primary),
     card(T("sx.secondary"), T("sx.secondaryD"), secondary),
     card(T("sx.lang"), T("sx.langD"), lang, el("div", { class: "st-sub" }, el("strong", {}, T("sx.explain")), el("small", {}, T("sx.explainD")), explain)),
-    card(T("sx.preview"), T("sx.previewD"), prev));
+    card(T("sx.preview"), T("sx.previewD"), prev),
+    codeCard);
 
   /* save bar: preferences are saved the moment they change (this device always, the account when signed in) */
   const note = el("span", { class: "st-save-t", role: "status", "aria-live": "polite" });

@@ -30,7 +30,7 @@ export async function upgradeEditor(textarea, { language = "js", onRun, labelOf 
 
   const highlight = cm.HighlightStyle.define([
     { tag: [cm.tags.keyword, cm.tags.modifier, cm.tags.operatorKeyword], color: "var(--fy-tok-kw, #569cd6)" },
-    { tag: [cm.tags.controlKeyword, cm.tags.moduleKeyword], color: "#c586c0" },
+    { tag: [cm.tags.controlKeyword, cm.tags.moduleKeyword], color: "var(--fy-tok-ctl, #c586c0)" },
     { tag: [cm.tags.tagName, cm.tags.angleBracket], color: "var(--fy-tok-tag, #569cd6)" },
     { tag: [cm.tags.attributeName, cm.tags.propertyName, cm.tags.className], color: "var(--fy-tok-attr, #9cdcfe)" },
     { tag: [cm.tags.string, cm.tags.attributeValue, cm.tags.regexp], color: "var(--fy-tok-str, #ce9178)" },

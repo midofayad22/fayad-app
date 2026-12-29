@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Vue.js"><a href="/vue-learning/lessons/index.html">الدروس</a><a href="/en/vue-learning/lessons/vue-15.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="Vue.js"><a href="/en/vue-learning/lessons/vue-15.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/vue-learning/lessons/index.html">Vue.js</a></nav>
       <p class="lp-eyebrow">الدرس 15 من 22</p>
       <h1 class="lp-h1">Events و Emits</h1>
       <p class="lp-lead">تعلّم كيف يتواصل Child Component مع Parent باستخدام Custom Events و Emits.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-15">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-15">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <h2>Events و Emits</h2>
@@ -127,12 +127,14 @@ Parent يستمع إلى الحدث باستخدام
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما وظيفة emit في Vue؟</strong></p><ul><li>إرسال Custom Event من Child إلى Parent</li><li>إنشاء CSS</li><li>إنشاء Database</li><li>تغيير URL</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>إرسال Custom Event من Child إلى Parent</strong></p></details></li><li><p><strong>أين يحدث التواصل العكسي من Child إلى Parent؟</strong></p><ul><li>باستخدام Events و Emits</li><li>باستخدام CSS</li><li>باستخدام HTML comments</li><li>باستخدام الصور</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>باستخدام Events و Emits</strong></p></details></li><li><p><strong>كيف يستمع Parent إلى Custom Event اسمه increase؟</strong></p><ul><li>@increase</li><li>:increase</li><li>#increase</li><li>$increase</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>@increase</strong></p></details></li><li><p><strong>أي سطر يطلق حدثاً اسمه save مع قيمة 5 في Options API؟</strong></p><ul><li>this.emit('save', 5)</li><li>this.$emit('save', 5)</li><li>this.save(5)</li><li>this.$props.save(5)</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>this.$emit('save', 5)</strong></p><p>الدالة $emit تأخذ اسم الحدث ثم القيم التي نريد إرسالها للأب.</p></details></li><li><p><strong>الابن يطلق emit('done') لكن الأب لا يتفاعل. ما السبب الأرجح؟</strong></p><ul><li>الأب لم يضف @done على وسم الابن</li><li>الابن لا يملك قالباً</li><li>emit لا يعمل إلا مع أحداث click</li><li>يجب استخدام v-model بدلاً منه</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>الأب لم يضف @done على وسم الابن</strong></p><p>الأب يستمع للحدث المخصص عبر @done=&quot;handler&quot; على المكون الابن.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-15">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-15">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/vue-learning/lessons/vue-14.html"><small>الدرس السابق</small><strong>Props</strong></a>
         <a rel="next" href="/vue-learning/lessons/vue-16.html"><small>الدرس التالي</small><strong>Composition API</strong></a>
       </nav>
       <p class="lp-all"><a href="/vue-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

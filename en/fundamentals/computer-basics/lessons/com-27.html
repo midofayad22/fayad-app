@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Computer Basics"><a href="/en/fundamentals/computer-basics/lessons/index.html">Lessons</a><a href="/fundamentals/computer-basics/lessons/com-27.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Computer Basics"><a href="/fundamentals/computer-basics/lessons/com-27.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/fundamentals/computer-basics/lessons/index.html">Computer Basics</a></nav>
       <p class="lp-eyebrow">Lesson 27 of 30</p>
       <h1 class="lp-h1">The Boot Process</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-27">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-27">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <article class="lesson-card">
 <h2>The Boot Process</h2>
@@ -91,12 +91,14 @@ ls /sys/firmware/efi       # exists when booted via UEFI</code></pre></figure>
 <!-- Navigation -->
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What is the advantage of an interrupt over polling?</strong></p><ul><li>The CPU does not waste time asking repeatedly</li><li>It works without hardware</li><li>It enlarges the screen</li><li>It removes the need for drivers</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The CPU does not waste time asking repeatedly</strong></p></details></li><li><p><strong>What does a driver do?</strong></p><ul><li>Translates between a uniform interface the OS knows and the language of specific hardware</li><li>Enlarges the screen</li><li>Deletes old files</li><li>Replaces the CPU</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Translates between a uniform interface the OS knows and the language of specific hardware</strong></p><p>Thanks to it, an app says print and the driver knows how to talk to that exact printer.</p></details></li><li><p><strong>What is the benefit of DMA?</strong></p><ul><li>It replaces interrupts with polling</li><li>It moves large blocks between a device and RAM without the CPU moving each byte</li><li>It makes the CPU keep asking the device</li><li>It encrypts the disk</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It moves large blocks between a device and RAM without the CPU moving each byte</strong></p><p>When done, DMA raises one interrupt, leaving the CPU free for other work.</p></details></li><li><p><strong>After a graphics driver update a problem appeared and you kept no earlier version. What common mistake is this?</strong></p><ul><li>Typing too fast</li><li>Turning on the device in the morning</li><li>Updating a driver without a restore point or the old installer</li><li>Using the screen too long</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Updating a driver without a restore point or the old installer</strong></p><p>Many problems come from incompatible drivers, so keeping the old one makes rollback easy.</p></details></li><li><p><strong>Why be careful installing a driver from an untrusted source?</strong></p><ul><li>Because it uses ink</li><li>Because it changes the system language</li><li>There is no risk</li><li>Because it usually runs with kernel privileges and could give an attacker full control</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Because it usually runs with kernel privileges and could give an attacker full control</strong></p><p>A bug or malicious code in a driver runs with the highest privileges.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-27">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-27">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/fundamentals/computer-basics/lessons/com-26.html"><small>Previous lesson</small><strong>Drivers, Device Management and Interrupts</strong></a>
         <a rel="next" href="/en/fundamentals/computer-basics/lessons/com-28.html"><small>Next lesson</small><strong>Users, Permissions and OS Security</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/fundamentals/computer-basics/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

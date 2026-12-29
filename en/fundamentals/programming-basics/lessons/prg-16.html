@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Programming Basics"><a href="/en/fundamentals/programming-basics/lessons/index.html">Lessons</a><a href="/fundamentals/programming-basics/lessons/prg-16.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Programming Basics"><a href="/fundamentals/programming-basics/lessons/prg-16.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/fundamentals/programming-basics/lessons/index.html">Programming Basics</a></nav>
       <p class="lp-eyebrow">Lesson 16 of 31 · DATA STRUCTURES</p>
       <h1 class="lp-h1">Objects</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-16">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-16">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <!-- TOP BAR -->
 <!-- =================================================
@@ -109,12 +109,14 @@ NAVIGATION
 ================================================== -->
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What does an Object use to store data?</strong></p><ul><li>Properties and Values</li><li>Loops only</li><li>Images only</li><li>Files</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Properties and Values</strong></p></details></li><li><p><strong>What is the output? const p = { name: &quot;Sara&quot;, age: 20 }; p.age = 21; console.log(p.age);</strong></p><ul><li>20</li><li>21</li><li>An error because p is constant</li><li>undefined</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>21</strong></p><p>const fixes the name's binding to the object, not the object's contents, so properties can change. An error appears only when you try p = {} again.</p></details></li><li><p><strong>What does it print? const p = { name: &quot;Sara&quot; }; console.log(p.email);</strong></p><ul><li>undefined</li><li>null</li><li>An error</li><li>An empty string</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>undefined</strong></p><p>Reading a missing property does not throw; it returns undefined. An error occurs only when you read from undefined itself.</p></details></li><li><p><strong>const p = { name: &quot;Sara&quot; }; const key = &quot;name&quot;; Which expression prints Sara?</strong></p><ul><li>console.log(p.key)</li><li>console.log(p[name])</li><li>console.log(p[key])</li><li>console.log(key.p)</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>console.log(p[key])</strong></p><p>Brackets evaluate the variable key so it becomes p[&quot;name&quot;]. p.key looks for a property literally named key and gives undefined.</p></details></li><li><p><strong>You have a book with a title, an author and a page count. What is the best way to represent it?</strong></p><ul><li>An array [&quot;JS&quot;, &quot;Ali&quot;, 300] because order always suffices</li><li>Three separate variables with random names</li><li>One string that contains all the values</li><li>An object { title, author, pages } because each value gets a clear name</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>An object { title, author, pages } because each value gets a clear name</strong></p><p>An object ties each value to a descriptive name so the code reads easily (book.pages). An array relies on index numbers that carry no meaning.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-16">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-16">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/fundamentals/programming-basics/lessons/prg-15.html"><small>Previous lesson</small><strong>Arrays</strong></a>
         <a rel="next" href="/en/fundamentals/programming-basics/lessons/prg-17.html"><small>Next lesson</small><strong>Errors and Debugging</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/fundamentals/programming-basics/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

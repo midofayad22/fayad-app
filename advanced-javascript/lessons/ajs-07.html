@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/advanced-javascript/lessons/index.html">الدروس</a><a href="/en/advanced-javascript/lessons/ajs-07.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/en/advanced-javascript/lessons/ajs-07.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/advanced-javascript/lessons/index.html">JavaScript المتقدم</a></nav>
       <p class="lp-eyebrow">الدرس 7 من 22</p>
       <h1 class="lp-h1">Classes: الخصوصية والـ static</h1>
       <p class="lp-lead">بناء كلاسات حديثة بخصائص خاصة وأساليب ثابتة وGetters وSetters.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-7">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-7">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>السكر النحوي فوق Prototypes</h2><p>الـ <code>class</code> طريقة أوضح لكتابة نفس نظام الـ prototypes. الأساليب تذهب إلى <code>prototype</code> تلقائيًا.</p></article><article class="content-card"><h2>Private و Static</h2><p>الحقول التي تبدأ بـ <code>#</code> خاصة فعليًا ولا يمكن الوصول إليها من خارج الكلاس. أعضاء <code>static</code> تنتمي للكلاس نفسه لا للنسخ.</p></article></div>
 <article class="body-card key-card"><p>استخدم #private لحماية الحالة، وgetter/setter للتحقق من القيم.</p></article>
@@ -98,12 +98,14 @@ RangeError: amount must be positive</pre></div></div>
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا يعني الحقل الذي يبدأ بـ #؟</strong></p><ul><li>خاص ولا يُقرأ من خارج الكلاس</li><li>ثابت فقط</li><li>مؤقت</li><li>عام</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>خاص ولا يُقرأ من خارج الكلاس</strong></p></details></li><li><p><strong>على ماذا تنتمي أعضاء static؟</strong></p><ul><li>على الكلاس نفسه لا على النسخ</li><li>على كل نسخة</li><li>على prototype فقط</li><li>على window</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>على الكلاس نفسه لا على النسخ</strong></p></details></li><li><p><strong>ما فائدة getter؟</strong></p><ul><li>قراءة قيمة محسوبة كأنها خاصية</li><li>حذف الخاصية</li><li>تجميد الكائن</li><li>تكرار الكائن</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>قراءة قيمة محسوبة كأنها خاصية</strong></p></details></li><li><p><strong>ما ناتج الكود؟ class A { #x = 1; } const a = new A(); console.log(a.x, Object.keys(a));</strong></p><ul><li>1 و [&quot;x&quot;]</li><li>1 و []</li><li>undefined و []</li><li>undefined و [&quot;#x&quot;]</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>undefined و []</strong></p><p>الحقل الخاص #x ليس خاصية عادية اسمها x ولا يظهر في المفاتيح، فتعطي a.x القيمة undefined. لا يُوصل إليه إلا من داخل الكلاس بـ this.#x.</p></details></li><li><p><strong>ما ناتج الكود؟ class C { static n = 0; constructor() { C.n++; } } new C(); new C(); console.log(C.n);</strong></p><ul><li>0</li><li>1</li><li>2</li><li>undefined</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>2</strong></p><p>الحقل static ينتمي إلى الكلاس نفسه ويوجد منه نسخة واحدة مشتركة، وكل استدعاء للـ constructor يزيدها. بعد إنشاء كائنين تصبح 2.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-7">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-7">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/advanced-javascript/lessons/ajs-06.html"><small>الدرس السابق</small><strong>Prototypes وسلسلة الوراثة</strong></a>
         <a rel="next" href="/advanced-javascript/lessons/ajs-08.html"><small>الدرس التالي</small><strong>الوراثة بين الكلاسات و Mixins</strong></a>
       </nav>
       <p class="lp-all"><a href="/advanced-javascript/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

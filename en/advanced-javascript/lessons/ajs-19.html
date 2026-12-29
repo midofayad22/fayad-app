@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Advanced JavaScript"><a href="/en/advanced-javascript/lessons/index.html">Lessons</a><a href="/advanced-javascript/lessons/ajs-19.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Advanced JavaScript"><a href="/advanced-javascript/lessons/ajs-19.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/advanced-javascript/lessons/index.html">Advanced JavaScript</a></nav>
       <p class="lp-eyebrow">Lesson 19 of 22</p>
       <h1 class="lp-h1">Custom Errors and Handling Strategies</h1>
       <p class="lp-lead">Design clear error types with the original cause, and decide where to catch errors.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-19">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-19">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <div lang="en" dir="ltr"><article class="content-card"><h2>Custom Errors</h2><p>Extend <code>Error</code> and set <code>name</code> and additional properties. Use the <code>cause</code> option to keep the original error when wrapping it.</p></article><article class="content-card"><h2>Where Do We Catch?</h2><p>Catch the error where you can <strong>do something useful</strong> with it (retry, a message to the user); otherwise let it bubble up. Do not swallow errors silently.</p></article></div>
 <article class="body-card key-card"><p>Add context when rethrowing instead of hiding the original error.</p></article>
@@ -100,12 +100,14 @@ true true
 </article>
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What is the purpose of the cause option?</strong></p><ul><li>Preserving the original error when rethrowing</li><li>Stopping the program</li><li>Converting the error to a string</li><li>Ignoring the error</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Preserving the original error when rethrowing</strong></p></details></li><li><p><strong>What is the best place to catch an error?</strong></p><ul><li>Where you can handle it usefully</li><li>On every line</li><li>Always in the global scope only</li><li>Never catch it</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Where you can handle it usefully</strong></p></details></li><li><p><strong>Why do we define custom error types?</strong></p><ul><li>To distinguish them with instanceof and attach data</li><li>To speed up the code</li><li>Because they are mandatory</li><li>To hide messages</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>To distinguish them with instanceof and attach data</strong></p></details></li><li><p><strong>What does this code print? class MyErr extends Error { constructor(m) { super(m); this.name = &quot;MyErr&quot;; } } const e = new MyErr(&quot;x&quot;); console.log(e instanceof Error, String(e));</strong></p><ul><li>false and Error: x</li><li>true and Error: x</li><li>true and MyErr: x</li><li>true and x</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>true and MyErr: x</strong></p><p>The class extends Error so it is an instanceof Error, and String uses name and message to give MyErr: x. Without setting name it would show Error: x.</p></details></li><li><p><strong>Which approach is best in a catch block when you do not recognize the error type?</strong></p><ul><li>Swallow it with an empty catch so the program does not stop</li><li>Check the type with instanceof, handle the known ones and rethrow the unknown ones</li><li>Turn every error into a generic text message</li><li>Only log it and carry on as if nothing happened</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Check the type with instanceof, handle the known ones and rethrow the unknown ones</strong></p><p>Handle the errors you understand and can recover from, and rethrow the rest so a higher level can deal with them. Swallowing hides real bugs and makes them hard to find.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-19">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-19">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/advanced-javascript/lessons/ajs-18.html"><small>Previous lesson</small><strong>AbortController and Async Iterators</strong></a>
         <a rel="next" href="/en/advanced-javascript/lessons/ajs-20.html"><small>Next lesson</small><strong>Advanced Regular Expressions</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/advanced-javascript/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

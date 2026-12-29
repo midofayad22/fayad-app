@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Computer Basics"><a href="/en/fundamentals/computer-basics/lessons/index.html">Lessons</a><a href="/fundamentals/computer-basics/lessons/com-25.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Computer Basics"><a href="/fundamentals/computer-basics/lessons/com-25.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/fundamentals/computer-basics/lessons/index.html">Computer Basics</a></nav>
       <p class="lp-eyebrow">Lesson 25 of 30</p>
       <h1 class="lp-h1">File Systems</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-25">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-25">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <article class="lesson-card">
 <h2>File Systems</h2>
@@ -97,12 +97,14 @@ ln notes.txt alias.txt   # create a second name (hard link)</code></pre></figure
 <!-- Navigation -->
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What happens on a page fault?</strong></p><ul><li>The kernel loads the missing page from disk and execution continues</li><li>The program is always deleted</li><li>The machine powers off</li><li>Memory is erased</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The kernel loads the missing page from disk and execution continues</strong></p></details></li><li><p><strong>With 4096-byte pages, what are the page number and offset of address 0x00005FFF?</strong></p><ul><li>Page 5, offset 0xFFF</li><li>Page 0xFFF, offset 5</li><li>Page 6, offset 0</li><li>Page 4, offset 0x5FF</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Page 5, offset 0xFFF</strong></p><p>The offset is the low 12 bits (0xFFF) and the page number is the address shifted right by 12, which is 5.</p></details></li><li><p><strong>What is wrong with saying virtual memory means extra RAM?</strong></p><ul><li>Nothing is wrong</li><li>It is an abstraction plus protection, and swap is far slower than RAM</li><li>It is a full virtual machine</li><li>It is memory faster than RAM</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It is an abstraction plus protection, and swap is far slower than RAM</strong></p><p>It gives each process a private address space and adds neither real capacity nor speed.</p></details></li><li><p><strong>A machine becomes extremely slow because the kernel constantly moves pages between RAM and disk. What is this called?</strong></p><ul><li>Ideal paging</li><li>Thrashing</li><li>Booting</li><li>Caching</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Thrashing</strong></p><p>Constant page faults signal memory pressure and are called thrashing.</p></details></li><li><p><strong>What happens when a process touches a forbidden address?</strong></p><ul><li>It gets extra RAM</li><li>It runs faster</li><li>A segmentation fault occurs and the kernel terminates the process</li><li>The whole system restarts</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>A segmentation fault occurs and the kernel terminates the process</strong></p><p>Each page has read, write and execute permissions, and violating them ends only the offending process.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-25">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-25">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/fundamentals/computer-basics/lessons/com-24.html"><small>Previous lesson</small><strong>Memory Management and Virtual Memory</strong></a>
         <a rel="next" href="/en/fundamentals/computer-basics/lessons/com-26.html"><small>Next lesson</small><strong>Drivers, Device Management and Interrupts</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/fundamentals/computer-basics/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

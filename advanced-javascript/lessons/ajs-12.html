@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/advanced-javascript/lessons/index.html">الدروس</a><a href="/en/advanced-javascript/lessons/ajs-12.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/en/advanced-javascript/lessons/ajs-12.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/advanced-javascript/lessons/index.html">JavaScript المتقدم</a></nav>
       <p class="lp-eyebrow">الدرس 12 من 22</p>
       <h1 class="lp-h1">Generators</h1>
       <p class="lp-lead">دوال يمكن إيقافها واستئنافها لإنتاج قيم كسولة وتدفقات لا نهائية.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-12">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-12">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>function* و yield</h2><p>الدالة المولدة <code>function*</code> ترجع Iterator. عند <code>yield</code> تتوقف وتسلم قيمة، ويكمل الاستدعاء التالي من نفس المكان بحالتها المحفوظة.</p></article><article class="content-card"><h2>كسل وتدفقات</h2><p>لا تُحسب القيمة إلا عند طلبها، لذا يمكن تعريف تسلسل لا نهائي وأخذ الجزء المطلوب منه فقط. ويمكن تمرير قيم إلى المولد عبر <code>next(value)</code>.</p></article></div>
 <article class="body-card key-card"><p>yield يوقف التنفيذ ويحفظ الحالة، وnext(value) يعيد قيمة إلى داخل المولد.</p></article>
@@ -98,12 +98,14 @@ language?
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا يحدث عند yield؟</strong></p><ul><li>تتوقف الدالة وتسلم القيمة وتحفظ حالتها</li><li>تنتهي الدالة نهائيًا</li><li>ترمي خطأ</li><li>تتكرر من البداية</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تتوقف الدالة وتسلم القيمة وتحفظ حالتها</strong></p></details></li><li><p><strong>لماذا يمكن تعريف تسلسل لا نهائي بمولد؟</strong></p><ul><li>لأن القيم تُحسب عند الطلب فقط</li><li>لأن الذاكرة لا نهائية</li><li>لأن المولد ينسخ المصفوفات</li><li>لا يمكن</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لأن القيم تُحسب عند الطلب فقط</strong></p></details></li><li><p><strong>ماذا يفعل next('x')؟</strong></p><ul><li>يعيد 'x' كنتيجة لتعبير yield المتوقف</li><li>يحذف المولد</li><li>يضيف عنصرًا للمصفوفة</li><li>يغير اسم الدالة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يعيد 'x' كنتيجة لتعبير yield المتوقف</strong></p></details></li><li><p><strong>ما ناتج الكود؟ function* g() { yield 1; yield 2; return 3; } console.log([...g()]);</strong></p><ul><li>[1, 2, 3]</li><li>[1, 2]</li><li>[3]</li><li>[1, 2, undefined]</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>[1, 2]</strong></p><p>الـ spread والحلقات تتوقف عندما تصبح done تساوي true ولا تأخذ قيمة return. لذلك تظهر القيم المنتجة بـ yield فقط.</p></details></li><li><p><strong>مع نفس المولد function* g() { yield 1; yield 2; return 3; } و it = g() و it.next() مرة، ماذا تعيد الاستدعاءات الثلاثة التالية على الترتيب؟</strong></p><ul><li>{value:2,done:false} ثم {value:3,done:true} ثم {value:undefined,done:true}</li><li>{value:2,done:false} ثم {value:3,done:false} ثم {value:undefined,done:true}</li><li>{value:2,done:true} ثم {value:3,done:true} ثم خطأ</li><li>{value:2,done:false} ثم {value:undefined,done:true} ثم {value:undefined,done:true}</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>{value:2,done:false} ثم {value:3,done:true} ثم {value:undefined,done:true}</strong></p><p>return تعيد قيمتها مع done: true مرة واحدة، وبعدها يبقى المولد منتهياً فيعيد value غير معرّفة. لذلك ظهرت 3 مع done صحيحة ثم undefined.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-12">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-12">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/advanced-javascript/lessons/ajs-11.html"><small>الدرس السابق</small><strong>Iterators و Iterables</strong></a>
         <a rel="next" href="/advanced-javascript/lessons/ajs-13.html"><small>الدرس التالي</small><strong>Map و Set و WeakMap و WeakRef</strong></a>
       </nav>
       <p class="lp-all"><a href="/advanced-javascript/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

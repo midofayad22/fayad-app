@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="CSS"><a href="/css-learning/lessons/index.html">الدروس</a><a href="/en/css-learning/lessons/css-28.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="CSS"><a href="/en/css-learning/lessons/css-28.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/css-learning/lessons/index.html">CSS</a></nav>
       <p class="lp-eyebrow">الدرس 28 من 30</p>
       <h1 class="lp-h1">Media Queries</h1>
       <p class="lp-lead">تعلم كيف تطبق Media Queries تنسيقات مختلفة بناءً على ظروف الشاشة.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/css-learning/css-learning.html#lesson-28">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/css-learning/css-learning.html#lesson-28">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="example-card">
 <div class="example-header">
@@ -67,12 +67,14 @@ font-size: 14px;
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>فيما تستخدم Media Queries غالبًا؟</strong></p><ul><li>التصميم المتجاوب</li><li>الاتصال بقواعد البيانات</li><li>بنية HTML</li><li>تشغيل JavaScript</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>التصميم المتجاوب</strong></p></details></li><li><p><strong>أي كلمة تبدأ بها Media Query؟</strong></p><ul><li>@media</li><li>@screen</li><li>@responsive</li><li>@device</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>@media</strong></p></details></li><li><p><strong>ماذا يحدد max-width؟</strong></p><ul><li>شرطًا لأقصى عرض للـ viewport</li><li>أقصى حجم للخط</li><li>أقصى ارتفاع لكل العناصر</li><li>أقصى طول للصفحة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>شرطًا لأقصى عرض للـ viewport</strong></p></details></li><li><p><strong>لدينا p { color: blue; } وداخل @media (min-width: 768px) { p { color: red; } }. ما لون p على شاشة 500px؟</strong></p><ul><li>أزرق</li><li>أحمر</li><li>أخضر</li><li>أسود</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>أزرق</strong></p><p>الشرط min-width: 768px لا يتحقق على 500px فتبقى القاعدة الأساسية. هذا أسلوب mobile-first.</p></details></li><li><p><strong>كُتب @media (max-width: 600px) { .a { color: red; } } ثم بعده .a { color: blue; } خارجه. لماذا لا يظهر الأحمر على الجوال؟</strong></p><ul><li>لأن max-width لا يعمل على الجوال</li><li>لأن القاعدة المتأخرة بنفس القوة تتغلب على القاعدة داخل الاستعلام</li><li>لأن الاستعلام يحتاج screen</li><li>لأن red غير مدعوم</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لأن القاعدة المتأخرة بنفس القوة تتغلب على القاعدة داخل الاستعلام</strong></p><p>الاستعلام لا يرفع قوة القاعدة، فيفوز الأخير كتابة. لذا نضع قواعد الاستعلام بعد القواعد الأساسية.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/css-learning/css-learning.html#lesson-28">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/css-learning/css-learning.html#lesson-28">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/css-learning/lessons/css-27.html"><small>الدرس السابق</small><strong>Specificity</strong></a>
         <a rel="next" href="/css-learning/lessons/css-29.html"><small>الدرس التالي</small><strong>المحددات المتقدمة</strong></a>
       </nav>
       <p class="lp-all"><a href="/css-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

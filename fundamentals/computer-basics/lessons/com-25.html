@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="أساسيات الكمبيوتر"><a href="/fundamentals/computer-basics/lessons/index.html">الدروس</a><a href="/en/fundamentals/computer-basics/lessons/com-25.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="أساسيات الكمبيوتر"><a href="/en/fundamentals/computer-basics/lessons/com-25.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/fundamentals/computer-basics/lessons/index.html">أساسيات الكمبيوتر</a></nav>
       <p class="lp-eyebrow">الدرس 25 من 30</p>
       <h1 class="lp-h1">أنظمة الملفات</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-25">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-25">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="lesson-card">
 <h2>أنظمة الملفات</h2>
@@ -97,12 +97,14 @@ ln notes.txt alias.txt   # create a second name (hard link)</code></pre></figure
 <!-- Navigation -->
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا يحدث عند Page Fault؟</strong></p><ul><li>تجلب النواة الصفحة الناقصة من القرص ثم تُكمل التنفيذ</li><li>يُحذف البرنامج دائمًا</li><li>يُطفأ الجهاز</li><li>تُمسح الذاكرة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تجلب النواة الصفحة الناقصة من القرص ثم تُكمل التنفيذ</strong></p></details></li><li><p><strong>بصفحة 4096 بايت، ما رقم الصفحة والإزاحة للعنوان 0x00005FFF؟</strong></p><ul><li>الصفحة 5 والإزاحة 0xFFF</li><li>الصفحة 0xFFF والإزاحة 5</li><li>الصفحة 6 والإزاحة 0</li><li>الصفحة 4 والإزاحة 0x5FF</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>الصفحة 5 والإزاحة 0xFFF</strong></p><p>الإزاحة هي آخر 12 بت (0xFFF) ورقم الصفحة هو الإزاحة اليمنى بـ 12 أي 5.</p></details></li><li><p><strong>ما الخطأ في قول: الذاكرة الافتراضية تعني زيادة في RAM؟</strong></p><ul><li>لا خطأ فيه</li><li>هي تجريد وحماية، والمبادلة swap أبطأ من RAM بكثير</li><li>هي آلة افتراضية كاملة</li><li>هي ذاكرة أسرع من RAM</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>هي تجريد وحماية، والمبادلة swap أبطأ من RAM بكثير</strong></p><p>الذاكرة الافتراضية تعطي كل عملية فضاء عناوين خاصاً، ولا تزيد سعة RAM الحقيقية ولا سرعتها.</p></details></li><li><p><strong>الجهاز يصبح بطيئاً جداً لأن النواة تنقل الصفحات بين RAM والقرص باستمرار. ما اسم الحالة؟</strong></p><ul><li>Paging المثالي</li><li>Thrashing</li><li>Booting</li><li>Caching</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>Thrashing</strong></p><p>كثرة أخطاء الصفحات تدل على ضغط الذاكرة وتسمى thrashing.</p></details></li><li><p><strong>ماذا يحدث عندما تحاول عملية لمس عنوان محظور؟</strong></p><ul><li>تحصل على RAM إضافية</li><li>تُنفَّذ العملية بسرعة أكبر</li><li>يحدث segmentation fault وتنهي النواة العملية</li><li>يُعاد تشغيل النظام كله</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يحدث segmentation fault وتنهي النواة العملية</strong></p><p>لكل صفحة أذونات قراءة وكتابة وتنفيذ، ومخالفتها تُنهي العملية المخالفة فقط.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-25">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-25">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/fundamentals/computer-basics/lessons/com-24.html"><small>الدرس السابق</small><strong>إدارة الذاكرة والذاكرة الافتراضية</strong></a>
         <a rel="next" href="/fundamentals/computer-basics/lessons/com-26.html"><small>الدرس التالي</small><strong>السواقات وإدارة الأجهزة والمقاطعات</strong></a>
       </nav>
       <p class="lp-all"><a href="/fundamentals/computer-basics/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

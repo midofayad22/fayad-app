@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Bootstrap 5"><a href="/bootstrap-learning/lessons/index.html">الدروس</a><a href="/en/bootstrap-learning/lessons/bs-18.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="Bootstrap 5"><a href="/en/bootstrap-learning/lessons/bs-18.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/bootstrap-learning/lessons/index.html">Bootstrap 5</a></nav>
       <p class="lp-eyebrow">الدرس 18 من 20</p>
       <h1 class="lp-h1">Tooltips و Popovers و Toasts</h1>
       <p class="lp-lead">المكونات التي تحتاج تهيئة JavaScript، وكيف نفعّلها.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/bootstrap-learning/bootstrap-learning.html#lesson-18">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/bootstrap-learning/bootstrap-learning.html#lesson-18">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>لماذا تحتاج تهيئة؟</h2><p>Tooltips وPopovers لا تعمل تلقائيًا لأسباب أداء، فيجب إنشاؤها: <code>new bootstrap.Tooltip(el)</code> (أو لكل العناصر ذات <code>data-bs-toggle="tooltip"</code>). Toast كذلك: <code>new bootstrap.Toast(el).show()</code>.</p></article><article class="content-card"><h2>إمكانية الوصول</h2><p>الـ Tooltip لا يظهر للمستخدمين على اللمس بسهولة ولا يجوز وضع معلومة أساسية فيه فقط. استخدمه كمساعد وليس كمحتوى رئيسي.</p></article></div>
 <article class="body-card key-card"><p>فعّل Tooltips/Popovers/Toasts يدويًا، ولا تضع المعلومات الحرجة فيها.</p></article>
@@ -83,12 +83,14 @@ bootstrap.Toast.getOrCreateInstance(document.getElementById('liveToast')).show()
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>لماذا لا تعمل Tooltips بدون كود JavaScript؟</strong></p><ul><li>لأنها تحتاج تهيئة صريحة لأسباب الأداء</li><li>لأنها محذوفة</li><li>لأنها تحتاج الإنترنت</li><li>لأنها للطابعات</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لأنها تحتاج تهيئة صريحة لأسباب الأداء</strong></p></details></li><li><p><strong>ما الدالة التي تُظهر Toast؟</strong></p><ul><li>bootstrap.Toast(el).show()</li><li>toast.open()</li><li>el.showToast()</li><li>alert(el)</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>bootstrap.Toast(el).show()</strong></p></details></li><li><p><strong>ما التحفظ الأساسي على استخدام Tooltip؟</strong></p><ul><li>لا تضع فيه معلومات أساسية لأنه صعب الوصول على اللمس</li><li>يبطئ الشبكة</li><li>يلغي النموذج</li><li>يحتاج ترخيصًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لا تضع فيه معلومات أساسية لأنه صعب الوصول على اللمس</strong></p></details></li><li><p><strong>كيف تفعّل كل الـ Tooltips في الصفحة؟</strong></p><ul><li>تحديد العناصر ذات data-bs-toggle=&quot;tooltip&quot; وإنشاء new bootstrap.Tooltip لكل منها</li><li>إضافة الفئة tooltip فقط</li><li>لا حاجة لشيء</li><li>استدعاء bootstrap.Modal</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تحديد العناصر ذات data-bs-toggle=&quot;tooltip&quot; وإنشاء new bootstrap.Tooltip لكل منها</strong></p><p>السمة وحدها لا تكفي، يلزم إنشاء كائن Tooltip لكل عنصر.</p></details></li><li><p><strong>وضع شروط كلمة المرور داخل Tooltip فقط. ما المشكلة؟</strong></p><ul><li>الـ Tooltip يبطئ الخادم</li><li>لا يدعم الـ Tooltip النصوص</li><li>مستخدمو اللمس قد لا يصلون إليه</li><li>يمنع إرسال النموذج</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>مستخدمو اللمس قد لا يصلون إليه</strong></p><p>الـ Tooltip مساعد فقط، والمعلومة الأساسية يجب أن تظهر في الصفحة نفسها.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/bootstrap-learning/bootstrap-learning.html#lesson-18">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/bootstrap-learning/bootstrap-learning.html#lesson-18">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/bootstrap-learning/lessons/bs-17.html"><small>الدرس السابق</small><strong>Collapse و Accordion و Dropdown</strong></a>
         <a rel="next" href="/bootstrap-learning/lessons/bs-19.html"><small>الدرس التالي</small><strong>الوضع الداكن و RTL والتخصيص بمتغيرات CSS</strong></a>
       </nav>
       <p class="lp-all"><a href="/bootstrap-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

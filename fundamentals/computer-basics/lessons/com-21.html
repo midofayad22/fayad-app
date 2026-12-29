@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="أساسيات الكمبيوتر"><a href="/fundamentals/computer-basics/lessons/index.html">الدروس</a><a href="/en/fundamentals/computer-basics/lessons/com-21.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="أساسيات الكمبيوتر"><a href="/en/fundamentals/computer-basics/lessons/com-21.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/fundamentals/computer-basics/lessons/index.html">أساسيات الكمبيوتر</a></nav>
       <p class="lp-eyebrow">الدرس 21 من 30</p>
       <h1 class="lp-h1">استدعاءات النظام والـ Shell</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-21">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-21">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="lesson-card">
 <h2>استدعاءات النظام والـ Shell</h2>
@@ -98,12 +98,14 @@ close(3)                            = 0</code></pre></figure>
 <!-- Navigation -->
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>أين تعمل التطبيقات العادية؟</strong></p><ul><li>User Space بصلاحيات محدودة</li><li>Kernel Space بصلاحيات كاملة</li><li>داخل المعالج فقط</li><li>داخل القرص</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>User Space بصلاحيات محدودة</strong></p></details></li><li><p><strong>لماذا ينهار المتصفح وحده عند وقوع خطأ فيه بينما قد يُسقط خطأ في مشغّل جهاز النظام كله؟</strong></p><ul><li>المتصفح يعمل في Kernel Space</li><li>المشغّل يعمل في User Space بلا صلاحيات</li><li>المتصفح معزول في User Space والمشغّل يعمل بصلاحيات كاملة داخل النواة</li><li>كلاهما يعمل بالصلاحيات نفسها</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>المتصفح معزول في User Space والمشغّل يعمل بصلاحيات كاملة داخل النواة</strong></p><p>خطأ في الفضاء الكامل الصلاحيات قد يفسد الذاكرة والعتاد، أما خطأ التطبيق فيُنهى عمليته فقط.</p></details></li><li><p><strong>أي نواة تُبقي الحد الأدنى فيها وتشغّل باقي الخدمات كعمليات عادية؟</strong></p><ul><li>النواة المتراصة</li><li>النواة الدقيقة</li><li>لا يوجد هذا النوع</li><li>نواة المتصفح</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>النواة الدقيقة</strong></p><p>النواة الدقيقة مثل MINIX وQNX أعزل لكنها أبطأ قليلاً.</p></details></li><li><p><strong>أي عبارة تخلط بين النواة ونظام التشغيل؟</strong></p><ul><li>النواة جزء من نظام التشغيل</li><li>Ubuntu نواة Linux مع مكتبات وأدوات وسطح مكتب</li><li>النواة هي نظام التشغيل كله ولا شيء غيرها</li><li>Linux بالمعنى الدقيق نواة فقط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>النواة هي نظام التشغيل كله ولا شيء غيرها</strong></p><p>النواة جزء من النظام وليست كله، فالنظام يشمل المكتبات والأدوات أيضاً.</p></details></li><li><p><strong>ماذا يحدث عندما ينفّذ تطبيق في User Mode تعليمة حساسة كتعديل جداول الذاكرة؟</strong></p><ul><li>تُنفَّذ بصمت</li><li>يرفضها المعالج ويُطلق استثناءً يعالجه النظام</li><li>يعيد الحاسوب التشغيل فوراً</li><li>تُنقل إلى القرص</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يرفضها المعالج ويُطلق استثناءً يعالجه النظام</strong></p><p>المعالج نفسه يفرض الفصل بين الأوضاع ويمنع التعليمات الحساسة خارج وضع النواة.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-21">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-21">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/fundamentals/computer-basics/lessons/com-20.html"><small>الدرس السابق</small><strong>معمارية نظام التشغيل: النواة والفضاءان</strong></a>
         <a rel="next" href="/fundamentals/computer-basics/lessons/com-22.html"><small>الدرس التالي</small><strong>العمليات والخيوط</strong></a>
       </nav>
       <p class="lp-all"><a href="/fundamentals/computer-basics/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

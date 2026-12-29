@@ -16,8 +16,8 @@ export const COURSES = {
   com: { dir: "fundamentals/computer-basics", page: "com.html" }, prg: { dir: "fundamentals/programming-basics", page: "prg.html" },
 };
 const UI = {
-  ar: { lang: "ar", dir: "rtl", lesson: "الدرس", of: "من", open: "افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)", openHint: "يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.", prev: "الدرس السابق", next: "الدرس التالي", all: "كل دروس المسار", home: "FAYBIT", course: "المسار", switch: "English", index: "الدروس", skip: "تخطي إلى المحتوى", suffix: "FAYBIT" },
-  en: { lang: "en", dir: "ltr", lesson: "Lesson", of: "of", open: "Open the interactive lesson (editor + quiz + progress)", openHint: "The exercise, quiz and progress tracking run on the interactive page.", prev: "Previous lesson", next: "Next lesson", all: "All lessons in this course", home: "FAYBIT", course: "Course", switch: "العربية", index: "Lessons", skip: "Skip to content", suffix: "FAYBIT" },
+  ar: { lang: "ar", dir: "rtl", lesson: "الدرس", of: "من", open: "ابدأ التطبيق", openHint: "محرّر كود واختبار قصير، وتقدّمك محفوظ.", prev: "الدرس السابق", next: "الدرس التالي", all: "كل دروس المسار", home: "FAYBIT", course: "المسار", switch: "English", index: "الدروس", skip: "تخطي إلى المحتوى", suffix: "FAYBIT" },
+  en: { lang: "en", dir: "ltr", lesson: "Lesson", of: "of", open: "Start practising", openHint: "Code editor, a short quiz and saved progress.", prev: "Previous lesson", next: "Next lesson", all: "All lessons in this course", home: "FAYBIT", course: "Course", switch: "العربية", index: "Lessons", skip: "Skip to content", suffix: "FAYBIT" },
 };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const strip = (h) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
@@ -97,14 +97,14 @@ function pageHtml({ id, course, lang, lesson, i, ids, titles, alt, thin }) {
     <a class="lp-skip" href="#main">${t.skip}</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="${esc(course.name[lang])}"><a href="${fileOf(urlOf(id, lang)).replace(/^/, "/")}">${t.index}</a><a href="${fileOf(altUrl).replace(/^/, "/")}" hreflang="${alt}" lang="${alt}">${t.switch}</a></nav>
+      <nav class="lp-nav" aria-label="${esc(course.name[lang])}"><a href="${fileOf(altUrl).replace(/^/, "/")}" hreflang="${alt}" lang="${alt}">${t.switch}</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/${lang === "en" ? "en/" : ""}${COURSES[id].dir}/lessons/index.html">${esc(course.name[lang])}</a></nav>
       <p class="lp-eyebrow">${t.lesson} ${i + 1} ${t.of} ${n}${lesson.kicker ? " · " + esc(lesson.kicker) : ""}</p>
       <h1 class="lp-h1">${esc(lesson.title)}</h1>
       ${lesson.desc ? `<p class="lp-lead">${esc(lesson.desc)}</p>` : ""}
-      <p class="lp-cta"><a class="lp-btn" href="${interactive}">${t.open}</a><small>${t.openHint}</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="${interactive}">${t.open}</a><small>${t.openHint}</small></p>
       <div class="lp-body lesson-content">
 ${lesson.html}
 ${lesson.quiz}
@@ -116,6 +116,8 @@ ${lesson.quiz}
       </nav>
       <p class="lp-all"><a href="/${lang === "en" ? "en/" : ""}${COURSES[id].dir}/lessons/index.html">${t.all}</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>
 `;
@@ -167,6 +169,8 @@ function indexHtml({ id, course, lang, ids, titles, alt }) {
 ${ids.map((l) => `        <li><a href="/${lang === "en" ? "en/" : ""}${COURSES[id].dir}/lessons/${l}.html">${esc(titles[l])}</a></li>`).join("\n")}
       </ol>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>
 `;

@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="React"><a href="/react-learning/lessons/index.html">الدروس</a><a href="/en/react-learning/lessons/react-13.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="React"><a href="/en/react-learning/lessons/react-13.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/react-learning/lessons/index.html">React</a></nav>
       <p class="lp-eyebrow">الدرس 13 من 30</p>
       <h1 class="lp-h1">useState</h1>
       <p class="lp-lead">تعلم كيف تستخدم useState لإضافة State إلى Function Components وتحديث الواجهة.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-13">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-13">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <p>
@@ -88,12 +88,14 @@ return (
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا توفر useState؟</strong></p><ul><li>قيمة State وFunction لتحديثها</li><li>CSS فقط</li><li>HTML فقط</li><li>Database فقط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>قيمة State وFunction لتحديثها</strong></p></details></li><li><p><strong>ماذا تمثل setCount؟</strong></p><ul><li>Function لتحديث State</li><li>CSS Selector</li><li>HTML Tag</li><li>Database</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>Function لتحديث State</strong></p></details></li><li><p><strong>ما القيمة الأولية في useState(0)؟</strong></p><ul><li>0</li><li>1</li><li>null</li><li>undefined دائمًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>0</strong></p></details></li><li><p><strong>ما قيمة count بعد نقرة واحدة؟ const [count,setCount]=useState(0); onClick={() =&gt; setCount(count + 1)}</strong></p><ul><li>undefined</li><li>0</li><li>1</li><li>2</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>1</strong></p><p>الاستدعاء يطلب إعادة رسم بالقيمة الجديدة 1.</p></details></li><li><p><strong>أي طريقة آمنة لتحديث state بناءً على قيمتها السابقة؟</strong></p><ul><li>setCount(prev =&gt; prev + 1)</li><li>count++</li><li>count = count + 1</li><li>useState(count + 1)</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>setCount(prev =&gt; prev + 1)</strong></p><p>صيغة الدالة تضمن استخدام أحدث قيمة.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-13">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-13">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/react-learning/lessons/react-12.html"><small>الدرس السابق</small><strong>مقدمة إلى Hooks</strong></a>
         <a rel="next" href="/react-learning/lessons/react-14.html"><small>الدرس التالي</small><strong>useEffect</strong></a>
       </nav>
       <p class="lp-all"><a href="/react-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

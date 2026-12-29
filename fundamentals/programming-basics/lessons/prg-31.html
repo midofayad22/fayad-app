@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="أساسيات البرمجة"><a href="/fundamentals/programming-basics/lessons/index.html">الدروس</a><a href="/en/fundamentals/programming-basics/lessons/prg-31.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="أساسيات البرمجة"><a href="/en/fundamentals/programming-basics/lessons/prg-31.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/fundamentals/programming-basics/lessons/index.html">أساسيات البرمجة</a></nav>
       <p class="lp-eyebrow">الدرس 31 من 31</p>
       <h1 class="lp-h1">المشروع النهائي: لغة FAY كاملة</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-31">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-31">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <!-- TOP BAR -->
 <!-- =================================================
@@ -233,12 +233,14 @@ NAVIGATION
 ================================================== -->
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما الترتيب الصحيح للمراحل؟</strong></p><ul><li>Tokenizer ثم Parser ثم Interpreter</li><li>Interpreter ثم Parser ثم Tokenizer</li><li>Parser ثم Tokenizer ثم Interpreter</li><li>لا يوجد ترتيب</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>Tokenizer ثم Parser ثم Interpreter</strong></p><p>كل مرحلة تأخذ ناتج التي قبلها.</p></details></li><li><p><strong>أي مرحلة تعرف أن print عبارة خاصة؟</strong></p><ul><li>الـ Parser</li><li>الـ Tokenizer</li><li>الشاشة</li><li>لا أحد</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>الـ Parser</strong></p><p>يرى id بقيمة print في بداية العبارة فينتج عقدة print.</p></details></li><li><p><strong>لإضافة تعليقات # أي مرحلة تتغير فقط؟</strong></p><ul><li>الـ Tokenizer</li><li>الـ Interpreter</li><li>الـ Parser فقط</li><li>الثلاثة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>الـ Tokenizer</strong></p><p>التعليق يُهمل قبل أن يرى الـ Parser أي رمز.</p></details></li><li><p><strong>لماذا نخزّن موضع كل Token؟</strong></p><ul><li>لرسائل خطأ دقيقة</li><li>لتسريع الشاشة</li><li>لتقليل الذاكرة</li><li>لا حاجة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لرسائل خطأ دقيقة</strong></p><p>الـ Parser يذكر موضع الرمز المسبب للخطأ.</p></details></li><li><p><strong>تريد أن تدعم FAY الرقم السالب مثل -5 + 2 والرمز - يُنتجه المحلل المعجمي فعلاً. أين التعديل الأدنى؟</strong></p><ul><li>المحلل المعجمي، بإضافة رمز جديد للسالب</li><li>المفسّر فقط دون المحلل النحوي</li><li>المحلل النحوي (factor): إذا بدأ العامل بـ - فاقرأ العامل التالي وأنتج عقدة سالب</li><li>لا حاجة لأي تعديل</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>المحلل النحوي (factor): إذا بدأ العامل بـ - فاقرأ العامل التالي وأنتج عقدة سالب</strong></p><p>الرمز موجود أصلاً، والمشكلة أن القواعد لا تقبل - في بداية العامل، فالتعديل في قواعد الـ parser (ثم يُقيِّم المفسّر عقدة السالب). تعديل المحلل المعجمي لا يضيف قاعدة نحوية.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-31">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-31">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/fundamentals/programming-basics/lessons/prg-30.html"><small>الدرس السابق</small><strong>المفسّر: البيئة والمتغيرات والعبارات</strong></a>
         <span></span>
       </nav>
       <p class="lp-all"><a href="/fundamentals/programming-basics/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/advanced-javascript/lessons/index.html">الدروس</a><a href="/en/advanced-javascript/lessons/ajs-19.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/en/advanced-javascript/lessons/ajs-19.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/advanced-javascript/lessons/index.html">JavaScript المتقدم</a></nav>
       <p class="lp-eyebrow">الدرس 19 من 22</p>
       <h1 class="lp-h1">أخطاء مخصصة واستراتيجيات المعالجة</h1>
       <p class="lp-lead">صمّم أنواع أخطاء واضحة مع السبب الأصلي، وقرر أين تلتقط الأخطاء.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-19">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-19">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>Custom Errors</h2><p>ارثِ من <code>Error</code> وحدد <code>name</code> وخصائص إضافية. استخدم الخيار <code>cause</code> للاحتفاظ بالخطأ الأصلي عند الالتفاف حوله.</p></article><article class="content-card"><h2>أين نلتقط؟</h2><p>التقط الخطأ حيث تستطيع <strong>فعل شيء مفيد</strong> به (إعادة محاولة، رسالة للمستخدم)، وإلا اتركه يصعد. لا تبتلع الأخطاء بصمت.</p></article></div>
 <article class="body-card key-card"><p>أضف السياق عند إعادة الرمي بدل إخفاء الخطأ الأصلي.</p></article>
@@ -100,12 +100,14 @@ true true
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما فائدة الخيار cause؟</strong></p><ul><li>حفظ الخطأ الأصلي عند إعادة الرمي</li><li>إيقاف البرنامج</li><li>تحويل الخطأ لنص</li><li>تجاهل الخطأ</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>حفظ الخطأ الأصلي عند إعادة الرمي</strong></p></details></li><li><p><strong>ما أفضل مكان لالتقاط الخطأ؟</strong></p><ul><li>حيث يمكنك معالجته بشكل مفيد</li><li>في كل سطر</li><li>في النطاق العام فقط دائمًا</li><li>لا تلتقطه أبدًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>حيث يمكنك معالجته بشكل مفيد</strong></p></details></li><li><p><strong>لماذا نعرف أنواع أخطاء مخصصة؟</strong></p><ul><li>للتفرقة بينها بـ instanceof وإضافة بيانات</li><li>لتسريع الكود</li><li>لأنها إلزامية</li><li>لإخفاء الرسائل</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>للتفرقة بينها بـ instanceof وإضافة بيانات</strong></p></details></li><li><p><strong>ما ناتج الكود؟ class MyErr extends Error { constructor(m) { super(m); this.name = &quot;MyErr&quot;; } } const e = new MyErr(&quot;x&quot;); console.log(e instanceof Error, String(e));</strong></p><ul><li>false و Error: x</li><li>true و Error: x</li><li>true و MyErr: x</li><li>true و x</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>true و MyErr: x</strong></p><p>الكلاس يمتد من Error فهو instanceof Error، و String يستخدم name و message فيعطي MyErr: x. لو لم نضبط name لظهر Error: x.</p></details></li><li><p><strong>أي أسلوب أفضل في catch عندما لا نعرف نوع الخطأ؟</strong></p><ul><li>ابتلاع الخطأ بكتلة catch فارغة حتى لا يتوقف البرنامج</li><li>التحقق من النوع بـ instanceof والتعامل مع المعروف وإعادة رمي غير المعروف</li><li>تحويل كل الأخطاء إلى رسالة نصية عامة</li><li>طباعة الخطأ فقط ثم المتابعة كأن شيئاً لم يحدث</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>التحقق من النوع بـ instanceof والتعامل مع المعروف وإعادة رمي غير المعروف</strong></p><p>نعالج الأخطاء التي نفهمها ونعرف كيف نتعافى منها، ونعيد رمي الباقي ليصل إلى مستوى أعلى يتعامل معه. ابتلاعها يخفي العلل الحقيقية ويصعّب اكتشافها.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-19">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-19">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/advanced-javascript/lessons/ajs-18.html"><small>الدرس السابق</small><strong>AbortController والـ Async Iterators</strong></a>
         <a rel="next" href="/advanced-javascript/lessons/ajs-20.html"><small>الدرس التالي</small><strong>التعابير النمطية المتقدمة</strong></a>
       </nav>
       <p class="lp-all"><a href="/advanced-javascript/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

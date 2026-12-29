@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/advanced-javascript/lessons/index.html">الدروس</a><a href="/en/advanced-javascript/lessons/ajs-06.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/en/advanced-javascript/lessons/ajs-06.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/advanced-javascript/lessons/index.html">JavaScript المتقدم</a></nav>
       <p class="lp-eyebrow">الدرس 6 من 22</p>
       <h1 class="lp-h1">Prototypes وسلسلة الوراثة</h1>
       <p class="lp-lead">كيف تعمل الوراثة فعلًا في JavaScript من خلال الكائنات النموذجية.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-6">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-6">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>Prototype Chain</h2><p>لكل كائن رابط داخلي إلى كائن آخر هو <code>prototype</code>. عند قراءة خاصية غير موجودة يبحث المحرك في السلسلة حتى <code>Object.prototype</code> ثم <code>null</code>.</p></article><article class="content-card"><h2>أدوات</h2><ul><li><code>Object.create(proto)</code> ينشئ كائنًا برابط مباشر.</li><li><code>Object.getPrototypeOf(obj)</code> لقراءة الرابط.</li><li><code>hasOwn</code> للتمييز بين الخاصية الخاصة والموروثة.</li></ul></article></div>
 <article class="body-card key-card"><p>الوراثة في JavaScript تفويض عبر السلسلة، لا نسخ للخصائص.</p></article>
@@ -89,12 +89,14 @@ hi Mona true</pre></div></div>
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>كيف يبحث المحرك عن خاصية غير موجودة على الكائن؟</strong></p><ul><li>يتتبع سلسلة prototype حتى null</li><li>يرمي خطأ فورًا</li><li>يبحث في النطاق العام فقط</li><li>ينشئها تلقائيًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يتتبع سلسلة prototype حتى null</strong></p></details></li><li><p><strong>ماذا تفعل Object.hasOwn؟</strong></p><ul><li>تتحقق أن الخاصية موجودة على الكائن نفسه لا الموروثة</li><li>تحذف الخاصية</li><li>تنسخ الكائن</li><li>تبحث في السلسلة كلها</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تتحقق أن الخاصية موجودة على الكائن نفسه لا الموروثة</strong></p></details></li><li><p><strong>أين تُوضع الأساليب المشتركة في الدوال المنشئة؟</strong></p><ul><li>على Constructor.prototype</li><li>داخل كل كائن</li><li>في النطاق العام</li><li>في localStorage</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>على Constructor.prototype</strong></p></details></li><li><p><strong>ما ناتج الكود؟ function A() {} A.prototype.hi = function () {}; const a = new A(); console.log(a.hasOwnProperty(&quot;hi&quot;), &quot;hi&quot; in a);</strong></p><ul><li>true true</li><li>false true</li><li>true false</li><li>false false</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>false true</strong></p><p>الدالة hi موجودة على A.prototype وليست خاصية ذاتية للكائن a، فتعيد hasOwnProperty قيمة false. أما عامل in فيبحث في سلسلة prototype أيضاً فيعيد true.</p></details></li><li><p><strong>ما ناتج console.log(&quot;toString&quot; in Object.create(null))؟</strong></p><ul><li>true لأن كل كائن يرث toString</li><li>undefined</li><li>خطأ TypeError</li><li>false لأن الكائن بلا prototype فلا يرث شيئاً</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>false لأن الكائن بلا prototype فلا يرث شيئاً</strong></p><p>Object.create(null) ينشئ كائناً بدون prototype، فلا تصله خصائص Object.prototype مثل toString. لذلك هو مناسب كقاموس خالٍ من الخصائص الموروثة.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-6">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-6">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/advanced-javascript/lessons/ajs-05.html"><small>الدرس السابق</small><strong>Memoization و Debounce و Throttle</strong></a>
         <a rel="next" href="/advanced-javascript/lessons/ajs-07.html"><small>الدرس التالي</small><strong>Classes: الخصوصية والـ static</strong></a>
       </nav>
       <p class="lp-all"><a href="/advanced-javascript/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

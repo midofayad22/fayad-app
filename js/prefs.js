@@ -87,7 +87,7 @@
     reading: ["comfortable", "compact"],
     sections: ["expanded", "collapsed"],
     explainLang: ["auto", "ar", "en"],
-    editorTheme: ["dark", "light"],
+    editorTheme: ["dark", "light", "one-dark", "dracula", "monokai", "night-owl", "github-light", "solarized"],
   };
   var RANGES = { fontScale: [90, 130], editorSize: [11, 22] };
   var HEXES = { accentHex: 1, accent2Hex: 1 }; // "" or #rrggbb
@@ -429,7 +429,8 @@
       if (root.classList.contains("fy-veil")) { root.classList.remove("fy-veil"); root.classList.add("fy-veil-in"); setTimeout(function () { root.classList.remove("fy-veil-in"); }, 360); }
       window.FY_READY.done("lesson");
     }
-    function check() { var b = d.getElementById("lessonBody"), t = d.getElementById("lessonTitle"); if (b && b.children.length && t && t.textContent.trim()) release(); }
+    // the course view fills the whole lesson in one task, so a filled title means the lesson is there (some lessons have no body text block)
+    function check() { var t = d.getElementById("lessonTitle"); if (t && t.textContent.trim()) release(); }
     var mo = new MutationObserver(check); mo.observe(root, { childList: true, subtree: true, characterData: true });
     setTimeout(release, 2500); check();
   } catch (e) { document.documentElement.classList.remove("fy-veil"); }

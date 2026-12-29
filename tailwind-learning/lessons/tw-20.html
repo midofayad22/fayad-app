@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Tailwind CSS"><a href="/tailwind-learning/lessons/index.html">الدروس</a><a href="/en/tailwind-learning/lessons/tw-20.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="Tailwind CSS"><a href="/en/tailwind-learning/lessons/tw-20.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/tailwind-learning/lessons/index.html">Tailwind CSS</a></nav>
       <p class="lp-eyebrow">الدرس 20 من 20</p>
       <h1 class="lp-h1">مشروع: بطاقات تسعير وأفضل الممارسات</h1>
       <p class="lp-lead">صفحة بطاقات تسعير متجاوبة، مع خطأ شائع يجب تجنبه: أسماء الفئات الديناميكية.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-20">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-20">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>المشروع</h2><p>نبني ثلاث بطاقات: أساسي، احترافي (مميز)، مؤسسات. شبكة <code>grid gap-6 md:grid-cols-3</code>، والبطاقة المميزة بحلقة <code>ring-2</code>، وأزرار بحالات hover وfocus، ودعم الوضع الداكن.</p></article><article class="content-card"><h2>تجنّب الأسماء الديناميكية</h2><p>Tailwind يبحث عن أسماء الفئات <strong>كاملة كنص</strong> في ملفاتك. لذلك الكود <code>`bg-${color}-500`</code> لن يولّد شيئًا، بل اكتب الأسماء كاملة أو اربطها بخريطة: <code>{ red: "bg-red-500", blue: "bg-blue-500" }</code>.</p></article><article class="content-card"><h2>قائمة مراجعة</h2><ul><li>ترتيب ثابت للفئات (مثلًا بإضافة Prettier plugin).</li><li>استخدم <code>@theme</code> للقيم المتكررة.</li><li>اختبر التباين والوضع الداكن والتركيز.</li><li>أضف نسخة بناء حقيقية للإنتاج بدل نسخة المتصفح.</li></ul></article></div>
 <article class="body-card key-card"><p>اكتب أسماء الفئات كاملة في الكود ولا تبنِها بدمج نصوص.</p></article>
@@ -88,12 +88,14 @@
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>لماذا لا يعمل الكود bg-${color}-500 في Tailwind؟</strong></p><ul><li>لأن Tailwind يكتشف أسماء الفئات الكاملة كنص ولا ينفذ الكود</li><li>لأن الأسماء قصيرة</li><li>لأن color محجوزة</li><li>يعمل دائمًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لأن Tailwind يكتشف أسماء الفئات الكاملة كنص ولا ينفذ الكود</strong></p></details></li><li><p><strong>كيف نحل مشكلة الألوان الديناميكية؟</strong></p><ul><li>نكتب أسماء الفئات كاملة أو نستخدم خريطة بأسماء كاملة</li><li>نستخدم eval</li><li>نحذف الألوان</li><li>نغير المتصفح</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>نكتب أسماء الفئات كاملة أو نستخدم خريطة بأسماء كاملة</strong></p></details></li><li><p><strong>ما الأفضل للإنتاج؟</strong></p><ul><li>بناء Tailwind الحقيقي بدل نسخة المتصفح</li><li>نسخة المتصفح دائمًا</li><li>عدم استخدام Tailwind</li><li>تحميل كل الألوان</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>بناء Tailwind الحقيقي بدل نسخة المتصفح</strong></p></details></li><li><p><strong>أي فئات تصنع ثلاثة أعمدة من md مع مسافة بينها؟</strong></p><ul><li>grid gap-6 md:grid-cols-3</li><li>flex gap-6 md:cols-3</li><li>grid md:gap-3-cols</li><li>columns-3 md:grid</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>grid gap-6 md:grid-cols-3</strong></p><p>grid مع grid-cols-3 عند md و gap-6 للمسافات.</p></details></li><li><p><strong>ما فائدة إضافة Prettier plugin لـ Tailwind؟</strong></p><ul><li>ترتيب الفئات بشكل متسق</li><li>إلغاء الحاجة لـ HTML</li><li>تحويل الفئات إلى صور</li><li>تسريع الإنترنت</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>ترتيب الفئات بشكل متسق</strong></p><p>ترتيب موحد للفئات يسهّل القراءة والمراجعة.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-20">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-20">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/tailwind-learning/lessons/tw-19.html"><small>الدرس السابق</small><strong>النماذج وحالات الحقول</strong></a>
         <span></span>
       </nav>
       <p class="lp-all"><a href="/tailwind-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

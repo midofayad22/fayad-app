@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="أساسيات البرمجة"><a href="/fundamentals/programming-basics/lessons/index.html">الدروس</a><a href="/en/fundamentals/programming-basics/lessons/prg-17.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="أساسيات البرمجة"><a href="/en/fundamentals/programming-basics/lessons/prg-17.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/fundamentals/programming-basics/lessons/index.html">أساسيات البرمجة</a></nav>
       <p class="lp-eyebrow">الدرس 17 من 31</p>
       <h1 class="lp-h1">الأخطاء وتصحيحها</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-17">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-17">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <!-- TOP BAR -->
 <!-- =================================================
@@ -132,12 +132,14 @@ NAVIGATION
 ================================================== -->
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما معنى Debugging؟</strong></p><ul><li>كتابة HTML</li><li>اكتشاف الأخطاء وإصلاحها</li><li>تصميم الصور</li><li>رفع الموقع</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>اكتشاف الأخطاء وإصلاحها</strong></p></details></li><li><p><strong>برنامج يعمل بلا أي رسالة خطأ لكن إجمالي الفاتورة أقل من الصحيح. أي نوع من الأخطاء المرجح؟</strong></p><ul><li>خطأ منطقي في الحساب</li><li>خطأ صياغة</li><li>خطأ في الاتصال بالإنترنت</li><li>خطأ في تثبيت المحرر</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>خطأ منطقي في الحساب</strong></p><p>لو كانت الصياغة خاطئة لما بدأ البرنامج أصلاً، ولو كان خطأ تشغيل لظهرت رسالة. غياب الرسائل مع نتيجة خاطئة يدل على خطأ منطقي.</p></details></li><li><p><strong>ظهرت الرسالة: TypeError: Cannot read properties of undefined (reading 'name'). ماذا تعني؟</strong></p><ul><li>الكلمة name محجوزة في اللغة</li><li>حاولت قراءة name من قيمة هي undefined بدل كائن</li><li>الملف لا يُحفظ</li><li>مفقودة فاصلة منقوطة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>حاولت قراءة name من قيمة هي undefined بدل كائن</strong></p><p>الرسالة تذكر النوع والسبب: القيمة التي طلبت منها name هي undefined. تتبع المتغير الذي قد يكون فارغاً هو نقطة بدء التصحيح.</p></details></li><li><p><strong>ماذا يطبع؟ let total = 0; for (let i = 1; i &lt;= 3; i++) { total = i; } console.log(total);</strong></p><ul><li>6</li><li>3</li><li>0</li><li>1</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>3</strong></p><p>الإسناد total = i يستبدل القيمة في كل دورة بدل جمعها، فتنتهي عند 3. كان المقصود total += i للحصول على 6، وهو خطأ منطقي.</p></details></li><li><p><strong>دالتك تعطي ناتجاً خاطئاً ولا تعرف من أين يبدأ الخطأ. ما أفضل استراتيجية؟</strong></p><ul><li>إعادة كتابة البرنامج كله من الصفر</li><li>طباعة القيم الوسيطة بـ console.log لتجد الخطوة التي تنحرف فيها القيمة عن المتوقع</li><li>تغيير أسماء المتغيرات عشوائياً</li><li>تجاهل المشكلة والنظر هل تختفي</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>طباعة القيم الوسيطة بـ console.log لتجد الخطوة التي تنحرف فيها القيمة عن المتوقع</strong></p><p>تتبع القيم خطوة بخطوة يحصر الخطأ في موضع صغير بدل التخمين. إعادة الكتابة تهدر الوقت وقد تعيد نفس الخطأ.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-17">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-17">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/fundamentals/programming-basics/lessons/prg-16.html"><small>الدرس السابق</small><strong>Objects</strong></a>
         <a rel="next" href="/fundamentals/programming-basics/lessons/prg-18.html"><small>الدرس التالي</small><strong>حل المشكلات</strong></a>
       </nav>
       <p class="lp-all"><a href="/fundamentals/programming-basics/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

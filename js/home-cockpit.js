@@ -1,4 +1,4 @@
-/* Signed-in home: activity map (last 18 weeks) + streak / level / XP / today's goal, from the learner's own Supabase rows
+/* Profile: activity map (last 18 weeks) + streak / level / XP / today's goal, from the learner's own Supabase rows
    (lesson completions, game solves, XP ledger via js/engine/cloud.js). Nothing is mocked: offline or signed out it shows an honest empty state. */
 import { activityStamps, hudStats } from "/js/engine/cloud.js";
 
@@ -44,7 +44,7 @@ function render() {
   list.forEach((c) => { const s = el("i"); s.dataset.l = c.future ? "x" : String(levelOf(c.n)); if (!c.future && state === "ready") s.title = `${c.d.toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long" })} · ${c.n ? T("n", { n: nf().format(c.n) }) : T("none")}`; hmap.appendChild(s); });
   // month names above the first week of each month, weekday names beside the rows: the map reads like a calendar table
   const months = el("div", "hm-act-months"); months.setAttribute("aria-hidden", "true");
-  let lastM = -1; for (let w = 0; w < WEEKS; w++) { const d = list[w * 7].d, m = d.getMonth(); if (m !== lastM && (w > 0 || d.getDate() < 22)) { const sp = el("span", null, d.toLocaleDateString(loc, { month: "short" })); sp.style.gridColumn = String(w + 1); months.appendChild(sp); } lastM = m; }
+  let lastM = -1; for (let w = 0; w < WEEKS; w++) { const d = list[w * 7].d, m = d.getMonth(); if (m !== lastM && (w > 0 || d.getDate() < 22)) { const sp = el("span", null, d.toLocaleDateString(loc, { month: "short" })); if (w > WEEKS - 3) { sp.style.gridColumn = `${WEEKS - 3} / -1`; sp.style.justifySelf = "end"; } else sp.style.gridColumn = `${w + 1} / span 3`; months.appendChild(sp); } lastM = m; }
   const wd = el("div", "hm-act-days"); wd.setAttribute("aria-hidden", "true");
   for (let r = 0; r < 7; r++) { const d = list[r].d; wd.appendChild(el("span", null, r % 2 === 0 ? d.toLocaleDateString(loc, { weekday: "short" }) : "")); }
   const table = el("div", "hm-act-table"); table.append(el("span", "hm-act-corner"), months, wd, hmap);

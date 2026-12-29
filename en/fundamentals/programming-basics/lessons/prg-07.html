@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Programming Basics"><a href="/en/fundamentals/programming-basics/lessons/index.html">Lessons</a><a href="/fundamentals/programming-basics/lessons/prg-07.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Programming Basics"><a href="/fundamentals/programming-basics/lessons/prg-07.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/fundamentals/programming-basics/lessons/index.html">Programming Basics</a></nav>
       <p class="lp-eyebrow">Lesson 7 of 31 · DATA</p>
       <h1 class="lp-h1">Variables</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-7">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-7">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <!-- TOP BAR -->
 <!-- =================================================
@@ -116,12 +116,14 @@ NAVIGATION
 ================================================== -->
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>Which keyword is used to declare a variable whose value can change?</strong></p><ul><li>const</li><li>let</li><li>fixed</li><li>change</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>let</strong></p><p>let allows assigning a new value to the same name, while const fixes the assignment. fixed and change are not JavaScript keywords.</p></details></li><li><p><strong>What happens when this code runs: const a = 1; a = 2;</strong></p><ul><li>It prints 2</li><li>A TypeError is thrown</li><li>a stays 1 with no error</li><li>Nothing, the line is ignored</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>A TypeError is thrown</strong></p><p>A const binding cannot be reassigned, so JavaScript stops with: Assignment to constant variable.</p></details></li><li><p><strong>Which variable name is valid and follows the usual convention?</strong></p><ul><li>2score</li><li>user-name</li><li>userName</li><li>let</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>userName</strong></p><p>userName is valid and written in camelCase. 2score starts with a digit, user-name contains a hyphen read as minus, and let is a reserved word.</p></details></li><li><p><strong>What is x after: let x = 5; x = x + 3;</strong></p><ul><li>5</li><li>3</li><li>8</li><li>53</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>8</strong></p><p>The right side is evaluated first (5 + 3 = 8), then the result is stored in x.</p></details></li><li><p><strong>What does this code print? let a = 1; let b = a; b = 5; console.log(a, b);</strong></p><ul><li>5 5</li><li>1 5</li><li>1 1</li><li>5 1</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>1 5</strong></p><p>With b = a the value 1 is copied into b, so the two are independent. Changing b to 5 does not affect a, which stays 1.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-7">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-7">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/fundamentals/programming-basics/lessons/prg-06.html"><small>Previous lesson</small><strong>Syntax</strong></a>
         <a rel="next" href="/en/fundamentals/programming-basics/lessons/prg-08.html"><small>Next lesson</small><strong>Data Types</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/fundamentals/programming-basics/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

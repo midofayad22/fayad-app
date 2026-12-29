@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/advanced-javascript/lessons/index.html">الدروس</a><a href="/en/advanced-javascript/lessons/ajs-21.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/en/advanced-javascript/lessons/ajs-21.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/advanced-javascript/lessons/index.html">JavaScript المتقدم</a></nav>
       <p class="lp-eyebrow">الدرس 21 من 22</p>
       <h1 class="lp-h1">أنماط التصميم: Observer و Pub/Sub</h1>
       <p class="lp-lead">اربط أجزاء التطبيق بدون اعتماد مباشر بينها بأنماط الأحداث.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-21">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-21">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>Observer / Pub-Sub</h2><p>ينشر المصدر (Subject) أحداثًا ويشترك فيها مستمعون دون أن يعرف المصدر من هم. هذا يقلل الاقتران ويسهل الاختبار والتوسع.</p></article><article class="content-card"><h2>احذر التسرب</h2><p>كل اشتراك يجب أن يكون له إلغاء (<code>unsubscribe</code>)، وإلا بقيت المراجع في الذاكرة.</p></article></div>
 <article class="body-card key-card"><p>كل subscribe يُرجع دالة إلغاء الاشتراك.</p></article>
@@ -97,12 +97,14 @@ B sees 2</pre></div></div>
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما الميزة الأساسية لنمط Pub/Sub؟</strong></p><ul><li>تقليل الاقتران بين الناشر والمستمعين</li><li>تسريع الشبكة</li><li>تشفير البيانات</li><li>إلغاء الأخطاء</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تقليل الاقتران بين الناشر والمستمعين</strong></p></details></li><li><p><strong>لماذا نرجع دالة من subscribe؟</strong></p><ul><li>لإلغاء الاشتراك ومنع تسرب الذاكرة</li><li>لطباعة النتيجة</li><li>لتكرار الحدث</li><li>لتغيير الحالة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لإلغاء الاشتراك ومنع تسرب الذاكرة</strong></p></details></li><li><p><strong>لماذا نستخدم Set لتخزين المستمعين؟</strong></p><ul><li>لمنع تكرار نفس المستمع وسهولة الحذف</li><li>لأن Array غير موجودة</li><li>لتشفيرهم</li><li>لترتيبهم أبجديًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لمنع تكرار نفس المستمع وسهولة الحذف</strong></p></details></li><li><p><strong>ما ناتج الكود؟ const s = new Set(); const l = () =&gt; console.log(&quot;x&quot;); s.add(l); s.add(l); s.forEach(f =&gt; f());</strong></p><ul><li>x مرة واحدة لأن Set لا تكرر العنصر نفسه</li><li>x مرتين</li><li>لا شيء</li><li>خطأ عند الإضافة الثانية</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>x مرة واحدة لأن Set لا تكرر العنصر نفسه</strong></p><p>المستمع المسجل مرتين هو الدالة نفسها، و Set تحتفظ بنسخة واحدة منها، فلا يُنفَّذ المستمع مرتين لنفس الحدث. هذا سبب اختيارها لتخزين المشتركين.</p></details></li><li><p><strong>مكوّن واجهة اشترك في حدث عام ثم أُزيل من الصفحة دون إلغاء الاشتراك. ما النتيجة؟</strong></p><ul><li>يلغى الاشتراك تلقائياً عند إزالة المكوّن</li><li>تتجاهل المنصة الحدث</li><li>يبقى callback مسجلاً فيعمل على مكوّن ميت ويمنع تحرير ذاكرته</li><li>يرمي الحدث خطأ في كل مرة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يبقى callback مسجلاً فيعمل على مكوّن ميت ويمنع تحرير ذاكرته</strong></p><p>الناشر يحتفظ بمرجع إلى callback ومعه كل ما التقطه من المكوّن، فلا يستطيع GC تحريرها ويستمر تنفيذها. لذلك نستدعي دالة unsubscribe عند التنظيف.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-21">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-21">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/advanced-javascript/lessons/ajs-20.html"><small>الدرس السابق</small><strong>التعابير النمطية المتقدمة</strong></a>
         <a rel="next" href="/advanced-javascript/lessons/ajs-22.html"><small>الدرس التالي</small><strong>الأداء والذاكرة</strong></a>
       </nav>
       <p class="lp-all"><a href="/advanced-javascript/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

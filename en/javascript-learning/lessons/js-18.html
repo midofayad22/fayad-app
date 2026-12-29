@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript"><a href="/en/javascript-learning/lessons/index.html">Lessons</a><a href="/javascript-learning/lessons/js-18.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript"><a href="/javascript-learning/lessons/js-18.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/javascript-learning/lessons/index.html">JavaScript</a></nav>
       <p class="lp-eyebrow">Lesson 18 of 25</p>
       <h1 class="lp-h1">Events</h1>
       <p class="lp-lead">Learn how JavaScript responds to user actions such as clicking, typing, and moving the mouse.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-18">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-18">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <article class="example-card">
 <div class="example-header">
@@ -81,12 +81,14 @@ document.getElementById("jsResult").textContent =
 </article>
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>Which Method listens for events?</strong></p><ul><li>addEventListener()</li><li>listenEvent()</li><li>eventClick()</li><li>watchEvent()</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>addEventListener()</strong></p></details></li><li><p><strong>What is the name of the event that occurs when a button is clicked?</strong></p><ul><li>click</li><li>press</li><li>button</li><li>tapOnly</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>click</strong></p></details></li><li><p><strong>What happens when an Event occurs?</strong></p><ul><li>A Function attached to it can run</li><li>The browser stops</li><li>The HTML is deleted</li><li>The CSS is deleted</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>A Function attached to it can run</strong></p></details></li><li><p><strong>What is wrong with this code? btn.addEventListener(&quot;click&quot;, handle());</strong></p><ul><li>The event name click is wrong</li><li>handle() is called immediately and its result is passed; the correct form passes handle without parentheses</li><li>addEventListener accepts only arrow functions</li><li>An event cannot be attached to a button</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>handle() is called immediately and its result is passed; the correct form passes handle without parentheses</strong></p><p>The parentheses run the function at registration time, so undefined is passed instead of the function and nothing runs on click. Pass the function reference so the browser calls it when the event happens.</p></details></li><li><p><strong>Two click listeners are registered on the same button, the first printing A and the second printing B. What happens on a click?</strong></p><ul><li>Only A is printed because the second replaces it</li><li>Only B is printed</li><li>A then B is printed in registration order</li><li>An error occurs because an event allows only one listener</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>A then B is printed in registration order</strong></p><p>addEventListener adds a new listener without replacing the old one, and listeners run in the order they were added. Replacement happens only with the onclick property.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-18">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-18">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/javascript-learning/lessons/js-17.html"><small>Previous lesson</small><strong>Changing Content</strong></a>
         <a rel="next" href="/en/javascript-learning/lessons/js-19.html"><small>Next lesson</small><strong>Destructuring</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/javascript-learning/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

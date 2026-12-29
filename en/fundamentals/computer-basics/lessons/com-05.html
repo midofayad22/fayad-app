@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Computer Basics"><a href="/en/fundamentals/computer-basics/lessons/index.html">Lessons</a><a href="/fundamentals/computer-basics/lessons/com-05.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Computer Basics"><a href="/fundamentals/computer-basics/lessons/com-05.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/fundamentals/computer-basics/lessons/index.html">Computer Basics</a></nav>
       <p class="lp-eyebrow">Lesson 5 of 30</p>
       <h1 class="lp-h1">Memory (RAM)</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-5">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-5">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <article class="lesson-card">
 <h2>Memory (RAM)</h2>
@@ -110,12 +110,14 @@ Swap:         2.0Gi   0B     2.0Gi</code></pre></figure>
 <!-- Navigation -->
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What typically happens to the contents of RAM when the computer is turned off?</strong></p><ul><li>They always remain</li><li>They move to the monitor</li><li>They are lost</li><li>They turn into a CPU</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>They are lost</strong></p></details></li><li><p><strong>Why does DRAM lose its contents when power is cut?</strong></p><ul><li>Each bit is a charge in a tiny capacitor that leaks quickly and needs constant refreshing</li><li>Because the user's command wipes it automatically</li><li>Because it is made of spinning platters</li><li>Because its capacity is too small</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Each bit is a charge in a tiny capacitor that leaks quickly and needs constant refreshing</strong></p><p>The charge leaks within fractions of a second, which is why it is called volatile memory.</p></details></li><li><p><strong>free -h shows Free = 1.1Gi but available = 8.6Gi. What can we conclude?</strong></p><ul><li>Memory is nearly full and the machine will stop</li><li>The memory is faulty</li><li>Most of the memory used as cache can be released on demand</li><li>8.6 is the disk size</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Most of the memory used as cache can be released on demand</strong></p><p>The system uses spare memory as cache and can release it instantly, so the available column is the accurate one.</p></details></li><li><p><strong>When RAM fills up and the system falls back to swap on disk, what is the expected result?</strong></p><ul><li>The machine gets faster</li><li>RAM capacity doubles at the same speed</li><li>Nothing the user would notice changes</li><li>Noticeable slowdown or freezing because disk is far slower</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Noticeable slowdown or freezing because disk is far slower</strong></p><p>Virtual memory relies on disk, whose access is thousands of times slower than RAM.</p></details></li><li><p><strong>What is the theoretical bandwidth of DDR4-3200 per channel? (The bus is 8 bytes wide)</strong></p><ul><li>6.4 GB/s</li><li>25.6 GB/s</li><li>3200 GB/s</li><li>256 GB/s</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>25.6 GB/s</strong></p><p>3200 million transfers x 8 bytes = 25,600 MB/s, about 25.6 GB/s.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-5">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-5">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/fundamentals/computer-basics/lessons/com-04.html"><small>Previous lesson</small><strong>The Processor (CPU)</strong></a>
         <a rel="next" href="/en/fundamentals/computer-basics/lessons/com-06.html"><small>Next lesson</small><strong>Storage</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/fundamentals/computer-basics/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

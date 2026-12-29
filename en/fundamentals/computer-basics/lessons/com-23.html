@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Computer Basics"><a href="/en/fundamentals/computer-basics/lessons/index.html">Lessons</a><a href="/fundamentals/computer-basics/lessons/com-23.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Computer Basics"><a href="/fundamentals/computer-basics/lessons/com-23.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/fundamentals/computer-basics/lessons/index.html">Computer Basics</a></nav>
       <p class="lp-eyebrow">Lesson 23 of 30</p>
       <h1 class="lp-h1">CPU Scheduling</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-23">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-23">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <article class="lesson-card">
 <h2>CPU Scheduling</h2>
@@ -100,12 +100,14 @@ renice -n 5 -p 4321     # change a running process</code></pre></figure>
 <!-- Navigation -->
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What do the threads of one process share?</strong></p><ul><li>Memory and open files</li><li>The stack and registers</li><li>A separate PID each</li><li>Nothing</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Memory and open files</strong></p></details></li><li><p><strong>You launched the same editor twice. How many programs and processes do you have?</strong></p><ul><li>Two programs and one process</li><li>One program and two processes</li><li>One program and one process</li><li>Two programs and two processes</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>One program and two processes</strong></p><p>The program is one file on disk, and each run is a separate process with its own PID.</p></details></li><li><p><strong>A process is waiting for a disk read to finish. Which state is it in?</strong></p><ul><li>Running</li><li>Ready</li><li>Waiting</li><li>Terminated</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Waiting</strong></p><p>Waiting means waiting for an event such as a finished read or a key press.</p></details></li><li><p><strong>Which of these does the kernel store in the PCB?</strong></p><ul><li>The user's password</li><li>The PID, process state, register values and open files</li><li>The screen contents</li><li>The browsing history</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The PID, process state, register values and open files</strong></p><p>The PCB holds what is needed to pause and resume a process.</p></details></li><li><p><strong>What is the problem when two threads change the same shared variable without a lock?</strong></p><ul><li>None, since each thread has separate memory</li><li>A race condition where the result depends on thread timing</li><li>The threads turn into processes</li><li>The CPU stops permanently</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>A race condition where the result depends on thread timing</strong></p><p>Threads share the process memory, so uncoordinated access gives unpredictable results.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-23">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-23">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/fundamentals/computer-basics/lessons/com-22.html"><small>Previous lesson</small><strong>Processes and Threads</strong></a>
         <a rel="next" href="/en/fundamentals/computer-basics/lessons/com-24.html"><small>Next lesson</small><strong>Memory Management and Virtual Memory</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/fundamentals/computer-basics/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

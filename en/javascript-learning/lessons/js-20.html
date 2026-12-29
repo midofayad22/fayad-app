@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript"><a href="/en/javascript-learning/lessons/index.html">Lessons</a><a href="/javascript-learning/lessons/js-20.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript"><a href="/javascript-learning/lessons/js-20.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/javascript-learning/lessons/index.html">JavaScript</a></nav>
       <p class="lp-eyebrow">Lesson 20 of 25</p>
       <h1 class="lp-h1">Spread and Rest</h1>
       <p class="lp-lead">Learn how to use ... to copy and gather values with Arrays, Objects, and Functions.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-20">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-20">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <article class="example-card">
 <div class="example-header">
@@ -82,12 +82,14 @@ newNumbers.join(", ");</code></pre>
 </article>
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>Which symbol is used in Spread and Rest?</strong></p><ul><li>...</li><li>***</li><li>&gt;&gt;&gt;</li><li>::</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>...</strong></p></details></li><li><p><strong>What does Spread do with an Array?</strong></p><ul><li>Expands its elements so they can be used in another Array</li><li>Deletes them</li><li>Converts them to a String</li><li>Stops the program</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Expands its elements so they can be used in another Array</strong></p></details></li><li><p><strong>What do Rest Parameters do?</strong></p><ul><li>Gather multiple values into an Array</li><li>Delete values</li><li>Create HTML</li><li>Create CSS</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Gather multiple values into an Array</strong></p></details></li><li><p><strong>What does this code print? const a = { x: { n: 1 } }; const b = { ...a }; b.x.n = 2; console.log(a.x.n);</strong></p><ul><li>1</li><li>2</li><li>undefined</li><li>An error</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>2</strong></p><p>Spread makes only a shallow copy, so the inner object x is shared between a and b. Changing b.x.n shows up in a.x.n; use structuredClone for a deep copy.</p></details></li><li><p><strong>What does this code print? function f(first, ...rest) { return rest; } console.log(f(1, 2, 3));</strong></p><ul><li>[1, 2, 3]</li><li>[1]</li><li>[2, 3]</li><li>3</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>[2, 3]</strong></p><p>first takes the first argument, and ...rest gathers the remaining arguments into a real array, [2, 3]. The rest parameter must be last.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-20">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-20">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/javascript-learning/lessons/js-19.html"><small>Previous lesson</small><strong>Destructuring</strong></a>
         <a rel="next" href="/en/javascript-learning/lessons/js-21.html"><small>Next lesson</small><strong>Modules</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/javascript-learning/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

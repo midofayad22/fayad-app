@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Programming Basics"><a href="/en/fundamentals/programming-basics/lessons/index.html">Lessons</a><a href="/fundamentals/programming-basics/lessons/prg-21.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Programming Basics"><a href="/fundamentals/programming-basics/lessons/prg-21.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/fundamentals/programming-basics/lessons/index.html">Programming Basics</a></nav>
       <p class="lp-eyebrow">Lesson 21 of 31 · RECURSION</p>
       <h1 class="lp-h1">Recursion</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-21">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-21">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <!-- TOP BAR -->
 <!-- =================================================
@@ -143,12 +143,14 @@ NAVIGATION
 ================================================== -->
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What is the job of the base case?</strong></p><ul><li>Stop the recursion at the simplest case</li><li>Speed up the computer</li><li>Delete variables</li><li>Print the result</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Stop the recursion at the simplest case</strong></p><p>Without it the calls continue until the stack is exhausted.</p></details></li><li><p><strong>What happens if you remove the base case from factorial?</strong></p><ul><li>RangeError: stack size exceeded</li><li>It returns 0</li><li>It always returns 1</li><li>Nothing</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>RangeError: stack size exceeded</strong></p><p>The calls never end, so the call stack fills up.</p></details></li><li><p><strong>Which data structure naturally suits recursion?</strong></p><ul><li>Trees and nested folders</li><li>A single number</li><li>A colour</li><li>An image</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Trees and nested folders</strong></p><p>Each node contains smaller trees, so a self-repeating solution fits.</p></details></li><li><p><strong>What is sum([1,2]) by the function above?</strong></p><ul><li>3</li><li>2</li><li>1</li><li>undefined</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>3</strong></p><p>1 + sum([2]) = 1 + (2 + sum([])) = 1 + 2 + 0.</p></details></li><li><p><strong>What is the output? function pow2(n) { if (n === 0) return 1; return 2 * pow2(n - 1); } console.log(pow2(5));</strong></p><ul><li>10</li><li>25</li><li>32</li><li>16</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>32</strong></p><p>The function multiplies by 2 five times before reaching the base case n === 0 that returns 1, so 2*2*2*2*2*1 = 32. 10 would come from adding, not multiplying.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-21">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-21">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/fundamentals/programming-basics/lessons/prg-20.html"><small>Previous lesson</small><strong>Comprehensive Review</strong></a>
         <a rel="next" href="/en/fundamentals/programming-basics/lessons/prg-22.html"><small>Next lesson</small><strong>Data Structures: Stack, Queue, Map and Set</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/fundamentals/programming-basics/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

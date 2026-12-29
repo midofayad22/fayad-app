@@ -93,15 +93,6 @@ html body #games .gm-head .rd-btn { align-self: center; margin-inline: auto; }
   html.hero-back body #home .hm-next .hm-badge-lg { width: 52px; min-width: 52px; height: 52px; padding: 0; font-size: .8rem; border-radius: 14px; }
   html.hero-back body #home .hm-next-head strong { font-size: 1.25rem; overflow-wrap: anywhere; }
 }
-@media (max-width: 640px) {
-  /* activity calendar: all eighteen weeks fit the card, whatever its width */
-  html body .hm-act-table { grid-template-columns: minmax(0, 1fr); }
-  html body .hm-act-corner, html body .hm-act-days { display: none; }
-  html body .hm-act-months { grid-auto-flow: row; grid-template-columns: repeat(18, minmax(0, 1fr)); column-gap: 2px; font-size: .66rem; overflow: hidden; }
-  html body .hm-act-months span { grid-row: 1; min-width: 0; }
-  html body .hm-act-cells { grid-template-rows: repeat(7, auto); grid-auto-columns: minmax(0, 1fr); gap: 2px; overflow: hidden; }
-  html body .hm-act-cells i { width: 100%; aspect-ratio: 1; border-radius: 2px; }
-}
 /* narrow phones: one game per row, picture beside the text, so nothing is squeezed */
 @media (max-width: 480px) {
   html body #games .gm-cards { grid-template-columns: minmax(0, 1fr) !important; grid-auto-rows: auto; }
