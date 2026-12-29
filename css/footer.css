@@ -33,13 +33,17 @@ html[data-theme="dark"] .ft-social a[aria-label="LinkedIn"] { --b: #4aa3ff; } ht
 .ft-bottom { display: flex; justify-content: center; text-align: center; margin-block-start: clamp(24px, 3.5vw, 40px); padding-block: 18px; border-block-start: 1px solid var(--fy-border); color: var(--fy-text-muted); font-size: var(--fy-text-sm); }
 .ft-bottom p { margin: 0; }
 @media (max-width: 900px) { .ft-main { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ft-brand { grid-column: 1 / -1; } }
-@media (max-width: 560px) {
-  .ft { padding-top: 28px; }
-  .ft-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+/* phones: the bottom bar and drawer already carry navigation, so the footer is brand, social, one row of links and the wordmark */
+@media (max-width: 720px) {
+  .ft { padding-top: 24px; }
+  .ft-main { display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .ft-brand { justify-items: center; text-align: center; gap: 10px; } .ft-social { justify-content: center; }
-  .ft-col:nth-of-type(3) { grid-column: 1 / -1; } .ft-col:nth-of-type(3) ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .ft-tag, .ft-col:nth-of-type(1), .ft-col:nth-of-type(2), .ft-col h3 { display: none; }
+  .ft-col ul { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 18px; }
   .ft-col a { min-height: 44px; }
-  .ft-mark { width: min(320px, 100%); }
+  .ft-mark { width: min(230px, 100%); margin-top: 16px; }
+  .ft-motto { margin-top: 8px; } .ft-motto b { font-size: .75rem; padding-block-start: 6px; }
+  .ft-bottom { margin-block-start: 16px; padding-block: 12px; font-size: .75rem; }
 }
 @media (prefers-reduced-motion: reduce) { .ft-word rect, .ft-motto b, .ft-social a { transition: none; } }
 @media (max-width: 720px) { html body.has-bn .ft { padding-bottom: calc(76px + env(safe-area-inset-bottom)); } }

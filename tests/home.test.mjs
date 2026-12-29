@@ -92,7 +92,7 @@ test("footer: brand + social links (real URLs), three link columns whose targets
   const { ctx, page } = await open({}, "en");
   assert.equal(await page.locator(".ft-logo").count(), 1); assert.equal(await page.locator(".ft-col").count(), 3); assert.equal(await page.locator(".ft-word span").count(), 6);
   assert.equal(await page.locator(".ft-word span svg").count(), 6, "pixel wordmark is drawn"); assert.deepEqual(await page.locator(".ft-motto b").allTextContents(), ["Learn.", "Build.", "Become."]);
-  for (const w of [320, 390]) { await page.setViewportSize({ width: w, height: 800 }); assert.equal(await page.locator(".ft-col a").evaluateAll((l) => l.every((a) => a.offsetParent !== null)), true, "footer links are visible at " + w); }
+  for (const w of [320, 390]) { await page.setViewportSize({ width: w, height: 800 }); assert.equal(await page.locator(".ft-col:nth-of-type(3) a").evaluateAll((l) => l.every((a) => a.offsetParent !== null)), true, "platform links are visible at " + w); assert.equal(await page.locator(".ft-col:nth-of-type(1) a").first().isVisible(), false, "track columns are folded away on phones"); }
   for (const h of await page.locator(".ft-col a").evaluateAll((l) => l.map((a) => a.getAttribute("href")))) { const r = await page.request.get(base + h); assert.equal(r.status(), 200, h); }
   const hrefs = await page.locator(".ft-social a").evaluateAll((l) => l.map((a) => a.href)); assert.ok(hrefs.length >= 3 && hrefs.every((h) => /^https:\/\//.test(h)), hrefs.join());
   assert.ok(hrefs.some((h) => h.includes("github.com/midofayad22")));
