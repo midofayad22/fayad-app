@@ -34,24 +34,26 @@ export async function show({ title, body, id, url }) {
   } catch { return false; }
 }
 
-const T = { ar: { t: "إشعارات المتصفح", d: "اعرض الإشعارات الجديدة كإشعار على جهازك، حتى وأنت في تبويب آخر أو داخل التطبيق المثبّت.", on: "مفعّلة", off: "متوقفة", enable: "تفعيل", turnOff: "إيقاف", turnOn: "تشغيل", denied: "الإشعارات محظورة لهذا الموقع. فعّلها من إعدادات المتصفح ثم أعد تحميل الصفحة.", unsupported: "هذا المتصفح لا يدعم إشعارات المواقع.", install: "على iPhone/iPad ثبّت الموقع أولًا: زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»، ثم افتحه من الأيقونة وفعّل الإشعارات.", note: "تصل الإشعارات أثناء فتح الموقع أو التطبيق (حتى لو في الخلفية). لا يتم إرسال إشعارات والتطبيق مغلق تمامًا." },
-  en: { t: "Browser notifications", d: "Show new notifications as a system notification on your device, even from another tab or the installed app.", on: "On", off: "Off", enable: "Enable", turnOff: "Turn off", turnOn: "Turn on", denied: "Notifications are blocked for this site. Allow them in your browser settings, then reload.", unsupported: "This browser doesn't support website notifications.", install: "On iPhone/iPad, install the site first: Share, then “Add to Home Screen”, open it from the icon, then enable notifications.", note: "Notifications arrive while the site or app is open (even in the background). Nothing is sent while the app is fully closed." } };
+const T = { ar: { t: "إشعارات المتصفح", d: "تصلك على جهازك وأنت في تبويب آخر أو داخل التطبيق المثبّت.", denied: "الإشعارات محظورة لهذا الموقع. فعّلها من إعدادات المتصفح ثم أعد تحميل الصفحة.", unsupported: "هذا المتصفح لا يدعم إشعارات المواقع.", install: "على iPhone/iPad ثبّت الموقع أولًا: زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»، ثم افتحه من الأيقونة وفعّل الإشعارات.", note: "تصل الإشعارات أثناء فتح الموقع أو التطبيق (حتى لو في الخلفية). لا يتم إرسال إشعارات والتطبيق مغلق تمامًا." },
+  en: { t: "Browser notifications", d: "Shown on your device while you are in another tab or in the installed app.", denied: "Notifications are blocked for this site. Allow them in your browser settings, then reload.", unsupported: "This browser doesn't support website notifications.", install: "On iPhone/iPad, install the site first: Share, then “Add to Home Screen”, open it from the icon, then enable notifications.", note: "Notifications arrive while the site or app is open (even in the background). Nothing is sent while the app is fully closed." } };
 
 /** A self-contained card for settings pages; classes match the settings design system (st-*). */
 export function card() {
   const box = document.createElement("section"); box.className = "st-card st-push";
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
   const paint = () => {
-    const t = T[lang()], s = state(); box.textContent = "";
-    const h = document.createElement("h2"); h.textContent = t.t; const p = document.createElement("p"); p.className = "st-desc"; p.textContent = t.d;
-    const row = document.createElement("div"); row.className = "st-actions"; const note = document.createElement("p"); note.className = "st-hint"; note.setAttribute("role", "status");
-    const badge = document.createElement("span"); badge.className = "st-push-badge " + (s === "on" ? "is-on" : ""); badge.textContent = s === "on" ? t.on : t.off;
-    const btn = (label, fn, ghost) => { const b = document.createElement("button"); b.type = "button"; b.className = "st-btn" + (ghost ? " st-btn-ghost" : ""); b.textContent = label; b.addEventListener("click", async () => { b.disabled = true; await fn(); paint(); }); return b; };
-    if (s === "default") row.append(btn(t.enable, enable));
-    else if (s === "on") row.append(badge, btn(t.turnOff, async () => disable(), true));
-    else if (s === "off") row.append(badge, btn(t.turnOn, enable));
-    else note.textContent = s === "denied" ? t.denied : s === "needs-install" ? t.install : t.unsupported;
-    const n2 = document.createElement("p"); n2.className = "st-hint"; n2.textContent = t.note;
-    box.append(h, p, row, note, n2);
+    const t = T[lang()], s = state(), able = s === "on" || s === "off" || s === "default"; box.textContent = "";
+    const h = el("h2", "", t.t); h.id = "stPushT";
+    const text = el("div", "st-push-t"); text.append(h, el("p", "st-desc", t.d));
+    const row = el("div", "st-push-row"); row.append(text);
+    if (able) {
+      const sw = el("input", "st-switch"); sw.type = "checkbox"; sw.setAttribute("role", "switch"); sw.setAttribute("aria-labelledby", "stPushT"); sw.checked = s === "on";
+      sw.addEventListener("change", async () => { sw.disabled = true; if (sw.checked) await enable(); else disable(); paint(); box.querySelector(".st-switch")?.focus(); });
+      row.append(sw);
+    }
+    box.append(row);
+    if (!able) { const why = el("p", "st-hint st-push-why", s === "denied" ? t.denied : s === "needs-install" ? t.install : t.unsupported); why.setAttribute("role", "status"); box.append(why); }
+    box.append(el("p", "st-hint st-push-note", t.note));
   };
   paint(); window.addEventListener("fayad:langchange", paint); return box;
 }

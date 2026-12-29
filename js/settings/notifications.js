@@ -5,14 +5,14 @@ extend({
   ar: { "nt.fAll": "الكل", "nt.fUnread": "غير المقروءة", "nt.today": "اليوم", "nt.yest": "أمس", "nt.earlier": "أقدم", "nt.emptyU": "لا توجد إشعارات غير مقروءة.", "nt.prefsLink": "اختيار أنواع الإشعارات",
     "nt.prefs": "أنواع الإشعارات", "nt.prefsD": "اختر ما تريد استلامه. الإيقاف يمنع إنشاء هذا النوع من الإشعارات مستقبلًا.", "nt.center": "مركز الإشعارات", "nt.unread": "غير مقروء", "nt.empty": "لا توجد إشعارات بعد. ستظهر هنا عند حدوث نشاط حقيقي مثل إنهاء درس أو كورس أو الوصول إلى نقاط جديدة.",
     "nt.markAll": "تعليم الكل كمقروء", "nt.clear": "مسح السجل", "nt.confirmClear": "سيتم حذف كل الإشعارات نهائيًا. متابعة؟", "nt.del": "حذف", "nt.read": "تعليم كمقروء", "nt.more": "عرض المزيد", "nt.open": "فتح",
-    "nt.note": "الإشعارات تظهر داخل المنصة، ويمكنك تفعيل إشعارات المتصفح أو التطبيق المثبّت من الأعلى. لا يوجد إرسال بالبريد.", "nt.guestH": "سجّل الدخول لتصلك الإشعارات", "nt.now": "الآن",
+    "nt.note": "الإشعارات تظهر داخل المنصة، ويمكنك تفعيل إشعارات المتصفح أو التطبيق المثبّت من الأعلى. لا يوجد إرسال بالبريد.", "nt.guestH": "سجّل الدخول لتصلك الإشعارات", "nt.now": "الآن", "nt.allRead": "قرأت كل الإشعارات",
     "nc.reminder": "تذكير بالتعلّم", "nc.incomplete": "تقدّم غير مكتمل", "nc.points": "النقاط", "nc.achievement": "الإنجازات", "nc.completion": "إنهاء الكورسات", "nc.milestone": "محطات التعلّم", "nc.announcement": "إعلانات المنصة",
     "nd.reminder": "عند الانقطاع عن التعلّم 3 أيام أو أكثر (مرة أسبوعيًا كحد أقصى)", "nd.incomplete": "كورس بدأته ولم تتابعه منذ أسبوع (مرة شهريًا لكل كورس)", "nd.points": "عند الوصول إلى 100 و250 و500 و1000 نقطة وما بعدها", "nd.achievement": "أول درس وأول تحدٍّ تحلّه",
     "nd.completion": "عند إكمال كل دروس كورس", "nd.milestone": "عند إكمال 10 و25 و50 و100 درس", "nd.announcement": "أخبار مهمة من المنصة" },
   en: { "nt.fAll": "All", "nt.fUnread": "Unread", "nt.today": "Today", "nt.yest": "Yesterday", "nt.earlier": "Earlier", "nt.emptyU": "No unread notifications.", "nt.prefsLink": "Choose notification types",
     "nt.prefs": "Notification types", "nt.prefsD": "Choose what you want to receive. Turning a type off stops new notifications of that type from being created.", "nt.center": "Notification center", "nt.unread": "unread", "nt.empty": "No notifications yet. They appear here when something real happens, such as finishing a lesson or course or reaching new points.",
     "nt.markAll": "Mark all as read", "nt.clear": "Clear history", "nt.confirmClear": "All notifications will be permanently deleted. Continue?", "nt.del": "Delete", "nt.read": "Mark as read", "nt.more": "Show more", "nt.open": "Open",
-    "nt.note": "Notifications appear inside the platform, and you can turn on browser or installed-app notifications above. There is no email.", "nt.guestH": "Sign in to receive notifications", "nt.now": "Just now",
+    "nt.note": "Notifications appear inside the platform, and you can turn on browser or installed-app notifications above. There is no email.", "nt.guestH": "Sign in to receive notifications", "nt.now": "Just now", "nt.allRead": "You're all caught up",
     "nc.reminder": "Learning reminders", "nc.incomplete": "Unfinished progress", "nc.points": "Points", "nc.achievement": "Achievements", "nc.completion": "Course completion", "nc.milestone": "Learning milestones", "nc.announcement": "Platform announcements",
     "nd.reminder": "When you have been away for 3 days or more (at most once a week)", "nd.incomplete": "A course you started but haven't touched for a week (once a month per course)", "nd.points": "When you reach 100, 250, 500, 1000 points and beyond", "nd.achievement": "Your first lesson and first solved challenge",
     "nd.completion": "When you finish every lesson of a course", "nd.milestone": "When you complete 10, 25, 50 and 100 lessons", "nd.announcement": "Important news from the platform" },
@@ -28,6 +28,7 @@ const ICONS = {
   milestone: P('<path d="M5 21V4M5 4h13l-2.5 4L18 12H5"/>'),
   announcement: P('<path d="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1zM15 9a4 4 0 010 6M18 6.5a8 8 0 010 11"/>'),
 };
+const BELL = P('<path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/>');
 const dayKey = (iso, now = new Date()) => { const d = new Date(iso), a = new Date(now.getFullYear(), now.getMonth(), now.getDate()), b = new Date(d.getFullYear(), d.getMonth(), d.getDate()); const n = Math.round((a - b) / 86400000); return n <= 0 ? "nt.today" : n === 1 ? "nt.yest" : "nt.earlier"; };
 const lang = () => (document.documentElement.dataset.lang === "en" ? "en" : "ar");
 export function when(iso, now = Date.now()) {
@@ -39,33 +40,31 @@ export function when(iso, now = Date.now()) {
 mount("notifications", async (body, { client, user }) => {
   if (!user) { body.append(card(T("nt.guestH"), T("nt.note"), el("p", {}, el("a", { class: "st-btn", href: "/login.html" }, T("st.signin"))))); return; }
   const st = status(); const PAGE = 20;
-  let prefs = (await N.getPrefs()) || {}, items = [], done = false;
-  const listEl = el("ul", { class: "st-notifs" }); const more = el("button", { type: "button", class: "st-btn st-btn-ghost", hidden: true }, T("nt.more"));
+  let items = [], done = false;
+  const listEl = el("ul", { class: "st-notifs" }); const more = el("button", { type: "button", class: "nt-more", hidden: true }, T("nt.more"));
   const count = el("span", { class: "st-count", role: "status" });
   const tell = () => window.dispatchEvent(new CustomEvent("fayad:notifchange"));
+  const icon = (svg, cls) => { const i = el("span", { class: cls, "aria-hidden": "true" }); i.innerHTML = svg; return i; };
   let filter = "all";
   const tabs = el("div", { class: "nt-tabs", role: "tablist" });
-  const tabBtn = (k, label) => el("button", { type: "button", role: "tab", class: "nt-tab", "data-f": k, "aria-selected": String(k === filter), onclick: () => { filter = k; paint(); } }, label);
+  const tabBtn = (k, label, n) => el("button", { type: "button", role: "tab", class: "nt-tab", "data-f": k, "aria-selected": String(k === filter), onclick: () => { filter = k; paint(); } }, label, n ? el("b", { class: "nt-n" }, String(n)) : null);
   const skeleton = () => { listEl.textContent = ""; listEl.classList.add("is-loading"); for (let i = 0; i < 4; i++) listEl.append(el("li", { class: "nt-skel", "aria-hidden": "true" }, el("i", {}), el("div", {}, el("b", {}), el("s", {})))); };
   const paint = () => {
-    listEl.classList.remove("is-loading"); listEl.textContent = ""; const unread = items.filter((n) => !n.read_at).length; count.textContent = unread ? `${unread} ${T("nt.unread")}` : "";
-    tabs.textContent = ""; tabs.append(tabBtn("all", T("nt.fAll")), tabBtn("unread", T("nt.fUnread") + (unread ? " (" + unread + ")" : "")));
+    listEl.classList.remove("is-loading"); listEl.textContent = ""; const unread = items.filter((n) => !n.read_at).length; count.textContent = unread ? `${unread} ${T("nt.unread")}` : T("nt.allRead");
+    tabs.textContent = ""; tabs.append(tabBtn("all", T("nt.fAll")), tabBtn("unread", T("nt.fUnread"), unread));
     const shown = filter === "unread" ? items.filter((n) => !n.read_at) : items;
-    if (!shown.length) { listEl.append(el("li", { class: "st-empty nt-empty" }, (() => { const i = el("span", { class: "nt-empty-ic", "aria-hidden": "true" }); i.innerHTML = ICONS.announcement; return i; })(), el("p", {}, filter === "unread" && items.length ? T("nt.emptyU") : T("nt.empty")))); }
+    if (!shown.length) listEl.append(el("li", { class: "st-empty nt-empty" }, icon(BELL, "nt-empty-ic"), el("p", {}, filter === "unread" && items.length ? T("nt.emptyU") : T("nt.empty"))));
     let group = "";
     for (const n of shown) {
       const g = dayKey(n.created_at);
       if (g !== group) { group = g; listEl.append(el("li", { class: "nt-day", role: "presentation" }, T(g))); }
       const r = N.render(n, lang(), n.ann);
-      const ic = el("span", { class: "nt-ic", "aria-hidden": "true" }); ic.innerHTML = ICONS[n.category] || ICONS.announcement;
-      const li = el("li", { class: "st-notif nt-item" + (n.read_at ? "" : " unread"), "data-id": n.id, "data-cat": n.category }, ic,
+      const act = (name, label, svg) => { const b = el("button", { type: "button", class: "nt-act", "data-act": name, "aria-label": label, title: label }); b.innerHTML = svg; return b; };
+      const link = r.href && r.href !== "/" ? el("a", { class: "nt-open", href: r.href, onclick: () => { if (!n.read_at) N.markRead([n.id]); } }, T("nt.open")) : null;
+      listEl.append(el("li", { class: "st-notif nt-item" + (n.read_at ? "" : " unread"), "data-id": n.id, "data-cat": n.category }, icon(ICONS[n.category] || ICONS.announcement, "nt-ic"),
         el("div", { class: "st-notif-b" }, el("strong", {}, r.title), r.body ? el("p", {}, r.body) : null,
-          el("small", {}, el("span", { class: "nt-cat" }, T("nc." + n.category)), el("time", { datetime: n.created_at, title: new Date(n.created_at).toLocaleString() }, when(n.created_at)))),
-        el("div", { class: "st-notif-a" },
-          r.href && r.href !== "/" ? el("a", { class: "st-btn st-btn-ghost", href: r.href, onclick: () => { if (!n.read_at) N.markRead([n.id]); } }, T("nt.open")) : null,
-          n.read_at ? null : el("button", { type: "button", class: "st-btn st-btn-ghost", "data-act": "read" }, T("nt.read")),
-          el("button", { type: "button", class: "st-btn st-btn-ghost", "data-act": "del" }, T("nt.del"))));
-      listEl.append(li);
+          el("small", {}, el("span", { class: "nt-cat" }, T("nc." + n.category)), el("time", { datetime: n.created_at, title: new Date(n.created_at).toLocaleString() }, when(n.created_at)), link)),
+        el("div", { class: "st-notif-a" }, n.read_at ? null : act("read", T("nt.read"), P('<path d="m4 12.5 5 5L20 6.5"/>')), act("del", T("nt.del"), P('<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/>')))));
     }
     more.hidden = done; markAll.disabled = !unread; clear.disabled = !items.length;
   };
@@ -81,12 +80,16 @@ mount("notifications", async (body, { client, user }) => {
     if (b.dataset.act === "read") items.find((n) => n.id === id).read_at = new Date().toISOString(); else items = items.filter((n) => n.id !== id);
     st.clear(); paint(); tell();
   });
-  const markAll = el("button", { type: "button", class: "st-btn st-btn-ghost", onclick: async () => { if (await N.markAllRead()) { const t = new Date().toISOString(); items.forEach((n) => (n.read_at = n.read_at || t)); paint(); tell(); } else st.err(); } }, T("nt.markAll"));
-  const clear = el("button", { type: "button", class: "st-btn st-btn-ghost st-btn-danger", onclick: async () => { if (!confirm(T("nt.confirmClear"))) return; if (await N.clearAll()) { items = []; done = true; paint(); tell(); } else st.err(); } }, T("nt.clear"));
+  const markAll = el("button", { type: "button", class: "nt-link", onclick: async () => { if (await N.markAllRead()) { const t = new Date().toISOString(); items.forEach((n) => (n.read_at = n.read_at || t)); paint(); tell(); } else st.err(); } }, T("nt.markAll"));
+  const clear = el("button", { type: "button", class: "nt-link is-danger", onclick: async () => { if (!confirm(T("nt.confirmClear"))) return; if (await N.clearAll()) { items = []; done = true; paint(); tell(); } else st.err(); } }, T("nt.clear"));
   more.addEventListener("click", () => load(true));
+  window.addEventListener("fayad:unread", (e) => { if (e.detail && e.detail.count > items.filter((n) => !n.read_at).length && listEl.isConnected) load(false); });
 
-  const back = el("a", { class: "st-btn st-btn-ghost", href: "/settings/index.html#notif" }, T("nt.prefsLink"));
+  const inbox = el("section", { class: "nt-inbox", "aria-label": T("nt.center") },
+    el("div", { class: "nt-bar" }, tabs, el("div", { class: "nt-tools" }, markAll, clear)), count, listEl, more, st.node);
+  const side = el("aside", { class: "nt-side" }, pushCard(),
+    el("a", { class: "nt-types", href: "/settings/index.html#notif" }, icon(P('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'), "nt-types-ic"), el("span", {}, T("nt.prefsLink"))));
   skeleton();
-  body.append(pushCard(), card(null, null, el("div", { class: "st-actions st-actions-tight" }, count, markAll, clear)), tabs, listEl, more, st.node, el("div", { class: "st-actions" }, back));
+  body.append(el("div", { class: "nt-page" }, inbox, side));
   await load(false);
 });

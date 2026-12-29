@@ -16,6 +16,8 @@ export async function update(withRefresh) {
 }
 export function start() {
   update(true);
+  // look for new ones while the page stays open; every fifth look also asks the server to generate what is due
+  let beat = 0; setInterval(() => update(++beat % 5 === 0), 60000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) update(false); });
   window.addEventListener("fayad:notifchange", () => update(false));
 }

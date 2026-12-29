@@ -134,3 +134,9 @@ html[dir="rtl"] .st-notif.unread { box-shadow: inset -3px 0 0 var(--fy-brand); }
 .st-push-badge { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; font-weight: 700; font-size: .84rem; background: var(--fy-surface-2); color: var(--fy-text-muted); }
 .st-push-badge.is-on { background: color-mix(in srgb, #16a34a 16%, transparent); color: #15803d; }
 html[data-theme="dark"] .st-push-badge.is-on { color: #4ade80; }
+
+/* browser-notification delivery: text on one side, a switch on the other */
+.st-push-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.st-push-t { display: grid; gap: 4px; min-width: 0; } .st-push-t .st-desc { margin: 0; line-height: 1.7; color: var(--fy-text-soft); }
+.st-push .st-switch { flex: none; }
+.st-push-note, .st-push-why { margin: 0; font-size: .82rem; line-height: 1.7; }
