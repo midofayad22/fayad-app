@@ -3,10 +3,11 @@
    Reads/writes only through js/notifications.js (same tables and RPCs as the notifications page). Sound is a short WebAudio tone
    (no audio file) and can be switched off with the speaker button; the choice is a per-device convenience in localStorage. */
 import { list, markRead, markAllRead, render } from "/js/notifications.js";
+import { ICONS } from "/js/notif-icons.js";
 import { show as showSystem, state as pushState, enable as pushEnable } from "/js/notif-push.js";
 const lang = () => (document.documentElement.lang === "en" ? "en" : "ar");
-const T = { ar: { bell: "الإشعارات", title: "الإشعارات", none: "لا إشعارات جديدة", all: "عرض كل الإشعارات", mark: "تعليم الكل كمقروء", soundOn: "الصوت يعمل", soundOff: "الصوت متوقف", now: "الآن", push: "تفعيل إشعارات المتصفح", close: "إغلاق", show: "عرض التفاصيل", fail: "تعذّر تحميل الإشعارات", n: "إشعارات غير مقروءة" },
-  en: { bell: "Notifications", title: "Notifications", none: "You're all caught up", all: "View all notifications", mark: "Mark all as read", soundOn: "Sound on", soundOff: "Sound off", now: "Just now", push: "Enable browser notifications", close: "Close", show: "View details", fail: "Couldn't load notifications", n: "unread notifications" } };
+const T = { ar: { bell: "الإشعارات", title: "الإشعارات", none: "لا إشعارات جديدة", all: "عرض كل الإشعارات", mark: "تعليم الكل كمقروء", soundOn: "الصوت يعمل", soundOff: "الصوت متوقف", now: "الآن", push: "تفعيل إشعارات المتصفح", close: "إغلاق", fresh: "إشعار جديد", fail: "تعذّر تحميل الإشعارات", n: "إشعارات غير مقروءة" },
+  en: { bell: "Notifications", title: "Notifications", none: "You're all caught up", all: "View all notifications", mark: "Mark all as read", soundOn: "Sound on", soundOff: "Sound off", now: "Just now", push: "Enable browser notifications", close: "Close", fresh: "New notification", fail: "Couldn't load notifications", n: "unread notifications" } };
 const SVG = { bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>', on: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>', off: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg>' };
 const KEY = "fayad-notif-sound";
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
@@ -68,7 +69,7 @@ async function fill() {
     for (const n of rows) {
       const r = render(n, lang(), n.ann), li = document.createElement("li"), a = document.createElement("a");
       li.className = "bp-i" + (n.read_at ? "" : " is-unread"); li.dataset.cat = n.category; a.href = r.href && r.href !== "/" ? r.href : "/settings/notifications.html";
-      a.innerHTML = '<i class="bp-dot" aria-hidden="true"></i><span class="bp-b"><b></b><em></em><small></small></span>';
+      a.innerHTML = '<i class="bp-ic" aria-hidden="true">' + (ICONS[n.category] || ICONS.announcement) + '</i><span class="bp-b"><b></b><em></em><small></small></span><i class="bp-dot" aria-hidden="true"></i>';
       a.querySelector("b").textContent = r.title; a.querySelector("em").textContent = r.body || ""; a.querySelector("small").textContent = when(n.created_at);
       a.addEventListener("click", () => { if (!n.read_at) markRead([n.id]); });
       li.appendChild(a); ul.appendChild(li);
@@ -89,8 +90,9 @@ function dismiss() { if (!toast) return; const el = toast; toast = null; clearTi
 function popup(n, r) {
   dismiss(); const t = T[lang()], href = r.href && r.href !== "/" ? r.href : "/settings/notifications.html";
   const box = document.createElement("div"); box.className = "fy-toastn"; box.setAttribute("role", "status"); box.dir = lang() === "ar" ? "rtl" : "ltr";
-  box.innerHTML = '<i class="tn-ic" aria-hidden="true">' + SVG.bell + '</i><a class="tn-b"><strong></strong><span></span><em></em></a><button type="button" class="tn-x" aria-label="' + t.close + '">×</button>';
-  box.querySelector("strong").textContent = r.title; box.querySelector("span").textContent = r.body || ""; box.querySelector("em").textContent = t.show;
+  box.dataset.cat = n.category;
+  box.innerHTML = '<div class="tn-h"><b></b><button type="button" class="tn-x" aria-label="' + t.close + '">×</button></div><a class="tn-a"><i class="tn-ic" aria-hidden="true">' + (ICONS[n.category] || ICONS.announcement) + '</i><span class="tn-b"><strong></strong><span></span><em></em></span><i class="tn-dot" aria-hidden="true"></i></a>';
+  box.querySelector(".tn-h b").textContent = t.fresh; box.querySelector("strong").textContent = r.title; box.querySelector(".tn-b span").textContent = r.body || ""; box.querySelector("em").textContent = when(n.created_at);
   const a = box.querySelector("a"); a.href = href; a.addEventListener("click", () => { markRead([n.id]); });
   box.querySelector(".tn-x").addEventListener("click", dismiss);
   const arm = () => { clearTimeout(hideAt); hideAt = setTimeout(dismiss, 9000); };
