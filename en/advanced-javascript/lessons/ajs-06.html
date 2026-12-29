@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Advanced JavaScript"><a href="/en/advanced-javascript/lessons/index.html">Lessons</a><a href="/advanced-javascript/lessons/ajs-06.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Advanced JavaScript"><a href="/advanced-javascript/lessons/ajs-06.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/advanced-javascript/lessons/index.html">Advanced JavaScript</a></nav>
       <p class="lp-eyebrow">Lesson 6 of 22</p>
       <h1 class="lp-h1">Prototypes and the Inheritance Chain</h1>
       <p class="lp-lead">How inheritance actually works in JavaScript through prototype objects.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-6">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-6">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <div lang="en" dir="ltr"><article class="content-card"><h2>Prototype Chain</h2><p>Every object has an internal link to another object, its <code>prototype</code>. When reading a property that does not exist, the engine searches the chain up to <code>Object.prototype</code> and then <code>null</code>.</p></article><article class="content-card"><h2>Tools</h2><ul><li><code>Object.create(proto)</code> creates an object with a direct link.</li><li><code>Object.getPrototypeOf(obj)</code> reads the link.</li><li><code>hasOwn</code> distinguishes an own property from an inherited one.</li></ul></article></div>
 <article class="body-card key-card"><p>Inheritance in JavaScript is delegation along the chain, not copying of properties.</p></article>
@@ -89,12 +89,14 @@ hi Mona true</pre></div></div>
 </article>
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>How does the engine look for a property that does not exist on the object?</strong></p><ul><li>It follows the prototype chain until null</li><li>It throws an error immediately</li><li>It searches only the global scope</li><li>It creates it automatically</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It follows the prototype chain until null</strong></p></details></li><li><p><strong>What does Object.hasOwn do?</strong></p><ul><li>Checks that the property exists on the object itself, not inherited</li><li>Deletes the property</li><li>Copies the object</li><li>Searches the whole chain</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Checks that the property exists on the object itself, not inherited</strong></p></details></li><li><p><strong>Where are shared methods placed in constructor functions?</strong></p><ul><li>On Constructor.prototype</li><li>Inside each object</li><li>In the global scope</li><li>In localStorage</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>On Constructor.prototype</strong></p></details></li><li><p><strong>What does this code print? function A() {} A.prototype.hi = function () {}; const a = new A(); console.log(a.hasOwnProperty(&quot;hi&quot;), &quot;hi&quot; in a);</strong></p><ul><li>true true</li><li>false true</li><li>true false</li><li>false false</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>false true</strong></p><p>hi lives on A.prototype and is not an own property of a, so hasOwnProperty gives false. The in operator also searches the prototype chain, so it gives true.</p></details></li><li><p><strong>What does console.log(&quot;toString&quot; in Object.create(null)) print?</strong></p><ul><li>true, because every object inherits toString</li><li>undefined</li><li>A TypeError</li><li>false, because the object has no prototype and inherits nothing</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>false, because the object has no prototype and inherits nothing</strong></p><p>Object.create(null) creates an object with no prototype, so properties of Object.prototype such as toString never reach it. That makes it a clean dictionary free of inherited keys.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-6">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-6">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/advanced-javascript/lessons/ajs-05.html"><small>Previous lesson</small><strong>Memoization, Debounce, and Throttle</strong></a>
         <a rel="next" href="/en/advanced-javascript/lessons/ajs-07.html"><small>Next lesson</small><strong>Classes: Privacy and static</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/advanced-javascript/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

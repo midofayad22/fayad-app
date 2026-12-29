@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Vue.js"><a href="/en/vue-learning/lessons/index.html">Lessons</a><a href="/vue-learning/lessons/vue-14.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Vue.js"><a href="/vue-learning/lessons/vue-14.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/vue-learning/lessons/index.html">Vue.js</a></nav>
       <p class="lp-eyebrow">Lesson 14 of 22</p>
       <h1 class="lp-h1">Props</h1>
       <p class="lp-lead">Learn how to pass data from a parent component to a child component using props.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-14">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-14">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <h2>Props</h2>
@@ -111,12 +111,14 @@ Inside the child, you can use <code>{{ name }}</code>.
 </article>
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What is the primary use of props?</strong></p><ul><li>Passing data to a child component</li><li>Creating CSS</li><li>Creating a database</li><li>Running a browser</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Passing data to a child component</strong></p></details></li><li><p><strong>Where do props usually come from?</strong></p><ul><li>From the parent component</li><li>From the operating system</li><li>From CSS</li><li>Only from the browser</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>From the parent component</strong></p></details></li><li><p><strong>Can the child use a prop's value?</strong></p><ul><li>Yes</li><li>No</li><li>Only in CSS</li><li>Only in a database</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Yes</strong></p></details></li><li><p><strong>How does a parent pass the text 'Ali' to a prop named name?</strong></p><ul><li>&lt;Child name=&quot;Ali&quot; /&gt;</li><li>&lt;Child {{ name }} /&gt;</li><li>&lt;Child @name=&quot;Ali&quot; /&gt;</li><li>&lt;Child v-on:name=&quot;Ali&quot; /&gt;</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>&lt;Child name=&quot;Ali&quot; /&gt;</strong></p><p>A static string is passed as a normal attribute; to pass a variable we use :name.</p></details></li><li><p><strong>Why should a child not modify a prop directly?</strong></p><ul><li>Because it cannot be read</li><li>Because data flows from parent to child and the parent owns it</li><li>Because Vue deletes props</li><li>There is no problem modifying it</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Because data flows from parent to child and the parent owns it</strong></p><p>One-way data flow keeps the app easy to follow; to change it, the child emits an event to the parent.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-14">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-14">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/vue-learning/lessons/vue-13.html"><small>Previous lesson</small><strong>Components</strong></a>
         <a rel="next" href="/en/vue-learning/lessons/vue-15.html"><small>Next lesson</small><strong>Events and Emits</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/vue-learning/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

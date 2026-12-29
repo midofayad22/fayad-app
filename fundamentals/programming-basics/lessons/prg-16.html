@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="أساسيات البرمجة"><a href="/fundamentals/programming-basics/lessons/index.html">الدروس</a><a href="/en/fundamentals/programming-basics/lessons/prg-16.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="أساسيات البرمجة"><a href="/en/fundamentals/programming-basics/lessons/prg-16.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/fundamentals/programming-basics/lessons/index.html">أساسيات البرمجة</a></nav>
       <p class="lp-eyebrow">الدرس 16 من 31</p>
       <h1 class="lp-h1">Objects</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-16">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-16">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <!-- TOP BAR -->
 <!-- =================================================
@@ -121,12 +121,14 @@ NAVIGATION
 ================================================== -->
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما الذي يستخدمه Object لتخزين البيانات؟</strong></p><ul><li>Properties وValues</li><li>Loops فقط</li><li>صور فقط</li><li>Files</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>Properties وValues</strong></p></details></li><li><p><strong>ما الناتج؟ const p = { name: &quot;Sara&quot;, age: 20 }; p.age = 21; console.log(p.age);</strong></p><ul><li>20</li><li>21</li><li>خطأ لأن p ثابت</li><li>undefined</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>21</strong></p><p>const تثبّت ارتباط الاسم بالكائن لا محتوى الكائن، فيمكن تعديل خصائصه. الخطأ يظهر فقط عند محاولة p = {} من جديد.</p></details></li><li><p><strong>ماذا يطبع؟ const p = { name: &quot;Sara&quot; }; console.log(p.email);</strong></p><ul><li>undefined</li><li>null</li><li>خطأ</li><li>سلسلة فارغة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>undefined</strong></p><p>قراءة خاصية غير موجودة لا ترمي خطأ بل تعيد undefined. الخطأ يحدث فقط عند القراءة من undefined نفسها.</p></details></li><li><p><strong>const p = { name: &quot;Sara&quot; }; const key = &quot;name&quot;; أي تعبير يطبع Sara؟</strong></p><ul><li>console.log(p.key)</li><li>console.log(p[name])</li><li>console.log(p[key])</li><li>console.log(key.p)</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>console.log(p[key])</strong></p><p>الأقواس تقيّم المتغير key فتصبح p[&quot;name&quot;]. أما p.key فتبحث عن خاصية اسمها key حرفياً وتعطي undefined.</p></details></li><li><p><strong>لديك كتاب له عنوان ومؤلف وعدد صفحات. ما أفضل تمثيل له؟</strong></p><ul><li>مصفوفة [&quot;JS&quot;, &quot;Ali&quot;, 300] لأن الترتيب يكفي دائماً</li><li>ثلاثة متغيرات منفصلة بأسماء عشوائية</li><li>نص واحد يضم كل القيم</li><li>كائن { title, author, pages } لأن لكل قيمة اسماً واضحاً</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>كائن { title, author, pages } لأن لكل قيمة اسماً واضحاً</strong></p><p>الكائن يربط كل قيمة باسم يصف معناها فتُقرأ الشيفرة بسهولة (book.pages). المصفوفة تعتمد على أرقام الفهارس التي لا تعبّر عن المعنى.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-16">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-16">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/fundamentals/programming-basics/lessons/prg-15.html"><small>الدرس السابق</small><strong>Arrays</strong></a>
         <a rel="next" href="/fundamentals/programming-basics/lessons/prg-17.html"><small>الدرس التالي</small><strong>الأخطاء وتصحيحها</strong></a>
       </nav>
       <p class="lp-all"><a href="/fundamentals/programming-basics/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

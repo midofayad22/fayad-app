@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Vue.js"><a href="/vue-learning/lessons/index.html">الدروس</a><a href="/en/vue-learning/lessons/vue-02.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="Vue.js"><a href="/en/vue-learning/lessons/vue-02.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/vue-learning/lessons/index.html">Vue.js</a></nav>
       <p class="lp-eyebrow">الدرس 2 من 22</p>
       <h1 class="lp-h1">بنية تطبيق Vue</h1>
       <p class="lp-lead">تعرّف على الطريقة الأساسية لإنشاء تطبيق Vue وربطه بعنصر HTML.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-2">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-2">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <p>
@@ -110,12 +110,14 @@ title: "My Vue App"
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما الوظيفة الأساسية لـ createApp()؟</strong></p><ul><li>إنشاء تطبيق Vue</li><li>إنشاء قاعدة بيانات</li><li>تغيير نظام التشغيل</li><li>إنشاء ملف CSS</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>إنشاء تطبيق Vue</strong></p></details></li><li><p><strong>ما الطريقة التي تربط تطبيق Vue بعنصر HTML؟</strong></p><ul><li>mount()</li><li>attach()</li><li>connect()</li><li>link()</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>mount()</strong></p></details></li><li><p><strong>ما الذي تحدده mount() عادةً؟</strong></p><ul><li>العنصر الذي سيعمل بداخله تطبيق Vue</li><li>لون الصفحة</li><li>اسم قاعدة البيانات</li><li>نوع المتصفح</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>العنصر الذي سيعمل بداخله تطبيق Vue</strong></p></details></li><li><p><strong>ما نتيجة هذا الكود إذا لم يوجد عنصر #app في الصفحة؟
 createApp({}).mount('#app')</strong></p><ul><li>يظهر التطبيق في أعلى الصفحة</li><li>لا يُعرض التطبيق لأنه لا يوجد عنصر يتصل به</li><li>ينشئ Vue عنصر #app تلقائياً</li><li>تتحول الصفحة إلى تطبيق Vue كاملة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لا يُعرض التطبيق لأنه لا يوجد عنصر يتصل به</strong></p><p>mount يحتاج عنصراً موجوداً يطابق المحدد، وإلا لا يجد Vue مكاناً ليعرض فيه التطبيق.</p></details></li><li><p><strong>ما الترتيب الصحيح لبدء تطبيق Vue؟</strong></p><ul><li>mount ثم createApp</li><li>createApp ثم mount</li><li>لا يهم الترتيب</li><li>mount فقط دون createApp</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>createApp ثم mount</strong></p><p>نحتاج أولاً كائن التطبيق من createApp ثم نستدعي عليه mount لربطه بعنصر HTML.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-2">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-2">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/vue-learning/lessons/vue-01.html"><small>الدرس السابق</small><strong>ما هي Vue.js؟</strong></a>
         <a rel="next" href="/vue-learning/lessons/vue-03.html"><small>الدرس التالي</small><strong>Template Syntax</strong></a>
       </nav>
       <p class="lp-all"><a href="/vue-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

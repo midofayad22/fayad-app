@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="CSS"><a href="/css-learning/lessons/index.html">الدروس</a><a href="/en/css-learning/lessons/css-27.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="CSS"><a href="/en/css-learning/lessons/css-27.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/css-learning/lessons/index.html">CSS</a></nav>
       <p class="lp-eyebrow">الدرس 27 من 30</p>
       <h1 class="lp-h1">Specificity</h1>
       <p class="lp-lead">افهم كيف يحدد CSS أي قاعدة لها الأولوية عند تعارض القواعد.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/css-learning/css-learning.html#lesson-27">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/css-learning/css-learning.html#lesson-27">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="example-card">
 <div class="example-header">
@@ -68,12 +68,14 @@ color: #0f807a;
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا تحدد Specificity؟</strong></p><ul><li>أي قاعدة CSS لها الأولوية</li><li>عرض العنصر</li><li>ارتفاع الصفحة</li><li>نوع الخط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>أي قاعدة CSS لها الأولوية</strong></p></details></li><li><p><strong>أي Selector يمتلك عادة Specificity أعلى؟</strong></p><ul><li>ID Selector</li><li>Element Selector</li><li>Universal Selector</li><li>النص العادي</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>ID Selector</strong></p></details></li><li><p><strong>أي Selector أكثر تحديدًا؟</strong></p><ul><li>.article p</li><li>p</li><li>*</li><li>body</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>.article p</strong></p></details></li><li><p><strong>القاعدتان: #a { color: red; } و .a.a.a { color: blue; } على عنصر id a وclass a. ما اللون؟</strong></p><ul><li>أحمر</li><li>أزرق</li><li>بنفسجي</li><li>الافتراضي</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>أحمر</strong></p><p>محدد id أقوى من أي عدد من محددات الصنف، فالأعمدة لا تُرحّل: 1,0,0 أكبر من 0,3,0. لذلك يفوز الأحمر.</p></details></li><li><p><strong>العنصر p له style='color: blue' والستايل شيت يحوي p { color: red !important; }. ما اللون؟</strong></p><ul><li>أزرق لأن inline أقوى</li><li>أحمر لأن !important تتغلب على الـ inline العادي</li><li>أسود</li><li>يتغير بشكل عشوائي</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>أحمر لأن !important تتغلب على الـ inline العادي</strong></p><p>تصريح !important في ورقة الأنماط يتفوق على تصريح inline غير مهم. ولهذا يجب تجنبه لأنه يصعّب التعديل لاحقاً.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/css-learning/css-learning.html#lesson-27">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/css-learning/css-learning.html#lesson-27">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/css-learning/lessons/css-26.html"><small>الدرس السابق</small><strong>متغيرات CSS</strong></a>
         <a rel="next" href="/css-learning/lessons/css-28.html"><small>الدرس التالي</small><strong>Media Queries</strong></a>
       </nav>
       <p class="lp-all"><a href="/css-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

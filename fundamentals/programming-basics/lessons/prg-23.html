@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="أساسيات البرمجة"><a href="/fundamentals/programming-basics/lessons/index.html">الدروس</a><a href="/en/fundamentals/programming-basics/lessons/prg-23.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="أساسيات البرمجة"><a href="/en/fundamentals/programming-basics/lessons/prg-23.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/fundamentals/programming-basics/lessons/index.html">أساسيات البرمجة</a></nav>
       <p class="lp-eyebrow">الدرس 23 من 31</p>
       <h1 class="lp-h1">التعقيد الزمني Big-O</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-23">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-23">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <!-- TOP BAR -->
 <!-- =================================================
@@ -136,12 +136,14 @@ NAVIGATION
 ================================================== -->
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما تعقيد حلقة for واحدة تمر على n عنصر؟</strong></p><ul><li>O(n)</li><li>O(1)</li><li>O(n²)</li><li>O(log n)</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>O(n)</strong></p><p>عدد الخطوات يتناسب طرديًا مع n.</p></details></li><li><p><strong>ما تعقيد حلقتين متداخلتين على n عنصر؟</strong></p><ul><li>O(n²)</li><li>O(n)</li><li>O(1)</li><li>O(2n)</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>O(n²)</strong></p><p>لكل عنصر في الحلقة الخارجية نمر على n في الداخلية.</p></details></li><li><p><strong>لماذا نتجاهل الثوابت في Big-O؟</strong></p><ul><li>لأن ما يهم هو شكل النمو عند الأحجام الكبيرة</li><li>لأنها خاطئة</li><li>لأن الحاسوب لا يعدّها</li><li>لا سبب</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لأن ما يهم هو شكل النمو عند الأحجام الكبيرة</strong></p><p>عند n الكبير يطغى شكل النمو على الثابت.</p></details></li><li><p><strong>ما فائدة Set في hasDuplicateFast؟</strong></p><ul><li>يجعل التحقق من وجود قيمة سريعًا</li><li>يرتّب المصفوفة</li><li>يحذف المصفوفة</li><li>يطبع النتيجة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يجعل التحقق من وجود قيمة سريعًا</strong></p><p>has() لا تمسح كل العناصر.</p></details></li><li><p><strong>ما تعقيد هذا الكود بالنسبة لـ n؟ for (const x of arr) { f(x); } ثم بعده مباشرة (وليس بداخله) for (const y of arr) { g(y); }</strong></p><ul><li>O(n)</li><li>O(n squared)</li><li>O(1)</li><li>O(log n)</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>O(n)</strong></p><p>الحلقتان متتاليتان فيكون الجهد n + n = 2n، وبحذف الثابت يصبح O(n). التربيع يحدث فقط عند تداخل الحلقات.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-23">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-23">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/fundamentals/programming-basics/lessons/prg-22.html"><small>الدرس السابق</small><strong>هياكل البيانات: Stack وQueue وMap وSet</strong></a>
         <a rel="next" href="/fundamentals/programming-basics/lessons/prg-24.html"><small>الدرس التالي</small><strong>نماذج البرمجة Paradigms</strong></a>
       </nav>
       <p class="lp-all"><a href="/fundamentals/programming-basics/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

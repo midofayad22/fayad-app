@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Vue.js"><a href="/vue-learning/lessons/index.html">الدروس</a><a href="/en/vue-learning/lessons/vue-12.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="Vue.js"><a href="/en/vue-learning/lessons/vue-12.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/vue-learning/lessons/index.html">Vue.js</a></nav>
       <p class="lp-eyebrow">الدرس 12 من 22</p>
       <h1 class="lp-h1">ربط Class و Style</h1>
       <p class="lp-lead">تعلّم كيف تتحكم في CSS Classes وStyles بشكل ديناميكي في Vue.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-12">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-12">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <h2>ربط Class و Style</h2>
@@ -112,12 +112,14 @@ isActive: true
 &lt;div :class=&quot;{ red: isRed, big: isBig }&quot;&gt;
 isRed=true, isBig=false</strong></p><ul><li>red big</li><li>big</li><li>red</li><li>لا شيء</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>red</strong></p><p>في صيغة الكائن تُضاف الأسماء التي قيمتها صحيحة فقط.</p></details></li><li><p><strong>كيف نكتب خاصية CSS ذات اسم مركب مثل font-size في :style؟</strong></p><ul><li>:style=&quot;{ font-size: size }&quot;</li><li>:style=&quot;{ fontSize: size + 'px' }&quot;</li><li>:style=&quot;font-size=size&quot;</li><li>style=&quot;{{ size }}&quot;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>:style=&quot;{ fontSize: size + 'px' }&quot;</strong></p><p>داخل كائن JavaScript نستخدم camelCase مثل fontSize أو نضع الاسم بين علامتي اقتباس.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-12">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-12">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/vue-learning/lessons/vue-11.html"><small>الدرس السابق</small><strong>v-model</strong></a>
         <a rel="next" href="/vue-learning/lessons/vue-13.html"><small>الدرس التالي</small><strong>المكونات Components</strong></a>
       </nav>
       <p class="lp-all"><a href="/vue-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript"><a href="/javascript-learning/lessons/index.html">الدروس</a><a href="/en/javascript-learning/lessons/js-02.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript"><a href="/en/javascript-learning/lessons/js-02.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/javascript-learning/lessons/index.html">JavaScript</a></nav>
       <p class="lp-eyebrow">الدرس 2 من 25</p>
       <h1 class="lp-h1">المتغيرات</h1>
       <p class="lp-lead">تعلّم كيف تخزن المتغيرات القيم والبيانات داخل برنامج JavaScript.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-2">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-2">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="example-card">
 <div class="example-header">
@@ -79,12 +79,14 @@ name + " - " + age;</code></pre>
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>أي كلمة مفتاحية تسمح بتغيير قيمة المتغير؟</strong></p><ul><li>let</li><li>const</li><li>fixed</li><li>value</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>let</strong></p></details></li><li><p><strong>ماذا يخزن المتغير؟</strong></p><ul><li>قيمة أو بيانات</li><li>لون الشاشة فقط</li><li>ملف HTML فقط</li><li>صورة فقط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>قيمة أو بيانات</strong></p></details></li><li><p><strong>أي متغير يمكن إعادة إسناد قيمته؟</strong></p><ul><li>let</li><li>const</li><li>static</li><li>constant</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>let</strong></p></details></li><li><p><strong>ما ناتج الكود التالي؟ const user = { n: 1 }; user.n = 2; console.log(user.n);</strong></p><ul><li>1</li><li>2</li><li>خطأ TypeError لأن user معرّف بـ const</li><li>undefined</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>2</strong></p><p>const يمنع إعادة إسناد المتغير نفسه إلى قيمة جديدة، لكنه لا يمنع تعديل خصائص الكائن الذي يشير إليه. لذلك يطبع 2 دون خطأ.</p></details></li><li><p><strong>ما الخطأ في هذا الكود؟ const total = 0; total = total + 5;</strong></p><ul><li>لا يمكن إعادة إسناد متغير معرّف بـ const، ويجب استخدام let هنا</li><li>لا يمكن جمع رقم مع نفسه</li><li>يجب كتابة اسم المتغير بحروف كبيرة</li><li>الصفر ليس قيمة صالحة للمتغيرات</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لا يمكن إعادة إسناد متغير معرّف بـ const، ويجب استخدام let هنا</strong></p><p>الإسناد الثاني يحاول تغيير ارتباط const فيرمي TypeError. عندما نعرف أن القيمة ستتغير نستخدم let.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-2">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-2">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/javascript-learning/lessons/js-01.html"><small>الدرس السابق</small><strong>مقدمة إلى JavaScript</strong></a>
         <a rel="next" href="/javascript-learning/lessons/js-03.html"><small>الدرس التالي</small><strong>أنواع البيانات</strong></a>
       </nav>
       <p class="lp-all"><a href="/javascript-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/advanced-javascript/lessons/index.html">الدروس</a><a href="/en/advanced-javascript/lessons/ajs-02.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/en/advanced-javascript/lessons/ajs-02.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/advanced-javascript/lessons/index.html">JavaScript المتقدم</a></nav>
       <p class="lp-eyebrow">الدرس 2 من 22</p>
       <h1 class="lp-h1">Closures</h1>
       <p class="lp-lead">الدالة التي تتذكر النطاق الذي وُلدت فيه: أساس الخصوصية والحالة المخبأة في JavaScript.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-2">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-2">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>ما هو Closure؟</h2><p>الـ <strong>Closure</strong> هو دالة مع إشارة إلى بيئتها المعجمية (المتغيرات المحيطة بها وقت تعريفها). تبقى هذه المتغيرات حيّة ما دامت الدالة قابلة للاستدعاء حتى بعد انتهاء الدالة الخارجية.</p></article><article class="content-card"><h2>استخدامات عملية</h2><ul><li>عدادات وحالة خاصة لا يمكن الوصول إليها من الخارج.</li><li>مصانع الدوال (Function Factories).</li><li>معالجات الأحداث التي تحتاج بيانات من وقت الإنشاء.</li></ul></article></div>
 <article class="body-card key-card"><p>كل استدعاء للدالة الخارجية ينشئ بيئة جديدة مستقلة، والدوال الداخلية تحتفظ بها.</p></article>
@@ -95,12 +95,14 @@ console.log(fns2.map((f) =&gt; f()));</code></pre>
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>لماذا تعطي حلقة var مع دوال مؤجلة نفس القيمة؟</strong></p><ul><li>لأن هناك متغيرًا واحدًا مشتركًا في نطاق الدالة</li><li>لأن var أبطأ</li><li>لأن الدوال لا تتذكر شيئًا</li><li>بسبب خطأ في المحرك</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لأن هناك متغيرًا واحدًا مشتركًا في نطاق الدالة</strong></p></details></li><li><p><strong>ماذا يضمن الـ Closure؟</strong></p><ul><li>بقاء المتغيرات المحيطة متاحة للدالة</li><li>تنفيذ الدالة مرتين</li><li>منع الأخطاء</li><li>تسريع الكود</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>بقاء المتغيرات المحيطة متاحة للدالة</strong></p></details></li><li><p><strong>كيف نخفي حالة داخلية عن الخارج؟</strong></p><ul><li>بتعريفها داخل دالة وإرجاع دوال تستخدمها فقط</li><li>بتسميتها بحرف كبير</li><li>باستخدام console.log</li><li>لا يمكن</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>بتعريفها داخل دالة وإرجاع دوال تستخدمها فقط</strong></p></details></li><li><p><strong>ما ناتج الكود؟ const mk = () =&gt; { let c = 0; return () =&gt; ++c; }; const a = mk(), b = mk(); a(); a(); console.log(a(), b());</strong></p><ul><li>3 و 1</li><li>3 و 3</li><li>1 و 1</li><li>2 و 1</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>3 و 1</strong></p><p>كل استدعاء لـ mk ينشئ نطاقاً جديداً بمتغير c مستقل تحتفظ به الدالة المعادة. لذلك a تعد وحدها حتى 3، و b تبدأ من 1.</p></details></li><li><p><strong>ما ناتج الكود؟ let n = 1; const f = () =&gt; n; n = 2; console.log(f());</strong></p><ul><li>1 لأن الدالة نسخت القيمة عند إنشائها</li><li>2 لأن closure تحتفظ بالمتغير نفسه لا بنسخة من قيمته</li><li>undefined</li><li>خطأ لأن n تغيرت بعد الإنشاء</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>2 لأن closure تحتفظ بالمتغير نفسه لا بنسخة من قيمته</strong></p><p>الـ closure تلتقط الربط بالمتغير وليس قيمته وقت الإنشاء، فترى التغييرات اللاحقة. لذلك تُقرأ القيمة الحالية 2 عند الاستدعاء.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-2">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-2">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/advanced-javascript/lessons/ajs-01.html"><small>الدرس السابق</small><strong>النطاق والرفع و TDZ</strong></a>
         <a rel="next" href="/advanced-javascript/lessons/ajs-03.html"><small>الدرس التالي</small><strong>this و call / apply / bind</strong></a>
       </nav>
       <p class="lp-all"><a href="/advanced-javascript/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

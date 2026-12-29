@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Programming Basics"><a href="/en/fundamentals/programming-basics/lessons/index.html">Lessons</a><a href="/fundamentals/programming-basics/lessons/prg-23.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Programming Basics"><a href="/fundamentals/programming-basics/lessons/prg-23.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/fundamentals/programming-basics/lessons/index.html">Programming Basics</a></nav>
       <p class="lp-eyebrow">Lesson 23 of 31 · COMPLEXITY</p>
       <h1 class="lp-h1">Time Complexity and Big-O</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-23">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-23">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <!-- TOP BAR -->
 <!-- =================================================
@@ -136,12 +136,14 @@ NAVIGATION
 ================================================== -->
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What is the complexity of one for loop over n items?</strong></p><ul><li>O(n)</li><li>O(1)</li><li>O(n²)</li><li>O(log n)</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>O(n)</strong></p><p>The number of steps grows in proportion to n.</p></details></li><li><p><strong>What is the complexity of two nested loops over n items?</strong></p><ul><li>O(n²)</li><li>O(n)</li><li>O(1)</li><li>O(2n)</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>O(n²)</strong></p><p>For each outer item we visit n inner items.</p></details></li><li><p><strong>Why do we ignore constants in Big-O?</strong></p><ul><li>Because what matters is the growth shape at large sizes</li><li>Because they are wrong</li><li>Because the computer does not count them</li><li>No reason</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Because what matters is the growth shape at large sizes</strong></p><p>At large n the growth shape dominates the constant.</p></details></li><li><p><strong>What does the Set do in hasDuplicateFast?</strong></p><ul><li>It makes checking for a value fast</li><li>It sorts the array</li><li>It deletes the array</li><li>It prints the result</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It makes checking for a value fast</strong></p><p>has() does not scan all elements.</p></details></li><li><p><strong>What is the complexity of this code in terms of n? for (const x of arr) { f(x); } followed directly (not inside it) by for (const y of arr) { g(y); }</strong></p><ul><li>O(n)</li><li>O(n squared)</li><li>O(1)</li><li>O(log n)</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>O(n)</strong></p><p>The loops run one after the other, so the work is n + n = 2n, which is O(n) after dropping the constant. Squaring happens only when loops are nested.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-23">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-23">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/fundamentals/programming-basics/lessons/prg-22.html"><small>Previous lesson</small><strong>Data Structures: Stack, Queue, Map and Set</strong></a>
         <a rel="next" href="/en/fundamentals/programming-basics/lessons/prg-24.html"><small>Next lesson</small><strong>Programming Paradigms</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/fundamentals/programming-basics/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

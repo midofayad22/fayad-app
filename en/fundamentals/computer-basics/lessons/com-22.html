@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Computer Basics"><a href="/en/fundamentals/computer-basics/lessons/index.html">Lessons</a><a href="/fundamentals/computer-basics/lessons/com-22.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Computer Basics"><a href="/fundamentals/computer-basics/lessons/com-22.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/fundamentals/computer-basics/lessons/index.html">Computer Basics</a></nav>
       <p class="lp-eyebrow">Lesson 22 of 30</p>
       <h1 class="lp-h1">Processes and Threads</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-22">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-22">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <article class="lesson-card">
 <h2>Processes and Threads</h2>
@@ -94,12 +94,14 @@ kill -SIGTERM 4321   # ask process 4321 to exit politely</code></pre></figure>
 <!-- Navigation -->
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What happens when a system call is made?</strong></p><ul><li>Execution moves into the kernel with higher privilege, then returns</li><li>The machine restarts</li><li>The program is deleted</li><li>The program bypasses the system and reaches the hardware</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Execution moves into the kernel with higher privilege, then returns</strong></p></details></li><li><p><strong>What role does the number 3 play in openat(...) = 3?</strong></p><ul><li>The file size in bytes</li><li>A file descriptor the kernel gives to the open file</li><li>The process PID</li><li>An error code</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>A file descriptor the kernel gives to the open file</strong></p><p>The descriptor is a handle later calls like read and close use to refer to the file.</p></details></li><li><p><strong>What is wrong with the statement: the shell is part of the kernel?</strong></p><ul><li>Nothing is wrong</li><li>The shell is an ordinary User Space program that asks the kernel to run programs</li><li>The shell is hardware</li><li>The shell always runs in Kernel Mode</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The shell is an ordinary User Space program that asks the kernel to run programs</strong></p><p>The shell is an application like any other, text-based like Bash or graphical like a desktop.</p></details></li><li><p><strong>Which order is correct when reading a file?</strong></p><ul><li>Kernel reads, then library calls, then the application</li><li>The app calls a library function, then the trap instruction, then the kernel checks and reads, then data returns</li><li>The app reads the disk directly then tells the kernel</li><li>Trap first, then the app, then the library</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The app calls a library function, then the trap instruction, then the kernel checks and reads, then data returns</strong></p><p>A special CPU instruction enters kernel mode, and the kernel checks permissions before reading.</p></details></li><li><p><strong>Why do libraries batch small operations (buffering)?</strong></p><ul><li>Because a system call is slower than a normal function call, so entries into the kernel are reduced</li><li>Because the kernel accepts only one byte</li><li>To hide files from the user</li><li>To increase the number of system calls</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Because a system call is slower than a normal function call, so entries into the kernel are reduced</strong></p><p>Each kernel entry has a cost, so batching lowers it.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-22">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-22">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/fundamentals/computer-basics/lessons/com-21.html"><small>Previous lesson</small><strong>System Calls and the Shell</strong></a>
         <a rel="next" href="/en/fundamentals/computer-basics/lessons/com-23.html"><small>Next lesson</small><strong>CPU Scheduling</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/fundamentals/computer-basics/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

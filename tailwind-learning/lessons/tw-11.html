@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Tailwind CSS"><a href="/tailwind-learning/lessons/index.html">الدروس</a><a href="/en/tailwind-learning/lessons/tw-11.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="Tailwind CSS"><a href="/en/tailwind-learning/lessons/tw-11.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/tailwind-learning/lessons/index.html">Tailwind CSS</a></nav>
       <p class="lp-eyebrow">الدرس 11 من 20</p>
       <h1 class="lp-h1">التصميم المتجاوب</h1>
       <p class="lp-lead">mobile-first والنقاط الفاصلة وvariants مثل md: وmax-md:.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-11">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-11">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>mobile-first</h2><p>الفئة بلا بادئة تنطبق على كل الشاشات، والبادئة تنطبق من تلك النقطة <strong>فما فوق</strong>: <code>sm</code> ≥640px، <code>md</code> ≥768px، <code>lg</code> ≥1024px، <code>xl</code> ≥1280px، <code>2xl</code> ≥1536px. مثال: <code>text-sm md:text-lg</code>.</p></article><article class="content-card"><h2>نطاقات وحاويات</h2><p><code>max-md:hidden</code> يخفي حتى أقل من md. <code>md:max-lg:flex</code> لنطاق محدد. و<code>@container</code> مع <code>@md:</code> تجعل المكوّن يتجاوب مع حجم حاويته لا الشاشة.</p></article></div>
 <article class="body-card key-card"><p>صمّم للهاتف أولًا ثم أضف md: وlg: للتوسع.</p></article>
@@ -76,12 +76,14 @@
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا يعني md:text-lg؟</strong></p><ul><li>حجم lg من md فما فوق</li><li>حجم lg حتى md فقط</li><li>حجم lg دائمًا</li><li>يخفي النص</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>حجم lg من md فما فوق</strong></p></details></li><li><p><strong>كيف نخفي عنصرًا على الهاتف ونظهره من md؟</strong></p><ul><li>hidden md:block</li><li>md:hidden</li><li>block md:none</li><li>invisible md:visible</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>hidden md:block</strong></p></details></li><li><p><strong>ماذا تفيد @container؟</strong></p><ul><li>جعل المكون يتجاوب مع عرض حاويته</li><li>تغيير لون الصفحة</li><li>إنشاء مكتبة</li><li>تحميل خطوط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>جعل المكون يتجاوب مع عرض حاويته</strong></p></details></li><li><p><strong>ماذا تفعل max-md:hidden؟</strong></p><ul><li>تخفي العنصر على الشاشات الأصغر من md</li><li>تخفيه من md فما فوق</li><li>تخفيه دائماً</li><li>تخفيه عند hover</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تخفي العنصر على الشاشات الأصغر من md</strong></p><p>البادئة max- تعمل أسفل النقطة المحددة.</p></details></li><li><p><strong>الشاشة 500px والفئات text-sm md:text-lg. ما حجم الخط؟</strong></p><ul><li>text-lg</li><li>text-sm</li><li>text-base</li><li>text-md</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>text-sm</strong></p><p>md لا تبدأ إلا عند 768px فتبقى الفئة الأساسية.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-11">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-11">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/tailwind-learning/lessons/tw-10.html"><small>الدرس السابق</small><strong>الخلفيات والتدرجات والصور</strong></a>
         <a rel="next" href="/tailwind-learning/lessons/tw-12.html"><small>الدرس التالي</small><strong>الحالات: hover و focus و active و disabled</strong></a>
       </nav>
       <p class="lp-all"><a href="/tailwind-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

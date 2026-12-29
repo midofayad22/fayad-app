@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Bootstrap 5"><a href="/en/bootstrap-learning/lessons/index.html">Lessons</a><a href="/bootstrap-learning/lessons/bs-18.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Bootstrap 5"><a href="/bootstrap-learning/lessons/bs-18.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/bootstrap-learning/lessons/index.html">Bootstrap 5</a></nav>
       <p class="lp-eyebrow">Lesson 18 of 20</p>
       <h1 class="lp-h1">Tooltips, Popovers, and Toasts</h1>
       <p class="lp-lead">The components that need JavaScript initialization, and how to enable them.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/bootstrap-learning/bootstrap-learning.html#lesson-18">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/bootstrap-learning/bootstrap-learning.html#lesson-18">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <div lang="en" dir="ltr"><article class="content-card"><h2>Why do they need initialization?</h2><p>Tooltips and Popovers don't work automatically for performance reasons, so they must be created: <code>new bootstrap.Tooltip(el)</code> (or for all elements with <code>data-bs-toggle="tooltip"</code>). The same goes for Toast: <code>new bootstrap.Toast(el).show()</code>.</p></article><article class="content-card"><h2>Accessibility</h2><p>A Tooltip isn't easily shown to touch users, and essential information must not be placed only in it. Use it as a helper, not as the main content.</p></article></div>
 <article class="body-card key-card"><p>Enable Tooltips/Popovers/Toasts manually, and don't put critical information in them.</p></article>
@@ -83,12 +83,14 @@ bootstrap.Toast.getOrCreateInstance(document.getElementById('liveToast')).show()
 </article>
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>Why don't Tooltips work without JavaScript code?</strong></p><ul><li>Because they need explicit initialization for performance reasons</li><li>Because they were removed</li><li>Because they need the internet</li><li>Because they are for printers</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Because they need explicit initialization for performance reasons</strong></p></details></li><li><p><strong>Which function shows a Toast?</strong></p><ul><li>bootstrap.Toast(el).show()</li><li>toast.open()</li><li>el.showToast()</li><li>alert(el)</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>bootstrap.Toast(el).show()</strong></p></details></li><li><p><strong>What is the main caveat about using a Tooltip?</strong></p><ul><li>Don't put essential information in it because it is hard to reach on touch devices</li><li>It slows down the network</li><li>It cancels the form</li><li>It needs a license</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Don't put essential information in it because it is hard to reach on touch devices</strong></p></details></li><li><p><strong>How do you enable all Tooltips on the page?</strong></p><ul><li>Select elements with data-bs-toggle=&quot;tooltip&quot; and create new bootstrap.Tooltip for each</li><li>Just add the tooltip class</li><li>Nothing is needed</li><li>Call bootstrap.Modal</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Select elements with data-bs-toggle=&quot;tooltip&quot; and create new bootstrap.Tooltip for each</strong></p><p>The attribute alone is not enough; a Tooltip object must be created per element.</p></details></li><li><p><strong>Putting the password rules only inside a Tooltip. What is the problem?</strong></p><ul><li>The Tooltip slows the server</li><li>Tooltips do not support text</li><li>Touch users may not be able to reach it</li><li>It blocks form submission</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Touch users may not be able to reach it</strong></p><p>A Tooltip is only a helper; essential info must appear in the page itself.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/bootstrap-learning/bootstrap-learning.html#lesson-18">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/bootstrap-learning/bootstrap-learning.html#lesson-18">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/bootstrap-learning/lessons/bs-17.html"><small>Previous lesson</small><strong>Collapse, Accordion, and Dropdown</strong></a>
         <a rel="next" href="/en/bootstrap-learning/lessons/bs-19.html"><small>Next lesson</small><strong>Dark Mode, RTL, and Customization with CSS Variables</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/bootstrap-learning/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript"><a href="/javascript-learning/lessons/index.html">الدروس</a><a href="/en/javascript-learning/lessons/js-19.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript"><a href="/en/javascript-learning/lessons/js-19.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/javascript-learning/lessons/index.html">JavaScript</a></nav>
       <p class="lp-eyebrow">الدرس 19 من 25</p>
       <h1 class="lp-h1">Destructuring</h1>
       <p class="lp-lead">تعلّم كيف تستخرج القيم من Arrays وObjects بطريقة مختصرة ومنظمة.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-19">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-19">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="example-card">
 <div class="example-header">
@@ -82,12 +82,14 @@ name + " - " + age;</code></pre>
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما فائدة Destructuring؟</strong></p><ul><li>استخراج القيم بسهولة من Objects وArrays</li><li>إنشاء CSS</li><li>إنشاء HTML</li><li>تشغيل المتصفح</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>استخراج القيم بسهولة من Objects وArrays</strong></p></details></li><li><p><strong>أي صيغة تستخدم Destructuring من Object؟</strong></p><ul><li>const { name } = user;</li><li>const name = { user };</li><li>const [name] = user;</li><li>destructure(user)</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>const { name } = user;</strong></p></details></li><li><p><strong>هل يمكن استخدام Destructuring مع Arrays؟</strong></p><ul><li>نعم</li><li>لا</li><li>فقط مع CSS</li><li>فقط مع Functions</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>نعم</strong></p></details></li><li><p><strong>ما ناتج الكود؟ const [x, y = 5] = [1]; const { name, age = 30 } = { name: &quot;Z&quot; }; console.log(x, y, name, age);</strong></p><ul><li>1 undefined Z undefined</li><li>1 5 Z 30</li><li>1 5 Z undefined</li><li>خطأ لأن المصفوفة أقصر من المتغيرات</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>1 5 Z 30</strong></p><p>القيم الافتراضية في destructuring تُستخدم عندما تكون القيمة المقابلة undefined أو غير موجودة. لذلك y تصبح 5 و age تصبح 30.</p></details></li><li><p><strong>ما الذي تفعله هذه العبارة؟ [a, b] = [b, a];</strong></p><ul><li>تنسخ a إلى b فقط</li><li>تبدّل قيمتي المتغيرين دون متغير مؤقت</li><li>ترمي خطأ لأن المصفوفة لا تُسند</li><li>تنشئ مصفوفة جديدة فقط دون تغيير المتغيرات</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تبدّل قيمتي المتغيرين دون متغير مؤقت</strong></p><p>الطرف الأيمن يبني مصفوفة بالقيم الحالية أولاً، ثم يفككها destructuring إلى a و b بالترتيب المعكوس. هكذا يتم التبديل دون متغير ثالث.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-19">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-19">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/javascript-learning/lessons/js-18.html"><small>الدرس السابق</small><strong>الأحداث Events</strong></a>
         <a rel="next" href="/javascript-learning/lessons/js-20.html"><small>الدرس التالي</small><strong>Spread و Rest</strong></a>
       </nav>
       <p class="lp-all"><a href="/javascript-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

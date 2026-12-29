@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Programming Basics"><a href="/en/fundamentals/programming-basics/lessons/index.html">Lessons</a><a href="/fundamentals/programming-basics/lessons/prg-25.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Programming Basics"><a href="/fundamentals/programming-basics/lessons/prg-25.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/fundamentals/programming-basics/lessons/index.html">Programming Basics</a></nav>
       <p class="lp-eyebrow">Lesson 25 of 31 · COMPILERS</p>
       <h1 class="lp-h1">How Languages Work: Compilers and Interpreters</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-25">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-25">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <!-- TOP BAR -->
 <!-- =================================================
@@ -146,12 +146,14 @@ NAVIGATION
 ================================================== -->
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What is the main difference between a compiler and an interpreter?</strong></p><ul><li>A compiler translates before running; an interpreter executes while reading</li><li>A compiler is cheaper</li><li>There is no difference</li><li>An interpreter needs no code</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>A compiler translates before running; an interpreter executes while reading</strong></p><p>This is the core difference, although modern implementations mix both.</p></details></li><li><p><strong>What runs bytecode?</strong></p><ul><li>A virtual machine</li><li>The hard disk</li><li>The keyboard</li><li>The screen</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>A virtual machine</strong></p><p>A virtual machine is a program that simulates a simple processor.</p></details></li><li><p><strong>Which stage splits the text into tokens?</strong></p><ul><li>The lexer</li><li>The parser</li><li>The linker</li><li>The debugger</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The lexer</strong></p><p>The lexical analyser is the first stage.</p></details></li><li><p><strong>What does the stack machine produce for push 4, push 5, mul?</strong></p><ul><li>20</li><li>9</li><li>45</li><li>1</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>20</strong></p><p>4 × 5 = 20.</p></details></li><li><p><strong>What is the stack machine's final result? push 10, push 3, push 2, mul, sub (sub subtracts the top item from the deeper one)</strong></p><ul><li>5</li><li>4</li><li>-4</li><li>60</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>4</strong></p><p>After the pushes the stack is [10,3,2]; mul replaces 3 and 2 with 6 giving [10,6]; then sub gives 10 - 6 = 4. Operand order matters because subtraction is not commutative.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-25">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-25">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/fundamentals/programming-basics/lessons/prg-24.html"><small>Previous lesson</small><strong>Programming Paradigms</strong></a>
         <a rel="next" href="/en/fundamentals/programming-basics/lessons/prg-26.html"><small>Next lesson</small><strong>The Tokenizer (Lexer)</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/fundamentals/programming-basics/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

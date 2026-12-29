@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="React"><a href="/react-learning/lessons/index.html">الدروس</a><a href="/en/react-learning/lessons/react-07.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="React"><a href="/en/react-learning/lessons/react-07.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/react-learning/lessons/index.html">React</a></nav>
       <p class="lp-eyebrow">الدرس 7 من 30</p>
       <h1 class="lp-h1">الأحداث Events</h1>
       <p class="lp-lead">تعلم كيف تتعامل React مع تفاعل المستخدم مثل الضغط والكتابة وإرسال النماذج.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-7">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-7">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <p>
@@ -86,12 +86,14 @@ return &lt;button onClick={handleClick}&gt;اضغط هنا&lt;/button&gt;;
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما الحدث المستخدم غالبًا عند الضغط على زر؟</strong></p><ul><li>onClick</li><li>onButton</li><li>buttonEvent</li><li>clickOnly</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>onClick</strong></p></details></li><li><p><strong>ماذا نمرر عادة إلى onClick؟</strong></p><ul><li>Function</li><li>CSS file</li><li>Database</li><li>HTML document</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>Function</strong></p></details></li><li><p><strong>ما الهدف من Events؟</strong></p><ul><li>التعامل مع تفاعل المستخدم</li><li>إنشاء قواعد البيانات</li><li>كتابة CSS</li><li>إزالة Components</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>التعامل مع تفاعل المستخدم</strong></p></details></li><li><p><strong>أي كتابة صحيحة لمعالج النقر؟</strong></p><ul><li>&lt;button click={handle}&gt;</li><li>&lt;button onClick={handle()}&gt;</li><li>&lt;button onClick={handle}&gt;</li><li>&lt;button onclick=handle&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;button onClick={handle}&gt;</strong></p><p>نمرر الدالة نفسها دون استدعائها، وإلا ستعمل أثناء الرسم.</p></details></li><li><p><strong>ماذا يعيد e.target.value في حدث onChange لحقل إدخال؟</strong></p><ul><li>النص الحالي في الحقل</li><li>اسم الصفحة</li><li>لون الحقل</li><li>لا شيء</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>النص الحالي في الحقل</strong></p><p>الحدث يحمل العنصر الذي أطلقه، وقيمته هي ما كتبه المستخدم.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-7">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-7">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/react-learning/lessons/react-06.html"><small>الدرس السابق</small><strong>State</strong></a>
         <a rel="next" href="/react-learning/lessons/react-08.html"><small>الدرس التالي</small><strong>العرض الشرطي</strong></a>
       </nav>
       <p class="lp-all"><a href="/react-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

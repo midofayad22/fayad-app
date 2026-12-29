@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Vue.js"><a href="/en/vue-learning/lessons/index.html">Lessons</a><a href="/vue-learning/lessons/vue-17.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Vue.js"><a href="/vue-learning/lessons/vue-17.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/vue-learning/lessons/index.html">Vue.js</a></nav>
       <p class="lp-eyebrow">Lesson 17 of 22</p>
       <h1 class="lp-h1">ref and reactive</h1>
       <p class="lp-lead">Learn the key difference between ref and reactive and how to use them with reactive data.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-17">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-17">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <h2>ref and reactive</h2>
@@ -127,12 +127,14 @@ Inside the template, Vue automatically unwraps refs.
 const n = ref(0)
 n++</strong></p><ul><li>Nothing</li><li>n.value++ must be used in JavaScript</li><li>ref does not accept numbers</li><li>reactive must be used</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>n.value++ must be used in JavaScript</strong></p><p>ref wraps the value in an object, so in JavaScript you access it through .value.</p></details></li><li><p><strong>How do we display a ref named count in the template?</strong></p><ul><li>{{ count.value }}</li><li>{{ ref(count) }}</li><li>{{ count }}</li><li>{{ $count }}</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>{{ count }}</strong></p><p>The template unwraps refs automatically, so .value is not needed there.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-17">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-17">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/vue-learning/lessons/vue-16.html"><small>Previous lesson</small><strong>Composition API</strong></a>
         <a rel="next" href="/en/vue-learning/lessons/vue-18.html"><small>Next lesson</small><strong>watch</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/vue-learning/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

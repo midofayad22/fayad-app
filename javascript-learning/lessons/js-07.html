@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript"><a href="/javascript-learning/lessons/index.html">الدروس</a><a href="/en/javascript-learning/lessons/js-07.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript"><a href="/en/javascript-learning/lessons/js-07.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/javascript-learning/lessons/index.html">JavaScript</a></nav>
       <p class="lp-eyebrow">الدرس 7 من 25</p>
       <h1 class="lp-h1">الدوال Functions</h1>
       <p class="lp-lead">تعلّم كيف تنشئ دوال قابلة لإعادة الاستخدام لتنظيم الكود وتقليل التكرار.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-7">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-7">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="example-card">
 <div class="example-header">
@@ -79,12 +79,14 @@ document.getElementById("jsResult").textContent = greet();</code></pre>
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما هي الدالة؟</strong></p><ul><li>مجموعة قابلة لإعادة الاستخدام من التعليمات</li><li>عنصر HTML</li><li>خاصية CSS</li><li>نوع من الصور</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>مجموعة قابلة لإعادة الاستخدام من التعليمات</strong></p></details></li><li><p><strong>أي كلمة مفتاحية تُستخدم لتعريف Function تقليدية؟</strong></p><ul><li>function</li><li>def</li><li>method</li><li>func</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>function</strong></p></details></li><li><p><strong>كيف يتم استدعاء الدالة greet؟</strong></p><ul><li>greet()</li><li>call greet</li><li>run.greet</li><li>function.greet</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>greet()</strong></p></details></li><li><p><strong>ما ناتج console.log(typeof greet) إذا عُرّفت function greet() {}؟</strong></p><ul><li>string</li><li>undefined</li><li>object</li><li>function</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>function</strong></p><p>كتابة greet دون أقواس تشير إلى الدالة نفسها كقيمة ولا تستدعيها، ونوعها function. الاستدعاء يتطلب الأقواس greet().</p></details></li><li><p><strong>ماذا يحدث؟ sayHi(); function sayHi() { console.log(&quot;Hi&quot;); }</strong></p><ul><li>يطبع Hi لأن الدوال المعرّفة بـ function تُرفع كاملة</li><li>خطأ ReferenceError لأن الاستدعاء قبل التعريف</li><li>يطبع undefined</li><li>لا يطبع شيئاً ولا يحدث خطأ</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يطبع Hi لأن الدوال المعرّفة بـ function تُرفع كاملة</strong></p><p>تصريحات الدوال التقليدية تُرفع مع جسمها إلى أعلى النطاق، لذلك يمكن استدعاؤها قبل سطر تعريفها. هذا لا ينطبق على دالة مخزنة في const أو let.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-7">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-7">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/javascript-learning/lessons/js-06.html"><small>الدرس السابق</small><strong>الحلقات Loops</strong></a>
         <a rel="next" href="/javascript-learning/lessons/js-08.html"><small>الدرس التالي</small><strong>Parameters و Arguments</strong></a>
       </nav>
       <p class="lp-all"><a href="/javascript-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Advanced JavaScript"><a href="/en/advanced-javascript/lessons/index.html">Lessons</a><a href="/advanced-javascript/lessons/ajs-17.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Advanced JavaScript"><a href="/advanced-javascript/lessons/ajs-17.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/advanced-javascript/lessons/index.html">Advanced JavaScript</a></nav>
       <p class="lp-eyebrow">Lesson 17 of 22</p>
       <h1 class="lp-h1">Practical async/await Patterns</h1>
       <p class="lp-lead">Sequential versus parallel execution, retrying, timeouts, and correct error handling.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-17">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-17">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <div lang="en" dir="ltr"><article class="content-card"><h2>Sequential or Parallel?</h2><p>Using <code>await</code> inside a loop runs operations one after another. If they are independent, start them all and then await them together with <code>Promise.all</code> to save time.</p></article><article class="content-card"><h2>Retry and Timeout</h2><p>Many network operations fail temporarily. Write a <code>retry</code> function with a set number of attempts, and a race against a timer to enforce a timeout.</p></article></div>
 <article class="body-card key-card"><p>Do not put await inside a loop if the operations are independent.</p></article>
@@ -97,12 +97,14 @@ timeout</pre></div></div>
 </article>
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>Why do we use Promise.all for independent operations?</strong></p><ul><li>To run them in parallel and reduce total time</li><li>To reduce the number of errors</li><li>Because it removes await</li><li>To encrypt them</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>To run them in parallel and reduce total time</strong></p></details></li><li><p><strong>How do we enforce a timeout on a promise?</strong></p><ul><li>Promise.race with a promise that rejects after the timeout</li><li>setTimeout only</li><li>console.log</li><li>typeof</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Promise.race with a promise that rejects after the timeout</strong></p></details></li><li><p><strong>What is the purpose of retry?</strong></p><ul><li>Retrying the operation on a temporary failure</li><li>Speeding up the browser</li><li>Deleting errors</li><li>Always creating a new Promise</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Retrying the operation on a temporary failure</strong></p></details></li><li><p><strong>What is the print order? [1, 2].forEach(async n =&gt; { await null; console.log(n); }); console.log(&quot;end&quot;);</strong></p><ul><li>1, 2, end</li><li>end, 1, 2</li><li>end only</li><li>1, end, 2</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>end, 1, 2</strong></p><p>forEach does not wait for the promises returned by async callbacks, so it finishes immediately and end prints first. For real waiting use for...of with await, or Promise.all with map.</p></details></li><li><p><strong>What does this code print? async function f() { try { return Promise.reject(new Error(&quot;x&quot;)); } catch { return &quot;caught&quot;; } } f().catch(e =&gt; console.log(e.message));</strong></p><ul><li>caught</li><li>x</li><li>Nothing</li><li>undefined</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>x</strong></p><p>return without await hands the rejected promise outward before try can catch it, so the inner catch never runs. With return await the catch would handle it and caught would print.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-17">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-17">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/advanced-javascript/lessons/ajs-16.html"><small>Previous lesson</small><strong>Promise.all, allSettled, race, and any</strong></a>
         <a rel="next" href="/en/advanced-javascript/lessons/ajs-18.html"><small>Next lesson</small><strong>AbortController and Async Iterators</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/advanced-javascript/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

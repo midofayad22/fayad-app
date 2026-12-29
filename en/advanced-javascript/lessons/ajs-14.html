@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Advanced JavaScript"><a href="/en/advanced-javascript/lessons/index.html">Lessons</a><a href="/advanced-javascript/lessons/ajs-14.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Advanced JavaScript"><a href="/advanced-javascript/lessons/ajs-14.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/advanced-javascript/lessons/index.html">Advanced JavaScript</a></nav>
       <p class="lp-eyebrow">Lesson 14 of 22</p>
       <h1 class="lp-h1">Symbols and Tagged Templates</h1>
       <p class="lp-lead">Unique, collision-proof keys, and template strings you can process with a custom function.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-14">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-14">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <div lang="en" dir="ltr"><article class="content-card"><h2>Symbol</h2><p>Every <code>Symbol()</code> is a completely unique value. They work as property keys that do not collide with others and do not show up in <code>for...in</code> or <code>Object.keys</code>.</p></article><article class="content-card"><h2>Tagged Templates</h2><p>When you write <code>tag`text ${value}`</code>, the function <code>tag</code> is called with an array of the string parts followed by the values. They are used for escaping HTML, building safe queries, and custom languages.</p></article></div>
 <article class="body-card key-card"><p>Symbols are for unique keys, and tagged templates let you process interpolated values before building the string.</p></article>
@@ -85,12 +85,14 @@ false true
 </article>
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What distinguishes Symbol()?</strong></p><ul><li>Every call returns a unique value</li><li>It is a plain string</li><li>It always equals Symbol('a')</li><li>It is stored on the network</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Every call returns a unique value</strong></p></details></li><li><p><strong>What does the tag function receive as its first argument?</strong></p><ul><li>The array of string parts</li><li>The values only</li><li>A DOM object</li><li>The line number</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The array of string parts</strong></p></details></li><li><p><strong>Which use suits tagged templates?</strong></p><ul><li>Escaping HTML and building safe queries</li><li>Changing page colors</li><li>Downloading files</li><li>Compressing images</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Escaping HTML and building safe queries</strong></p></details></li><li><p><strong>What does this code print? const s = Symbol(); const o = { [s]: 1, a: 2 }; console.log(Object.keys(o), JSON.stringify(o));</strong></p><ul><li>[&quot;a&quot;] and {&quot;a&quot;:2}</li><li>[&quot;a&quot;, &quot;s&quot;] and {&quot;a&quot;:2,&quot;s&quot;:1}</li><li>[] and {}</li><li>[&quot;a&quot;] and {&quot;a&quot;:2,&quot;s&quot;:1}</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>[&quot;a&quot;] and {&quot;a&quot;:2}</strong></p><p>Symbol keys do not show in Object.keys or for...in, and JSON.stringify ignores them. So only the property a remains.</p></details></li><li><p><strong>What does this code print? function tag(strings, ...vals) { return strings.length + &quot;:&quot; + vals.join(&quot;-&quot;); } console.log(tag`a${1}b${2}c`);</strong></p><ul><li>2:1-2</li><li>3:1-2</li><li>5:1-2</li><li>3:12</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>3:1-2</strong></p><p>The template is split at each interpolation into the static strings &quot;a&quot;, &quot;b&quot; and &quot;c&quot;, which is 3 elements, and the values 1 and 2 arrive in the rest arguments. Joining with a dash gives 1-2.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-14">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-14">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/advanced-javascript/lessons/ajs-13.html"><small>Previous lesson</small><strong>Map, Set, WeakMap, and WeakRef</strong></a>
         <a rel="next" href="/en/advanced-javascript/lessons/ajs-15.html"><small>Next lesson</small><strong>The Event Loop: Microtasks and Macrotasks</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/advanced-javascript/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

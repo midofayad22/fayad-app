@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="React"><a href="/en/react-learning/lessons/index.html">Lessons</a><a href="/react-learning/lessons/react-29.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="React"><a href="/react-learning/lessons/react-29.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/react-learning/lessons/index.html">React</a></nav>
       <p class="lp-eyebrow">Lesson 29 of 30</p>
       <h1 class="lp-h1">React + APIs</h1>
       <p class="lp-lead">Connect React, State, Effects, and APIs to build apps that rely on real data.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-29">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-29">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <p>
@@ -83,12 +83,14 @@ fetch("/api/users")
 </article>
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What can an API provide to a React app?</strong></p><ul><li>External data</li><li>CSS only</li><li>HTML only</li><li>CSS images</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>External data</strong></p></details></li><li><p><strong>Where can data coming from an API be stored?</strong></p><ul><li>React State</li><li>CSS</li><li>HTML attribute</li><li>Class name only</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>React State</strong></p></details></li><li><p><strong>Which Hook is commonly used to perform a Fetch when a Component loads?</strong></p><ul><li>useEffect</li><li>useHTML</li><li>useCSS</li><li>useDatabase</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>useEffect</strong></p></details></li><li><p><strong>Why add [] in useEffect when fetching?</strong></p><ul><li>To change CSS</li><li>To fetch once when the component mounts</li><li>To fetch forever</li><li>To cancel the component</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>To fetch once when the component mounts</strong></p><p>Without it the effect runs after every render and can loop.</p></details></li><li><p><strong>Why can this loop forever? useEffect(() =&gt; { fetch(u).then(r=&gt;r.json()).then(setData); });</strong></p><ul><li>No dependency array, so it runs after each render and setData causes another</li><li>fetch is forbidden</li><li>json is wrong</li><li>No loop</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>No dependency array, so it runs after each render and setData causes another</strong></p><p>Add [] or the proper dependencies.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-29">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-29">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/react-learning/lessons/react-28.html"><small>Previous lesson</small><strong>Best Practices</strong></a>
         <a rel="next" href="/en/react-learning/lessons/react-30.html"><small>Next lesson</small><strong>The Final Project</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/react-learning/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

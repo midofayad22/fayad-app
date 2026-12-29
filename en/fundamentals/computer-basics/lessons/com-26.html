@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Computer Basics"><a href="/en/fundamentals/computer-basics/lessons/index.html">Lessons</a><a href="/fundamentals/computer-basics/lessons/com-26.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Computer Basics"><a href="/fundamentals/computer-basics/lessons/com-26.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/fundamentals/computer-basics/lessons/index.html">Computer Basics</a></nav>
       <p class="lp-eyebrow">Lesson 26 of 30</p>
       <h1 class="lp-h1">Drivers, Device Management and Interrupts</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-26">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-26">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <article class="lesson-card">
 <h2>Drivers, Device Management and Interrupts</h2>
@@ -95,12 +95,14 @@ lspci | head -5          # list PCI devices</code></pre></figure>
 <!-- Navigation -->
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>Where is a file name stored in Unix systems?</strong></p><ul><li>In the directory that maps it to an inode number</li><li>Inside the file content</li><li>In the CPU</li><li>On the screen</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>In the directory that maps it to an inode number</strong></p></details></li><li><p><strong>Why is deleting a huge file instant while copying it takes time?</strong></p><ul><li>Deleting erases every byte quickly</li><li>Deleting removes the directory entry and frees blocks without erasing content, while copying reads and writes every block</li><li>Copying deletes the original first</li><li>There is no difference</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Deleting removes the directory entry and frees blocks without erasing content, while copying reads and writes every block</strong></p><p>That is why a deleted file can sometimes be recovered before new data overwrites it.</p></details></li><li><p><strong>What is the benefit of journaling?</strong></p><ul><li>It compresses files</li><li>It logs an operation before doing it so the system can repair itself after a power cut</li><li>It encrypts the disk</li><li>It enlarges the disk</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It logs an operation before doing it so the system can repair itself after a power cut</strong></p><p>The system replays the log instead of scanning the whole disk.</p></details></li><li><p><strong>Why does copying a 6 GB file to a FAT32 flash drive fail?</strong></p><ul><li>FAT32 works only on macOS</li><li>FAT32 cannot hold a file over 4 GB</li><li>Flash drives do not support files</li><li>The file has no name</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>FAT32 cannot hold a file over 4 GB</strong></p><p>The size limit is a known FAT32 restriction; exFAT or NTFS solves it.</p></details></li><li><p><strong>Why should you safely eject a flash drive?</strong></p><ul><li>Because the system renames it</li><li>Because ejecting increases capacity</li><li>Because writes may be delayed in the cache and the file can be corrupted if pulled early</li><li>Because the drive would explode</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Because writes may be delayed in the cache and the file can be corrupted if pulled early</strong></p><p>The kernel writes to the page cache first and flushes later, and ejecting finishes that.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-26">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-26">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/fundamentals/computer-basics/lessons/com-25.html"><small>Previous lesson</small><strong>File Systems</strong></a>
         <a rel="next" href="/en/fundamentals/computer-basics/lessons/com-27.html"><small>Next lesson</small><strong>The Boot Process</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/fundamentals/computer-basics/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

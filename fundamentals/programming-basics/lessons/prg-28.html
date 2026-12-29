@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="أساسيات البرمجة"><a href="/fundamentals/programming-basics/lessons/index.html">الدروس</a><a href="/en/fundamentals/programming-basics/lessons/prg-28.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="أساسيات البرمجة"><a href="/en/fundamentals/programming-basics/lessons/prg-28.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/fundamentals/programming-basics/lessons/index.html">أساسيات البرمجة</a></nav>
       <p class="lp-eyebrow">الدرس 28 من 31</p>
       <h1 class="lp-h1">مشروع: لغة مصغّرة للحساب</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-28">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-28">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <!-- TOP BAR -->
 <!-- =================================================
@@ -156,12 +156,14 @@ NAVIGATION
 ================================================== -->
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما المراحل الثلاث لمفسّر الحساب؟</strong></p><ul><li>Tokenize ثم Parse ثم Evaluate</li><li>Print ثم Save ثم Delete</li><li>Read ثم Draw ثم Play</li><li>Compile ثم Ship ثم Sell</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>Tokenize ثم Parse ثم Evaluate</strong></p><p>نص ← رموز ← شجرة ← قيمة.</p></details></li><li><p><strong>لإضافة % أين تضعه في القواعد؟</strong></p><ul><li>في مستوى term مع * و/</li><li>في مستوى expression مع +</li><li>داخل الأرقام</li><li>خارج اللغة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>في مستوى term مع * و/</strong></p><p>للباقي أولوية الضرب والقسمة نفسها.</p></details></li><li><p><strong>ماذا يحدث لو أضفنا % إلى evaluate فقط؟</strong></p><ul><li>لن تُقرأ لأن Tokenizer لا يعرفها</li><li>تعمل تلقائيًا</li><li>يتعطل الحاسوب</li><li>تُحذف اللغة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لن تُقرأ لأن Tokenizer لا يعرفها</strong></p><p>المراحل مترابطة: الرمز يجب أن يمر بالمراحل الثلاث.</p></details></li><li><p><strong>ما ناتج calc(&quot;2 + 3 * (4 - 1)&quot;)؟</strong></p><ul><li>11</li><li>15</li><li>9</li><li>14</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>11</strong></p><p>(4 - 1) = 3 ثم 3 × 3 = 9 ثم 2 + 9 = 11.</p></details></li><li><p><strong>ما الذي يعيده calc(&quot;8 - 3 - 2&quot;) بالمحلل المكتوب بحلقة while في expression؟</strong></p><ul><li>3</li><li>7</li><li>-3</li><li>13</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>3</strong></p><p>الحلقة تبني الشجرة من اليسار: (8 - 3) - 2 = 3. لو بُنيت من اليمين لأصبحت 8 - (3 - 2) = 7 وهو خطأ لأن الطرح يُقرأ من اليسار.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-28">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-28">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/fundamentals/programming-basics/lessons/prg-27.html"><small>الدرس السابق</small><strong>المحلل النحوي Parser وشجرة AST</strong></a>
         <a rel="next" href="/fundamentals/programming-basics/lessons/prg-29.html"><small>الدرس التالي</small><strong>الأخطاء النحوية وتصحيحها</strong></a>
       </nav>
       <p class="lp-all"><a href="/fundamentals/programming-basics/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Programming Basics"><a href="/en/fundamentals/programming-basics/lessons/index.html">Lessons</a><a href="/fundamentals/programming-basics/lessons/prg-30.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Programming Basics"><a href="/fundamentals/programming-basics/lessons/prg-30.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/fundamentals/programming-basics/lessons/index.html">Programming Basics</a></nav>
       <p class="lp-eyebrow">Lesson 30 of 31 · INTERPRETER</p>
       <h1 class="lp-h1">The Interpreter: Environment, Variables and Statements</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-30">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-30">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <!-- TOP BAR -->
 <!-- =================================================
@@ -148,12 +148,14 @@ NAVIGATION
 ================================================== -->
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What is the environment for?</strong></p><ul><li>Storing variable names and values</li><li>Drawing the tree</li><li>Splitting the text</li><li>Only printing errors</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Storing variable names and values</strong></p><p>It is a map from name to value.</p></details></li><li><p><strong>Which of these is a statement?</strong></p><ul><li>let a = 5</li><li>2 + 3</li><li>(4)</li><li>7</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>let a = 5</strong></p><p>It does something (stores a value) rather than merely being a value.</p></details></li><li><p><strong>What kind of error is reading an undefined variable?</strong></p><ul><li>A runtime error</li><li>A lexical error</li><li>A syntax error</li><li>No error</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>A runtime error</strong></p><p>The code is valid, but the interpreter could not find the name.</p></details></li><li><p><strong>In what order is 3 * (2 + 4) evaluated on the tree?</strong></p><ul><li>Addition first, then multiplication</li><li>Multiplication then addition</li><li>Randomly</li><li>No order</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Addition first, then multiplication</strong></p><p>The deepest node is evaluated first.</p></details></li><li><p><strong>What does the FAY language print? let price = 20, then let qty = 3, then let total = price * qty - 10, then print total</strong></p><ul><li>50</li><li>10</li><li>30</li><li>60</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>50</strong></p><p>The environment stores price = 20 and qty = 3, then 20 * 3 = 60 is computed before the subtraction, so 60 - 10 = 50. Reading it as 20 * (3 - 10) would be wrong because multiplication binds tighter.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-30">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-30">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/fundamentals/programming-basics/lessons/prg-29.html"><small>Previous lesson</small><strong>Syntax Errors and Debugging a Parser</strong></a>
         <a rel="next" href="/en/fundamentals/programming-basics/lessons/prg-31.html"><small>Next lesson</small><strong>Final Project: The Complete FAY Language</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/fundamentals/programming-basics/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

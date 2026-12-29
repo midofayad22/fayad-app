@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="React"><a href="/en/react-learning/lessons/index.html">Lessons</a><a href="/react-learning/lessons/react-15.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="React"><a href="/react-learning/lessons/react-15.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/react-learning/lessons/index.html">React</a></nav>
       <p class="lp-eyebrow">Lesson 15 of 30</p>
       <h1 class="lp-h1">useRef</h1>
       <p class="lp-lead">Learn how to use useRef to keep a value or access a DOM element without causing a Re-render.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-15">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-15">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <p>
@@ -83,12 +83,14 @@ return &lt;input ref={inputRef} /&gt;;
 </article>
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What can useRef be used for?</strong></p><ul><li>Accessing DOM elements</li><li>Creating CSS only</li><li>Creating Database tables</li><li>Replacing JavaScript</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Accessing DOM elements</strong></p></details></li><li><p><strong>Where is the value stored in a ref?</strong></p><ul><li>current</li><li>valueOnly</li><li>state</li><li>data</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>current</strong></p></details></li><li><p><strong>Does changing ref.current cause a Re-render?</strong></p><ul><li>No</li><li>Yes, always</li><li>Only in CSS</li><li>Only in HTML</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>No</strong></p></details></li><li><p><strong>Which code focuses the input on click?</strong></p><ul><li>input.current = focus</li><li>inputRef.current.focus()</li><li>inputRef.focus()</li><li>useRef.focus()</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>inputRef.current.focus()</strong></p><p>The DOM element is reached through ref.current.</p></details></li><li><p><strong>Why does the new number not appear? ref.current += 1; return &lt;p&gt;{ref.current}&lt;/p&gt;;</strong></p><ul><li>Changing a ref does not trigger a re-render</li><li>ref is forbidden in JSX</li><li>The number must be text</li><li>p is wrong</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Changing a ref does not trigger a re-render</strong></p><p>For displayed changing values use state instead of a ref.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-15">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-15">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/react-learning/lessons/react-14.html"><small>Previous lesson</small><strong>useEffect</strong></a>
         <a rel="next" href="/en/react-learning/lessons/react-16.html"><small>Next lesson</small><strong>useContext</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/react-learning/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

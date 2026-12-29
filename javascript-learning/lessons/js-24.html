@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript"><a href="/javascript-learning/lessons/index.html">الدروس</a><a href="/en/javascript-learning/lessons/js-24.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript"><a href="/en/javascript-learning/lessons/js-24.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/javascript-learning/lessons/index.html">JavaScript</a></nav>
       <p class="lp-eyebrow">الدرس 24 من 25</p>
       <h1 class="lp-h1">Fetch API</h1>
       <p class="lp-lead">تعلّم كيف تستخدم Fetch API لإرسال طلبات HTTP والحصول على البيانات من Server أو API.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-24">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-24">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="example-card">
 <div class="example-header">
@@ -83,12 +83,14 @@ console.error(error);
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>فيما تستخدم fetch() غالبًا؟</strong></p><ul><li>إرسال طلبات والحصول على بيانات من Server</li><li>تغيير ألوان CSS</li><li>إنشاء HTML Tags</li><li>إنشاء صور</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>إرسال طلبات والحصول على بيانات من Server</strong></p></details></li><li><p><strong>ماذا تفعل response.json()؟</strong></p><ul><li>تحول Response إلى بيانات JSON قابلة للاستخدام</li><li>تحذف Response</li><li>ترسل CSS</li><li>تنشئ HTML</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تحول Response إلى بيانات JSON قابلة للاستخدام</strong></p></details></li><li><p><strong>هل fetch() مرتبطة بالتعامل مع الشبكة؟</strong></p><ul><li>نعم</li><li>لا</li><li>فقط مع CSS</li><li>فقط مع Arrays</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>نعم</strong></p></details></li><li><p><strong>ما المشكلة في هذا الكود؟ const data = fetch(url).json();</strong></p><ul><li>fetch تعيد promise لا يملك json()، والصحيح انتظار fetch ثم استدعاء json() على response</li><li>json() تعمل مع POST فقط</li><li>يجب إضافة new قبل fetch</li><li>url يجب أن يكون كائناً وليس نصاً</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>fetch تعيد promise لا يملك json()، والصحيح انتظار fetch ثم استدعاء json() على response</strong></p><p>fetch تعيد Promise وليس response مباشرة، ولذلك استدعاء json() عليه يرمي TypeError. نكتب const res = await fetch(url); const data = await res.json().</p></details></li><li><p><strong>يعيد الخادم الحالة 404 عند طلب fetch. ماذا يحدث للـ promise؟</strong></p><ul><li>يُرفض ويذهب إلى catch تلقائياً</li><li>يتحقق عادة ونفحص response.ok لاكتشاف الخطأ</li><li>يبقى معلقاً pending إلى الأبد</li><li>تعاد المحاولة تلقائياً</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يتحقق عادة ونفحص response.ok لاكتشاف الخطأ</strong></p><p>fetch ترفض الـ promise فقط عند فشل الشبكة نفسها، أما حالات HTTP مثل 404 و 500 فتصل كـ response عادي. لذلك نفحص response.ok أو status ونرمي الخطأ بأنفسنا.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-24">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-24">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/javascript-learning/lessons/js-23.html"><small>الدرس السابق</small><strong>Promises</strong></a>
         <a rel="next" href="/javascript-learning/lessons/js-25.html"><small>الدرس التالي</small><strong>معالجة الأخطاء</strong></a>
       </nav>
       <p class="lp-all"><a href="/javascript-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

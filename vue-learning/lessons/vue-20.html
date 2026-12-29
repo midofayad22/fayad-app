@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Vue.js"><a href="/vue-learning/lessons/index.html">الدروس</a><a href="/en/vue-learning/lessons/vue-20.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="Vue.js"><a href="/en/vue-learning/lessons/vue-20.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/vue-learning/lessons/index.html">Vue.js</a></nav>
       <p class="lp-eyebrow">الدرس 20 من 22</p>
       <h1 class="lp-h1">النماذج والتحقق</h1>
       <p class="lp-lead">تعلّم كيفية التعامل مع Forms وإضافة Validation بسيطة باستخدام Vue.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-20">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-20">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <h2>النماذج والتحقق</h2>
@@ -128,12 +128,14 @@ alert("تم الإرسال");
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما فائدة Validation في Forms؟</strong></p><ul><li>التأكد من صحة البيانات قبل استخدامها</li><li>إنشاء CSS</li><li>إنشاء Components</li><li>تغيير لون المتصفح</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>التأكد من صحة البيانات قبل استخدامها</strong></p></details></li><li><p><strong>ما الذي يمكن استخدامه لربط Input بالبيانات؟</strong></p><ul><li>v-model</li><li>v-route</li><li>v-check-only</li><li>v-input-data</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>v-model</strong></p></details></li><li><p><strong>ماذا تفعل .prevent مع submit؟</strong></p><ul><li>تمنع السلوك الافتراضي للمتصفح</li><li>تحذف Form</li><li>تنشئ Component</li><li>تغلق الصفحة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تمنع السلوك الافتراضي للمتصفح</strong></p></details></li><li><p><strong>ما فائدة @submit.prevent على النموذج؟</strong></p><ul><li>يمنع إعادة تحميل الصفحة ويسمح لدالتنا بمعالجة الإرسال</li><li>يحذف الحقول</li><li>يمنع كتابة أي بيانات</li><li>يرسل النموذج مرتين</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يمنع إعادة تحميل الصفحة ويسمح لدالتنا بمعالجة الإرسال</strong></p><p>بدون prevent يعيد المتصفح تحميل الصفحة قبل أن نتحقق من البيانات.</p></details></li><li><p><strong>أي شرط تحقق مناسب لمنع إرسال بريد فارغ؟</strong></p><ul><li>if (email) send()</li><li>if (!email) { error = 'Required'; return }</li><li>email = ''</li><li>if (email === email) send()</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>if (!email) { error = 'Required'; return }</strong></p><p>نفحص القيمة، وإذا كانت فارغة نعرض رسالة خطأ ونوقف الإرسال بـ return.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-20">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-20">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/vue-learning/lessons/vue-19.html"><small>الدرس السابق</small><strong>Lifecycle Hooks</strong></a>
         <a rel="next" href="/vue-learning/lessons/vue-21.html"><small>الدرس التالي</small><strong>Vue Router</strong></a>
       </nav>
       <p class="lp-all"><a href="/vue-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

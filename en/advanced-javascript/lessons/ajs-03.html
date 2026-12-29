@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Advanced JavaScript"><a href="/en/advanced-javascript/lessons/index.html">Lessons</a><a href="/advanced-javascript/lessons/ajs-03.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Advanced JavaScript"><a href="/advanced-javascript/lessons/ajs-03.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/advanced-javascript/lessons/index.html">Advanced JavaScript</a></nav>
       <p class="lp-eyebrow">Lesson 3 of 22</p>
       <h1 class="lp-h1">this and call / apply / bind</h1>
       <p class="lp-lead">The rules that determine the value of this in each case, and how to control it manually.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-3">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-3">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <div lang="en" dir="ltr"><article class="content-card"><h2>The Rules</h2><p>The value of <code>this</code> is determined at <strong>call time</strong>, not at definition time (except for arrow functions):</p><ol><li><code>obj.method()</code>: this is <code>obj</code>.</li><li>A plain call <code>fn()</code>: <code>undefined</code> in strict mode.</li><li><code>new F()</code>: the new object.</li><li><code>call / apply / bind</code>: the value you specify.</li><li>An arrow function: inherits this from the surrounding scope.</li></ol></article></div>
 <article class="body-card key-card"><p>An arrow function has no this of its own, and bind returns a new function with this fixed.</p></article>
@@ -98,12 +98,14 @@ Yo, Zain</pre></div></div>
 </article>
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>When is the value of this determined in regular functions?</strong></p><ul><li>At call time</li><li>At definition time</li><li>At page load time</li><li>At save time</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>At call time</strong></p></details></li><li><p><strong>What is the difference between call and apply?</strong></p><ul><li>call takes arguments separately and apply takes them in an array</li><li>No difference</li><li>apply is always faster</li><li>call is for objects only</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>call takes arguments separately and apply takes them in an array</strong></p></details></li><li><p><strong>What does bind return?</strong></p><ul><li>A new function with this fixed</li><li>The result of the function</li><li>undefined</li><li>An empty object</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>A new function with this fixed</strong></p></details></li><li><p><strong>What does this code print? function f() { return this.n; } const b = f.bind({ n: 1 }); console.log(b.call({ n: 2 }));</strong></p><ul><li>2</li><li>1</li><li>undefined</li><li>An error</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>1</strong></p><p>The function returned by bind has this fixed permanently, and a later call, apply or bind cannot change it. So the result stays 1.</p></details></li><li><p><strong>What does this code print? const o = { n: 1, f() { return [1].map(() =&gt; this.n); } }; console.log(o.f());</strong></p><ul><li>[undefined]</li><li>A TypeError</li><li>[1]</li><li>[0]</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>[1]</strong></p><p>An arrow function has no own this and inherits it from the enclosing f, which is o in the call o.f(). A regular function there would lose this inside map.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-3">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-3">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/advanced-javascript/lessons/ajs-02.html"><small>Previous lesson</small><strong>Closures</strong></a>
         <a rel="next" href="/en/advanced-javascript/lessons/ajs-04.html"><small>Next lesson</small><strong>Higher-Order Functions and Composition</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/advanced-javascript/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Angular"><a href="/angular-learning/lessons/index.html">الدروس</a><a href="/en/angular-learning/lessons/angular-29.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="Angular"><a href="/en/angular-learning/lessons/angular-29.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/angular-learning/lessons/index.html">Angular</a></nav>
       <p class="lp-eyebrow">الدرس 29 من 32</p>
       <h1 class="lp-h1">Standalone Components</h1>
       <p class="lp-lead">تعرف على الطريقة الحديثة لبناء Components في Angular بدون الاعتماد على NgModules التقليدية.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/angular-learning/angular-learning.html#lesson-29">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/angular-learning/angular-learning.html#lesson-29">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>يمكن للمكونات المستقلة تعريف Imports الخاصة بها والعمل بدون أن تكون معلنة داخل NgModule تقليدي. ويساعد هذا الأسلوب على تبسيط بنية المشروع ويُعد من الأجزاء الأساسية في Angular الحديث.</div></article>
 <article class="example-card">
@@ -70,12 +70,14 @@ export class HomeComponent {}</code></pre>
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا يعني standalone: true؟</strong></p><ul><li>يمكن للمكون العمل بدون NgModule تقليدي</li><li>المكون مكتوب باستخدام CSS فقط</li><li>المكون لا يستطيع استخدام Services</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يمكن للمكون العمل بدون NgModule تقليدي</strong></p></details></li><li><p><strong>ما هو الموضوع الرئيسي لهذا الدرس؟</strong></p><ul><li>Standalone Components</li><li>إدارة الحالة State Management</li><li>معمارية Angular</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>Standalone Components</strong></p></details></li><li><p><strong>أي عبارة تصف هذا الموضوع بشكل أفضل؟</strong></p><ul><li>يمكن للمكونات المستقلة تعريف Imports الخاصة بها والعمل بدون أن تكون معلنة داخل NgModule تقليدي. ويساعد هذا الأسلوب على تبسيط بنية المشروع ويُعد من الأجزاء الأساسية في Angular الحديث.</li><li>تتعلق State Management بالتحكم في البيانات المهمة داخل التطبيق والحفاظ على تزامن الواجهة معها. يمكن للتطبيقات الصغيرة استخدام Local Component State، بينما قد تحتاج التطبيقات الكبيرة إلى Shared Services أو Signals أو حلول مخصصة لإدارة الحالة.</li><li>تعتمد معمارية Angular الجيدة على فصل المسؤوليات. تركز Components على التفاعل مع الواجهة، بينما تتعامل Services مع المنطق المشترك والوصول إلى البيانات، ويتولى Routing عملية التنقل، بينما توفر APIs بيانات الـBackend. هذا الفصل يجعل التطبيق أسهل في الاختبار والصيانة والتوسع.</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يمكن للمكونات المستقلة تعريف Imports الخاصة بها والعمل بدون أن تكون معلنة داخل NgModule تقليدي. ويساعد هذا الأسلوب على تبسيط بنية المشروع ويُعد من الأجزاء الأساسية في Angular الحديث.</strong></p></details></li><li><p><strong>ما الهدف العملي من هذا الدرس؟</strong></p><ul><li>تعرف على الطريقة الحديثة لبناء Components في Angular بدون الاعتماد على NgModules التقليدية.</li><li>تعرف على كيفية إدارة البيانات المشتركة والمتغيرة داخل التطبيقات باستخدام أساليب Reactive State.</li><li>افهم كيف تعمل Components وServices وRouting وTemplates وState وAPIs معًا داخل التطبيق.</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تعرف على الطريقة الحديثة لبناء Components في Angular بدون الاعتماد على NgModules التقليدية.</strong></p></details></li><li><p><strong>أي مفهوم في Angular يرتبط مباشرة بهذا الدرس؟</strong></p><ul><li>Standalone Components</li><li>إدارة الحالة</li><li>معمارية Angular</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>Standalone Components</strong></p></details></li><li><p><strong>أي صيغة أو API ترتبط بشكل أكبر بهذا الدرس؟</strong></p><ul><li>standalone: true</li><li>state</li><li>feature-based architecture</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>standalone: true</strong></p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/angular-learning/angular-learning.html#lesson-29">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/angular-learning/angular-learning.html#lesson-29">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/angular-learning/lessons/angular-28.html"><small>الدرس السابق</small><strong>Signals</strong></a>
         <a rel="next" href="/angular-learning/lessons/angular-30.html"><small>الدرس التالي</small><strong>إدارة الحالة State Management</strong></a>
       </nav>
       <p class="lp-all"><a href="/angular-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

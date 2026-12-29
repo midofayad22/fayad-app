@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Vue.js"><a href="/en/vue-learning/lessons/index.html">Lessons</a><a href="/vue-learning/lessons/vue-09.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Vue.js"><a href="/vue-learning/lessons/vue-09.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/vue-learning/lessons/index.html">Vue.js</a></nav>
       <p class="lp-eyebrow">Lesson 9 of 22</p>
       <h1 class="lp-h1">v-for</h1>
       <p class="lp-lead">Learn how to display multiple elements from an Array using v-for.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-9">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-9">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <h2>v-for</h2>
@@ -120,12 +120,14 @@ where appropriate.
 items = ['A','B','C']
 &lt;li v-for=&quot;x in items&quot;&gt;{{ x }}&lt;/li&gt;</strong></p><ul><li>One li element</li><li>Three li elements showing A, B, and C</li><li>Nothing</li><li>An error</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Three li elements showing A, B, and C</strong></p><p>v-for repeats the element once for each item in the array.</p></details></li><li><p><strong>Why do we add :key when using v-for?</strong></p><ul><li>To help Vue track each item and update the list efficiently</li><li>To change the items' color</li><li>To prevent repeating items</li><li>It is required for {{ }} to work</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>To help Vue track each item and update the list efficiently</strong></p><p>A unique key lets Vue know which item changed and reuse the rest.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-9">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-9">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/vue-learning/lessons/vue-08.html"><small>Previous lesson</small><strong>v-if and v-else</strong></a>
         <a rel="next" href="/en/vue-learning/lessons/vue-10.html"><small>Next lesson</small><strong>v-on and Events</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/vue-learning/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

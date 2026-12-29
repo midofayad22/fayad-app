@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript"><a href="/javascript-learning/lessons/index.html">الدروس</a><a href="/en/javascript-learning/lessons/js-25.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript"><a href="/en/javascript-learning/lessons/js-25.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/javascript-learning/lessons/index.html">JavaScript</a></nav>
       <p class="lp-eyebrow">الدرس 25 من 25</p>
       <h1 class="lp-h1">معالجة الأخطاء</h1>
       <p class="lp-lead">تعلّم كيف تتعامل مع الأخطاء باستخدام try وcatch وfinally.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-25">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-25">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="example-card">
 <div class="example-header">
@@ -83,12 +83,14 @@ document.getElementById("jsResult").textContent =
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>أي Block تستخدم للتعامل مع الخطأ؟</strong></p><ul><li>catch</li><li>errorBlock</li><li>handle</li><li>exceptOnly</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>catch</strong></p></details></li><li><p><strong>أين نضع الكود الذي قد ينتج عنه خطأ؟</strong></p><ul><li>try</li><li>catch</li><li>finally</li><li>error</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>try</strong></p></details></li><li><p><strong>متى يمكن استخدام finally؟</strong></p><ul><li>لتنفيذ كود بعد انتهاء try/catch سواء حدث خطأ أم لا</li><li>فقط عند حدوث خطأ</li><li>فقط عند نجاح try</li><li>لإنشاء Function</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لتنفيذ كود بعد انتهاء try/catch سواء حدث خطأ أم لا</strong></p></details></li><li><p><strong>ماذا يطبع الكود؟ try { JSON.parse(&quot;{bad&quot;); } catch (e) { console.log(&quot;err&quot;); } finally { console.log(&quot;done&quot;); }</strong></p><ul><li>done فقط</li><li>err فقط</li><li>done ثم err</li><li>err ثم done</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>err ثم done</strong></p><p>JSON.parse يرمي خطأً لأن النص غير صالح، فينفذ catch ثم يعمل finally دائماً في النهاية. الترتيب إذاً err ثم done.</p></details></li><li><p><strong>ماذا يطبع الكود؟ function f() { try { return 1; } finally { console.log(&quot;f&quot;); } } console.log(f());</strong></p><ul><li>1 فقط</li><li>f ثم 1</li><li>1 ثم f</li><li>f فقط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>f ثم 1</strong></p><p>finally تعمل حتى مع وجود return داخل try، وتنفذ قبل أن تغادر الدالة. لذلك يطبع f أولاً ثم تُطبع القيمة المعادة 1.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-25">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-25">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/javascript-learning/lessons/js-24.html"><small>الدرس السابق</small><strong>Fetch API</strong></a>
         <span></span>
       </nav>
       <p class="lp-all"><a href="/javascript-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

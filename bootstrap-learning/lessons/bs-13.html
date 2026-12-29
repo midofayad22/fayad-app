@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Bootstrap 5"><a href="/bootstrap-learning/lessons/index.html">الدروس</a><a href="/en/bootstrap-learning/lessons/bs-13.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="Bootstrap 5"><a href="/en/bootstrap-learning/lessons/bs-13.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/bootstrap-learning/lessons/index.html">Bootstrap 5</a></nav>
       <p class="lp-eyebrow">الدرس 13 من 20</p>
       <h1 class="lp-h1">التحقق ومجموعات الإدخال والتسميات العائمة</h1>
       <p class="lp-lead">رسائل التحقق، وinput-group، وform-floating.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/bootstrap-learning/bootstrap-learning.html#lesson-13">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/bootstrap-learning/bootstrap-learning.html#lesson-13">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>التحقق</h2><p>أضف <code>novalidate</code> للنموذج و<code>needs-validation</code>، ثم عند الإرسال أضف <code>was-validated</code> ليظهر الأخضر/الأحمر حسب قواعد HTML (<code>required</code> و<code>type</code> و<code>minlength</code>). أو ضع <code>is-invalid</code>/<code>is-valid</code> يدويًا مع <code>.invalid-feedback</code>. التحقق من الخادم لا غنى عنه.</p></article><article class="content-card"><h2>مجموعات وتسميات</h2><p><code>.input-group</code> يدمج نصًا أو زرًا مع الحقل (<code>.input-group-text</code>). <code>.form-floating</code> يضع التسمية داخل الحقل وترتفع عند الكتابة (يجب أن يأتي الـ input قبل الـ label).</p></article></div>
 <article class="body-card key-card"><p>التحقق في المتصفح للتجربة فقط، تحقق دائمًا من الخادم أيضًا.</p></article>
@@ -80,12 +80,14 @@
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا تفعل was-validated؟</strong></p><ul><li>تفعّل تنسيق الصح والخطأ حسب حالة الحقول</li><li>ترسل النموذج</li><li>تحذف الحقول</li><li>تحفظ البيانات</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تفعّل تنسيق الصح والخطأ حسب حالة الحقول</strong></p></details></li><li><p><strong>لماذا نحتاج التحقق من الخادم رغم التحقق في المتصفح؟</strong></p><ul><li>لأن التحقق في المتصفح يمكن تجاوزه</li><li>لأن المتصفح لا يدعمه</li><li>للسرعة فقط</li><li>لا نحتاج</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لأن التحقق في المتصفح يمكن تجاوزه</strong></p></details></li><li><p><strong>ما الشرط في form-floating؟</strong></p><ul><li>أن يأتي input قبل label</li><li>أن يأتي label قبل input</li><li>وجود select فقط</li><li>عدم وجود placeholder</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>أن يأتي input قبل label</strong></p></details></li><li><p><strong>أي فئة تحمل الرمز @ بجانب حقل الإدخال داخل input-group؟</strong></p><ul><li>input-addon</li><li>form-text-box</li><li>group-label</li><li>input-group-text</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>input-group-text</strong></p><p>input-group-text ينسّق النص أو الأيقونة الملاصقة للحقل.</p></details></li><li><p><strong>كيف تُظهر رسالة خطأ حمراء يدوياً تحت حقل؟</strong></p><ul><li>is-invalid على الحقل و invalid-feedback للرسالة</li><li>text-error على الحقل</li><li>was-validated على الحقل وحده</li><li>alert-red بعد الحقل</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>is-invalid على الحقل و invalid-feedback للرسالة</strong></p><p>الفئة is-invalid تلوّن الحقل وتُظهر النص الموجود في invalid-feedback.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/bootstrap-learning/bootstrap-learning.html#lesson-13">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/bootstrap-learning/bootstrap-learning.html#lesson-13">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/bootstrap-learning/lessons/bs-12.html"><small>الدرس السابق</small><strong>النماذج Forms</strong></a>
         <a rel="next" href="/bootstrap-learning/lessons/bs-14.html"><small>الدرس التالي</small><strong>الجداول والقوائم</strong></a>
       </nav>
       <p class="lp-all"><a href="/bootstrap-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

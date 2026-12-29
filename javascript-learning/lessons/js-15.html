@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript"><a href="/javascript-learning/lessons/index.html">الدروس</a><a href="/en/javascript-learning/lessons/js-15.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript"><a href="/en/javascript-learning/lessons/js-15.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/javascript-learning/lessons/index.html">JavaScript</a></nav>
       <p class="lp-eyebrow">الدرس 15 من 25</p>
       <h1 class="lp-h1">مقدمة إلى DOM</h1>
       <p class="lp-lead">تعلّم كيف تمثل JavaScript صفحة HTML من خلال Document Object Model وكيف تتعامل معها.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-15">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-15">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="example-card">
 <div class="example-header">
@@ -79,12 +79,14 @@ title.textContent;</code></pre>
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا يعني DOM؟</strong></p><ul><li>Document Object Model</li><li>Data Object Method</li><li>Document Order Manager</li><li>Dynamic Object Module</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>Document Object Model</strong></p></details></li><li><p><strong>ما الذي يسمح DOM لـJavaScript بالتعامل معه؟</strong></p><ul><li>عناصر صفحة HTML</li><li>ملفات النظام فقط</li><li>كروت الشاشة</li><li>ملفات الصوت فقط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>عناصر صفحة HTML</strong></p></details></li><li><p><strong>من الذي ينشئ DOM عند تحميل صفحة HTML؟</strong></p><ul><li>المتصفح</li><li>CSS</li><li>قاعدة البيانات</li><li>المستخدم يدويًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>المتصفح</strong></p></details></li><li><p><strong>ماذا يحدث لملف HTML الأصلي عندما ينفذ JavaScript تعديلاً على عنصر في DOM؟</strong></p><ul><li>يتغير الملف على الخادم أيضاً</li><li>يتغير الملف المحفوظ على جهاز المستخدم</li><li>يتغير ما يعرضه المتصفح في الذاكرة فقط، وعند إعادة التحميل يعود كما كان</li><li>لا يتغير شيء لأن DOM للقراءة فقط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يتغير ما يعرضه المتصفح في الذاكرة فقط، وعند إعادة التحميل يعود كما كان</strong></p><p>DOM تمثيل حي في ذاكرة المتصفح لبنية الصفحة، وتعديله يغير العرض فقط. ملف HTML على الخادم لا يتأثر، ولذلك تضيع التغييرات عند إعادة تحميل الصفحة ما لم تُحفظ بطريقة أخرى.</p></details></li><li><p><strong>أي كائن هو نقطة البداية للوصول إلى عناصر الصفحة من JavaScript؟</strong></p><ul><li>window.html</li><li>document</li><li>console</li><li>navigator</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>document</strong></p><p>document يمثل الصفحة المحمّلة ويوفر طرق البحث عن العناصر مثل querySelector. console للتسجيل و navigator لمعلومات المتصفح، وليس لهما علاقة بعناصر الصفحة.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-15">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/javascript-learning/javascript-learning.html#lesson-15">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/javascript-learning/lessons/js-14.html"><small>الدرس السابق</small><strong>دوال الكائنات</strong></a>
         <a rel="next" href="/javascript-learning/lessons/js-16.html"><small>الدرس التالي</small><strong>اختيار العناصر</strong></a>
       </nav>
       <p class="lp-all"><a href="/javascript-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

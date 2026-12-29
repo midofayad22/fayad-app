@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/advanced-javascript/lessons/index.html">الدروس</a><a href="/en/advanced-javascript/lessons/ajs-20.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/en/advanced-javascript/lessons/ajs-20.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/advanced-javascript/lessons/index.html">JavaScript المتقدم</a></nav>
       <p class="lp-eyebrow">الدرس 20 من 22</p>
       <h1 class="lp-h1">التعابير النمطية المتقدمة</h1>
       <p class="lp-lead">المجموعات المسماة والنظر للأمام والخلف وmatchAll لاستخراج البيانات بدقة.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-20">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-20">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>أدوات حديثة</h2><ul><li>مجموعات مسماة: <code>(?&lt;year&gt;\d{4})</code>.</li><li>Lookahead <code>(?=...)</code> وLookbehind <code>(?&lt;=...)</code>.</li><li><code>matchAll</code> للحصول على كل النتائج مع المجموعات.</li><li>العلم <code>u</code> للتعامل الصحيح مع Unicode.</li></ul></article></div>
 <article class="body-card key-card"><p>المجموعات المسماة تجعل الـ regex مقروءًا، وmatchAll تتطلب العلم g.</p></article>
@@ -87,12 +87,14 @@ console.log("2026-03-09".replace(date, "$&lt;day&gt;/$&lt;month&gt;/$&lt;year&gt
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما فائدة المجموعات المسماة؟</strong></p><ul><li>الوصول للنتائج بالاسم بدل الأرقام</li><li>تسريع الصفحة</li><li>تشفير النص</li><li>تحويل النص لأرقام</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>الوصول للنتائج بالاسم بدل الأرقام</strong></p></details></li><li><p><strong>ماذا يشترط matchAll؟</strong></p><ul><li>العلم g</li><li>العلم i فقط</li><li>لا شرط</li><li>العلم y فقط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>العلم g</strong></p></details></li><li><p><strong>ماذا يفعل (?&lt;=\$)؟</strong></p><ul><li>يتحقق من وجود $ قبل الموضع دون استهلاكها</li><li>يطابق $ ويحذفها</li><li>يتحقق بعد الموضع</li><li>يعيد كل النص</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يتحقق من وجود $ قبل الموضع دون استهلاكها</strong></p></details></li><li><p><strong>ما ناتج الكود؟ console.log(&quot;[a][b]&quot;.match(/\[.*\]/)[0], &quot;[a][b]&quot;.match(/\[.*?\]/)[0]);</strong></p><ul><li>[a] و [a]</li><li>[a][b] و [a]</li><li>[a] و [a][b]</li><li>[a][b] و [a][b]</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>[a][b] و [a]</strong></p><p>الكمّ الجشع .* يلتقط أكبر نص ممكن حتى آخر ] فيعطي [a][b]. إضافة ? تجعله كسولاً فيتوقف عند أول ] ويعطي [a].</p></details></li><li><p><strong>ما ناتج console.log(&quot;10px 20em&quot;.match(/\d+(?=px)/)[0])؟</strong></p><ul><li>20</li><li>10px</li><li>10</li><li>null</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>10</strong></p><p>(?=px) هو lookahead يشترط أن يتبع الرقم النص px دون أن يلتقطه ضمن النتيجة. لذلك تُرجع المطابقة 10 فقط بدون px.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-20">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-20">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/advanced-javascript/lessons/ajs-19.html"><small>الدرس السابق</small><strong>أخطاء مخصصة واستراتيجيات المعالجة</strong></a>
         <a rel="next" href="/advanced-javascript/lessons/ajs-21.html"><small>الدرس التالي</small><strong>أنماط التصميم: Observer و Pub/Sub</strong></a>
       </nav>
       <p class="lp-all"><a href="/advanced-javascript/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

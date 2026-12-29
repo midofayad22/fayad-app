@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/advanced-javascript/lessons/index.html">الدروس</a><a href="/en/advanced-javascript/lessons/ajs-16.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/en/advanced-javascript/lessons/ajs-16.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/advanced-javascript/lessons/index.html">JavaScript المتقدم</a></nav>
       <p class="lp-eyebrow">الدرس 16 من 22</p>
       <h1 class="lp-h1">Promise.all و allSettled و race و any</h1>
       <p class="lp-lead">نسّق عدة عمليات لا متزامنة بالاستراتيجية الصحيحة لكل حالة.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-16">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-16">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>المقارنة</h2><ul><li><code>all</code>: تنتظر الجميع وتفشل عند أول فشل.</li><li><code>allSettled</code>: تنتظر الجميع وتعيد حالة كل واحد.</li><li><code>race</code>: أول واحد ينتهي (نجاحًا أو فشلًا).</li><li><code>any</code>: أول نجاح، وتفشل فقط إذا فشل الجميع.</li></ul></article></div>
 <article class="body-card key-card"><p>اختر all عندما تحتاج كل النتائج، وallSettled عندما يجوز أن يفشل بعضها.</p></article>
@@ -89,12 +89,14 @@ winner</pre></div></div>
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>أي دالة تفشل عند أول فشل؟</strong></p><ul><li>Promise.all</li><li>Promise.allSettled</li><li>Promise.any</li><li>لا شيء منها</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>Promise.all</strong></p></details></li><li><p><strong>أي دالة تعطيك حالة كل وعد مهما كان؟</strong></p><ul><li>Promise.allSettled</li><li>Promise.race</li><li>Promise.all</li><li>Promise.resolve</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>Promise.allSettled</strong></p></details></li><li><p><strong>ماذا تعيد Promise.any عند فشل الجميع؟</strong></p><ul><li>ترفض بـ AggregateError</li><li>تنجح بمصفوفة فارغة</li><li>تعيد undefined</li><li>تتجمد</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>ترفض بـ AggregateError</strong></p></details></li><li><p><strong>ما ناتج الكود؟ Promise.allSettled([Promise.resolve(1), Promise.reject(&quot;x&quot;)]).then(r =&gt; console.log(r.map(i =&gt; i.status)));</strong></p><ul><li>[&quot;fulfilled&quot;, &quot;rejected&quot;]</li><li>[&quot;fulfilled&quot;]</li><li>لا شيء، ويظهر خطأ غير معالج</li><li>[1, &quot;x&quot;]</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>[&quot;fulfilled&quot;, &quot;rejected&quot;]</strong></p><p>allSettled لا ترفض أبداً بسبب أحد العناصر، وتعيد كائناً لكل promise فيه status و value أو reason. لذلك يعمل then وتظهر الحالتان.</p></details></li><li><p><strong>promise يُرفض بعد 10ms وآخر يتحقق بعد 50ms. ما نتيجة Promise.race عليهما، وما نتيجة Promise.any؟</strong></p><ul><li>race تتحقق بنتيجة الثاني و any ترفض</li><li>race و any كلاهما يرفضان</li><li>race و any كلاهما يتحققان بنتيجة الثاني</li><li>race ترفض لأن الأول انتهى أولاً و any تتحقق بنتيجة الثاني</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>race ترفض لأن الأول انتهى أولاً و any تتحقق بنتيجة الثاني</strong></p><p>race تتبع أول promise ينتهي سواء بنجاح أو رفض، وهنا الرفض عند 10ms. any تتجاهل الرفض وتنتظر أول نجاح فتتحقق بالقيمة الثانية.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-16">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-16">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/advanced-javascript/lessons/ajs-15.html"><small>الدرس السابق</small><strong>حلقة الأحداث: Microtasks و Macrotasks</strong></a>
         <a rel="next" href="/advanced-javascript/lessons/ajs-17.html"><small>الدرس التالي</small><strong>أنماط async/await العملية</strong></a>
       </nav>
       <p class="lp-all"><a href="/advanced-javascript/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

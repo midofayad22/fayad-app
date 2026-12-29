@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Tailwind CSS"><a href="/tailwind-learning/lessons/index.html">الدروس</a><a href="/en/tailwind-learning/lessons/tw-16.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="Tailwind CSS"><a href="/en/tailwind-learning/lessons/tw-16.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/tailwind-learning/lessons/index.html">Tailwind CSS</a></nav>
       <p class="lp-eyebrow">الدرس 16 من 20</p>
       <h1 class="lp-h1">القيم الاعتباطية Arbitrary Values</h1>
       <p class="lp-lead">عندما لا يكفي المقياس الجاهز: w-[17rem] وbg-[#...] وخصائص كاملة.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-16">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-16">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>الأقواس المربعة</h2><p><code>w-[17rem]</code> <code>top-[117px]</code> <code>bg-[#0b6b78]</code> <code>grid-cols-[1fr_2fr]</code> (الشرطة السفلية تعني مسافة). للمتغيرات في v4: <code>w-(--sidebar-width)</code>.</p></article><article class="content-card"><h2>خصائص اعتباطية و variants</h2><p><code>[mask-type:luminance]</code> خاصية CSS كاملة. وvariants اعتباطية: <code>[&amp;&gt;p]:mt-2</code> و<code>[@media(min-width:900px)]:flex</code>. استخدمها باعتدال: إن تكررت القيمة فأضفها إلى <code>@theme</code>.</p></article></div>
 <article class="body-card key-card"><p>القيمة المتكررة مكانها @theme، والاعتباطية للحالات الاستثنائية.</p></article>
@@ -74,12 +74,14 @@
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا تعني الشرطة السفلية داخل grid-cols-[1fr_2fr]؟</strong></p><ul><li>مسافة بين القيمتين</li><li>نقص</li><li>تعليق</li><li>خطأ</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>مسافة بين القيمتين</strong></p></details></li><li><p><strong>متى تفضل @theme على القيم الاعتباطية؟</strong></p><ul><li>عندما تتكرر القيمة في أكثر من مكان</li><li>عندما تُستخدم مرة واحدة</li><li>عند كتابة نص</li><li>لا تفضّل أبدًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>عندما تتكرر القيمة في أكثر من مكان</strong></p></details></li><li><p><strong>ما صيغة استعمال متغير CSS في v4؟</strong></p><ul><li>w-(--my-var)</li><li>w-$my-var</li><li>w-@my-var</li><li>w-var</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>w-(--my-var)</strong></p></details></li><li><p><strong>ماذا تفعل الفئة w-[17rem]؟</strong></p><ul><li>تجعل العرض 17rem بالضبط</li><li>تجعل العرض 17 عنصراً</li><li>تضيف حشوة 17rem</li><li>ترفض القيمة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تجعل العرض 17rem بالضبط</strong></p><p>القوسان المربعان يقبلان أي قيمة CSS مباشرة.</p></details></li><li><p><strong>ماذا تفعل الفئة [&amp;&gt;p]:mt-2؟</strong></p><ul><li>تضيف هامشاً علوياً للفقرات الأبناء المباشرين</li><li>تضيف هامشاً للعنصر نفسه فقط</li><li>تحذف الفقرات</li><li>تخفي الفقرات</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تضيف هامشاً علوياً للفقرات الأبناء المباشرين</strong></p><p>المتغير العشوائي يكتب محدد CSS مخصصاً قبل الفئة.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-16">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-16">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/tailwind-learning/lessons/tw-15.html"><small>الدرس السابق</small><strong>الانتقالات والتحويلات والحركة</strong></a>
         <a rel="next" href="/tailwind-learning/lessons/tw-17.html"><small>الدرس التالي</small><strong>التخصيص بـ @theme</strong></a>
       </nav>
       <p class="lp-all"><a href="/tailwind-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

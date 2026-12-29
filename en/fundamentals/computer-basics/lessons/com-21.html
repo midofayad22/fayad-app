@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Computer Basics"><a href="/en/fundamentals/computer-basics/lessons/index.html">Lessons</a><a href="/fundamentals/computer-basics/lessons/com-21.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Computer Basics"><a href="/fundamentals/computer-basics/lessons/com-21.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/fundamentals/computer-basics/lessons/index.html">Computer Basics</a></nav>
       <p class="lp-eyebrow">Lesson 21 of 30</p>
       <h1 class="lp-h1">System Calls and the Shell</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-21">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-21">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <article class="lesson-card">
 <h2>System Calls and the Shell</h2>
@@ -98,12 +98,14 @@ close(3)                            = 0</code></pre></figure>
 <!-- Navigation -->
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>Where do ordinary applications run?</strong></p><ul><li>User Space with restricted privileges</li><li>Kernel Space with full privileges</li><li>Inside the CPU only</li><li>Inside the disk</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>User Space with restricted privileges</strong></p></details></li><li><p><strong>Why does a bug in the browser crash only the browser, while a bug in a device driver can bring down the whole system?</strong></p><ul><li>The browser runs in Kernel Space</li><li>The driver runs in User Space with no privileges</li><li>The browser is isolated in User Space while the driver runs with full privilege in the kernel</li><li>Both run with the same privileges</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The browser is isolated in User Space while the driver runs with full privilege in the kernel</strong></p><p>A fault in fully privileged space can corrupt memory and hardware, while an application fault only ends that process.</p></details></li><li><p><strong>Which kernel keeps only the minimum inside and runs other services as ordinary processes?</strong></p><ul><li>Monolithic kernel</li><li>Microkernel</li><li>No such type exists</li><li>A browser kernel</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Microkernel</strong></p><p>A microkernel such as MINIX or QNX is more isolated but slightly slower.</p></details></li><li><p><strong>Which statement confuses the kernel with the operating system?</strong></p><ul><li>The kernel is part of the operating system</li><li>Ubuntu is the Linux kernel plus libraries, tools and a desktop</li><li>The kernel is the entire operating system and nothing else</li><li>Strictly, Linux is only a kernel</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The kernel is the entire operating system and nothing else</strong></p><p>The kernel is part of the system, not all of it; libraries and tools belong too.</p></details></li><li><p><strong>What happens when an application in User Mode runs a sensitive instruction like changing memory tables?</strong></p><ul><li>It runs silently</li><li>The CPU refuses it and raises an exception handled by the OS</li><li>The computer reboots immediately</li><li>It is moved to disk</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The CPU refuses it and raises an exception handled by the OS</strong></p><p>The CPU itself enforces the mode split and blocks sensitive instructions outside kernel mode.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-21">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-21">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/fundamentals/computer-basics/lessons/com-20.html"><small>Previous lesson</small><strong>OS Architecture: Kernel, User Space and Kernel Space</strong></a>
         <a rel="next" href="/en/fundamentals/computer-basics/lessons/com-22.html"><small>Next lesson</small><strong>Processes and Threads</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/fundamentals/computer-basics/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="أساسيات البرمجة"><a href="/fundamentals/programming-basics/lessons/index.html">الدروس</a><a href="/en/fundamentals/programming-basics/lessons/prg-04.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="أساسيات البرمجة"><a href="/en/fundamentals/programming-basics/lessons/prg-04.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/fundamentals/programming-basics/lessons/index.html">أساسيات البرمجة</a></nav>
       <p class="lp-eyebrow">الدرس 4 من 31</p>
       <h1 class="lp-h1">الخوارزميات</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-4">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-4">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <!-- TOP BAR -->
 <!-- =================================================
@@ -135,12 +135,14 @@ NAVIGATION
 ================================================== -->
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما الذي تصفه الخوارزمية؟</strong></p><ul><li>لون الموقع</li><li>خطوات حل المشكلة</li><li>نوع الشاشة</li><li>حجم الملف</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>خطوات حل المشكلة</strong></p></details></li><li><p><strong>أي مما يلي يُعد خوارزمية صحيحة؟</strong></p><ul><li>كن حذراً عند عبور الشارع</li><li>انظر يساراً، ثم يميناً؛ إذا لم تكن هناك سيارات فاعبر، وإلا انتظر وأعد النظر</li><li>اعبر بأفضل طريقة ممكنة</li><li>فكر في الأمان</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>انظر يساراً، ثم يميناً؛ إذا لم تكن هناك سيارات فاعبر، وإلا انتظر وأعد النظر</strong></p><p>الخوارزمية خطوات محددة ومرتبة قابلة للتنفيذ وتنتهي بنتيجة. العبارات الأخرى نصائح غامضة لا يمكن تنفيذها حرفياً.</p></details></li><li><p><strong>الخوارزمية: ابدأ best بأول رقم، ثم لكل رقم آخر إذا كان أكبر من best فاجعله best. ما قيمة best للمدخل 4 و 11 و 7 و 11 و 2؟</strong></p><ul><li>4</li><li>7</li><li>22</li><li>11</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>11</strong></p><p>تبدأ best بـ 4 ثم تصبح 11 عند الرقم الثاني، ولا يتغير بعد ذلك لأن لا رقم أكبر من 11 (الثاني 11 ليس أكبر منه). الخطوة الأولى لا تعني أن أول رقم هو الأكبر.</p></details></li><li><p><strong>بدأنا بـ n = 5 وكررنا: أضف 1 إلى n حتى يصبح n سالباً. ما المشكلة في هذه الخوارزمية؟</strong></p><ul><li>لا تنتهي أبداً، فهي تخالف شرط أن تنتهي الخوارزمية بعد عدد محدود من الخطوات</li><li>تحتاج ذاكرة صغيرة جداً</li><li>الرقم 5 غير مسموح</li><li>الجمع غير مسموح في الخوارزميات</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لا تنتهي أبداً، فهي تخالف شرط أن تنتهي الخوارزمية بعد عدد محدود من الخطوات</strong></p><p>إضافة 1 تزيد n دائماً فلا يصل إلى قيمة سالبة، فتتكرر الخطوات بلا نهاية. الخوارزمية الصحيحة يجب أن تتوقف.</p></details></li><li><p><strong>للبحث عن اسم في قائمة مرتبة من 1000 اسم، لماذا البحث الثنائي أفضل من فحص الأسماء واحداً واحداً؟</strong></p><ul><li>لأنه يفحص نحو 10 أسماء فقط في أسوأ حالة بدل 1000، إذ يستبعد نصف القائمة كل مرة</li><li>لأنه يعمل مع القوائم غير المرتبة أيضاً</li><li>لأنه يخمّن مكان الاسم دون فحص</li><li>لأنه دائماً يجد الاسم من أول خطوة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لأنه يفحص نحو 10 أسماء فقط في أسوأ حالة بدل 1000، إذ يستبعد نصف القائمة كل مرة</strong></p><p>البحث الثنائي يقسم المساحة إلى النصف في كل خطوة، لذا 1000 تحتاج نحو 10 خطوات، لكنه يشترط أن تكون القائمة مرتبة. أما ادعاء أنه يعمل على القوائم غير المرتبة فخاطئ.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-4">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-4">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/fundamentals/programming-basics/lessons/prg-03.html"><small>الدرس السابق</small><strong>التفكير البرمجي</strong></a>
         <a rel="next" href="/fundamentals/programming-basics/lessons/prg-05.html"><small>الدرس التالي</small><strong>لغات البرمجة</strong></a>
       </nav>
       <p class="lp-all"><a href="/fundamentals/programming-basics/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="React"><a href="/react-learning/lessons/index.html">الدروس</a><a href="/en/react-learning/lessons/react-10.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="React"><a href="/en/react-learning/lessons/react-10.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/react-learning/lessons/index.html">React</a></nav>
       <p class="lp-eyebrow">الدرس 10 من 30</p>
       <h1 class="lp-h1">Forms</h1>
       <p class="lp-lead">تعلم كيفية التعامل مع حقول الإدخال والنماذج داخل تطبيقات React.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-10">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-10">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <p>
@@ -89,12 +89,14 @@ return (
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا تستخدم Forms لجمعه؟</strong></p><ul><li>بيانات المستخدم</li><li>ألوان CSS فقط</li><li>صور فقط</li><li>ملفات JavaScript فقط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>بيانات المستخدم</strong></p></details></li><li><p><strong>ما الحدث المستخدم غالبًا عند إرسال Form؟</strong></p><ul><li>onSubmit</li><li>onFormOnly</li><li>onSendCSS</li><li>submitHTML</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>onSubmit</strong></p></details></li><li><p><strong>ما معنى Controlled Component؟</strong></p><ul><li>قيمة الحقل يتم التحكم فيها من خلال React State</li><li>عنصر CSS</li><li>ملف HTML</li><li>قاعدة بيانات</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>قيمة الحقل يتم التحكم فيها من خلال React State</strong></p></details></li><li><p><strong>ما الذي يجعل حقل الإدخال Controlled؟</strong></p><ul><li>&lt;input value={name} onChange={e =&gt; setName(e.target.value)} /&gt;</li><li>&lt;input type=&quot;text&quot;&gt;</li><li>&lt;input id=&quot;name&quot;&gt;</li><li>&lt;input /&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;input value={name} onChange={e =&gt; setName(e.target.value)} /&gt;</strong></p><p>قيمة الحقل تأتي من state ويحدّثها onChange.</p></details></li><li><p><strong>لماذا نستدعي e.preventDefault() في onSubmit؟</strong></p><ul><li>لحذف النموذج</li><li>لتشفير البيانات</li><li>لتسريع الشبكة</li><li>لمنع إعادة تحميل الصفحة الافتراضية عند الإرسال</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لمنع إعادة تحميل الصفحة الافتراضية عند الإرسال</strong></p><p>بدونها يعيد المتصفح تحميل الصفحة ويضيع state.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-10">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-10">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/react-learning/lessons/react-09.html"><small>الدرس السابق</small><strong>Lists &amp; Keys</strong></a>
         <a rel="next" href="/react-learning/lessons/react-11.html"><small>الدرس التالي</small><strong>تركيب المكونات Component Composition</strong></a>
       </nav>
       <p class="lp-all"><a href="/react-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/advanced-javascript/lessons/index.html">الدروس</a><a href="/en/advanced-javascript/lessons/ajs-15.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/en/advanced-javascript/lessons/ajs-15.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/advanced-javascript/lessons/index.html">JavaScript المتقدم</a></nav>
       <p class="lp-eyebrow">الدرس 15 من 22</p>
       <h1 class="lp-h1">حلقة الأحداث: Microtasks و Macrotasks</h1>
       <p class="lp-lead">افهم ترتيب تنفيذ الكود المتزامن واللامتزامن بدقة.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-15">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-15">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>Call Stack وطوابير المهام</h2><p>JavaScript تنفذ على خيط واحد. الكود المتزامن يعمل أولًا على الـ Call Stack. عند فراغه تنفذ الـ Event Loop كل <strong>Microtasks</strong> (Promise.then وqueueMicrotask) ثم مهمة واحدة من <strong>Macrotasks</strong> (setTimeout وأحداث DOM) وتكرر.</p></article></div>
 <article class="body-card key-card"><p>Microtasks تنفذ كلها قبل أي Macrotask، حتى لو كان setTimeout بصفر.</p></article>
@@ -90,12 +90,14 @@ console.log("2b sync end");</code></pre>
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>أي شيء ينفذ أولًا بعد انتهاء الكود المتزامن؟</strong></p><ul><li>الـ Microtasks</li><li>setTimeout</li><li>أحداث الشبكة</li><li>لا شيء</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>الـ Microtasks</strong></p></details></li><li><p><strong>هل setTimeout(fn, 0) ينفذ فورًا؟</strong></p><ul><li>لا، يُجدول كـ Macrotask بعد الكود الحالي والـ Microtasks</li><li>نعم فورًا</li><li>لا ينفذ أبدًا</li><li>ينفذ قبل Promise</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لا، يُجدول كـ Macrotask بعد الكود الحالي والـ Microtasks</strong></p></details></li><li><p><strong>أين يستأنف الكود بعد await؟</strong></p><ul><li>كـ Microtask</li><li>كـ Macrotask</li><li>في خيط جديد</li><li>في الشبكة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>كـ Microtask</strong></p></details></li><li><p><strong>ما ترتيب الطباعة؟ console.log(&quot;1&quot;); setTimeout(() =&gt; console.log(&quot;2&quot;)); Promise.resolve().then(() =&gt; console.log(&quot;3&quot;)); console.log(&quot;4&quot;);</strong></p><ul><li>1 ثم 2 ثم 3 ثم 4</li><li>1 ثم 4 ثم 2 ثم 3</li><li>1 ثم 3 ثم 4 ثم 2</li><li>1 ثم 4 ثم 3 ثم 2</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>1 ثم 4 ثم 3 ثم 2</strong></p><p>الكود المتزامن يعمل أولاً فتُطبع 1 و 4، ثم تُفرغ طابور microtasks فتُطبع 3، وأخيراً تأتي macrotask الخاصة بالمؤقت فتُطبع 2.</p></details></li><li><p><strong>ما ترتيب الطباعة؟ async function f() { console.log(&quot;a&quot;); await null; console.log(&quot;b&quot;); } f(); console.log(&quot;c&quot;);</strong></p><ul><li>a ثم c ثم b</li><li>a ثم b ثم c</li><li>c ثم a ثم b</li><li>a ثم c فقط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>a ثم c ثم b</strong></p><p>الدالة async تعمل بشكل متزامن حتى أول await فتطبع a، ثم تتوقف ويعود التحكم للمستدعي فتُطبع c. الجزء بعد await يُجدول كـ microtask فيطبع b أخيراً.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-15">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-15">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/advanced-javascript/lessons/ajs-14.html"><small>الدرس السابق</small><strong>Symbols والـ Tagged Templates</strong></a>
         <a rel="next" href="/advanced-javascript/lessons/ajs-16.html"><small>الدرس التالي</small><strong>Promise.all و allSettled و race و any</strong></a>
       </nav>
       <p class="lp-all"><a href="/advanced-javascript/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

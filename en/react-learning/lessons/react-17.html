@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="React"><a href="/en/react-learning/lessons/index.html">Lessons</a><a href="/react-learning/lessons/react-17.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="React"><a href="/react-learning/lessons/react-17.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/react-learning/lessons/index.html">React</a></nav>
       <p class="lp-eyebrow">Lesson 17 of 30</p>
       <h1 class="lp-h1">Custom Hooks</h1>
       <p class="lp-lead">Learn how to create Custom Hooks to reuse React logic across multiple Components.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-17">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-17">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <p>
@@ -81,12 +81,14 @@ return `Hello ${name}`;
 </article>
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>Why do we create a Custom Hook?</strong></p><ul><li>To reuse Logic</li><li>To replace CSS</li><li>To create HTML</li><li>To create a Database</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>To reuse Logic</strong></p></details></li><li><p><strong>What does a Custom Hook name usually start with?</strong></p><ul><li>use</li><li>hook</li><li>react</li><li>custom</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>use</strong></p></details></li><li><p><strong>Can a Custom Hook use other Hooks?</strong></p><ul><li>Yes</li><li>No</li><li>Only CSS</li><li>Only HTML</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Yes</strong></p></details></li><li><p><strong>What does this Custom Hook return? function useCounter(){ const [n,setN]=useState(0); return [n,()=&gt;setN(n+1)]; }</strong></p><ul><li>A CSS file</li><li>A counter value and an incrementer</li><li>Nothing</li><li>A component</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>A counter value and an incrementer</strong></p><p>A custom hook wraps state and logic and hands them to the component.</p></details></li><li><p><strong>Two components call useCounter. Do they share the counter value?</strong></p><ul><li>Yes, always</li><li>No, each call gets its own state</li><li>Only on the same page</li><li>Only if they are siblings</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>No, each call gets its own state</strong></p><p>A hook shares logic, not the state itself.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-17">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-17">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/react-learning/lessons/react-16.html"><small>Previous lesson</small><strong>useContext</strong></a>
         <a rel="next" href="/en/react-learning/lessons/react-18.html"><small>Next lesson</small><strong>React Router</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/react-learning/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

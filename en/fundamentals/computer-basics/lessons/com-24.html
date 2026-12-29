@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Computer Basics"><a href="/en/fundamentals/computer-basics/lessons/index.html">Lessons</a><a href="/fundamentals/computer-basics/lessons/com-24.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Computer Basics"><a href="/fundamentals/computer-basics/lessons/com-24.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/fundamentals/computer-basics/lessons/index.html">Computer Basics</a></nav>
       <p class="lp-eyebrow">Lesson 24 of 30</p>
       <h1 class="lp-h1">Memory Management and Virtual Memory</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-24">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-24">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <article class="lesson-card">
 <h2>Memory Management and Virtual Memory</h2>
@@ -101,12 +101,14 @@ cat /proc/meminfo | head -5</code></pre></figure>
 <!-- Navigation -->
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What is a context switch?</strong></p><ul><li>Saving one process state and loading another onto the CPU</li><li>Changing the system language</li><li>Swapping the hard disk</li><li>Restarting the machine</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Saving one process state and loading another onto the CPU</strong></p></details></li><li><p><strong>Three processes arrive at 0 needing 8, 4 and 2 ms in that order under FCFS. What is the average wait?</strong></p><ul><li>2.67 ms</li><li>4.67 ms</li><li>6.67 ms</li><li>14 ms</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>6.67 ms</strong></p><p>Waits are 0, 8 and 12; the sum 20 divided by 3 is 6.67.</p></details></li><li><p><strong>What is the drawback of simple priority scheduling?</strong></p><ul><li>It gives no process any time</li><li>Low-priority processes may starve, fixed with aging</li><li>It always needs a single CPU</li><li>It removes context switching</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Low-priority processes may starve, fixed with aging</strong></p><p>High priorities always go first, so aging raises the priority of long-waiting processes.</p></details></li><li><p><strong>In Round Robin, what happens when the quantum ends and the process is not finished?</strong></p><ul><li>The process is terminated at once</li><li>It goes to the back of the queue and the next process gets its turn</li><li>It keeps the CPU forever</li><li>It is removed from memory</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>It goes to the back of the queue and the next process gets its turn</strong></p><p>Taking turns gives everyone a fair share, but a tiny quantum causes many switches.</p></details></li><li><p><strong>What does a context switch involve?</strong></p><ul><li>Saving the current process state and loading the next one's</li><li>Rebooting the computer</li><li>Copying the disk to RAM</li><li>Changing the system language</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Saving the current process state and loading the next one's</strong></p><p>Switching enables sharing but is not free; it costs time.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-24">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-24">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/fundamentals/computer-basics/lessons/com-23.html"><small>Previous lesson</small><strong>CPU Scheduling</strong></a>
         <a rel="next" href="/en/fundamentals/computer-basics/lessons/com-25.html"><small>Next lesson</small><strong>File Systems</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/fundamentals/computer-basics/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

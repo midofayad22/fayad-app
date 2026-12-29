@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/advanced-javascript/lessons/index.html">الدروس</a><a href="/en/advanced-javascript/lessons/ajs-18.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/en/advanced-javascript/lessons/ajs-18.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/advanced-javascript/lessons/index.html">JavaScript المتقدم</a></nav>
       <p class="lp-eyebrow">الدرس 18 من 22</p>
       <h1 class="lp-h1">AbortController والـ Async Iterators</h1>
       <p class="lp-lead">إلغاء العمليات الجارية وقراءة التدفقات اللامتزامنة بـ for await...of.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-18">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-18">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>إلغاء العمليات</h2><p><code>AbortController</code> ينتج <code>signal</code> تمرره إلى العملية (مثل fetch). استدعاء <code>abort()</code> يجعل العملية ترفض بخطأ <code>AbortError</code> وتتوقف.</p></article><article class="content-card"><h2>Async Iterators</h2><p>المولد اللامتزامن <code>async function*</code> ينتج قيمًا عبر الزمن، ونقرؤه بـ <code>for await...of</code>. مناسب للتدفقات والصفحات المتتابعة.</p></article></div>
 <article class="body-card key-card"><p>مرّر signal وتحقق منه، وتعامل مع الإلغاء كحالة عادية لا خطأ مفاجئ.</p></article>
@@ -97,12 +97,14 @@ console.log(all);
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ماذا ينتج AbortController؟</strong></p><ul><li>signal يمكن تمريره للعمليات</li><li>نافذة جديدة</li><li>ملفًا</li><li>خيطًا جديدًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>signal يمكن تمريره للعمليات</strong></p></details></li><li><p><strong>ما الذي يقرأ المولد اللامتزامن؟</strong></p><ul><li>for await...of</li><li>for...in</li><li>while فقط</li><li>switch</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>for await...of</strong></p></details></li><li><p><strong>ماذا تفعل عند إلغاء العملية؟</strong></p><ul><li>تتعامل مع AbortError كحالة متوقعة</li><li>تتجاهلها دائمًا</li><li>تعيد تحميل الصفحة</li><li>تحذف المتغيرات</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تتعامل مع AbortError كحالة متوقعة</strong></p></details></li><li><p><strong>ما الناتج؟ const c = new AbortController(); c.signal.addEventListener(&quot;abort&quot;, () =&gt; console.log(&quot;ab&quot;)); c.abort(); c.abort(); console.log(c.signal.aborted);</strong></p><ul><li>ab ثم ab ثم true</li><li>ab ثم true</li><li>true فقط</li><li>خطأ عند الاستدعاء الثاني</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>ab ثم true</strong></p><p>الإلغاء يحدث مرة واحدة فقط، والاستدعاءات التالية لـ abort لا تفعل شيئاً ولا تُطلق الحدث ثانية. وبعده تصبح signal.aborted تساوي true.</p></details></li><li><p><strong>ماذا يُطبع؟ async function* g() { try { yield 1; yield 2; } finally { console.log(&quot;cleanup&quot;); } } (async () =&gt; { for await (const x of g()) { console.log(x); break; } })();</strong></p><ul><li>1 فقط</li><li>1 ثم 2 ثم cleanup</li><li>1 ثم cleanup</li><li>cleanup ثم 1</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>1 ثم cleanup</strong></p><p>الخروج المبكر من for await بـ break يستدعي return للمولد، فتنفذ كتلة finally فتُطبع cleanup بعد 1. لذلك نضع التنظيف في finally ليعمل حتى عند التوقف المبكر.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-18">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-18">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/advanced-javascript/lessons/ajs-17.html"><small>الدرس السابق</small><strong>أنماط async/await العملية</strong></a>
         <a rel="next" href="/advanced-javascript/lessons/ajs-19.html"><small>الدرس التالي</small><strong>أخطاء مخصصة واستراتيجيات المعالجة</strong></a>
       </nav>
       <p class="lp-all"><a href="/advanced-javascript/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Vue.js"><a href="/vue-learning/lessons/index.html">الدروس</a><a href="/en/vue-learning/lessons/vue-07.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="Vue.js"><a href="/en/vue-learning/lessons/vue-07.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/vue-learning/lessons/index.html">Vue.js</a></nav>
       <p class="lp-eyebrow">الدرس 7 من 22</p>
       <h1 class="lp-h1">v-bind</h1>
       <p class="lp-lead">تعلّم كيف تربط خصائص HTML بالبيانات باستخدام v-bind.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-7">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-7">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <h2>v-bind</h2>
@@ -109,12 +109,14 @@ Vue تأخذ قيمة <code>imageUrl</code> وتضعها داخل Attribute
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما الاختصار الخاص بـ v-bind؟</strong></p><ul><li>:</li><li>@</li><li>#</li><li>$</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>:</strong></p></details></li><li><p><strong>ماذا يفعل v-bind؟</strong></p><ul><li>يربط Attribute ببيانات Vue</li><li>ينشئ قاعدة بيانات</li><li>يضيف JavaScript إلى النظام</li><li>يحذف العنصر</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>يربط Attribute ببيانات Vue</strong></p></details></li><li><p><strong>أي صيغة صحيحة لربط src؟</strong></p><ul><li>:src=&quot;imageUrl&quot;</li><li>@src=&quot;imageUrl&quot;</li><li>#src=&quot;imageUrl&quot;</li><li>$src=&quot;imageUrl&quot;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>:src=&quot;imageUrl&quot;</strong></p></details></li><li><p><strong>ما الخطأ في هذا السطر إذا أردنا ربط الصورة بالمتغير imgUrl؟
 &lt;img src=&quot;imgUrl&quot;&gt;</strong></p><ul><li>لا يوجد خطأ</li><li>يجب استخدام {{ imgUrl }} داخل src</li><li>ينقص الاختصار : فيصبح src نصاً ثابتاً</li><li>الصور لا تدعم الربط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>ينقص الاختصار : فيصبح src نصاً ثابتاً</strong></p><p>بدون v-bind أو : يُعامل imgUrl كنص حرفي، والصحيح :src=&quot;imgUrl&quot;.</p></details></li><li><p><strong>أي سطر يربط الخاصية disabled بالمتغير isLocked؟</strong></p><ul><li>&lt;button disabled=&quot;isLocked&quot;&gt;</li><li>&lt;button {{ disabled }}&gt;</li><li>&lt;button v-disabled=&quot;isLocked&quot;&gt;</li><li>&lt;button :disabled=&quot;isLocked&quot;&gt;</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>&lt;button :disabled=&quot;isLocked&quot;&gt;</strong></p><p>نستخدم :attr للربط بقيمة ديناميكية، وهنا يتعطل الزر عندما تكون isLocked صحيحة.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-7">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/vue-learning/vue-learning.html#lesson-7">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/vue-learning/lessons/vue-06.html"><small>الدرس السابق</small><strong>Computed Properties</strong></a>
         <a rel="next" href="/vue-learning/lessons/vue-08.html"><small>الدرس التالي</small><strong>v-if و v-else</strong></a>
       </nav>
       <p class="lp-all"><a href="/vue-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

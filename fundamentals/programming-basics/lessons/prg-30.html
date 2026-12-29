@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="أساسيات البرمجة"><a href="/fundamentals/programming-basics/lessons/index.html">الدروس</a><a href="/en/fundamentals/programming-basics/lessons/prg-30.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="أساسيات البرمجة"><a href="/en/fundamentals/programming-basics/lessons/prg-30.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/fundamentals/programming-basics/lessons/index.html">أساسيات البرمجة</a></nav>
       <p class="lp-eyebrow">الدرس 30 من 31</p>
       <h1 class="lp-h1">المفسّر: البيئة والمتغيرات والعبارات</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-30">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-30">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <!-- TOP BAR -->
 <!-- =================================================
@@ -148,12 +148,14 @@ NAVIGATION
 ================================================== -->
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما وظيفة البيئة Environment؟</strong></p><ul><li>حفظ أسماء المتغيرات وقيمها</li><li>رسم الشجرة</li><li>تقطيع النص</li><li>طباعة الأخطاء فقط</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>حفظ أسماء المتغيرات وقيمها</strong></p><p>هي خريطة من الاسم إلى القيمة.</p></details></li><li><p><strong>أي ما يلي عبارة Statement؟</strong></p><ul><li>let a = 5</li><li>2 + 3</li><li>(4)</li><li>7</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>let a = 5</strong></p><p>تفعل شيئًا (تخزّن قيمة) بدل أن تكون قيمة فقط.</p></details></li><li><p><strong>ما نوع الخطأ عند قراءة متغير لم يُعرَّف؟</strong></p><ul><li>وقت التشغيل</li><li>معجمي</li><li>نحوي</li><li>لا خطأ</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>وقت التشغيل</strong></p><p>الشيفرة صحيحة لغويًا لكن المفسّر لم يجد الاسم.</p></details></li><li><p><strong>بأي ترتيب يُقيَّم 3 * (2 + 4) على الشجرة؟</strong></p><ul><li>الجمع أولًا ثم الضرب</li><li>الضرب ثم الجمع</li><li>عشوائيًا</li><li>بلا ترتيب</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>الجمع أولًا ثم الضرب</strong></p><p>العقدة الأعمق تُقيَّم أولًا.</p></details></li><li><p><strong>ماذا تطبع لغة FAY؟ let price = 20 ثم let qty = 3 ثم let total = price * qty - 10 ثم print total</strong></p><ul><li>50</li><li>10</li><li>30</li><li>60</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>50</strong></p><p>البيئة تخزن price = 20 و qty = 3، ثم يُحسب 20 * 3 = 60 قبل الطرح، فـ 60 - 10 = 50. الناتج 10 يظهر لو طُرح 10 من qty أولاً (20 * (3 - 10) غير صحيح).</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-30">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/programming-basics/prg.html#lesson-30">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/fundamentals/programming-basics/lessons/prg-29.html"><small>الدرس السابق</small><strong>الأخطاء النحوية وتصحيحها</strong></a>
         <a rel="next" href="/fundamentals/programming-basics/lessons/prg-31.html"><small>الدرس التالي</small><strong>المشروع النهائي: لغة FAY كاملة</strong></a>
       </nav>
       <p class="lp-all"><a href="/fundamentals/programming-basics/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

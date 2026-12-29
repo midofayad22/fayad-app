@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Tailwind CSS"><a href="/tailwind-learning/lessons/index.html">الدروس</a><a href="/en/tailwind-learning/lessons/tw-08.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="Tailwind CSS"><a href="/en/tailwind-learning/lessons/tw-08.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/tailwind-learning/lessons/index.html">Tailwind CSS</a></nav>
       <p class="lp-eyebrow">الدرس 8 من 20</p>
       <h1 class="lp-h1">التموضع والـ container وترتيب الطبقات</h1>
       <p class="lp-lead">relative وabsolute وsticky وinset وz-index والتجاوز.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-8">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-8">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>Position</h2><p><code>relative</code> <code>absolute</code> <code>fixed</code> <code>sticky</code> مع <code>inset-0</code> <code>top-0</code> <code>start-0</code> <code>end-4</code> (المنطقية). العنصر المطلق يتمركز بالنسبة لأقرب أب <code>relative</code>.</p></article><article class="content-card"><h2>z-index والتجاوز</h2><p><code>z-10</code> <code>z-50</code> لترتيب الطبقات. <code>overflow-hidden</code> و<code>overflow-auto</code> لقص أو تمرير المحتوى. <code>container</code> يحدد أقصى عرض حسب النقطة الفاصلة، ويُستخدم عادة مع <code>mx-auto px-4</code>.</p></article></div>
 <article class="body-card key-card"><p>اجعل الأب relative قبل وضع عنصر absolute بداخله.</p></article>
@@ -74,12 +74,14 @@
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما الذي يجعل absolute يتمركز داخل الأب؟</strong></p><ul><li>أن يكون الأب relative</li><li>أن يكون الأب flex</li><li>وجود z-10</li><li>وجود gap</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>أن يكون الأب relative</strong></p></details></li><li><p><strong>ماذا تفعل inset-0؟</strong></p><ul><li>top/right/bottom/left = 0</li><li>تضيف حدودًا</li><li>تغير اللون</li><li>تخفي العنصر</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>top/right/bottom/left = 0</strong></p></details></li><li><p><strong>ما فائدة overflow-hidden مع rounded؟</strong></p><ul><li>قص المحتوى الخارج عن الزوايا الدائرية</li><li>تكبير الصورة</li><li>تحريك العنصر</li><li>تعطيل التمرير فقط دائمًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>قص المحتوى الخارج عن الزوايا الدائرية</strong></p></details></li><li><p><strong>ماذا تفعل الفئة container في Tailwind؟</strong></p><ul><li>تحدد أقصى عرض عند كل نقطة توقف</li><li>تمركز المحتوى تلقائياً</li><li>تضيف حشوة 1rem</li><li>تجعل العنصر position fixed</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تحدد أقصى عرض عند كل نقطة توقف</strong></p><p>لا تمركز بنفسها، فنضيف mx-auto و px-4.</p></details></li><li><p><strong>عنصران متداخلان z-10 و z-50. أيهما يظهر فوق الآخر؟</strong></p><ul><li>z-10</li><li>z-50</li><li>الاثنان بنفس المستوى</li><li>حسب ترتيب الأحرف</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>z-50</strong></p><p>الرقم الأعلى لـ z-index يظهر في الطبقة الأمامية.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-8">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/tailwind-learning/tailwind-learning.html#lesson-8">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/tailwind-learning/lessons/tw-07.html"><small>الدرس السابق</small><strong>Grid</strong></a>
         <a rel="next" href="/tailwind-learning/lessons/tw-09.html"><small>الدرس التالي</small><strong>الحدود والظلال والحلقات</strong></a>
       </nav>
       <p class="lp-all"><a href="/tailwind-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

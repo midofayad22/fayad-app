@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Computer Basics"><a href="/en/fundamentals/computer-basics/lessons/index.html">Lessons</a><a href="/fundamentals/computer-basics/lessons/com-28.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Computer Basics"><a href="/fundamentals/computer-basics/lessons/com-28.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/fundamentals/computer-basics/lessons/index.html">Computer Basics</a></nav>
       <p class="lp-eyebrow">Lesson 28 of 30</p>
       <h1 class="lp-h1">Users, Permissions and OS Security</h1>
       
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-28">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-28">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <article class="lesson-card">
 <h2>Users, Permissions and OS Security</h2>
@@ -99,12 +99,14 @@ chown sara:devs report.sh</code></pre></figure>
 <!-- Navigation -->
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>Which boot order is correct?</strong></p><ul><li>Firmware, then bootloader, then kernel</li><li>Kernel, then firmware, then bootloader</li><li>Bootloader, then firmware, then kernel</li><li>Desktop, then kernel</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Firmware, then bootloader, then kernel</strong></p></details></li><li><p><strong>After installing Windows after Linux, the Linux option vanished at startup. What is the likely explanation?</strong></p><ul><li>The disk burned out</li><li>The Windows installer replaced the bootloader with its own, which does not know Linux</li><li>The kernel was deleted from RAM</li><li>Linux expired</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The Windows installer replaced the bootloader with its own, which does not know Linux</strong></p><p>The fix is reinstalling GRUB or adding a Linux entry in the UEFI settings.</p></details></li><li><p><strong>What does Secure Boot in UEFI do?</strong></p><ul><li>Speeds up the internet</li><li>Verifies the bootloader signature before running it</li><li>Removes viruses automatically</li><li>Compresses the disk</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Verifies the bootloader signature before running it</strong></p><p>Old BIOS verifies nothing, while UEFI can block unsigned bootloaders.</p></details></li><li><p><strong>Which part loads the kernel into RAM?</strong></p><ul><li>POST</li><li>The power supply</li><li>The bootloader such as GRUB</li><li>The login screen</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>The bootloader such as GRUB</strong></p><p>The firmware finds the boot device and starts the bootloader, which loads the kernel.</p></details></li><li><p><strong>Which is the first process started after kernel initialisation on modern Linux?</strong></p><ul><li>systemd (init)</li><li>wininit</li><li>GRUB</li><li>POST</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>systemd (init)</strong></p><p>The first process starts the other services; wininit is the Windows counterpart.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-28">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/fundamentals/computer-basics/com.html#lesson-28">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/fundamentals/computer-basics/lessons/com-27.html"><small>Previous lesson</small><strong>The Boot Process</strong></a>
         <a rel="next" href="/en/fundamentals/computer-basics/lessons/com-29.html"><small>Next lesson</small><strong>Hands-on Lab: Linux and Windows</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/fundamentals/computer-basics/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

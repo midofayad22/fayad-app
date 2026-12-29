@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/advanced-javascript/lessons/index.html">الدروس</a><a href="/en/advanced-javascript/lessons/ajs-10.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/en/advanced-javascript/lessons/ajs-10.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/advanced-javascript/lessons/index.html">JavaScript المتقدم</a></nav>
       <p class="lp-eyebrow">الدرس 10 من 22</p>
       <h1 class="lp-h1">Proxy و Reflect</h1>
       <p class="lp-lead">اعترض العمليات على الكائنات لبناء التحقق والتسجيل والقيم الافتراضية.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-10">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-10">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>Proxy</h2><p><code>new Proxy(target, handler)</code> يغلف كائنًا ويعترض عمليات مثل <code>get</code> و<code>set</code> و<code>has</code> و<code>deleteProperty</code> عبر دوال تسمى <strong>traps</strong>.</p></article><article class="content-card"><h2>Reflect</h2><p><code>Reflect</code> يوفر نفس العمليات الافتراضية كدوال، فتستدعيها داخل الـ trap للحفاظ على السلوك الأصلي.</p></article></div>
 <article class="body-card key-card"><p>ارجع دائمًا بـ Reflect.set/get داخل الـ traps للحفاظ على السلوك الصحيح.</p></article>
@@ -97,12 +97,14 @@ age must be an integer
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما الـ trap؟</strong></p><ul><li>دالة في handler تعترض عملية على الكائن</li><li>نوع من الأخطاء</li><li>حلقة</li><li>مكتبة خارجية</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>دالة في handler تعترض عملية على الكائن</strong></p></details></li><li><p><strong>لماذا نستخدم Reflect داخل الـ traps؟</strong></p><ul><li>لتنفيذ السلوك الافتراضي بشكل صحيح</li><li>لإبطاء الكود</li><li>لتعطيل Proxy</li><li>لإنشاء كلاسات</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لتنفيذ السلوك الافتراضي بشكل صحيح</strong></p></details></li><li><p><strong>أي مما يلي استخدام مناسب للـ Proxy؟</strong></p><ul><li>التحقق من القيم وتسجيل التغييرات</li><li>تلوين الصفحة</li><li>تحميل الصور</li><li>تشفير كلمات المرور</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>التحقق من القيم وتسجيل التغييرات</strong></p></details></li><li><p><strong>ما ناتج الكود؟ const p = new Proxy({}, { set(t, k, v) { t[k] = v * 2; return true; } }); p.x = 5; console.log(p.x);</strong></p><ul><li>5</li><li>undefined</li><li>خطأ لأن set لا تعدل القيمة</li><li>10</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>10</strong></p><p>الـ trap المسمى set يعترض عملية الإسناد ويحدد ما يُخزّن في الهدف، فيخزن 10. القراءة p.x لا تملك trap فتمر إلى الهدف مباشرة.</p></details></li><li><p><strong>ما ناتج الكود؟ const p = new Proxy({}, { get: (t, k) =&gt; (k in t ? t[k] : 0) }); console.log(p.a, p.b + 1);</strong></p><ul><li>0 و 1</li><li>undefined و NaN</li><li>0 و NaN</li><li>0 و 0</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>0 و 1</strong></p><p>الـ trap المسمى get يعيد 0 لأي مفتاح غير موجود بدل undefined، فتكون p.a تساوي 0 و p.b + 1 تساوي 1. هذا يوضح كيف يغير Proxy سلوك القراءة.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-10">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-10">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/advanced-javascript/lessons/ajs-09.html"><small>الدرس السابق</small><strong>Property Descriptors والتجميد</strong></a>
         <a rel="next" href="/advanced-javascript/lessons/ajs-11.html"><small>الدرس التالي</small><strong>Iterators و Iterables</strong></a>
       </nav>
       <p class="lp-all"><a href="/advanced-javascript/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

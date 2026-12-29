@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">Skip to content</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="Advanced JavaScript"><a href="/en/advanced-javascript/lessons/index.html">Lessons</a><a href="/advanced-javascript/lessons/ajs-04.html" hreflang="ar" lang="ar">العربية</a></nav>
+      <nav class="lp-nav" aria-label="Advanced JavaScript"><a href="/advanced-javascript/lessons/ajs-04.html" hreflang="ar" lang="ar">العربية</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/en/advanced-javascript/lessons/index.html">Advanced JavaScript</a></nav>
       <p class="lp-eyebrow">Lesson 4 of 22</p>
       <h1 class="lp-h1">Higher-Order Functions and Composition</h1>
       <p class="lp-lead">Write functions that take functions and return them: Currying, Compose, and Pipe.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-4">Open the interactive lesson (editor + quiz + progress)</a><small>The exercise, quiz and progress tracking run on the interactive page.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-4">Start practising</a><small>Code editor, a short quiz and saved progress.</small></p>
       <div class="lp-body lesson-content">
 <div lang="en" dir="ltr"><article class="content-card"><h2>Higher-Order Functions</h2><p>A higher-order function takes a function as an argument or returns a function. <code>map</code>, <code>filter</code>, and <code>reduce</code> are well-known examples, and you can build your own tools.</p></article><article class="content-card"><h2>Currying and Composition</h2><p><strong>Currying</strong> converts a multi-argument function into a chain of single-argument functions. <strong>Pipe</strong> passes the result from one function to the next, from left to right.</p></article></div>
 <article class="body-card key-card"><p>Build small pure functions and then compose them instead of writing one huge function.</p></article>
@@ -89,12 +89,14 @@ advanced-js-course</pre></div></div>
 </article>
 <section class="lp-quiz"><h2>Test yourself</h2><ol><li><p><strong>What is a higher-order function?</strong></p><ul><li>A function that takes a function or returns a function</li><li>A function with more than 5 arguments</li><li>A function inside an object</li><li>An async function</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>A function that takes a function or returns a function</strong></p></details></li><li><p><strong>What is Currying?</strong></p><ul><li>Converting a multi-argument function into a sequence of single-argument functions</li><li>Copying functions</li><li>Deleting functions</li><li>Speeding up loops</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>Converting a multi-argument function into a sequence of single-argument functions</strong></p></details></li><li><p><strong>How does pipe differ from compose?</strong></p><ul><li>pipe goes left to right and compose goes right to left</li><li>There is no difference at all</li><li>pipe is for numbers only</li><li>compose does not exist</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>pipe goes left to right and compose goes right to left</strong></p></details></li><li><p><strong>What does this code print? const add = a =&gt; b =&gt; a + b; console.log([1, 2].map(add(10)));</strong></p><ul><li>[11, 12]</li><li>[10, 10]</li><li>[1, 2]</li><li>[NaN, NaN]</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>[11, 12]</strong></p><p>add(10) returns a function that waits for b and remembers a = 10, and map feeds it each element. This is currying with partial application.</p></details></li><li><p><strong>Given inc = x =&gt; x + 1 and dbl = x =&gt; x * 2, what do compose(inc, dbl)(5) and pipe(inc, dbl)(5) return, in order?</strong></p><ul><li>12 and 12</li><li>11 and 12</li><li>12 and 11</li><li>11 and 11</li></ul><details><summary>Answer and explanation</summary><p>Correct answer: <strong>11 and 12</strong></p><p>compose applies functions right to left: dbl(5) = 10 then inc = 11. pipe applies them left to right: inc(5) = 6 then dbl = 12.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-4">Open the interactive lesson (editor + quiz + progress)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-4">Start practising</a></p>
       <nav class="lp-pager" aria-label="All lessons in this course">
         <a rel="prev" href="/en/advanced-javascript/lessons/ajs-03.html"><small>Previous lesson</small><strong>this and call / apply / bind</strong></a>
         <a rel="next" href="/en/advanced-javascript/lessons/ajs-05.html"><small>Next lesson</small><strong>Memoization, Debounce, and Throttle</strong></a>
       </nav>
       <p class="lp-all"><a href="/en/advanced-javascript/lessons/index.html">All lessons in this course</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

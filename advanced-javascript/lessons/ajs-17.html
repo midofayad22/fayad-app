@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/advanced-javascript/lessons/index.html">الدروس</a><a href="/en/advanced-javascript/lessons/ajs-17.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/en/advanced-javascript/lessons/ajs-17.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/advanced-javascript/lessons/index.html">JavaScript المتقدم</a></nav>
       <p class="lp-eyebrow">الدرس 17 من 22</p>
       <h1 class="lp-h1">أنماط async/await العملية</h1>
       <p class="lp-lead">التنفيذ المتسلسل مقابل المتوازي، وإعادة المحاولة، والمهلة، ومعالجة الأخطاء الصحيحة.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-17">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-17">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>تسلسلي أم متوازٍ؟</h2><p>استخدام <code>await</code> داخل حلقة ينفذ العمليات واحدة بعد أخرى. إن كانت مستقلة فابدأها كلها ثم انتظرها معًا بـ <code>Promise.all</code> لتوفير الوقت.</p></article><article class="content-card"><h2>إعادة المحاولة والمهلة</h2><p>كثير من العمليات الشبكية تفشل مؤقتًا. اكتب دالة <code>retry</code> بعدد محاولات محدد، وسباقًا مع مؤقت لفرض مهلة.</p></article></div>
 <article class="body-card key-card"><p>لا تضع await داخل حلقة إذا كانت العمليات مستقلة.</p></article>
@@ -97,12 +97,14 @@ timeout</pre></div></div>
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>لماذا نستخدم Promise.all للعمليات المستقلة؟</strong></p><ul><li>لتنفيذها بالتوازي وتقليل الزمن الكلي</li><li>لتقليل عدد الأخطاء</li><li>لأنها تحذف await</li><li>لتشفيرها</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لتنفيذها بالتوازي وتقليل الزمن الكلي</strong></p></details></li><li><p><strong>كيف نفرض مهلة على وعد؟</strong></p><ul><li>Promise.race مع وعد يرفض بعد المهلة</li><li>setTimeout فقط</li><li>console.log</li><li>typeof</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>Promise.race مع وعد يرفض بعد المهلة</strong></p></details></li><li><p><strong>ما الغرض من retry؟</strong></p><ul><li>إعادة محاولة العملية عند الفشل المؤقت</li><li>تسريع المتصفح</li><li>حذف الأخطاء</li><li>إنشاء Promise جديد دائمًا</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>إعادة محاولة العملية عند الفشل المؤقت</strong></p></details></li><li><p><strong>ما ترتيب الطباعة؟ [1, 2].forEach(async n =&gt; { await null; console.log(n); }); console.log(&quot;end&quot;);</strong></p><ul><li>1 ثم 2 ثم end</li><li>end ثم 1 ثم 2</li><li>end فقط</li><li>1 ثم end ثم 2</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>end ثم 1 ثم 2</strong></p><p>forEach لا تنتظر الـ promises التي تعيدها دوال async، فتكمل فوراً وتُطبع end أولاً. للانتظار الحقيقي نستخدم for...of مع await أو Promise.all مع map.</p></details></li><li><p><strong>ماذا يطبع الكود؟ async function f() { try { return Promise.reject(new Error(&quot;x&quot;)); } catch { return &quot;caught&quot;; } } f().catch(e =&gt; console.log(e.message));</strong></p><ul><li>caught</li><li>x</li><li>لا شيء</li><li>undefined</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>x</strong></p><p>return دون await يمرر الـ promise المرفوض للخارج قبل أن يلتقطه try، فلا يعمل catch الداخلي. لو كتبنا return await لالتقطه catch وطبعنا caught.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-17">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-17">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/advanced-javascript/lessons/ajs-16.html"><small>الدرس السابق</small><strong>Promise.all و allSettled و race و any</strong></a>
         <a rel="next" href="/advanced-javascript/lessons/ajs-18.html"><small>الدرس التالي</small><strong>AbortController والـ Async Iterators</strong></a>
       </nav>
       <p class="lp-all"><a href="/advanced-javascript/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

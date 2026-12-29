@@ -39,14 +39,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/advanced-javascript/lessons/index.html">الدروس</a><a href="/en/advanced-javascript/lessons/ajs-04.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="JavaScript المتقدم"><a href="/en/advanced-javascript/lessons/ajs-04.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/advanced-javascript/lessons/index.html">JavaScript المتقدم</a></nav>
       <p class="lp-eyebrow">الدرس 4 من 22</p>
       <h1 class="lp-h1">الدوال عالية المرتبة والتركيب</h1>
       <p class="lp-lead">اكتب دوالًا تأخذ دوالًا وتُرجعها: Currying وCompose وPipe.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-4">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-4">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <div lang="ar" dir="rtl"><article class="content-card"><h2>Higher-Order Functions</h2><p>الدالة عالية المرتبة تأخذ دالة كوسيط أو تُرجع دالة. <code>map</code> و<code>filter</code> و<code>reduce</code> أمثلة معروفة، ويمكنك بناء أدواتك.</p></article><article class="content-card"><h2>Currying والتركيب</h2><p><strong>Currying</strong> تحويل دالة متعددة الوسائط إلى سلسلة دوال بوسيط واحد. <strong>Pipe</strong> تمرر النتيجة من دالة لأخرى من اليسار لليمين.</p></article></div>
 <article class="body-card key-card"><p>ابنِ الدوال الصغيرة النقية ثم ركّبها بدل كتابة دالة ضخمة واحدة.</p></article>
@@ -89,12 +89,14 @@ advanced-js-course</pre></div></div>
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>ما الدالة عالية المرتبة؟</strong></p><ul><li>دالة تأخذ دالة أو تُرجع دالة</li><li>دالة بأكثر من 5 وسائط</li><li>دالة داخل كائن</li><li>دالة async</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>دالة تأخذ دالة أو تُرجع دالة</strong></p></details></li><li><p><strong>ما هو Currying؟</strong></p><ul><li>تحويل دالة متعددة الوسائط إلى دوال بوسيط واحد متتالية</li><li>نسخ الدوال</li><li>حذف الدوال</li><li>تسريع الحلقات</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تحويل دالة متعددة الوسائط إلى دوال بوسيط واحد متتالية</strong></p></details></li><li><p><strong>بماذا تختلف pipe عن compose؟</strong></p><ul><li>pipe من اليسار لليمين و compose من اليمين لليسار</li><li>لا فرق إطلاقًا</li><li>pipe للأرقام فقط</li><li>compose غير موجودة</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>pipe من اليسار لليمين و compose من اليمين لليسار</strong></p></details></li><li><p><strong>ما ناتج الكود؟ const add = a =&gt; b =&gt; a + b; console.log([1, 2].map(add(10)));</strong></p><ul><li>[11, 12]</li><li>[10, 10]</li><li>[1, 2]</li><li>[NaN, NaN]</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>[11, 12]</strong></p><p>add(10) تعيد دالة تنتظر b وتتذكر a = 10، و map تمرر لها كل عنصر. هذا مثال على currying وتطبيق جزئي.</p></details></li><li><p><strong>إذا كانت inc = x =&gt; x + 1 و dbl = x =&gt; x * 2، فما ناتج compose(inc, dbl)(5) و pipe(inc, dbl)(5) على الترتيب؟</strong></p><ul><li>12 و 12</li><li>11 و 12</li><li>12 و 11</li><li>11 و 11</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>11 و 12</strong></p><p>compose تطبق الدوال من اليمين: dbl(5) = 10 ثم inc = 11. pipe تطبقها من اليسار: inc(5) = 6 ثم dbl = 12.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-4">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/advanced-javascript/advanced-javascript.html#lesson-4">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/advanced-javascript/lessons/ajs-03.html"><small>الدرس السابق</small><strong>this و call / apply / bind</strong></a>
         <a rel="next" href="/advanced-javascript/lessons/ajs-05.html"><small>الدرس التالي</small><strong>Memoization و Debounce و Throttle</strong></a>
       </nav>
       <p class="lp-all"><a href="/advanced-javascript/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>

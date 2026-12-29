@@ -40,14 +40,14 @@
     <a class="lp-skip" href="#main">تخطي إلى المحتوى</a>
     <header class="lp-top">
       <a class="lp-brand" href="/index.html" aria-label="FAYBIT"><img src="/assets/brand/logo-mark.svg" alt="" width="28" height="28" /><span>FAYBIT</span></a>
-      <nav class="lp-nav" aria-label="React"><a href="/react-learning/lessons/index.html">الدروس</a><a href="/en/react-learning/lessons/react-15.html" hreflang="en" lang="en">English</a></nav>
+      <nav class="lp-nav" aria-label="React"><a href="/en/react-learning/lessons/react-15.html" hreflang="en" lang="en">English</a></nav>
     </header>
     <main id="main" class="lp-main">
       <nav class="lp-crumbs" aria-label="breadcrumb"><a href="/index.html">FAYBIT</a> <span aria-hidden="true">/</span> <a href="/react-learning/lessons/index.html">React</a></nav>
       <p class="lp-eyebrow">الدرس 15 من 30</p>
       <h1 class="lp-h1">useRef</h1>
       <p class="lp-lead">تعلم كيف تستخدم useRef للاحتفاظ بقيمة أو الوصول إلى عنصر DOM دون التسبب في Re-render.</p>
-      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-15">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a><small>يعمل التمرين والاختبار وحفظ التقدم في الصفحة التفاعلية.</small></p>
+      <p class="lp-cta lp-cta--top"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-15">ابدأ التطبيق</a><small>محرّر كود واختبار قصير، وتقدّمك محفوظ.</small></p>
       <div class="lp-body lesson-content">
 <article class="body-card"><div>
 <p>
@@ -85,12 +85,14 @@ return &lt;input ref={inputRef} /&gt;;
 </article>
 <section class="lp-quiz"><h2>اختبر نفسك</h2><ol><li><p><strong>في ماذا يمكن استخدام useRef؟</strong></p><ul><li>الوصول إلى DOM elements</li><li>إنشاء CSS فقط</li><li>إنشاء Database tables</li><li>استبدال JavaScript</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>الوصول إلى DOM elements</strong></p></details></li><li><p><strong>أين توجد القيمة المخزنة في ref؟</strong></p><ul><li>current</li><li>valueOnly</li><li>state</li><li>data</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>current</strong></p></details></li><li><p><strong>هل تغيير ref.current يسبب Re-render؟</strong></p><ul><li>لا</li><li>نعم دائمًا</li><li>فقط في CSS</li><li>فقط في HTML</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>لا</strong></p></details></li><li><p><strong>ما الكود الذي يركّز حقل الإدخال عند النقر؟</strong></p><ul><li>input.current = focus</li><li>inputRef.current.focus()</li><li>inputRef.focus()</li><li>useRef.focus()</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>inputRef.current.focus()</strong></p><p>الوصول لعنصر DOM يتم عبر ref.current.</p></details></li><li><p><strong>لماذا لا يظهر الرقم الجديد؟ ref.current += 1; return &lt;p&gt;{ref.current}&lt;/p&gt;;</strong></p><ul><li>تغيير ref لا يسبب إعادة رسم</li><li>ref ممنوع في JSX</li><li>الرقم يجب أن يكون نصاً</li><li>هناك خطأ في p</li></ul><details><summary>الإجابة والشرح</summary><p>الإجابة الصحيحة: <strong>تغيير ref لا يسبب إعادة رسم</strong></p><p>للقيم المعروضة والمتغيرة استخدم state بدل ref.</p></details></li></ol></section>
       </div>
-      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-15">افتح الدرس التفاعلي (محرر + اختبار + تتبّع التقدم)</a></p>
+      <p class="lp-cta"><a class="lp-btn" href="/react-learning/react-learning.html#lesson-15">ابدأ التطبيق</a></p>
       <nav class="lp-pager" aria-label="كل دروس المسار">
         <a rel="prev" href="/react-learning/lessons/react-14.html"><small>الدرس السابق</small><strong>useEffect</strong></a>
         <a rel="next" href="/react-learning/lessons/react-16.html"><small>الدرس التالي</small><strong>useContext</strong></a>
       </nav>
       <p class="lp-all"><a href="/react-learning/lessons/index.html">كل دروس المسار</a></p>
     </main>
+    <script src="/js/lesson-static.js" defer></script>
+    <script src="/js/app-bar.js" defer></script>
   </body>
 </html>
