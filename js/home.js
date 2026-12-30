@@ -114,7 +114,7 @@
       "h.signin": "تسجيل الدخول",
       "pk.label": "اختر مسارك", "pk.sub": "اضغط على أي مسار لمعاينته قبل البدء",
       "pk.s1": "اقرأ الدرس", "pk.s2": "جرّب الكود", "pk.s3": "اختبر نفسك",
-      "pk.open": "افتح المسار", "pk.more": "عرض المسار", "pk.swipe": "اسحب", "abs.k": "عن المنصة", "abs.t": "منصة مستقلة لتعلّم تطوير الويب بلغتين", "abs.d": "FAYBIT يجمع الدرس والمحرر والاختبار في مكان واحد، بالعربية والإنجليزية، حتى تتعلّم بالتجربة لا بالقراءة فقط.", "abs.cta": "اعرف أكثر عن المنصة", "abs.1": "مسارًا تعليميًا من الأساسيات إلى أطر العمل", "abs.2": "محرر يشغّل الكود داخل الصفحة", "abs.3": "كل محتوى الدروس باللغتين", "win.live": "معاينة حيّة", "win.edit": "محرر الكود", "win.hint": "عدّل الكود وشاهد النتيجة فورًا", "win.reset": "إعادة الأصل", "pk.lessons": "دروس",
+      "pk.open": "افتح المسار", "pk.more": "عرض المسار", "pk.swipe": "اسحب", "abs.k": "عن المنصة", "abs.t": "منصة مستقلة لتعلّم تطوير الويب بلغتين", "abs.d": "FAYBIT يجمع الدرس والمحرر والاختبار في مكان واحد، بالعربية والإنجليزية، حتى تتعلّم بالتجربة لا بالقراءة فقط.", "abs.cta": "اعرف أكثر عن المنصة", "abs.1": "مسارًا تعليميًا من الأساسيات إلى أطر العمل", "abs.2": "محرر يشغّل الكود داخل الصفحة", "abs.3": "كل محتوى الدروس باللغتين", "win.live": "معاينة حيّة", "pk.lessons": "دروس",
       "bn.account": "حسابي",
 
       "bn.menu": "القائمة",
@@ -263,7 +263,7 @@
       "h.signin": "Sign in",
       "pk.label": "Choose your path", "pk.sub": "Tap any path to preview it before you start",
       "pk.s1": "Read the lesson", "pk.s2": "Try the code", "pk.s3": "Test yourself",
-      "pk.open": "Open the course", "pk.more": "View track", "pk.swipe": "Swipe", "abs.k": "About", "abs.t": "An independent platform for learning web development in two languages", "abs.d": "FAYBIT puts the lesson, the editor and the quiz in one place, in Arabic and English, so you learn by trying and not only by reading.", "abs.cta": "More about the platform", "abs.1": "learning tracks, from fundamentals to frameworks", "abs.2": "An editor that runs your code on the page", "abs.3": "All lesson content in both languages", "win.live": "Live preview", "win.edit": "Code editor", "win.hint": "Edit the code and see the result right away", "win.reset": "Reset", "pk.lessons": "lessons",
+      "pk.open": "Open the course", "pk.more": "View track", "pk.swipe": "Swipe", "abs.k": "About", "abs.t": "An independent platform for learning web development in two languages", "abs.d": "FAYBIT puts the lesson, the editor and the quiz in one place, in Arabic and English, so you learn by trying and not only by reading.", "abs.cta": "More about the platform", "abs.1": "learning tracks, from fundamentals to frameworks", "abs.2": "An editor that runs your code on the page", "abs.3": "All lesson content in both languages", "win.live": "Live preview", "pk.lessons": "lessons",
       "bn.account": "Account",
 
       "bn.menu": "Menu",
