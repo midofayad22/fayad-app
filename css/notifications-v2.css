@@ -74,3 +74,13 @@ html[data-theme="light"] .nt-item[data-cat="achievement"] { --c: #b8481a; } html
 .nt-inbox .nt-item.unread, .nt-inbox .nt-item { border-inline-start: 0 !important; box-shadow: none !important; }
 .nt-inbox .nt-item::before { content: none !important; }
 .nt-page .st-push { padding: 16px 8px 0; border: 0; border-block-start: 1px solid var(--fy-border); border-radius: 0; background: none; box-shadow: none; }
+
+/* one line at every width: tabs on the start side, double-tick and ⋯ on the end side */
+.nt-bar { flex-wrap: nowrap; gap: 8px; }
+.nt-tabs { min-width: 0; flex: 1 1 auto; }
+.nt-tab { white-space: nowrap; min-width: 0; }
+.nt-head-a { flex: none; gap: 2px; }
+.nt-inbox .nt-all { justify-content: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; }
+.nt-inbox .nt-all .nt-bi { display: grid; } .nt-inbox .nt-all .nt-bi svg { width: 22px; height: 22px; }
+.nt-inbox .nt-opts { width: 40px; height: 40px; }
+@media (max-width: 380px) { .nt-bar { gap: 4px; } .nt-tabs { gap: 2px; } .nt-tab { padding: 0 9px; gap: 5px; font-size: .82rem; } .nt-inbox .nt-all, .nt-inbox .nt-opts { width: 36px; } }

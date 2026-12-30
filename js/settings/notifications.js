@@ -80,7 +80,8 @@ mount("notifications", async (body, { client, user }) => {
     if (b.dataset.act === "read") items.find((n) => n.id === id).read_at = new Date().toISOString(); else items = items.filter((n) => n.id !== id);
     st.clear(); paint(); tell();
   });
-  const markAll = el("button", { type: "button", class: "nt-btn", onclick: async () => { if (await N.markAllRead()) { const t = new Date().toISOString(); items.forEach((n) => (n.read_at = n.read_at || t)); paint(); tell(); } else st.err(); } }, icon(P('<path d="m2.5 12.5 4.5 4.5L17 7M12 16l1 1L22 8"/>'), "nt-bi"), el("span", {}, T("nt.markAll")));
+  const markAll = el("button", { type: "button", class: "nt-btn", onclick: async () => { if (await N.markAllRead()) { const t = new Date().toISOString(); items.forEach((n) => (n.read_at = n.read_at || t)); paint(); tell(); } else st.err(); } }, icon(P('<path d="m2.5 12.5 4.5 4.5L17 7M12 16l1 1L22 8"/>'), "nt-bi"));
+  markAll.setAttribute("aria-label", T("nt.markAll")); markAll.title = T("nt.markAll"); // double tick, same size as the ⋯ button
   const clear = el("button", { type: "button", class: "nt-btn is-danger", onclick: async () => { if (!confirm(T("nt.confirmClear"))) return; if (await N.clearAll()) { items = []; done = true; paint(); tell(); } else st.err(); } }, icon(P('<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/>'), "nt-bi"), el("span", {}, T("nt.clear")));
   more.addEventListener("click", () => load(true));
   window.addEventListener("fayad:unread", (e) => { if (e.detail && e.detail.count > items.filter((n) => !n.read_at).length && listEl.isConnected) load(false); });

@@ -64,7 +64,7 @@ test("home: signed-out has no welcome; signed-in shows the name and 'continue' l
   await t.ctx.close();
   t = await open("/index.html", { lang: "en", session: true, extra: progress });
   assert.equal(await t.page.locator("#hmWelcome").isVisible(), true);
-  assert.match(await t.page.locator("#hmWelcomeHi").innerText(), /Sara Ahmed/);
+  assert.match(await t.page.locator("#hmWelcomeHi").innerText(), /Welcome back, Sara/); // the greeting uses the first name
   assert.equal(await t.page.locator("#hmWelcomeAv").innerText(), "S");
   await t.ctx.close();
 });
