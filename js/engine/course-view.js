@@ -159,7 +159,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     renderSections(l);
     el.lessonBody.innerHTML = l.body ? text(l.body) : ""; el.bodyCard.hidden = !l.body; // authored, trusted content
     doc.getElementById("deepZone")?.remove(); // deep dive / interview / references go after the quiz, so the learning path stays: read, see, try, check, then go deeper
-    const deepCards = [...el.lessonBody.querySelectorAll(":scope > .deep-card, :scope > .iq-card, :scope > .refs-card")];
+    const deepCards = [...el.lessonBody.querySelectorAll(":scope > .ai-card, :scope > .deep-card, :scope > .iq-card, :scope > .refs-card")];
     if (deepCards.length) {
       const zone = doc.createElement("section"); zone.id = "deepZone"; zone.className = "deep-zone";
       const h = doc.createElement("h2"); h.className = "deep-zone-title"; h.textContent = lang === "en" ? "Go deeper" : "تعمّق أكثر"; zone.appendChild(h);

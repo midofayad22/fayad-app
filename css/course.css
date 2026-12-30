@@ -1972,3 +1972,13 @@ html body .lesson-content .lesson-header h2.lesson-title { font-size: clamp(1.7r
 /* no box inside a box: when the wrapper already holds titled blocks, only the blocks are framed */
 html body .lesson-content .body-card:not(.key-card):has(.content-card, .lesson-section, .lesson-card, section, article) { padding: 0; border: 0; background: none; }
 html body .lesson-content .explanation-card { border-inline-start: 4px solid var(--fy-course, var(--fy-brand)); }
+
+/* V18: "Work with AI" cards (content/_ai.js) */
+.ai-card { min-width: 0; border-inline-start: 4px solid var(--fy-course, var(--fy-brand)); }
+.ai-card .info-label { color: var(--fy-course, var(--fy-brand)); }
+.ai-card h3 { margin: 16px 0 6px; font-size: 1rem; }
+.ai-card pre { max-width: 100%; margin: 4px 0 8px; padding: 12px 14px; overflow-x: auto; direction: ltr; text-align: left; border: 1px solid var(--fy-code-border); border-radius: 10px; background: var(--fy-code-bg); color: var(--fy-code-text); font-size: .9rem; line-height: 1.7; }
+.ai-card pre code { padding: 0; background: none; color: inherit; font-size: inherit; white-space: pre; }
+.ai-card pre.ai-prompt code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ai-card ul { margin: 0; padding-inline-start: 20px; line-height: 1.9; }
+.ai-safety { margin-top: 12px; font-weight: 650; }

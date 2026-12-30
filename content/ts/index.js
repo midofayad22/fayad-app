@@ -49,3 +49,6 @@ applyExtraQuiz(lessons, { ...X1, ...X2, ...X3, ...X4 }, "quiz");
 import { applyDeep } from "../_deep.js";
 import { DEEP as D1 } from "./dive-1.js"; import { DEEP as D2 } from "./dive-2.js"; import { DEEP as D3 } from "./dive-3.js"; import { DEEP as D4 } from "./dive-4.js";
 applyDeep(lessons, { ...D1, ...D2, ...D3, ...D4 });
+
+import { applyAI } from "../_ai.js";
+applyAI("ts", lessons);
