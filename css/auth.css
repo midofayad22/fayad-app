@@ -134,3 +134,21 @@ html[data-theme="dark"] .au-card { box-shadow: 0 28px 60px -30px rgba(0,0,0,.7);
 @media (max-width: 860px) { .au-mascot-m.pm-stage { --pm-s: .38; height: calc(200px * .38); } .au-card { margin-block: 8px; gap: 10px; } }
 @media (max-height: 700px) { .au-mascot-m.pm-stage { display: none; } .au-form h2 { font-size: 1.35rem; } }
 .au-tools { position: static; justify-self: end; display: flex; margin: -6px 0 -4px; }
+
+/* ---- One centred sheet, in the manner of W3Schools' sign-in: brand on top, one card, big fields, no side panel ---- */
+.au-body { background: var(--fy-bg); }
+.au { grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; padding: 24px 16px; box-sizing: border-box; }
+.au-side { display: none; }
+.au-card { width: min(100%, 440px); max-width: 440px; margin: 0 auto; padding: 22px 28px 24px; border: 1px solid color-mix(in srgb, var(--fy-text) 16%, var(--fy-surface)); border-radius: 10px; background: var(--fy-surface); box-shadow: 0 18px 40px -30px rgba(3, 12, 16, .5); }
+.au-card::before { display: none; }
+.au-card .au-brand-m { display: inline-flex; justify-self: center; align-self: center; }
+.au-mascot-m.pm-stage { display: none; }
+.au-tabs { border-radius: 8px; } .au-tabs button { border-radius: 6px; }
+.au-form, .au-form:has(.au-field[data-only="signup"]:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
+.au-form:has(.au-field[data-only="signup"]:not([hidden])) > .au-field { grid-column: 1 / -1; }
+.au-form h2, .au-sub { text-align: center; }
+.au-field input { min-height: 48px; border-radius: 6px; }
+.au-submit { border-radius: 6px; box-shadow: none; }
+.au-submit:hover:not(:disabled) { transform: none; box-shadow: none; }
+.au-back { align-self: center; justify-self: center; }
+@media (max-width: 560px) { .au { padding: 0; align-content: start; } .au-card { width: 100%; max-width: none; border: 0; border-radius: 0; box-shadow: none; background: transparent; padding: max(14px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)); } }
