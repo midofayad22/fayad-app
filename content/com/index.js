@@ -10,60 +10,15 @@ export const track = {
   runtime: "none",
   layout: "foundation-lite",
   groups: [
-    {
-      id: "com-g1",
-      title: {
-        ar: "أساسيات الكمبيوتر",
-      },
-      lessons: [
-        "com-01",
-        "com-02",
-        "com-03",
-        "com-04",
-        "com-05",
-        "com-06",
-        "com-07",
-        "com-08",
-        "com-09",
-        "com-10",
-        "com-11",
-        "com-12",
-        "com-13",
-        "com-14",
-        "com-15",
-        "com-16",
-        "com-17",
-        "com-18",
-        "com-19",
-      ],
-    },
-    {
-      id: "com-g2",
-      title: {
-        ar: "أنظمة التشغيل بعمق",
-      },
-      lessons: [
-        "com-21",
-        "com-22",
-        "com-23",
-        "com-24",
-        "com-25",
-        "com-26",
-        "com-27",
-        "com-28",
-        "com-29",
-        "com-30",
-      ],
-    },
-    {
-      id: "com-g3",
-      title: {
-        ar: "التقييم النهائي",
-      },
-      lessons: [
-        "com-20",
-      ],
-    },
+    { id: "com-g1", title: { ar: "ما هو الحاسوب" }, lessons: ["com-01", "com-02", "com-03"] },
+    { id: "com-g4", title: { ar: "مكوّنات العتاد" }, lessons: ["com-04", "com-05", "com-06", "com-07", "com-08", "com-09"] },
+    { id: "com-g5", title: { ar: "نظام التشغيل والملفات" }, lessons: ["com-10", "com-11"] },
+    { id: "com-g6", title: { ar: "البيانات داخل الحاسوب" }, lessons: ["com-12", "com-13"] },
+    { id: "com-g7", title: { ar: "من الكود إلى التنفيذ" }, lessons: ["com-14"] },
+    { id: "com-g8", title: { ar: "الشبكات والويب والأمان" }, lessons: ["com-15", "com-16", "com-17"] },
+    { id: "com-g9", title: { ar: "التاريخ والحوسبة الحديثة" }, lessons: ["com-18", "com-19"] },
+    { id: "com-g2", title: { ar: "تعمّق: أنظمة التشغيل" }, lessons: ["com-21", "com-22", "com-23", "com-24", "com-25", "com-26", "com-27", "com-28", "com-29", "com-30"] },
+    { id: "com-g3", title: { ar: "التقييم النهائي" }, lessons: ["com-20"] },
   ],
 };
 
@@ -1582,3 +1537,6 @@ applyExtraQuiz(lessons, QUIZ_B, "quizMore");
 import { applyDeep as applyDive } from "../_deep.js";
 import { DEEP as DIVE } from "./dive.js";
 applyDive(lessons, DIVE, "quizMore");
+
+import { applyAI } from "../_ai.js";
+applyAI("com", lessons);

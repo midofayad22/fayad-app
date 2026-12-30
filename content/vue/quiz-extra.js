@@ -182,25 +182,25 @@ export const EXTRA = {
  "vue-04": [
   {
    "question": {
-    "ar": "في Options API، ماذا يحدث إذا غيّرنا this.count++ داخل دالة وكان count معرفاً في data()؟",
-    "en": "In the Options API, what happens if we run this.count++ in a function and count is defined in data()?"
+    "ar": "إذا كان count = ref(0) ونفّذنا count.value++ داخل دالة، ماذا يحدث؟",
+    "en": "With count = ref(0), what happens when a function runs count.value++?"
    },
    "options": [
     {
      "ar": "تتحدث الواجهة التي تعرض count",
-     "en": "The interface showing count updates"
+     "en": "The UI that shows count updates"
     },
     {
-     "ar": "يحدث خطأ دائماً",
-     "en": "An error always occurs"
+     "ar": "يحدث خطأ دائمًا",
+     "en": "It always throws"
     },
     {
      "ar": "لا يتغير شيء حتى نعيد تحميل الصفحة",
-     "en": "Nothing changes until the page is reloaded"
+     "en": "Nothing changes until a reload"
     },
     {
      "ar": "تُحذف قيمة count",
-     "en": "count is deleted"
+     "en": "The value of count is deleted"
     }
    ],
    "correct": 0,
@@ -242,8 +242,8 @@ export const EXTRA = {
  "vue-05": [
   {
    "question": {
-    "ar": "ما الخطأ في هذا الكود؟\n<button @click=\"add\">+</button>\nmethods: { add: this.count++ }",
-    "en": "What is wrong with this code?\n<button @click=\"add\">+</button>\nmethods: { add: this.count++ }"
+    "ar": "ما الخطأ في هذا الكود؟\n<button @click=\"add\">+</button>\nconst add = count.value++",
+    "en": "What is wrong with this code?\n<button @click=\"add\">+</button>\nconst add = count.value++"
    },
    "options": [
     {
@@ -251,12 +251,12 @@ export const EXTRA = {
      "en": "Buttons do not support click"
     },
     {
-     "ar": "add يجب أن تكون دالة وليست تعبيراً",
-     "en": "add should be a function, not an expression"
+     "ar": "add يجب أن تكون دالة وليست نتيجة تعبير",
+     "en": "add should be a function, not the result of an expression"
     },
     {
-     "ar": "methods يجب أن تكون خارج الكائن",
-     "en": "methods must be outside the object"
+     "ar": "const ممنوعة داخل setup",
+     "en": "const is not allowed inside setup"
     },
     {
      "ar": "لا يوجد خطأ",
@@ -265,62 +265,62 @@ export const EXTRA = {
    ],
    "correct": 1,
    "explain": {
-    "ar": "كل Method يجب أن تكون دالة مثل add() { this.count++ }، وإلا لن تُستدعى عند الضغط.",
-    "en": "Each method must be a function such as add() { this.count++ }, otherwise it cannot be called on click."
+    "ar": "اكتب <code>function add() { count.value++ }</code> حتى تُنفَّذ عند الضغط.",
+    "en": "Write <code>function add() { count.value++ }</code> so it runs on click."
    }
   },
   {
    "question": {
-    "ar": "كيف نصل إلى data داخل Method في Options API؟",
-    "en": "How do we access data inside a method in the Options API?"
+    "ar": "كيف نقرأ قيمة <code>count = ref(0)</code> داخل دالة في setup؟",
+    "en": "How do you read <code>count = ref(0)</code> inside a function in setup?"
    },
    "options": [
     {
-     "ar": "عبر this مثل this.count",
-     "en": "Through this, e.g. this.count"
+     "ar": "count.value",
+     "en": "count.value"
     },
     {
-     "ar": "عبر window.count",
-     "en": "Through window.count"
+     "ar": "this.count",
+     "en": "this.count"
     },
     {
-     "ar": "عبر document.count",
-     "en": "Through document.count"
+     "ar": "window.count",
+     "en": "window.count"
     },
     {
-     "ar": "لا يمكن الوصول إليها",
-     "en": "It cannot be accessed"
+     "ar": "document.count",
+     "en": "document.count"
     }
    ],
    "correct": 0,
    "explain": {
-    "ar": "داخل Methods يشير this إلى نسخة المكون، فنقرأ ونعدل data عبره.",
-    "en": "Inside methods, this refers to the component instance, so we read and change data through it."
+    "ar": "داخل JavaScript نستخدم <code>.value</code>، وفي القالب يُفك تلقائيًا.",
+    "en": "In JavaScript use <code>.value</code>; the template unwraps it automatically."
    }
   }
  ],
  "vue-06": [
   {
    "question": {
-    "ar": "ما الفرق العملي بين Computed وMethod لحساب fullName؟",
-    "en": "What is the practical difference between a computed and a method for fullName?"
+    "ar": "ما الفرق العملي بين computed ودالة عادية لحساب fullName؟",
+    "en": "What is the practical difference between computed and a plain function for fullName?"
    },
    "options": [
     {
-     "ar": "Computed تُخزّن نتيجتها وتعيد الحساب فقط عند تغير اعتماداتها",
-     "en": "A computed caches its result and recalculates only when its dependencies change"
+     "ar": "computed تُخزّن نتيجتها وتعيد الحساب فقط عند تغير اعتماداتها",
+     "en": "computed caches and recalculates only when its dependencies change"
     },
     {
-     "ar": "لا فرق إطلاقاً",
-     "en": "There is no difference at all"
+     "ar": "لا فرق إطلاقًا",
+     "en": "There is no difference"
     },
     {
-     "ar": "Method تُخزّن النتيجة دائماً",
-     "en": "A method always caches the result"
+     "ar": "الدالة العادية تُخزّن النتيجة دائمًا",
+     "en": "A plain function always caches"
     },
     {
-     "ar": "Computed لا تعمل في القالب",
-     "en": "A computed does not work in templates"
+     "ar": "computed لا تعمل في القالب",
+     "en": "computed does not work in templates"
     }
    ],
    "correct": 0,
@@ -842,31 +842,31 @@ export const EXTRA = {
  "vue-15": [
   {
    "question": {
-    "ar": "أي سطر يطلق حدثاً اسمه save مع قيمة 5 في Options API؟",
-    "en": "Which line fires an event named save with the value 5 in the Options API?"
+    "ar": "في setup، أي سطر يطلق حدثًا اسمه save مع القيمة 5؟",
+    "en": "Inside setup, which line emits a save event with the value 5?"
    },
    "options": [
     {
-     "ar": "this.emit('save', 5)",
-     "en": "this.emit('save', 5)"
+     "ar": "emit('save', 5) بعد أخذ emit من setup(props, context)",
+     "en": "emit('save', 5), with emit taken from setup(props, context)"
     },
     {
-     "ar": "this.$emit('save', 5)",
-     "en": "this.$emit('save', 5)"
+     "ar": "context.emit('save', 5)",
+     "en": "context.emit('save', 5)"
     },
     {
-     "ar": "this.save(5)",
-     "en": "this.save(5)"
+     "ar": "save.emit(5)",
+     "en": "save.emit(5)"
     },
     {
-     "ar": "this.$props.save(5)",
-     "en": "this.$props.save(5)"
+     "ar": "props.save(5)",
+     "en": "props.save(5)"
     }
    ],
    "correct": 1,
    "explain": {
-    "ar": "الدالة $emit تأخذ اسم الحدث ثم القيم التي نريد إرسالها للأب.",
-    "en": "$emit takes the event name followed by the values to send to the parent."
+    "ar": "<code>context.emit</code> هو الطريقة داخل <code>setup</code>، ومع <code>&lt;script setup&gt;</code> تستخدم <code>defineEmits</code>.",
+    "en": "<code>context.emit</code> is the way inside <code>setup</code>; with <code>&lt;script setup&gt;</code> you use <code>defineEmits</code>."
    }
   },
   {

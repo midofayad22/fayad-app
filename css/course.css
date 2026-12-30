@@ -50,7 +50,7 @@ html {
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--fy-font);
 
   color: var(--text-primary);
 
@@ -1972,3 +1972,32 @@ html body .lesson-content .lesson-header h2.lesson-title { font-size: clamp(1.7r
 /* no box inside a box: when the wrapper already holds titled blocks, only the blocks are framed */
 html body .lesson-content .body-card:not(.key-card):has(.content-card, .lesson-section, .lesson-card, section, article) { padding: 0; border: 0; background: none; }
 html body .lesson-content .explanation-card { border-inline-start: 4px solid var(--fy-course, var(--fy-brand)); }
+
+/* V18: "Work with AI" cards (content/_ai.js) */
+.ai-card { min-width: 0; border-inline-start: 4px solid var(--fy-course, var(--fy-brand)); }
+.ai-card .info-label { color: var(--fy-course, var(--fy-brand)); }
+.ai-card h3 { margin: 16px 0 6px; font-size: 1rem; }
+.ai-card pre { max-width: 100%; margin: 4px 0 8px; padding: 12px 14px; overflow-x: auto; direction: ltr; text-align: left; border: 1px solid var(--fy-code-border); border-radius: 10px; background: var(--fy-code-bg); color: var(--fy-code-text); font-size: .9rem; line-height: 1.7; }
+.ai-card pre code { padding: 0; background: none; color: inherit; font-size: inherit; white-space: pre; }
+.ai-card pre.ai-prompt code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ai-card ul { margin: 0; padding-inline-start: 20px; line-height: 1.9; }
+.ai-safety { margin-top: 12px; font-weight: 650; }
+
+/* V19: "official docs" class tables (content/_ref.js) and preview screen widths */
+.ref-card { min-width: 0; }
+.ref-card .info-label { color: var(--fy-course, var(--fy-brand)); }
+.ref-scroll { overflow-x: auto; border: 1px solid var(--fy-border); border-radius: 12px; }
+.ref-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.ref-table th, .ref-table td { padding: 9px 12px; border-bottom: 1px solid var(--fy-border); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+.ref-table th { background: color-mix(in srgb, var(--fy-course, var(--fy-brand)) 12%, var(--fy-surface)); font-weight: 700; }
+.ref-table tr:last-child td { border-bottom: 0; }
+.ref-table td { direction: ltr; text-align: left; font-family: var(--fy-font-en); }
+.ref-table td code { overflow-wrap: anywhere; white-space: normal; }
+.ref-links { margin: 12px 0 0; line-height: 2; }
+.ref-links a { color: var(--fy-course, var(--fy-brand)); font-weight: 700; }
+.pv-sizes { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--fy-border); background: var(--fy-surface); }
+.pv-sizes button { min-height: 34px; padding: 0 12px; border: 1px solid var(--fy-border); border-radius: 8px; background: transparent; color: var(--fy-text); font: 700 .8rem var(--fy-font); cursor: pointer; transition: border-color .3s ease, background-color .3s ease; }
+.pv-sizes button[aria-pressed="true"] { border-color: var(--fy-course, var(--fy-brand)); background: color-mix(in srgb, var(--fy-course, var(--fy-brand)) 16%, transparent); }
+.ref-table td:first-child code { overflow-wrap: normal; word-break: normal; }
+.pv-wide { grid-template-columns: minmax(0, 1fr) !important; }
+.preview-host.pv-scaled { position: relative; flex: none; height: 380px; overflow: hidden; direction: ltr; }

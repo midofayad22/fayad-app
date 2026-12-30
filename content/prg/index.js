@@ -2004,3 +2004,6 @@ applyExtraQuiz(lessons, QUIZ_EXTRA, "quizMore");
 import { applyDeep as applyDive } from "../_deep.js";
 import { DEEP as DIVE } from "./dive.js";
 applyDive(lessons, DIVE, "quizMore");
+
+import { applyAI } from "../_ai.js";
+applyAI("prg", lessons);
