@@ -56,5 +56,7 @@ import { applyDeep } from "../_deep.js";
 import { DEEP } from "./dive.js";
 applyDeep(lessons, DEEP);
 
+import { applyRef } from "../_ref.js";
+applyRef("tw", lessons);
 import { applyAI } from "../_ai.js";
 applyAI("tw", lessons);

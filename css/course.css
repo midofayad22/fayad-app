@@ -1982,3 +1982,22 @@ html body .lesson-content .explanation-card { border-inline-start: 4px solid var
 .ai-card pre.ai-prompt code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .ai-card ul { margin: 0; padding-inline-start: 20px; line-height: 1.9; }
 .ai-safety { margin-top: 12px; font-weight: 650; }
+
+/* V19: "official docs" class tables (content/_ref.js) and preview screen widths */
+.ref-card { min-width: 0; }
+.ref-card .info-label { color: var(--fy-course, var(--fy-brand)); }
+.ref-scroll { overflow-x: auto; border: 1px solid var(--fy-border); border-radius: 12px; }
+.ref-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.ref-table th, .ref-table td { padding: 9px 12px; border-bottom: 1px solid var(--fy-border); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+.ref-table th { background: color-mix(in srgb, var(--fy-course, var(--fy-brand)) 12%, var(--fy-surface)); font-weight: 700; }
+.ref-table tr:last-child td { border-bottom: 0; }
+.ref-table td { direction: ltr; text-align: left; font-family: var(--fy-font-en); }
+.ref-table td code { overflow-wrap: anywhere; white-space: normal; }
+.ref-links { margin: 12px 0 0; line-height: 2; }
+.ref-links a { color: var(--fy-course, var(--fy-brand)); font-weight: 700; }
+.pv-sizes { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--fy-border); background: var(--fy-surface); }
+.pv-sizes button { min-height: 34px; padding: 0 12px; border: 1px solid var(--fy-border); border-radius: 8px; background: transparent; color: var(--fy-text); font: 700 .8rem var(--fy-font); cursor: pointer; transition: border-color .3s ease, background-color .3s ease; }
+.pv-sizes button[aria-pressed="true"] { border-color: var(--fy-course, var(--fy-brand)); background: color-mix(in srgb, var(--fy-course, var(--fy-brand)) 16%, transparent); }
+.ref-table td:first-child code { overflow-wrap: normal; word-break: normal; }
+.pv-wide { grid-template-columns: minmax(0, 1fr) !important; }
+.preview-host.pv-scaled { position: relative; flex: none; height: 380px; overflow: hidden; direction: ltr; }

@@ -82,6 +82,36 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
   const pad = (n) => String(n).padStart(2, "0");
   const courseName = () => text(track.title) || track.id;
 
+  // Screen widths for the live preview: the frame is laid out at the chosen width, then scaled down to fit the panel.
+  let previewWidth = 0;
+  function fitPreview() {
+    const host = el.previewHost, frame = host.querySelector("iframe");
+    el.previewPanel.parentElement.classList.toggle("pv-wide", !!previewWidth); // give a scaled preview the full row
+    host.classList.toggle("pv-scaled", !!previewWidth);
+    if (!frame) return;
+    if (!previewWidth) { frame.style.cssText = ""; return; }
+    const scale = Math.min(1, host.clientWidth / previewWidth);
+    frame.style.cssText = `position:absolute;top:0;left:0;width:${previewWidth}px;max-width:none;height:${host.clientHeight / scale}px;min-height:0;transform-origin:0 0;transform:scale(${scale});animation:none`;
+  }
+  function previewSizes() {
+    let bar = el.previewPanel.querySelector(".pv-sizes");
+    if (!bar) {
+      bar = doc.createElement("div"); bar.className = "pv-sizes"; bar.setAttribute("role", "group");
+      for (const w of [0, 375, 768, 1280]) {
+        const b = doc.createElement("button"); b.type = "button"; b.dataset.w = String(w);
+        b.addEventListener("click", () => { previewWidth = w; bar.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); fitPreview(); });
+        b.setAttribute("aria-pressed", String(w === previewWidth));
+        bar.appendChild(b);
+      }
+      el.previewHost.before(bar);
+      const view = doc.defaultView;
+      new view.MutationObserver(fitPreview).observe(el.previewHost, { childList: true, subtree: true });
+      view.addEventListener("resize", fitPreview);
+    }
+    bar.setAttribute("aria-label", lang === "en" ? "Preview screen width" : "مقاس شاشة المعاينة");
+    bar.querySelectorAll("button").forEach((b) => { const w = +b.dataset.w; b.textContent = w ? `${w}px` : lang === "en" ? "Fit" : "عادي"; });
+  }
+
   // ---------- chrome (interface text) ----------
   function applyChrome() {
     doc.querySelectorAll("[data-s]").forEach((n) => { n.textContent = S(n.getAttribute("data-s")); });
@@ -193,6 +223,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     rich(el.practiceText, l.practice?.prompt ? text(l.practice.prompt) : S("practice.hint"), doc);
     el.jsEditor.value = starterOf(l);
     el.previewPanel.hidden = !livePreview;
+    if (livePreview && ["bs", "tw", "css"].includes(track.id)) previewSizes();
     el.outputWrap.hidden = livePreview;
     el.output.textContent = S("output.placeholder");
 
