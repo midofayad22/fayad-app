@@ -705,3 +705,5 @@ header.navbar .logo:focus-visible { outline: 2px solid #14b8a6; outline-offset: 
 
 /* The course title stays for screen readers and search engines only: as a visible bar it painted before the lesson itself and flashed. The sidebar already names the track. */
 .learning-navbar { position: absolute !important; width: 1px; height: 1px !important; min-height: 0 !important; margin: -1px !important; padding: 0 !important; border: 0 !important; overflow: hidden; clip-path: inset(50%); }
+/* phones: the account sub-bar has nothing left to show (brand and links are in the navbar, bottom bar and drawer), so no empty band */
+@media (max-width: 720px) { html.fy-sub body .ac-top { display: none; } }
