@@ -99,13 +99,13 @@ export const lessons = [
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 createApp({
-  data() {
-    return {
-      message: "Hello Vue!"
-    };
+  setup() {
+    const message = ref("Hello Vue!");
+
+    return { message };
   }
 }).mount("#app");
 </script>
@@ -120,21 +120,19 @@ createApp({
       explanation: {
         ar: `
       <p>
-        <code>createApp()</code> تُستخدم لإنشاء تطبيق Vue جديد.
+        <code>createApp()</code> تنشئ تطبيق Vue جديدًا، و<code>setup()</code> هي مكان منطق المكوّن.
       </p>
 
       <p>
-        <code>data()</code> تُعيد البيانات التي سيستخدمها التطبيق.
+        <code>ref()</code> تنشئ قيمة تفاعلية، وما نرجعه بـ <code>return</code> يصبح متاحًا في الـ Template.
       </p>
 
       <p>
-        <code>{{ message }}</code> تعرض قيمة <code>message</code>
-        داخل الـ Template.
+        <code>{{ message }}</code> تعرض القيمة، و<code>mount("#app")</code> تربط التطبيق بالعنصر الذي معرّفه <code>app</code>.
       </p>
 
       <p>
-        <code>mount("#app")</code> تربط تطبيق Vue بالعنصر الذي يحمل
-        المعرف <code>app</code>.
+        في مشاريع Vue الحقيقية تكتب نفس الفكرة داخل ملف <code>.vue</code> باستخدام <code>&lt;script setup&gt;</code>، وهناك لا تحتاج إلى <code>return</code>.
       </p>
     `,
       },
@@ -149,13 +147,13 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 createApp({
-  data() {
-    return {
-      message: "Hello Vue!"
-    };
+  setup() {
+    const message = ref("Hello Vue!");
+
+    return { message };
   }
 }).mount("#app");
 </script>
@@ -260,13 +258,13 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 createApp({
-  data() {
-    return {
-      title: "My Vue App"
-    };
+  setup() {
+    const title = ref("My Vue App");
+
+    return { title };
   }
 }).mount("#app");
 </script>
@@ -285,12 +283,15 @@ createApp({
       </p>
 
       <p>
-        <code>data()</code> تحتوي على البيانات المستخدمة داخل التطبيق.
+        <code>setup()</code> تجهّز البيانات والدوال (Composition API)، و<code>ref()</code> تجعل <code>title</code> تفاعليًا.
       </p>
 
       <p>
-        <code>mount("#app")</code> تجعل Vue تتحكم في العنصر
-        الذي يحمل <code>id="app"</code>.
+        <code>mount("#app")</code> تجعل Vue تتحكم في العنصر الذي يحمل <code>id="app"</code>.
+      </p>
+
+      <p>
+        في مشاريع Vue الحقيقية تكتب نفس الفكرة داخل ملف <code>.vue</code> باستخدام <code>&lt;script setup&gt;</code>، وهناك لا تحتاج إلى <code>return</code>.
       </p>
     `,
       },
@@ -305,13 +306,13 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 createApp({
-  data() {
-    return {
-      title: "My Vue App"
-    };
+  setup() {
+    const title = ref("My Vue App");
+
+    return { title };
   }
 }).mount("#app");
 </script>
@@ -419,14 +420,14 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 createApp({
-  data() {
-    return {
-      name: "FAYBIT",
-      message: "Welcome to Vue!"
-    };
+  setup() {
+    const name = ref("FAYBIT");
+    const message = ref("Welcome to Vue!");
+
+    return { name, message };
   }
 }).mount("#app");
 </script>
@@ -466,14 +467,14 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 createApp({
-  data() {
-    return {
-      name: "FAYBIT",
-      message: "Welcome to Vue!"
-    };
+  setup() {
+    const name = ref("FAYBIT");
+    const message = ref("Welcome to Vue!");
+
+    return { name, message };
   }
 }).mount("#app");
 </script>
@@ -583,13 +584,13 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 createApp({
-  data() {
-    return {
-      count: 0
-    };
+  setup() {
+    const count = ref(0);
+
+    return { count };
   }
 }).mount("#app");
 </script>
@@ -605,15 +606,15 @@ createApp({
       explanation: {
         ar: `
       <p>
-        <code>count</code> موجود داخل <code>data()</code>.
+        <code>count</code> قيمة تفاعلية أنشأناها بـ <code>ref(0)</code>.
       </p>
 
       <p>
-        عند تنفيذ <code>count++</code> تتغير قيمة البيانات.
+        داخل الـ Template نكتب <code>count++</code> مباشرة. أما داخل JavaScript فنكتب <code>count.value++</code>.
       </p>
 
       <p>
-        Vue تلاحظ التغيير وتحدث <code>{{ count }}</code> تلقائيًا.
+        Vue تلاحظ التغيير وتحدّث <code>{{ count }}</code> تلقائيًا.
       </p>
     `,
       },
@@ -632,13 +633,13 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 createApp({
-  data() {
-    return {
-      count: 0
-    };
+  setup() {
+    const count = ref(0);
+
+    return { count };
   }
 }).mount("#app");
 </script>
@@ -667,20 +668,20 @@ createApp({
       },
       {
         question: {
-          ar: "أين يتم تعريف البيانات في Options API؟",
+          ar: "أين نعرّف البيانات التفاعلية في Composition API؟",
         },
         options: [
           {
-            ar: "data()",
+            ar: "داخل setup باستخدام ref أو reactive",
           },
           {
-            ar: "style()",
+            ar: "داخل وسم style",
           },
           {
-            ar: "html()",
+            ar: "داخل عنصر HTML",
           },
           {
-            ar: "database()",
+            ar: "داخل database()",
           },
         ],
         correct: 0,
@@ -734,7 +735,7 @@ createApp({
         ar: "Methods تنفذ العمليات",
       },
       text: {
-        ar: "يمكنك وضع الدوال داخل methods ثم استدعاؤها من Template.",
+        ar: "اكتب دوال عادية داخل setup وأرجعها، ثم استدعها من الـ Template.",
       },
     },
     example: {
@@ -749,10 +750,12 @@ createApp({
 const { createApp } = Vue;
 
 createApp({
-  methods: {
-    sayHello() {
+  setup() {
+    function sayHello() {
       alert("Hello Vue!");
     }
+
+    return { sayHello };
   }
 }).mount("#app");
 </script>
@@ -767,7 +770,7 @@ createApp({
       explanation: {
         ar: `
       <p>
-        نضع الدوال داخل <code>methods</code>.
+        في Composition API الـ Method هي دالة JavaScript عادية داخل <code>setup()</code>.
       </p>
 
       <p>
@@ -775,7 +778,7 @@ createApp({
       </p>
 
       <p>
-        يمكن للـ Method قراءة البيانات وتعديلها وتنفيذ عمليات مختلفة.
+        يجب إرجاع الدالة بـ <code>return</code> حتى يراها الـ Template. ومع <code>&lt;script setup&gt;</code> تكون متاحة تلقائيًا.
       </p>
     `,
       },
@@ -795,10 +798,12 @@ createApp({
 const { createApp } = Vue;
 
 createApp({
-  methods: {
-    sayHello() {
+  setup() {
+    function sayHello() {
       alert("Hello Vue!");
     }
+
+    return { sayHello };
   }
 }).mount("#app");
 </script>
@@ -807,20 +812,20 @@ createApp({
     quiz: [
       {
         question: {
-          ar: "أين نضع Methods في Options API؟",
+          ar: "أين نكتب دالة يستخدمها القالب في Composition API؟",
         },
         options: [
           {
-            ar: "methods",
+            ar: "داخل setup ثم نرجعها",
           },
           {
-            ar: "functions",
+            ar: "داخل وسم style",
           },
           {
-            ar: "actions",
+            ar: "داخل ملف JSON",
           },
           {
-            ar: "events",
+            ar: "داخل الخاصية events",
           },
         ],
         correct: 0,
@@ -904,20 +909,15 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref, computed } = Vue;
 
 createApp({
-  data() {
-    return {
-      firstName: "Abdullhamid",
-      lastName: "Fayad"
-    };
-  },
+  setup() {
+    const firstName = ref("Abdullhamid");
+    const lastName = ref("Fayad");
+    const fullName = computed(() => firstName.value + " " + lastName.value);
 
-  computed: {
-    fullName() {
-      return this.firstName + " " + this.lastName;
-    }
+    return { fullName };
   }
 }).mount("#app");
 </script>
@@ -932,17 +932,15 @@ createApp({
       explanation: {
         ar: `
       <p>
-        <code>computed</code> تحتوي على القيم المشتقة.
+        <code>computed()</code> تنشئ قيمة مشتقة من قيم أخرى.
       </p>
 
       <p>
-        <code>fullName()</code> تعتمد على <code>firstName</code>
-        و<code>lastName</code>.
+        داخل JavaScript نقرأ كل <code>ref</code> عبر <code>.value</code>.
       </p>
 
       <p>
-        عندما تتغير البيانات التي تعتمد عليها Computed، تقوم Vue
-        بإعادة حسابها عند الحاجة.
+        النتيجة تُخزَّن ولا تُحسب من جديد إلا عند تغيّر <code>firstName</code> أو <code>lastName</code>.
       </p>
     `,
       },
@@ -957,20 +955,15 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref, computed } = Vue;
 
 createApp({
-  data() {
-    return {
-      firstName: "Abdullhamid",
-      lastName: "Fayad"
-    };
-  },
+  setup() {
+    const firstName = ref("Abdullhamid");
+    const lastName = ref("Fayad");
+    const fullName = computed(() => firstName.value + " " + lastName.value);
 
-  computed: {
-    fullName() {
-      return this.firstName + " " + this.lastName;
-    }
+    return { fullName };
   }
 }).mount("#app");
 </script>
@@ -1019,20 +1012,20 @@ createApp({
       },
       {
         question: {
-          ar: "أين نضع Computed في Options API؟",
+          ar: "كيف ننشئ قيمة محسوبة في Composition API؟",
         },
         options: [
           {
-            ar: "computed",
+            ar: "computed(() => ...)",
           },
           {
-            ar: "derived",
+            ar: "derived(() => ...)",
           },
           {
-            ar: "calculations",
+            ar: "calculate(() => ...)",
           },
           {
-            ar: "values",
+            ar: "values(() => ...)",
           },
         ],
         correct: 0,
@@ -1077,13 +1070,13 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 createApp({
-  data() {
-    return {
-      imageUrl: "https://vuejs.org/images/logo.png"
-    };
+  setup() {
+    const imageUrl = ref("https://vuejs.org/images/logo.png");
+
+    return { imageUrl };
   }
 }).mount("#app");
 </script>
@@ -1118,13 +1111,13 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 createApp({
-  data() {
-    return {
-      imageUrl: "https://vuejs.org/images/logo.png"
-    };
+  setup() {
+    const imageUrl = ref("https://vuejs.org/images/logo.png");
+
+    return { imageUrl };
   }
 }).mount("#app");
 </script>
@@ -1236,13 +1229,13 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 createApp({
-  data() {
-    return {
-      isLoggedIn: true
-    };
+  setup() {
+    const isLoggedIn = ref(true);
+
+    return { isLoggedIn };
   }
 }).mount("#app");
 </script>
@@ -1287,13 +1280,13 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 createApp({
-  data() {
-    return {
-      isLoggedIn: true
-    };
+  setup() {
+    const isLoggedIn = ref(true);
+
+    return { isLoggedIn };
   }
 }).mount("#app");
 </script>
@@ -1396,20 +1389,20 @@ createApp({
       code: `
 <div id="app">
   <ul>
-    <li v-for="item in items">
+    <li v-for="item in items" :key="item">
       {{ item }}
     </li>
   </ul>
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 createApp({
-  data() {
-    return {
-      items: ["HTML", "CSS", "JavaScript"]
-    };
+  setup() {
+    const items = ref(["HTML", "CSS", "JavaScript"]);
+
+    return { items };
   }
 }).mount("#app");
 </script>
@@ -1450,20 +1443,20 @@ createApp({
       starterCode: `
 <div id="app">
   <ul>
-    <li v-for="item in items">
+    <li v-for="item in items" :key="item">
       {{ item }}
     </li>
   </ul>
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 createApp({
-  data() {
-    return {
-      items: ["HTML", "CSS", "JavaScript"]
-    };
+  setup() {
+    const items = ref(["HTML", "CSS", "JavaScript"]);
+
+    return { items };
   }
 }).mount("#app");
 </script>
@@ -1574,13 +1567,13 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 createApp({
-  data() {
-    return {
-      count: 0
-    };
+  setup() {
+    const count = ref(0);
+
+    return { count };
   }
 }).mount("#app");
 </script>
@@ -1623,13 +1616,13 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 createApp({
-  data() {
-    return {
-      count: 0
-    };
+  setup() {
+    const count = ref(0);
+
+    return { count };
   }
 }).mount("#app");
 </script>
@@ -1738,13 +1731,13 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 createApp({
-  data() {
-    return {
-      name: ""
-    };
+  setup() {
+    const name = ref("");
+
+    return { name };
   }
 }).mount("#app");
 </script>
@@ -1786,13 +1779,13 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 createApp({
-  data() {
-    return {
-      name: ""
-    };
+  setup() {
+    const name = ref("");
+
+    return { name };
   }
 }).mount("#app");
 </script>
@@ -1899,13 +1892,13 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 createApp({
-  data() {
-    return {
-      isActive: true
-    };
+  setup() {
+    const isActive = ref(true);
+
+    return { isActive };
   }
 }).mount("#app");
 </script>
@@ -1946,13 +1939,13 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 createApp({
-  data() {
-    return {
-      isActive: true
-    };
+  setup() {
+    const isActive = ref(true);
+
+    return { isActive };
   }
 }).mount("#app");
 </script>
@@ -2402,11 +2395,10 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 const ButtonCounter = {
   emits: ["increase"],
-
   template: \`
     <button @click="$emit('increase')">
       زيادة
@@ -2418,17 +2410,14 @@ createApp({
   components: {
     ButtonCounter
   },
+  setup() {
+    const count = ref(0);
 
-  data() {
-    return {
-      count: 0
-    };
-  },
-
-  methods: {
-    handleIncrease() {
-      this.count++;
+    function handleIncrease() {
+      count.value++;
     }
+
+    return { count, handleIncrease };
   }
 }).mount("#app");
 </script>
@@ -2471,11 +2460,10 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 const ButtonCounter = {
   emits: ["increase"],
-
   template: \`
     <button @click="$emit('increase')">
       زيادة
@@ -2487,17 +2475,14 @@ createApp({
   components: {
     ButtonCounter
   },
+  setup() {
+    const count = ref(0);
 
-  data() {
-    return {
-      count: 0
-    };
-  },
-
-  methods: {
-    handleIncrease() {
-      this.count++;
+    function handleIncrease() {
+      count.value++;
     }
+
+    return { count, handleIncrease };
   }
 }).mount("#app");
 </script>
@@ -3323,26 +3308,24 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 createApp({
-  data() {
-    return {
-      name: "",
-      error: ""
-    };
-  },
+  setup() {
+    const name = ref("");
+    const error = ref("");
 
-  methods: {
-    submitForm() {
-      if (!this.name.trim()) {
-        this.error = "من فضلك اكتب اسمك";
+    function submitForm() {
+      if (!name.value.trim()) {
+        error.value = "من فضلك اكتب اسمك";
         return;
       }
 
-      this.error = "";
+      error.value = "";
       alert("تم الإرسال");
     }
+
+    return { name, error, submitForm };
   }
 }).mount("#app");
 </script>
@@ -3392,26 +3375,24 @@ createApp({
 </div>
 
 <script>
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 createApp({
-  data() {
-    return {
-      name: "",
-      error: ""
-    };
-  },
+  setup() {
+    const name = ref("");
+    const error = ref("");
 
-  methods: {
-    submitForm() {
-      if (!this.name.trim()) {
-        this.error = "من فضلك اكتب اسمك";
+    function submitForm() {
+      if (!name.value.trim()) {
+        error.value = "من فضلك اكتب اسمك";
         return;
       }
 
-      this.error = "";
+      error.value = "";
       alert("تم الإرسال");
     }
+
+    return { name, error, submitForm };
   }
 }).mount("#app");
 </script>

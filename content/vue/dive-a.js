@@ -26,34 +26,41 @@ const C03 = pre(`<p>{{ ok ? "yes" : "no" }} {{ list.map((n) => n * 2) }}</p>
 <p>{{ Math.max(1, 2) }} {{ window.x }}</p> <!-- Math works, window is undefined -->
 <div v-html="raw"></div>            <!-- raw HTML: never use with user input -->
 <span :[attr]="val" v-once>{{ val }}</span>`);
-const C04 = pre(`const vm = createApp({
-  data() { return { user: { name: "A" }, list: [1, 2] }; },
-  mounted() {
-    this.user.age = 30;       // new property is reactive in Vue 3
-    this.list[5] = 9;         // index assignment is detected too
-    const { name } = this.user; // plain string: copy, not reactive
-    this.user.name = "B";
-    console.log(this.$el.textContent); // still old: DOM updates are async
-    this.$nextTick(() => console.log(this.$el.textContent)); // updated
+const C04 = pre(`const { createApp, ref, reactive, onMounted, nextTick } = Vue;
+createApp({
+  setup() {
+    const user = reactive({ name: "A" });
+    const list = ref([1, 2]);
+    onMounted(async () => {
+      user.age = 30;          // new property is reactive in Vue 3
+      list.value[5] = 9;      // index assignment is detected too
+      const { name } = user;  // plain string: a copy, not reactive
+      user.name = "B";
+      await nextTick();       // the DOM is up to date only after this
+    });
+    return { user, list };
   },
 }).mount("#app");`);
-const C05 = pre(`createApp({
-  data: () => ({ n: 0 }),
-  methods: {
-    inc() { this.n++; },                 // OK: this is the component proxy
-    // bad: () => { this.n++ }           // arrow: this is NOT the component
-    stamp() { return Date.now(); },      // runs on EVERY re-render in a template
+const C05 = pre(`const { createApp, ref } = Vue;
+createApp({
+  setup() {
+    const n = ref(0);
+    function inc() { n.value++; }          // change .value, not n itself
+    function stamp() { return Date.now(); } // runs on EVERY re-render in a template
+    return { n, inc, stamp };
   },
 }).mount("#app");
 // <button @click="inc">  passes the event;  <button @click="inc()"> passes nothing`);
-const C06 = pre(`createApp({
-  data: () => ({ first: "Ada", last: "L", items: [3, 1, 2] }),
-  computed: {
-    sorted() { return [...this.items].sort(); },   // do not mutate: copy first
-    full: {
-      get() { return this.first + " " + this.last; },
-      set(v) { [this.first, this.last] = v.split(" "); },
-    },
+const C06 = pre(`const { createApp, ref, computed } = Vue;
+createApp({
+  setup() {
+    const first = ref("Ada"), last = ref("L"), items = ref([3, 1, 2]);
+    const sorted = computed(() => [...items.value].sort()); // copy, do not mutate
+    const full = computed({
+      get: () => first.value + " " + last.value,
+      set: (v) => { [first.value, last.value] = v.split(" "); },
+    });
+    return { sorted, full };
   },
 }).mount("#app");
 // reading sorted twice runs the getter once until items changes`);
@@ -229,11 +236,11 @@ export const DEEP = {
     deep: [
       { t: D("كيف تعمل التفاعلية في Vue 3: Proxy والتتبع والتحديث غير المتزامن", "How Vue 3 reactivity works: Proxy, tracking and async updates"),
         html: D(
-          p(`يُغلّف Vue كائن ${k("data()")} بـ ${k("Proxy")}. عند القراءة داخل دالة عرض أو خاصية محسوبة يسجّل التتبع (track) أن هذا المؤثر يعتمد على الخاصية، وعند الكتابة يُطلق المحفّز (trigger) المؤثرات المعتمدة عليها. لا يوجد فحص ملوّث (dirty checking) ولا استطلاع دوري.`) +
-          p(`لأن الاعتراض على مستوى الكائن كله، فإضافة خاصية جديدة أو تعديل فهرس في مصفوفة يُكتشف في Vue 3، ولا حاجة إلى ${k("Vue.set")}. لكن الاستخلاص ${k("const { name } = this.user")} ينسخ قيمة بدائية فتخرج من التتبع. والتحديثات تُجمَّع وتُنفَّذ مرة بعد انتهاء المهمة الحالية، لذا يعكس الـ DOM القيمة الجديدة بعد ${k("$nextTick")} فقط.`) + C04 +
+          p(`يُغلّف Vue الكائن المُمرَّر إلى ${k("reactive()")} بـ ${k("Proxy")}. عند القراءة داخل دالة عرض أو خاصية محسوبة يسجّل التتبع (track) أن هذا المؤثر يعتمد على الخاصية، وعند الكتابة يُطلق المحفّز (trigger) المؤثرات المعتمدة عليها. لا يوجد فحص ملوّث (dirty checking) ولا استطلاع دوري.`) +
+          p(`لأن الاعتراض على مستوى الكائن كله، فإضافة خاصية جديدة أو تعديل فهرس في مصفوفة يُكتشف في Vue 3، ولا حاجة إلى ${k("Vue.set")}. لكن الاستخلاص ${k("const { name } = user")} ينسخ قيمة بدائية فتخرج من التتبع. والتحديثات تُجمَّع وتُنفَّذ مرة بعد انتهاء المهمة الحالية، لذا يعكس الـ DOM القيمة الجديدة بعد ${k("$nextTick")} فقط.`) + C04 +
           p(`النتيجة العملية: عدّل الحالة مباشرة ولا تقلق من التكرار، فعدة تعديلات متتالية تنتج عرضًا واحدًا. وإذا احتجت قراءة الـ DOM بعد التعديل فانتظر ${k("nextTick")}.`),
-          p(`Vue wraps the ${k("data()")} object in a ${k("Proxy")}. When a property is read inside a render function or a computed property, tracking records that this effect depends on it, and on write the trigger runs the effects that depend on it. There is no dirty checking and no polling.`) +
-          p(`Because interception is on the whole object, adding a new property or setting an array index is detected in Vue 3, and ${k("Vue.set")} is not needed. But destructuring ${k("const { name } = this.user")} copies a primitive, which leaves tracking. Updates are batched and run once after the current task, so the DOM shows the new value only after ${k("$nextTick")}.`) + C04 +
+          p(`Vue wraps the object passed to ${k("reactive()")} in a ${k("Proxy")}. When a property is read inside a render function or a computed property, tracking records that this effect depends on it, and on write the trigger runs the effects that depend on it. There is no dirty checking and no polling.`) +
+          p(`Because interception is on the whole object, adding a new property or setting an array index is detected in Vue 3, and ${k("Vue.set")} is not needed. But destructuring ${k("const { name } = user")} copies a primitive, which leaves tracking. Updates are batched and run once after the current task, so the DOM shows the new value only after ${k("$nextTick")}.`) + C04 +
           p(`In practice: mutate state directly and do not worry about repetition, since several consecutive changes produce one render. If you need to read the DOM after a change, wait for ${k("nextTick")}.`)) },
     ],
     interview: [
@@ -241,8 +248,8 @@ export const DEEP = {
         a: D(p(`لأن المكوّن قد يُستخدم عدة مرات، ولكل نسخة حالتها الخاصة. لو كانت ${k("data")} كائنًا واحدًا لتشاركته كل النسخ وتأثرت ببعضها. الدالة تُنفَّذ لكل نسخة فتعيد كائنًا جديدًا. (في جذر ${k("createApp")} يسمح Vue 3 بكائن لأنه نسخة واحدة).`),
           p(`Because a component can be used many times and each instance needs its own state. If ${k("data")} were one object, all instances would share it and affect each other. The function runs per instance and returns a fresh object. (Vue 3 allows an object only at a ${k("createApp")} root, since there is a single instance.)`)) },
       { lv: "junior", q: D("لماذا لا يتحدّث الـ DOM فورًا بعد تغيير الحالة؟", "Why doesn't the DOM update immediately after changing state?"),
-        a: D(p(`يجمّع Vue التغييرات ويطبّقها دفعة واحدة في المهمة الدقيقة التالية لتفادي إعادة العرض لكل تعديل. إذا أردت قراءة الـ DOM المحدّث استعمل ${k("await nextTick()")} أو ${k("this.$nextTick")}.`),
-          p(`Vue batches changes and applies them together in the next microtask to avoid rendering for every single change. If you need to read the updated DOM, use ${k("await nextTick()")} or ${k("this.$nextTick")}.`)) },
+        a: D(p(`يجمّع Vue التغييرات ويطبّقها دفعة واحدة في المهمة الدقيقة التالية لتفادي إعادة العرض لكل تعديل. إذا أردت قراءة الـ DOM المحدّث استعمل ${k("await nextTick()")}.`),
+          p(`Vue batches changes and applies them together in the next microtask to avoid rendering for every single change. If you need to read the updated DOM, use ${k("await nextTick()")}.`)) },
       { lv: "mid", q: D("ما الذي تغيّر في التفاعلية بين Vue 2 و Vue 3؟", "What changed in reactivity between Vue 2 and Vue 3?"),
         a: D(p(`Vue 2 كان يستخدم ${k("Object.defineProperty")} على كل خاصية معروفة وقت الإنشاء، فلا يلتقط إضافة الخصائص أو الفهارس إلا عبر ${k("Vue.set")}. Vue 3 يستخدم ${k("Proxy")} فيلتقط الإضافة والحذف والفهارس و${k("Map")} و${k("Set")}، ويتتبع بالكسل عند الوصول بدل المرور على كل شيء مسبقًا.`),
           p(`Vue 2 used ${k("Object.defineProperty")} on every property known at creation time, so adding properties or indexes was only caught through ${k("Vue.set")}. Vue 3 uses ${k("Proxy")}, which catches addition, deletion, indexes, ${k("Map")} and ${k("Set")}, and tracks lazily on access instead of walking everything upfront.`)) },
@@ -259,65 +266,65 @@ export const DEEP = {
       vue("api/general.html#nexttick", "مرجع nextTick", "nextTick API reference"),
     ],
     quiz: [
-      Q(`بعد <code>this.n++</code> ثم السطر التالي مباشرة <code>console.log(this.$el.textContent)</code>، ماذا يظهر في العنصر المعروض؟`,
-        `After <code>this.n++</code>, followed on the next line by <code>console.log(this.$el.textContent)</code>, what text does the rendered element show?`,
-        [[`القيمة الجديدة لأن Vue متزامن`, `The new value because Vue is synchronous`],
-         [`القيمة القديمة لأن التحديث مؤجل إلى ما بعد المهمة الحالية`, `The old value because the update is deferred until after the current task`],
+      Q(`بعد <code>n.value++</code> ثم فورًا قراءة DOM الذي يعرض <code>n</code>، ماذا تجد؟`,
+        `Right after <code>n.value++</code> you read the DOM that shows <code>n</code>. What do you find?`,
+        [[`القيمة الجديدة لأن Vue متزامن`, `The new value, because Vue is synchronous`],
+         [`القيمة القديمة لأن تحديث DOM مؤجل`, `The old value, because the DOM update is deferred`],
          [`undefined`, `undefined`],
-         [`خطأ لأن $el غير موجود`, `An error because $el does not exist`]], 1,
-        `تُجمَّع التحديثات وتُنفَّذ بعد انتهاء الشيفرة المتزامنة. استخدم ${k("await this.$nextTick()")} قبل قراءة الـ DOM.`,
-        `Updates are batched and run after the synchronous code finishes. Use ${k("await this.$nextTick()")} before reading the DOM.`),
-      Q(`ما نتيجة <code>const { n } = this.user; this.user.n = 5</code> على عرض يعتمد على المتغير <code>n</code> المستخلص؟`,
-        `After <code>const { n } = this.user; this.user.n = 5</code>, what happens to a view that depends on the destructured variable <code>n</code>?`,
+         [`خطأ تفاعلية`, `A reactivity error`]], 1,
+        `تُجمَّع التحديثات وتُنفَّذ لاحقًا. استخدم ${k("await nextTick()")} قبل قراءة الـ DOM.`,
+        `Updates are batched and applied later. Use ${k("await nextTick()")} before reading the DOM.`),
+      Q(`بعد <code>const { n } = user; user.n = 5</code> (و<code>user</code> كائن reactive)، ماذا يحدث لعرض يعتمد على <code>n</code>؟`,
+        `After <code>const { n } = user; user.n = 5</code> with <code>user</code> reactive, what happens to a view that uses <code>n</code>?`,
         [[`يتحدث لأن user تفاعلي`, `It updates because user is reactive`],
-         [`لا يتحدث لأن المتغير نسخة بدائية خارج التتبع`, `It does not update because the variable is a primitive copy outside tracking`],
+         [`لا يتحدث لأن المتغير نسخة بدائية خارج التتبع`, `It does not update: the variable is an untracked primitive copy`],
          [`يتحدث بعد nextTick فقط`, `It updates only after nextTick`],
          [`يرمي Vue خطأ تفاعلية`, `Vue throws a reactivity error`]], 1,
-        `الاستخلاص يقرأ القيمة مرة ويفصلها عن الـ Proxy، فلا يرتبط العرض بها.`,
-        `Destructuring reads the value once and detaches it from the Proxy, so the view is not linked to it.`),
+        `الاستخلاص يقرأ القيمة مرة ويفصلها عن الـ Proxy. استخدم ${k("toRefs(user)")}.`,
+        `Destructuring reads the value once and detaches it from the Proxy. Use ${k("toRefs(user)")}.`),
     ],
   },
   "vue-05": {
     deep: [
-      { t: D("Methods: ربط this وفرق المنهج عن الخاصية المحسوبة", "Methods: this binding and how methods differ from computed"),
+      { t: D("الدوال في setup وفرقها عن الخاصية المحسوبة", "Functions in setup and how they differ from computed"),
         html: D(
-          p(`يربط Vue كل دالة في ${k("methods")} بنسخة المكوّن تلقائيًا، فيمكن تمريرها كمعالج حدث دون فقد ${k("this")}. لكن الدالة السهمية تلتقط ${k("this")} من النطاق الذي عُرّفت فيه لا من المكوّن، فيصبح ${k("this.n")} غير معرّف.`) +
+          p(`في Composition API الدالة هي دالة JavaScript عادية تُعرَّف داخل ${k("setup")} أو ${k("<script setup>")}. لا يوجد ${k("this")}: تقرأ الحالة وتعدّلها مباشرة عبر المتغيرات نفسها، ومع ${k("ref")} تستخدم ${k(".value")}.`) +
           p(`الفرق بين التمرير ${k("@click=&quot;inc&quot;")} والاستدعاء ${k("@click=&quot;inc()&quot;")}: الأول يمرر الحدث كوسيط، والثاني لا يمرر شيئًا. وعلى عكس ${k("computed")}، تُنفَّذ الدالة المستدعاة في القالب عند كل عرض ولا تُخزَّن نتيجتها.`) + C05 +
-          p(`وهناك فخ تصميمي: لا تضع ${k("debounce")} أو ${k("throttle")} في ${k("methods")} مباشرة، لأن الدالة المغلّفة تُنشأ مرة واحدة على النموذج الأولي فتتشاركها كل النسخ. أنشئها في ${k("created")} لتكون خاصة بكل نسخة.`),
-          p(`Vue binds every function in ${k("methods")} to the component instance automatically, so you can pass one as an event handler without losing ${k("this")}. An arrow function, however, captures ${k("this")} from the scope where it was defined rather than from the component, so ${k("this.n")} becomes undefined.`) +
+          p(`ولأن ${k("setup")} تعمل مرة لكل نسخة من المكوّن، فإن ${k("debounce")} المنشأة داخلها تكون خاصة بكل نسخة دون حيل إضافية.`),
+          p(`In the Composition API a method is a plain JavaScript function declared inside ${k("setup")} or ${k("<script setup>")}. There is no ${k("this")}: you read and change state through the variables themselves, and with a ${k("ref")} you use ${k(".value")}.`) +
           p(`The difference between passing ${k("@click=&quot;inc&quot;")} and calling ${k("@click=&quot;inc()&quot;")}: the first passes the event as an argument, the second passes nothing. Unlike ${k("computed")}, a function called in the template runs on every render and its result is not cached.`) + C05 +
-          p(`There is a design trap: do not put ${k("debounce")} or ${k("throttle")} directly in ${k("methods")}, because the wrapped function is created once on the prototype and shared by all instances. Create it in ${k("created")} so it is per instance.`)) },
+          p(`Because ${k("setup")} runs once per component instance, a ${k("debounce")} created inside it is private to that instance with no extra tricks.`)) },
     ],
     interview: [
       { lv: "junior", q: D("ما الفرق بين @click=\"fn\" و @click=\"fn()\"؟", "What is the difference between @click=\"fn\" and @click=\"fn()\"?"),
         a: D(p(`الأول يمرر مرجع الدالة فيستدعيها Vue ويعطيها كائن الحدث. الثاني تعبير يُنفَّذ عند النقر ويستدعي الدالة بوسائط تحددها أنت، مثل ${k("fn(id, $event)")}. الاثنان لا ينفذان عند العرض، بل عند وقوع الحدث.`),
           p(`The first passes the function reference, so Vue calls it and hands it the event object. The second is an expression run on click that calls the function with arguments you choose, such as ${k("fn(id, $event)")}. Neither runs at render time, only when the event occurs.`)) },
-      { lv: "junior", q: D("لماذا لا نستخدم الدوال السهمية داخل methods؟", "Why shouldn't we use arrow functions inside methods?"),
-        a: D(p(`لأن Vue يعتمد على ربط ${k("this")} بالنسخة عند استدعاء الدالة، أما السهمية فتثبّت ${k("this")} لحظة التعريف (غالبًا undefined في الوحدات)، فلا ترى ${k("this.n")}. استخدم صيغة الدالة العادية أو الاختصار ${k("inc() { }")}.`),
-          p(`Because Vue relies on binding ${k("this")} to the instance when the function is called, while an arrow fixes ${k("this")} at definition time (often undefined in modules), so it cannot see ${k("this.n")}. Use the regular function form or the shorthand ${k("inc() { }")}.`)) },
-      { lv: "mid", q: D("متى أختار method ومتى computed؟", "When do I choose a method and when a computed property?"),
+      { lv: "junior", q: D("هل يجوز استخدام الدوال السهمية داخل setup؟", "Can you use arrow functions inside setup?"),
+        a: D(p(`نعم. الحالة متغيرات عادية وليست خصائص على ${k("this")}، فلا فرق من هذه الناحية بين ${k("const inc = () => n.value++")} و${k("function inc() { n.value++ }")}. مشكلة السهمية مع ${k("this")} تخص Options API الأقدم.`),
+          p(`Yes. State lives in plain variables rather than on ${k("this")}, so ${k("const inc = () => n.value++")} and ${k("function inc() { n.value++ }")} behave the same here. The arrow-and-${k("this")} problem belongs to the older Options API.`)) },
+      { lv: "mid", q: D("متى أختار دالة ومتى computed؟", "When do I choose a function and when a computed property?"),
         a: D(p(`الخاصية المحسوبة تستحق عندما تشتق قيمة من الحالة وتُقرأ في القالب مرات عدة، لأنها تُخزَّن وتتجدد عند تغير تبعياتها فقط. الدالة تستحق عندما تحتاج وسائط أو تنفّذ فعلًا (استجابة حدث، طلب شبكة) أو لا تريد التخزين المؤقت.`),
-          p(`A computed property fits when you derive a value from state and read it several times in the template, because it is cached and re-evaluated only when its dependencies change. A method fits when you need arguments, perform an action (event response, network request) or do not want caching.`)) },
+          p(`A computed property fits when you derive a value from state and read it several times in the template, because it is cached and re-evaluated only when its dependencies change. A function fits when you need arguments, perform an action (event response, network request) or do not want caching.`)) },
       { lv: "mid", q: D("لماذا يكون استدعاء دالة ثقيلة داخل القالب مشكلة أداء؟", "Why is calling a heavy function inside the template a performance problem?"),
         a: D(p(`القالب يُعاد تقييمه عند كل إعادة عرض للمكوّن، حتى لو لم تتغير مدخلات الدالة، فتنفَّذ الدالة مرارًا. انقل الحساب إلى ${k("computed")} إن لم يحتج وسائط، أو خزّن النتائج حسب الوسائط.`),
           p(`The template is re-evaluated on every re-render of the component, even if the function's inputs did not change, so the function runs repeatedly. Move the work to ${k("computed")} when no arguments are needed, or memoize results by argument.`)) },
       { lv: "senior", q: D("كيف تنفّذ debounce صحيحًا لمعالج حدث في مكوّن يُستخدم عدة مرات؟", "How do you implement a correct debounce for an event handler in a component used many times?"),
-        a: D(p(`إنشاء ${k("debounce(fn)")} داخل ${k("methods")} يجعل المؤقت مشتركًا بين كل النسخ في Options API فيتداخل سلوكها. الحل أن تُنشأ الدالة لكل نسخة في ${k("created")} (${k("this.onInput = debounce(this.search, 300)")}) أو في ${k("setup")} داخل المكوّن، وأن تُلغى في ${k("beforeUnmount")} لتجنب التنفيذ بعد التفكيك.`),
-          p(`Creating ${k("debounce(fn)")} inside ${k("methods")} makes the timer shared across all instances in the Options API, so their behavior interferes. The fix is to create the function per instance in ${k("created")} (${k("this.onInput = debounce(this.search, 300)")}) or inside ${k("setup")}, and to cancel it in ${k("beforeUnmount")} to avoid running after teardown.`)) },
+        a: D(p(`أنشئ الدالة المغلّفة داخل ${k("setup")} فتحصل كل نسخة على مؤقتها الخاص، ثم ألغِ المؤقت في ${k("onBeforeUnmount")} لتجنب التنفيذ بعد التفكيك. ولا تُعرّفها خارج المكوّن، وإلا تشاركتها كل النسخ.`),
+          p(`Create the wrapped function inside ${k("setup")} so every instance gets its own timer, and cancel it in ${k("onBeforeUnmount")} to avoid running after teardown. Do not define it outside the component, or all instances share it.`)) },
     ],
     refs: [
       vue("guide/essentials/reactivity-fundamentals.html#declaring-methods", "تعريف الدوال (Methods)", "Declaring methods"),
       vue("guide/essentials/event-handling.html", "معالجة الأحداث", "Event handling"),
     ],
     quiz: [
-      Q(`ما سبب فشل <code>methods: { inc: () =&gt; { this.n++ } }</code>؟`,
-        `Why does <code>methods: { inc: () =&gt; { this.n++ } }</code> fail?`,
+      Q(`لماذا لا يزيد العداد مع <code>const n = ref(0); const inc = () =&gt; { n++ }</code>؟`,
+        `Why does <code>const n = ref(0); const inc = () =&gt; { n++ }</code> not increase the counter?`,
         [[`لأن الدوال يجب أن تكون async`, `Because functions must be async`],
-         [`لأن السهمية لا ترتبط بنسخة المكوّن فلا ترى this.n`, `Because an arrow function is not bound to the component instance so it cannot see this.n`],
-         [`لأن n محمية للقراءة فقط`, `Because n is read-only`],
+         [`لأنه يجب تعديل n.value لا n نفسه`, `Because n.value must change, not n itself`],
+         [`لأن الدوال السهمية ممنوعة`, `Because arrow functions are not allowed`],
          [`لأن ++ ممنوعة في Vue`, `Because ++ is forbidden in Vue`]], 1,
-        `السهمية تأخذ ${k("this")} من محيط التعريف لا من الاستدعاء، فلا تطابق نسخة المكوّن.`,
-        `An arrow takes ${k("this")} from its surrounding definition, not from the call, so it does not match the component instance.`),
+        `${k("n")} كائن ref، وقيمته في ${k("n.value")}. ومحاولة تعديل ثابت ${k("const")} ترمي TypeError.`,
+        `${k("n")} is a ref object whose value is ${k("n.value")}. Reassigning a ${k("const")} throws a TypeError.`),
     ],
   },
   "vue-06": {
@@ -336,8 +343,8 @@ export const DEEP = {
         a: D(p(`تُبقي القالب نظيفًا وتعطي اسمًا للمنطق المشتق، وتخزّن النتيجة فلا تُعاد المعالجة إلا عند تغير مدخلاتها. وتُستخدم في أكثر من مكان دون تكرار الحساب.`),
           p(`It keeps the template clean, gives a name to derived logic, and caches the result so processing reruns only when its inputs change. It can be used in several places without repeating the calculation.`)) },
       { lv: "junior", q: D("هل يمكن تعديل خاصية محسوبة مباشرة؟", "Can you assign to a computed property directly?"),
-        a: D(p(`افتراضيًا لا، فهي للقراءة فقط وتعطي تحذيرًا عند الإسناد. لجعلها قابلة للكتابة تعرّفها ككائن فيه ${k("get")} و${k("set")}، ويحوّل ${k("set")} القيمة الجديدة إلى تعديل على الحالة الأصلية.`),
-          p(`By default no, it is read-only and warns on assignment. To make it writable you define it as an object with ${k("get")} and ${k("set")}, and ${k("set")} converts the new value into a change on the underlying state.`)) },
+        a: D(p(`افتراضيًا لا، فهي للقراءة فقط وتعطي تحذيرًا عند الإسناد. لجعلها قابلة للكتابة تمرّر إلى ${k("computed()")} كائنًا فيه ${k("get")} و${k("set")}، ويحوّل ${k("set")} القيمة الجديدة إلى تعديل على الحالة الأصلية.`),
+          p(`By default no, it is read-only and warns on assignment. To make it writable you pass ${k("computed()")} an object with ${k("get")} and ${k("set")}, and ${k("set")} converts the new value into a change on the underlying state.`)) },
       { lv: "mid", q: D("لماذا لا تتحدث خاصية محسوبة تعتمد على Date.now()؟", "Why doesn't a computed property that depends on Date.now() update?"),
         a: D(p(`التخزين مبني على التبعيات التفاعلية فقط. ${k("Date.now()")} ليس تفاعليًا فلا يُسجَّل ويبقى الناتج قديمًا. الحل: حالة تفاعلية تُحدَّث بـ ${k("setInterval")} وتُقرأ داخل الدالة، أو دالة عادية تُستدعى عند الحاجة.`),
           p(`Caching is based only on reactive dependencies. ${k("Date.now()")} is not reactive, so it is not registered and the result stays stale. The fix: a reactive state updated with ${k("setInterval")} and read inside the getter, or a plain function called when needed.`)) },
@@ -353,14 +360,14 @@ export const DEEP = {
       vue("api/reactivity-core.html#computed", "مرجع computed", "computed API reference"),
     ],
     quiz: [
-      Q(`خاصية محسوبة <code>sorted() { return this.items.sort() }</code> تعرض قائمة مرتبة. ما العيب؟`,
-        `A computed <code>sorted() { return this.items.sort() }</code> renders a sorted list. What is wrong with it?`,
+      Q(`<code>const sorted = computed(() =&gt; items.value.sort())</code> تعرض قائمة مرتبة. ما العيب؟`,
+        `<code>const sorted = computed(() =&gt; items.value.sort())</code> shows a sorted list. What is wrong?`,
         [[`لا عيب فيها`, `Nothing is wrong`],
-         [`sort تعدّل المصفوفة الأصلية داخل getter فهي أثر جانبي`, `sort mutates the original array inside a getter, which is a side effect`],
+         [`sort تعدّل المصفوفة الأصلية داخل getter فهي أثر جانبي`, `sort mutates the source array inside a getter: a side effect`],
          [`sort لا تعمل مع Proxy`, `sort does not work with Proxy`],
          [`computed لا تعيد مصفوفات`, `computed cannot return arrays`]], 1,
-        `${k("sort")} تغيّر المصفوفة الأصلية فتسبب تحديثات إضافية. انسخ أولًا: ${k("[...this.items].sort()")}.`,
-        `${k("sort")} mutates the source array and triggers extra updates. Copy first: ${k("[...this.items].sort()")}.`),
+        `${k("sort")} تغيّر المصفوفة الأصلية. انسخ أولًا: ${k("[...items.value].sort()")}.`,
+        `${k("sort")} mutates the source array. Copy first: ${k("[...items.value].sort()")}.`),
     ],
   },
   "vue-07": {
