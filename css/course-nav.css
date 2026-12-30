@@ -107,3 +107,45 @@ body.sb-lock .fy-controls--dock { display: none; }
 @media (min-width: 961px) {
   html .learning-layout > aside.sidebar { position: sticky; inset-block-start: calc(var(--nav-height, 64px) + env(safe-area-inset-top, 0px)); height: calc(100dvh - var(--nav-height, 64px) - env(safe-area-inset-top, 0px)); max-height: none; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; align-self: start; }
 }
+
+/* =========================================================
+   V10 sidebar, in the manner of a reference index (W3Schools): a plain ruled list. Solid section bars, one line between rows,
+   a flat hover and a filled current lesson in the track's own colour. No timeline, no floating circles, nothing slides.
+========================================================= */
+html body .sidebar[data-cn] { --sb-line: color-mix(in srgb, var(--fy-text) 15%, var(--fy-surface)); --sb-hover: color-mix(in srgb, var(--fy-text) 10%, var(--fy-surface)); --sb-bar: color-mix(in srgb, var(--fy-course, var(--fy-brand)) 13%, var(--fy-surface));
+  background: var(--fy-surface); border-inline-end: 1px solid var(--sb-line); }
+html body .sidebar .cn { gap: 0; }
+html body .sidebar .cn-top { gap: 8px; padding-block: 6px 10px; background: var(--fy-surface); border-block-end: 1px solid var(--sb-line); box-shadow: none; }
+html body .sidebar .cn-continue { border-radius: 6px; }
+html body .sidebar .cn-search input { border-radius: 6px; }
+html body .sidebar .cn-mods { gap: 0; }
+html body .sidebar .cn-mod { border-radius: 0; border-block-end: 1px solid var(--sb-line); }
+html body .sidebar .cn-mod-h { grid-template-columns: auto minmax(0, 1fr) auto auto; min-height: 52px; padding: 8px 10px; border-radius: 0; background: var(--sb-bar); transition: background-color .15s; }
+html body .sidebar .cn-mod-h:hover { background: color-mix(in srgb, var(--fy-course, var(--fy-brand)) 24%, var(--fy-surface)); }
+html body .sidebar .cn-mod-n { width: 26px; height: 26px; border-radius: 5px; border: 1px solid var(--sb-line); background: var(--fy-surface); }
+html body .sidebar .cn-ring { display: none; }
+html body .sidebar .cn-mod-n b, html body .sidebar .cn-mod-t strong { color: var(--fy-text); }
+html body .sidebar .is-complete > .cn-mod-h .cn-mod-n { background: var(--fy-course, var(--fy-brand)); border-color: transparent; }
+html body .sidebar .is-complete > .cn-mod-h .cn-mod-n b { color: var(--fy-course-on, var(--fy-on-brand)); }
+html body .sidebar .cn-mod-t small { font-size: .7rem; }
+html body .sidebar .cn-mod-i { padding: 0; }
+html body .sidebar .is-open > .cn-mod-b { border-block-start: 1px solid var(--sb-line); }
+html body .sidebar .cn-unit { padding: 0; }
+html body .sidebar .cn-unit-t { margin: 0; padding: 8px 12px 4px; }
+html body .sidebar .cn-lessons::before { display: none; }
+html body .sidebar .cn-lessons li + li { border-block-start: 1px solid color-mix(in srgb, var(--sb-line) 65%, transparent); }
+html body .sidebar .cn-lesson, html[dir="rtl"] body .sidebar .cn-lesson { grid-template-columns: 24px minmax(0, 1fr); gap: 8px; min-height: 42px; margin: 0; padding: 8px 10px; border-radius: 0; box-shadow: none; color: var(--fy-text); animation: none; transform: none; transition: background-color .15s; }
+html body .sidebar .cn-lesson:hover { background: var(--sb-hover); }
+html body .sidebar .cn-lesson:focus-visible, html body .sidebar .cn-mod-h:focus-visible { outline: 2px solid var(--fy-course, var(--fy-brand)); outline-offset: -2px; }
+html body .sidebar .cn-mark { width: 24px; height: 24px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--fy-text-soft); }
+html body .sidebar .cn-lesson[data-state="done"] .cn-mark { background: none; color: var(--fy-course-ink, var(--fy-brand)); font-size: .95rem; }
+html body .sidebar .cn-lesson[data-state="current"] { background: var(--fy-course, var(--fy-brand)); color: var(--fy-course-on, var(--fy-on-brand)); font-weight: 700; box-shadow: none; }
+html body .sidebar .cn-lesson[data-state="current"] .cn-mark { background: none; box-shadow: none; color: inherit; }
+html body .sidebar .cn-name mark { color: inherit; }
+html body .sidebar .cn-top { background: var(--fy-surface) !important; padding-inline: 10px; }
+@media (min-width: 901px) {
+  html body .learning-layout > aside.sidebar[data-cn] { padding-inline: 0; scrollbar-gutter: auto; }
+  html body .sidebar[data-cn] .sidebar-header { padding: 16px 12px 8px; }
+  html body .sidebar[data-cn] .sidebar-header h2 { font-size: 1.35rem; }
+  html body .sidebar[data-cn] > .progress-container { padding-inline: 12px; }
+}
