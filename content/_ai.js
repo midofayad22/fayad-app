@@ -1,6 +1,20 @@
-// "Work with AI" layer: one setup-and-standards card on each track's first lesson, plus AI challenges on chosen lessons.
+// "Work with AI" layer: one setup-and-standards card on each track's first lesson, plus an AI activity on every
+// lesson (deeper ones below, the rest in content/_ai/*.js).
 // Like _deep.js it only APPENDS to lesson.body (ids, quizzes and progress are untouched). Prompts are written in English on
 // purpose (the same text in both languages); <code>/<pre> content and order must stay identical between ar and en.
+import web1 from "./_ai/web1.js";
+import web2 from "./_ai/web2.js";
+import rest from "./_ai/rest.js";
+
+const ROWS = { ...web1, ...web2, ...rest };
+const code = (s) => s.replace(/‹([^›]*)›/g, (_, c) => `<code>${esc(c)}</code>`);
+function rows(track) {
+  return (ROWS[track] || "").trim().split("\n").map((line) => {
+    const [n, prompt, ca, ce, ta, te] = line.split("|");
+    if (!te) throw new Error(`bad AI row for ${track}: ${line}`);
+    return { n: Number(n), title: ["طبّق الدرس مع الـ AI", "Practise this lesson with AI"], prompt, check: [[code(ca), code(ce)]], task: [code(ta), code(te)] };
+  });
+}
 const P = (ar, en) => [ar, en];
 /** start(currentStandard, legacyNote, setupCommandsOrNull) */
 const start = (now, old, cmd) => ({ start: true, now, old, cmd });
@@ -96,7 +110,8 @@ export function aiCard(item, lang) {
 }
 
 export function applyAI(track, lessons) {
-  for (const item of AI[track] || []) {
+  const special = AI[track] || [], done = new Set(special.filter((x) => !x.start).map((x) => x.n));
+  for (const item of [...special, ...rows(track).filter((x) => !done.has(x.n))]) {
     const id = `${track}-${String(item.start ? 1 : item.n).padStart(2, "0")}`;
     const l = lessons.find((x) => x.id === id);
     if (!l) throw new Error("AI card for unknown lesson " + id);
