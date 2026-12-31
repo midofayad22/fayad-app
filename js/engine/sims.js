@@ -34,7 +34,7 @@ const ANGULAR_FEATURES = [
   ["component", (c) => /@Component\s*\(/.test(c)],
   // interpolation is handled separately (it also changes the preview text), but keeps its place in the order
   ["interpolation", (c) => /\{\{\s*([^}]+?)\s*\}\}/.test(c)],
-  ["conditionalRendering", (c) => c.includes("*ngIf")],
+  ["conditionalRendering", (c) => c.includes("*ngIf") || /@if\s*\(/.test(c)],
   ["listRendering", (c) => c.includes("*ngFor") || c.includes("@for")],
   ["twoWayBinding", (c) => c.includes("[(ngModel)]")],
   ["propertyBinding", (c) => /\[[a-zA-Z0-9_-]+\]\s*=/.test(c)],
