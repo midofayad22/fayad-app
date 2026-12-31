@@ -98,9 +98,8 @@ test("legacy progress (1-based list) is imported once and never duplicated", asy
 test("live preview runs in the sandbox: renders the learner's HTML, scripts cannot touch the page, no allow-same-origin", async () => {
   const { ctx, page } = await open(URL_NEW, { "fayad-supabase-auth": "SECRET-SESSION" });
   const frame = page.locator("#previewHost iframe");
-  assert.equal(await frame.count(), 0, "nothing runs before the learner presses Run");
-  assert.ok(await page.locator("#previewHost .fy-empty").isVisible(), "a placeholder invites the learner to press Run");
-  await page.click("#runButton"); await frame.waitFor();
+  await page.locator("#practiceCard").scrollIntoViewIfNeeded();
+  await frame.waitFor(); // the starter code is shown without pressing Run
   assert.equal(await frame.getAttribute("sandbox"), "allow-scripts");
   await page.fill("#jsEditor", "<h1 id=x>مرحبا</h1>"); await page.click("#runButton");
   await page.waitForFunction(() => document.querySelector("#previewHost iframe")?.contentDocument === null || true);

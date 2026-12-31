@@ -2016,3 +2016,13 @@ html[lang="en"] .ref-table td { font-family: var(--fy-font-en); }
 /* any code block written inside lesson text scrolls on its own instead of widening the page */
 .learning-layout pre { max-width: 100%; overflow-x: auto; direction: ltr; text-align: left; }
 .learning-layout .content-card { min-width: 0; }
+
+/* ===== code editor in lessons: code reads left to right from its header down, and fills its panel ===== */
+.editor-panel .editor-top { direction: ltr; }
+.editor-panel > .fy-cm { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.editor-panel > .fy-cm > .cm-editor { flex: 1; }
+@media (max-width: 600px) {
+  html body .editor-panel .cm-editor, html body .editor-panel .cm-content, html body .editor-panel .cm-gutters { font-size: min(var(--fy-editor-size, 14px), 14px); }
+  .editor-panel .fy-cm-status > :last-child { display: none; }
+  html body .practice-card { padding-inline: 10px; }
+}

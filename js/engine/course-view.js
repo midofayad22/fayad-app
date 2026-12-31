@@ -229,7 +229,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
 
     paintSidebar(); paintProgress(); paintNav(); renderQuestion();
     if (win.location.hash !== `#lesson-${numberOf(l.id)}`) win.history.replaceState(null, "", `#lesson-${numberOf(l.id)}`);
-    if (showPractice) clearResult();
+    if (showPractice) { clearResult(); autoPreview(); }
     exerciseHandle?.destroy(); exerciseHandle = null;
     if (l.exercise) exerciseHandle = mountExercise({ doc, host: el.practiceCard, runnerHost: el.previewHost, x: l.exercise, lang, getCode: () => el.jsEditor.value, setCode: (c) => { el.jsEditor.value = c; } });
     if (runtime === "css" && ex) runExampleStage();
@@ -332,7 +332,24 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     runner.run({ js: PRELUDE + res.js });
   }
 
+  // The preview shows the starter code without being asked: an empty box does not say that Run is needed. It waits until
+  // the practice card is near the screen, so opening a lesson stays light.
+  let previewWatch = null;
+  function autoPreview() {
+    previewWatch?.disconnect(); previewWatch = null;
+    if (!livePreview || runtime === "dom-js") return; // dom-js writes into the example stage, which must keep the example
+    const lesson = state.current;
+    const go = () => { if (state.current === lesson) run(); };
+    if (!win.IntersectionObserver) { go(); return; }
+    previewWatch = new win.IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      previewWatch.disconnect(); previewWatch = null; go();
+    }, { rootMargin: "600px 0px" });
+    previewWatch.observe(el.practiceCard);
+  }
+
   function run() {
+    previewWatch?.disconnect(); previewWatch = null;
     el.previewHost.querySelector(".fy-empty")?.remove();
     const my = ++runId;
     clearTimeout(inputTimer);
@@ -412,7 +429,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     if (r.output) { el.outputWrap.hidden = false; showOutput(r.output); } else el.outputWrap.hidden = true;
   }
 
-  // Results appear only when the learner presses Run (W3Schools-style "try it"): until then show a calm placeholder.
+  // Clears the last result (the live preview is then filled again by autoPreview or Reset).
   function clearResult() {
     runId += 1; clearTimeout(inputTimer);
     if (runner) { runner.destroy(); runner = null; }
@@ -476,7 +493,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     const edLang = runtime === "css" ? "css" : runtime === "sim-react" ? "jsx" : runtime === "html" || runtime === "sim-angular" ? "html" : runtime === "ts" ? "ts" : "js";
     const idle = win.requestIdleCallback || ((f) => win.setTimeout(f, 200));
     idle(() => upgradeEditor(el.jsEditor, { language: edLang, onRun: () => el.runButton.click(), labelOf: () => S("editor.aria") }));
-    el.resetButton.addEventListener("click", () => { el.jsEditor.value = starterOf(state.lesson); clearResult(); });
+    el.resetButton.addEventListener("click", () => { el.jsEditor.value = starterOf(state.lesson); clearResult(); if (livePreview) run(); });
     el.copyButton.addEventListener("click", copyCode);
     el.sidebarToggle.addEventListener("click", () => { const open = el.sidebar.classList.toggle("open"); el.sidebarToggle.setAttribute("aria-expanded", String(open)); doc.body.classList.toggle("sb-lock", open && win.matchMedia("(max-width:900px)").matches); });
     doc.addEventListener("keydown", (e) => { if (e.key === "Escape" && el.sidebar.classList.contains("open")) { closeSidebar(); el.sidebarToggle.focus(); } });

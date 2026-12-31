@@ -665,19 +665,12 @@ html[dir="rtl"] .fy-strip { direction: ltr; }
   html body .bt { display: none; } /* the floating back-to-top sat over content; the bottom bar already gets you around */
 }
 
-/* ===== navbar hover: the word turns teal and a short underline grows from its middle; never a filled blob ===== */
+/* ===== navbar hover: the word or icon turns teal. No underline, no surface. The sliding line marks the current page only. ===== */
 html header.navbar .nav-links .nav-link { position: relative; transition: color .3s ease; }
-@media (hover: hover) and (min-width: 900px) {
-  html header.navbar .nav-links .nav-link:not(.active)::before { content: ""; position: absolute; inset-inline: 14px; inset-block-end: 2px; height: 2px; border-radius: 2px; background: currentColor; opacity: .55; transform: scaleX(0); transition: transform .3s ease; }
-  html header.navbar .nav-links .nav-link:not(.active):hover::before { transform: scaleX(1); }
-}
 @media (hover: hover) {
-  html header.navbar .nav-links .nav-link:hover, html .ac-top .ac-nav a:hover { color: var(--fy-brand); background: none; }
-  html .ac-top .ac-nav a:hover { box-shadow: inset 0 -2px 0 var(--fy-brand); border-radius: 0; }
-  html body :is(header.navbar, .learning-navbar, .ac-top) :is(.fy-btn, .fy-btn:hover) { background-color: transparent; }
-  html body :is(header.navbar, .learning-navbar, .ac-top) .fy-btn:not(.fy-btn-account):not([data-unread])::after { content: ""; position: absolute; inset-inline: 9px; inset-block-end: 1px; height: 2px; border-radius: 2px; background: var(--fy-brand); transform: scaleX(0); transition: transform .3s ease; pointer-events: none; }
-  html body :is(header.navbar, .learning-navbar, .ac-top) .fy-btn:not(.fy-btn-account):not([data-unread]):hover::after { transform: scaleX(1); }
-  html body :is(header.navbar, .learning-navbar, .ac-top) .fy-btn:hover { color: var(--fy-brand); border-color: transparent; }
+  html header.navbar .nav-links .nav-link:hover, html .ac-top .ac-nav a:hover { color: var(--fy-brand) !important; background: none !important; }
+  html body :is(header.navbar, .learning-navbar, .ac-top) .fy-btn:not(.fy-btn-account) { transition: color .3s ease; }
+  html body :is(header.navbar, .learning-navbar, .ac-top) .fy-btn:not(.fy-btn-account):hover { color: var(--fy-brand); background-color: transparent; border-color: transparent; }
 }
 
 /* ===== one navbar everywhere: page-specific headers become a sub-bar under it ===== */
