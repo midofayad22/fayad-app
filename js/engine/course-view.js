@@ -25,6 +25,7 @@ import { normalize } from "../course/structure.js";
 import { mountLab } from "./labs.js";
 import { structureLesson } from "./lesson-structure.js";
 import { mountExercise } from "./exercise.js";
+import { mountDrills } from "./drills.js";
 
 const DEFAULT_RESULT = "Hello FAYBIT";
 const BASE_PREVIEW_CSS = "body{font-family:Arial,Helvetica,sans-serif;padding:16px;line-height:1.7;color:#1b2b34;background:#fff}img{max-width:100%;height:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:8px}a{color:#0066cc}";
@@ -188,13 +189,13 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     el.lessonDescription.textContent = text(l.description); el.lessonDescription.hidden = !l.description;
     renderSections(l);
     el.lessonBody.innerHTML = l.body ? text(l.body) : ""; el.bodyCard.hidden = !l.body; // authored, trusted content
-    doc.getElementById("deepZone")?.remove(); // deep dive / interview / references go after the quiz, so the learning path stays: read, see, try, check, then go deeper
+    doc.getElementById("deepZone")?.remove(); // deep dive / interview / references sit before the practice, so a lesson ends with its tests: read, see, go deeper, try, check
     const deepCards = [...el.lessonBody.querySelectorAll(":scope > .ai-card, :scope > .deep-card, :scope > .iq-card, :scope > .refs-card")];
     if (deepCards.length) {
       const zone = doc.createElement("section"); zone.id = "deepZone"; zone.className = "deep-zone";
       const h = doc.createElement("h2"); h.className = "deep-zone-title"; h.textContent = lang === "en" ? "Go deeper" : "تعمّق أكثر"; zone.appendChild(h);
       deepCards.forEach((c) => zone.appendChild(c));
-      doc.querySelector(".lesson-navigation")?.before(zone);
+      (el.practiceCard || doc.querySelector(".lesson-navigation"))?.before(zone);
     }
     if (track.fx && el.lessonBody.firstElementChild && !el.lessonBody.querySelector(":scope > .lesson-section, :scope > details, :scope > article")) { // plain lessons: one card, like the web tracks
       const card = doc.createElement("article"); card.className = "content-card"; while (el.lessonBody.firstChild) card.appendChild(el.lessonBody.firstChild); el.lessonBody.appendChild(card);
@@ -228,6 +229,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     el.output.textContent = S("output.placeholder");
 
     paintSidebar(); paintProgress(); paintNav(); renderQuestion();
+    if (!track.fx) mountDrills({ doc, before: doc.getElementById("quickCheck"), code: l.example?.code, track: track.id, lang });
     if (win.location.hash !== `#lesson-${numberOf(l.id)}`) win.history.replaceState(null, "", `#lesson-${numberOf(l.id)}`);
     if (showPractice) { clearResult(); autoPreview(); }
     exerciseHandle?.destroy(); exerciseHandle = null;
