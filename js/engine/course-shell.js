@@ -90,8 +90,10 @@ export function buildShell(doc, root, { editorLabel = "Code", multiPane = false 
       </article>
 
       <nav class="lesson-navigation" data-s-attr="aria-label:nav.aria">
-        <button type="button" class="nav-btn previous" id="previousButton"><span class="nav-arrow" aria-hidden="true">→</span><div><small data-s="nav.prev"></small><strong></strong></div></button>
-        <button type="button" class="nav-btn next" id="nextButton"><div><small data-s="nav.next"></small><strong></strong></div><span class="nav-arrow" aria-hidden="true">←</span></button>
+        <div class="ln-track" aria-hidden="true"><i id="navBar"></i></div>
+        <span class="ln-pos" id="navPos" dir="ltr"></span>
+        <button type="button" class="ln-step ln-prev" id="previousButton"><span class="nav-arrow" aria-hidden="true">→</span><span class="ln-text"><small data-s="nav.prev"></small><strong></strong></span></button>
+        <button type="button" class="ln-step ln-next" id="nextButton"><span class="ln-text"><small data-s="nav.next"></small><strong></strong></span><span class="nav-arrow" aria-hidden="true">←</span></button>
       </nav>
     </section>`;
   return root;

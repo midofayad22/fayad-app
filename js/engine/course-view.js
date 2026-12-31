@@ -71,7 +71,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     "lessonSections", "bodyCard", "lessonBody", "keyCard", "keyLabel", "keyText", "exampleCard", "exampleHeading", "copyButton", "exampleCode", "resultCard", "exampleResult",
     "jsResultStage", "explainCard", "exampleExplanation", "practiceCard", "practiceHeading", "practiceText", "jsEditor", "previewPanel", "previewHost", "previewNote",
     "runButton", "resetButton", "outputWrap", "output", "quizQuestionNumber", "quizTotalQuestions", "questionTitle", "answerOptions", "answerFeedback", "quizNextButton",
-    "previousButton", "nextButton", "sidebar", "sidebarToggle", "sidebarCurrent", "sbProgFill", "sbProgText"]) el[id] = $(id);
+    "previousButton", "nextButton", "navBar", "navPos", "sidebar", "sidebarToggle", "sidebarCurrent", "sbProgFill", "sbProgText"]) el[id] = $(id);
 
   // Lesson text follows the "explanation language" preference (default: the interface language); interface strings (S) always follow the interface.
   const prefs = () => doc.defaultView?.FAYAD?.prefs?.all || {};
@@ -156,6 +156,9 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     el.previousButton.disabled = !prev; el.nextButton.disabled = !next;
     el.previousButton.querySelector("strong").textContent = prev ? lessonTitle(prev) : S("nav.start");
     el.nextButton.querySelector("strong").textContent = next ? lessonTitle(next) : S("nav.end");
+    const at = numberOf(state.current);
+    el.navPos.textContent = `${at} / ${lessons.length}`;
+    el.navBar.style.width = `${(at / lessons.length) * 100}%`;
   }
 
   // ---------- lesson content ----------
