@@ -25,6 +25,7 @@ import { normalize } from "../course/structure.js";
 import { mountLab } from "./labs.js";
 import { structureLesson } from "./lesson-structure.js";
 import { mountExercise } from "./exercise.js";
+import { mountDrills } from "./drills.js";
 
 const DEFAULT_RESULT = "Hello FAYBIT";
 const BASE_PREVIEW_CSS = "body{font-family:Arial,Helvetica,sans-serif;padding:16px;line-height:1.7;color:#1b2b34;background:#fff}img{max-width:100%;height:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:8px}a{color:#0066cc}";
@@ -70,7 +71,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     "lessonSections", "bodyCard", "lessonBody", "keyCard", "keyLabel", "keyText", "exampleCard", "exampleHeading", "copyButton", "exampleCode", "resultCard", "exampleResult",
     "jsResultStage", "explainCard", "exampleExplanation", "practiceCard", "practiceHeading", "practiceText", "jsEditor", "previewPanel", "previewHost", "previewNote",
     "runButton", "resetButton", "outputWrap", "output", "quizQuestionNumber", "quizTotalQuestions", "questionTitle", "answerOptions", "answerFeedback", "quizNextButton",
-    "previousButton", "nextButton", "sidebar", "sidebarToggle", "sidebarCurrent", "sbProgFill", "sbProgText"]) el[id] = $(id);
+    "previousButton", "nextButton", "navBar", "navPos", "sidebar", "sidebarToggle", "sidebarCurrent", "sbProgFill", "sbProgText"]) el[id] = $(id);
 
   // Lesson text follows the "explanation language" preference (default: the interface language); interface strings (S) always follow the interface.
   const prefs = () => doc.defaultView?.FAYAD?.prefs?.all || {};
@@ -155,6 +156,9 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     el.previousButton.disabled = !prev; el.nextButton.disabled = !next;
     el.previousButton.querySelector("strong").textContent = prev ? lessonTitle(prev) : S("nav.start");
     el.nextButton.querySelector("strong").textContent = next ? lessonTitle(next) : S("nav.end");
+    const at = numberOf(state.current);
+    el.navPos.textContent = `${at} / ${lessons.length}`;
+    el.navBar.style.width = `${(at / lessons.length) * 100}%`;
   }
 
   // ---------- lesson content ----------
@@ -188,13 +192,13 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     el.lessonDescription.textContent = text(l.description); el.lessonDescription.hidden = !l.description;
     renderSections(l);
     el.lessonBody.innerHTML = l.body ? text(l.body) : ""; el.bodyCard.hidden = !l.body; // authored, trusted content
-    doc.getElementById("deepZone")?.remove(); // deep dive / interview / references go after the quiz, so the learning path stays: read, see, try, check, then go deeper
+    doc.getElementById("deepZone")?.remove(); // deep dive / interview / references sit before the practice, so a lesson ends with its tests: read, see, go deeper, try, check
     const deepCards = [...el.lessonBody.querySelectorAll(":scope > .ai-card, :scope > .deep-card, :scope > .iq-card, :scope > .refs-card")];
     if (deepCards.length) {
       const zone = doc.createElement("section"); zone.id = "deepZone"; zone.className = "deep-zone";
       const h = doc.createElement("h2"); h.className = "deep-zone-title"; h.textContent = lang === "en" ? "Go deeper" : "تعمّق أكثر"; zone.appendChild(h);
       deepCards.forEach((c) => zone.appendChild(c));
-      doc.querySelector(".lesson-navigation")?.before(zone);
+      (el.practiceCard || doc.querySelector(".lesson-navigation"))?.before(zone);
     }
     if (track.fx && el.lessonBody.firstElementChild && !el.lessonBody.querySelector(":scope > .lesson-section, :scope > details, :scope > article")) { // plain lessons: one card, like the web tracks
       const card = doc.createElement("article"); card.className = "content-card"; while (el.lessonBody.firstChild) card.appendChild(el.lessonBody.firstChild); el.lessonBody.appendChild(card);
@@ -228,8 +232,16 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     el.output.textContent = S("output.placeholder");
 
     paintSidebar(); paintProgress(); paintNav(); renderQuestion();
+    if (!track.fx) mountDrills({ doc, before: doc.getElementById("quickCheck"), code: l.example?.code, track: track.id, lang });
     if (win.location.hash !== `#lesson-${numberOf(l.id)}`) win.history.replaceState(null, "", `#lesson-${numberOf(l.id)}`);
-    if (showPractice) clearResult();
+    if (showPractice) { clearResult(); autoPreview(); }
+    const tryLink = doc.getElementById("tryLink");
+    if (tryLink) {
+      tryLink.hidden = !["html", "css", "dom-js", "js", "ts"].includes(runtime);
+      tryLink.href = `/try.html?t=${track.id}&l=${l.id}`;
+      tryLink.textContent = lang === "en" ? "Open in full page ⤢" : "جرّب في صفحة كاملة ⤢";
+      tryLink.onclick = () => { try { win.sessionStorage.setItem(`fayad-try:${l.id}`, el.jsEditor.value); } catch { /* the starter code is used */ } };
+    }
     exerciseHandle?.destroy(); exerciseHandle = null;
     if (l.exercise) exerciseHandle = mountExercise({ doc, host: el.practiceCard, runnerHost: el.previewHost, x: l.exercise, lang, getCode: () => el.jsEditor.value, setCode: (c) => { el.jsEditor.value = c; } });
     if (runtime === "css" && ex) runExampleStage();
@@ -332,7 +344,24 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     runner.run({ js: PRELUDE + res.js });
   }
 
+  // The preview shows the starter code without being asked: an empty box does not say that Run is needed. It waits until
+  // the practice card is near the screen, so opening a lesson stays light.
+  let previewWatch = null;
+  function autoPreview() {
+    previewWatch?.disconnect(); previewWatch = null;
+    if (!livePreview || runtime === "dom-js") return; // dom-js writes into the example stage, which must keep the example
+    const lesson = state.current;
+    const go = () => { if (state.current === lesson) run(); };
+    if (!win.IntersectionObserver) { go(); return; }
+    previewWatch = new win.IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      previewWatch.disconnect(); previewWatch = null; go();
+    }, { rootMargin: "600px 0px" });
+    previewWatch.observe(el.practiceCard);
+  }
+
   function run() {
+    previewWatch?.disconnect(); previewWatch = null;
     el.previewHost.querySelector(".fy-empty")?.remove();
     const my = ++runId;
     clearTimeout(inputTimer);
@@ -412,7 +441,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     if (r.output) { el.outputWrap.hidden = false; showOutput(r.output); } else el.outputWrap.hidden = true;
   }
 
-  // Results appear only when the learner presses Run (W3Schools-style "try it"): until then show a calm placeholder.
+  // Clears the last result (the live preview is then filled again by autoPreview or Reset).
   function clearResult() {
     runId += 1; clearTimeout(inputTimer);
     if (runner) { runner.destroy(); runner = null; }
@@ -476,7 +505,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     const edLang = runtime === "css" ? "css" : runtime === "sim-react" ? "jsx" : runtime === "html" || runtime === "sim-angular" ? "html" : runtime === "ts" ? "ts" : "js";
     const idle = win.requestIdleCallback || ((f) => win.setTimeout(f, 200));
     idle(() => upgradeEditor(el.jsEditor, { language: edLang, onRun: () => el.runButton.click(), labelOf: () => S("editor.aria") }));
-    el.resetButton.addEventListener("click", () => { el.jsEditor.value = starterOf(state.lesson); clearResult(); });
+    el.resetButton.addEventListener("click", () => { el.jsEditor.value = starterOf(state.lesson); clearResult(); if (livePreview) run(); });
     el.copyButton.addEventListener("click", copyCode);
     el.sidebarToggle.addEventListener("click", () => { const open = el.sidebar.classList.toggle("open"); el.sidebarToggle.setAttribute("aria-expanded", String(open)); doc.body.classList.toggle("sb-lock", open && win.matchMedia("(max-width:900px)").matches); });
     doc.addEventListener("keydown", (e) => { if (e.key === "Escape" && el.sidebar.classList.contains("open")) { closeSidebar(); el.sidebarToggle.focus(); } });

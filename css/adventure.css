@@ -276,3 +276,12 @@ html[dir="rtl"] .adv-back span:first-child { transform: scaleX(-1); }
 .adv-api code { font-weight: 800; color: #0f7a5a; direction: ltr; unicode-bidi: isolate; }
 @media (prefers-reduced-motion: reduce) { .adv-mode button { transition: none; } }
 .adv-palette[hidden], .adv-prog[hidden], .adv-code[hidden], .adv-ico[hidden] { display: none !important; }
+
+/* writing code: no detached status strip, and on phones the board scrolls away instead of covering what is being typed */
+.adv-code .fy-cm-status { display: none; }
+.adv-code .fy-cm { display: flex; flex-direction: column; }
+.adv-code .fy-cm > .cm-editor { flex: 1; min-height: 0; border-radius: 12px; }
+@media (max-width: 860px) {
+  .adv-playgrid:has(.adv-code:not([hidden])) .adv-stage { position: static; background: none; }
+  .adv-code .fy-cm { max-height: 60svh; }
+}

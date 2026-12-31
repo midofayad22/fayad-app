@@ -116,7 +116,7 @@ mount("index", async (body, account) => {
   const explain = segmented({ label: T("sx.explain"), value: P.all.explainLang, onChange: (v) => P.set({ explainLang: v }), options: [{ value: "auto", label: T("sx.auto") }, { value: "ar", label: T("sx.ar") }, { value: "en", label: T("sx.en") }] });
 
   /* code style, like picking a theme in VS Code: every card previews the real colours */
-  const ED = [["dark", "Dark+"], ["light", "Light+"], ["one-dark", "One Dark"], ["dracula", "Dracula"], ["monokai", "Monokai"], ["night-owl", "Night Owl"], ["github-light", "GitHub Light"], ["solarized", "Solarized Light"]];
+  const ED = [["auto", "Auto"], ["dark", "Dark+"], ["light", "Light+"], ["one-dark", "One Dark"], ["dracula", "Dracula"], ["monokai", "Monokai"], ["night-owl", "Night Owl"], ["github-light", "GitHub Light"], ["solarized", "Solarized Light"]];
   const edGrid = el("div", { class: "st-ed-grid", role: "radiogroup", "aria-label": T("sx.editor") });
   const markEd = () => edGrid.querySelectorAll(".st-ed").forEach((b) => { const on = b.dataset.ed === P.all.editorTheme; b.setAttribute("aria-checked", String(on)); b.tabIndex = on ? 0 : -1; });
   for (const [v, name] of ED) {

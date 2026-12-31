@@ -75,7 +75,7 @@
   var KEY = "fayad-prefs-v1";
   var DEFAULTS = {
     themeMode: "dark", accent: "teal", fontScale: 100, contrast: "normal", motion: "system",
-    reading: "comfortable", sections: "expanded", explainLang: "auto", editorSize: 16, editorTheme: "dark",
+    reading: "comfortable", sections: "expanded", explainLang: "auto", editorSize: 16, editorTheme: "auto",
     accentHex: "", accent2: "auto", accent2Hex: "",
   };
   var ENUMS = {
@@ -87,7 +87,7 @@
     reading: ["comfortable", "compact"],
     sections: ["expanded", "collapsed"],
     explainLang: ["auto", "ar", "en"],
-    editorTheme: ["dark", "light", "one-dark", "dracula", "monokai", "night-owl", "github-light", "solarized"],
+    editorTheme: ["auto", "dark", "light", "one-dark", "dracula", "monokai", "night-owl", "github-light", "solarized"],
   };
   var RANGES = { fontScale: [90, 130], editorSize: [11, 22] };
   var HEXES = { accentHex: 1, accent2Hex: 1 }; // "" or #rrggbb
@@ -114,6 +114,11 @@
     state = clean(JSON.parse(read(KEY) || "null"));
   } catch (e) {
     state = clean(null);
+  }
+  // "dark" used to be the silent default. Once, move it to "auto" so code follows light/dark; a later explicit choice stays.
+  if (!read("fayad-ed-auto")) {
+    if (state.editorTheme === "dark") state.editorTheme = "auto";
+    try { localStorage.setItem("fayad-ed-auto", "1"); } catch (e) {}
   }
   var storedTheme = read("fayad-theme"); // legacy toggle: honour it when no unified record exists yet
   if (!read(KEY) && (storedTheme === "light" || storedTheme === "dark")) state.themeMode = storedTheme;
@@ -482,4 +487,4 @@ function veil(d, root) {
 })();
 
 /* every page with the site navbar shows the course strip: reserve its height before first paint (no layout shift) */
-(function () { try { if (!/^\/(login|offline)|^\/play\/(adventure|zombie|js-arena|flex-quest|js-interview-game)/.test(location.pathname)) document.documentElement.classList.add("fy-hasstrip"); } catch (e) {} })();
+(function () { try { if (!/^\/(login|offline|try)|^\/play\/(adventure|zombie|js-arena|flex-quest|js-interview-game)/.test(location.pathname)) document.documentElement.classList.add("fy-hasstrip"); } catch (e) {} })();

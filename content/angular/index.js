@@ -1825,22 +1825,34 @@ export class CardComponent {}`,
       ar: "تعرف على كيفية تغيير Directives لسلوك أو شكل أو طريقة عرض العناصر.",
     },
     body: {
-      en: "Directives extend HTML with Angular behavior. Structural techniques can control what is rendered, while attribute directives can modify the behavior or appearance of existing elements.",
-      ar: "تضيف Directives سلوكًا خاصًا إلى HTML. ويمكن استخدام الأساليب الهيكلية للتحكم في العناصر التي يتم عرضها، بينما تستطيع Attribute Directives تعديل سلوك أو مظهر العناصر.",
+      en: "Directives add behavior to elements. An attribute directive such as appHighlight changes how an existing element looks or behaves. To show, hide or repeat content, modern Angular uses the built-in @if and @for blocks instead of the older *ngIf and *ngFor directives.",
+      ar: "تضيف Directives سلوكًا إلى العناصر. فـ Attribute Directive مثل appHighlight تغيّر شكل أو سلوك عنصر موجود. أما إظهار المحتوى أو تكراره فيستخدم فيه Angular الحديث كتلتي @if و @for المدمجتين بدل *ngIf و *ngFor القديمتين.",
     },
     example: {
-      code: `<p *ngIf="isLoggedIn">
-  Welcome back!
-</p>`,
+      code: `@Directive({ selector: '[appHighlight]' })
+export class Highlight {
+  private el = inject(ElementRef);
+  constructor() {
+    this.el.nativeElement.style.background = '#fff3b0';
+  }
+}
+
+<p appHighlight>Welcome back!</p>`,
     },
     practice: {
       prompt: {
         en: "Modify the example below and run your code to explore the Angular syntax.",
         ar: "عدّل المثال بالأسفل وشغّل الكود لاستكشاف صيغة Angular بنفسك.",
       },
-      starterCode: `<p *ngIf="isLoggedIn">
-  Welcome back!
-</p>`,
+      starterCode: `@Directive({ selector: '[appHighlight]' })
+export class Highlight {
+  private el = inject(ElementRef);
+  constructor() {
+    this.el.nativeElement.style.background = '#fff3b0';
+  }
+}
+
+<p appHighlight>Welcome back!</p>`,
     },
     quiz: [
       {
@@ -1892,8 +1904,8 @@ export class CardComponent {}`,
         },
         options: [
           {
-            en: "Directives extend HTML with Angular behavior. Structural techniques can control what is rendered, while attribute directives can modify the behavior or appearance of existing elements.",
-            ar: "تضيف Directives سلوكًا خاصًا إلى HTML. ويمكن استخدام الأساليب الهيكلية للتحكم في العناصر التي يتم عرضها، بينما تستطيع Attribute Directives تعديل سلوك أو مظهر العناصر.",
+            en: "Directives add behavior to elements. An attribute directive such as appHighlight changes how an existing element looks or behaves. To show, hide or repeat content, modern Angular uses the built-in @if and @for blocks instead of the older *ngIf and *ngFor directives.",
+            ar: "تضيف Directives سلوكًا إلى العناصر. فـ Attribute Directive مثل appHighlight تغيّر شكل أو سلوك عنصر موجود. أما إظهار المحتوى أو تكراره فيستخدم فيه Angular الحديث كتلتي @if و @for المدمجتين بدل *ngIf و *ngFor القديمتين.",
           },
           {
             en: "Conditional rendering is useful when the interface should change according to state. Examples include authentication screens, loading states, permissions, empty results, and error messages.",
@@ -1955,16 +1967,16 @@ export class CardComponent {}`,
         },
         options: [
           {
-            en: "*ngIf",
-            ar: "*ngIf",
+            en: "@Directive",
+            ar: "@Directive",
           },
           {
-            en: "@if",
-            ar: "@if",
+            en: "@Component",
+            ar: "@Component",
           },
           {
-            en: "@for",
-            ar: "@for",
+            en: "@Injectable",
+            ar: "@Injectable",
           },
         ],
         correct: 0,
@@ -1986,26 +1998,22 @@ export class CardComponent {}`,
       ar: "يُستخدم العرض الشرطي عندما يجب أن تتغير الواجهة بناءً على حالة معينة. ومن أمثلته صفحات تسجيل الدخول وحالات Loading والصلاحيات والنتائج الفارغة ورسائل الخطأ.",
     },
     example: {
-      code: `<div *ngIf="isLoggedIn">
-  Dashboard
-</div>
-
-<div *ngIf="!isLoggedIn">
-  Please log in.
-</div>`,
+      code: `@if (isLoggedIn) {
+  <div>Dashboard</div>
+} @else {
+  <div>Please log in.</div>
+}`,
     },
     practice: {
       prompt: {
         en: "Modify the example below and run your code to explore the Angular syntax.",
         ar: "عدّل المثال بالأسفل وشغّل الكود لاستكشاف صيغة Angular بنفسك.",
       },
-      starterCode: `<div *ngIf="isLoggedIn">
-  Dashboard
-</div>
-
-<div *ngIf="!isLoggedIn">
-  Please log in.
-</div>`,
+      starterCode: `@if (isLoggedIn) {
+  <div>Dashboard</div>
+} @else {
+  <div>Please log in.</div>
+}`,
     },
     quiz: [
       {
@@ -2152,9 +2160,11 @@ export class CardComponent {}`,
     },
     example: {
       code: `<ul>
-  <li *ngFor="let user of users">
-    {{ user.name }}
-  </li>
+  @for (user of users; track user.id) {
+    <li>{{ user.name }}</li>
+  } @empty {
+    <li>No users yet.</li>
+  }
 </ul>`,
     },
     practice: {
@@ -2163,9 +2173,11 @@ export class CardComponent {}`,
         ar: "عدّل المثال بالأسفل وشغّل الكود لاستكشاف صيغة Angular بنفسك.",
       },
       starterCode: `<ul>
-  <li *ngFor="let user of users">
-    {{ user.name }}
-  </li>
+  @for (user of users; track user.id) {
+    <li>{{ user.name }}</li>
+  } @empty {
+    <li>No users yet.</li>
+  }
 </ul>`,
     },
     quiz: [
@@ -3641,9 +3653,9 @@ const routes: Routes = [
   [(ngModel)]="username"
   #usernameModel="ngModel">
 
-<p *ngIf="usernameModel.invalid">
-  Username is invalid.
-</p>`,
+@if (usernameModel.invalid && usernameModel.touched) {
+  <p>Username is invalid.</p>
+}`,
     },
     practice: {
       prompt: {
@@ -3657,9 +3669,9 @@ const routes: Routes = [
   [(ngModel)]="username"
   #usernameModel="ngModel">
 
-<p *ngIf="usernameModel.invalid">
-  Username is invalid.
-</p>`,
+@if (usernameModel.invalid && usernameModel.touched) {
+  <p>Username is invalid.</p>
+}`,
     },
     quiz: [
       {

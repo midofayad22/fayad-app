@@ -665,19 +665,12 @@ html[dir="rtl"] .fy-strip { direction: ltr; }
   html body .bt { display: none; } /* the floating back-to-top sat over content; the bottom bar already gets you around */
 }
 
-/* ===== navbar hover: the word turns teal and a short underline grows from its middle; never a filled blob ===== */
+/* ===== navbar hover: the word or icon turns teal. No underline, no surface. The sliding line marks the current page only. ===== */
 html header.navbar .nav-links .nav-link { position: relative; transition: color .3s ease; }
-@media (hover: hover) and (min-width: 900px) {
-  html header.navbar .nav-links .nav-link:not(.active)::before { content: ""; position: absolute; inset-inline: 14px; inset-block-end: 2px; height: 2px; border-radius: 2px; background: currentColor; opacity: .55; transform: scaleX(0); transition: transform .3s ease; }
-  html header.navbar .nav-links .nav-link:not(.active):hover::before { transform: scaleX(1); }
-}
 @media (hover: hover) {
-  html header.navbar .nav-links .nav-link:hover, html .ac-top .ac-nav a:hover { color: var(--fy-brand); background: none; }
-  html .ac-top .ac-nav a:hover { box-shadow: inset 0 -2px 0 var(--fy-brand); border-radius: 0; }
-  html body :is(header.navbar, .learning-navbar, .ac-top) :is(.fy-btn, .fy-btn:hover) { background-color: transparent; }
-  html body :is(header.navbar, .learning-navbar, .ac-top) .fy-btn:not(.fy-btn-account):not([data-unread])::after { content: ""; position: absolute; inset-inline: 9px; inset-block-end: 1px; height: 2px; border-radius: 2px; background: var(--fy-brand); transform: scaleX(0); transition: transform .3s ease; pointer-events: none; }
-  html body :is(header.navbar, .learning-navbar, .ac-top) .fy-btn:not(.fy-btn-account):not([data-unread]):hover::after { transform: scaleX(1); }
-  html body :is(header.navbar, .learning-navbar, .ac-top) .fy-btn:hover { color: var(--fy-brand); border-color: transparent; }
+  html header.navbar .nav-links .nav-link:hover, html .ac-top .ac-nav a:hover { color: var(--fy-brand) !important; background: none !important; }
+  html body :is(header.navbar, .learning-navbar, .ac-top) .fy-btn:not(.fy-btn-account) { transition: color .3s ease; }
+  html body :is(header.navbar, .learning-navbar, .ac-top) .fy-btn:not(.fy-btn-account):hover { color: var(--fy-brand); background-color: transparent; border-color: transparent; }
 }
 
 /* ===== one navbar everywhere: page-specific headers become a sub-bar under it ===== */
@@ -707,3 +700,6 @@ header.navbar .logo:focus-visible { outline: 2px solid #14b8a6; outline-offset: 
 .learning-navbar { position: absolute !important; width: 1px; height: 1px !important; min-height: 0 !important; margin: -1px !important; padding: 0 !important; border: 0 !important; overflow: hidden; clip-path: inset(50%); }
 /* phones: the account sub-bar has nothing left to show (brand and links are in the navbar, bottom bar and drawer), so no empty band */
 @media (max-width: 720px) { html.fy-sub body .ac-top { display: none; } }
+
+/* iOS zooms the whole page when a focused editable is under 16px, which pushes the layout off screen */
+@supports (-webkit-touch-callout: none) { html body .fy-cm .cm-editor .cm-content, html body .fy-cm .cm-editor .cm-gutters { font-size: 16px; } }
