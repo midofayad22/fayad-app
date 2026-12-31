@@ -69,6 +69,7 @@ export function buildShell(doc, root, { editorLabel = "Code", multiPane = false 
         <div class="practice-actions">
           <button type="button" class="run-btn" id="runButton"></button>
           <button type="button" class="reset-btn" id="resetButton"></button>
+          <a class="try-link" id="tryLink" hidden></a>
         </div>
         <div class="practice-output" id="outputWrap">
           <span data-s="output.label"></span>

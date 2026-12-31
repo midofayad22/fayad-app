@@ -232,6 +232,13 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     if (!track.fx) mountDrills({ doc, before: doc.getElementById("quickCheck"), code: l.example?.code, track: track.id, lang });
     if (win.location.hash !== `#lesson-${numberOf(l.id)}`) win.history.replaceState(null, "", `#lesson-${numberOf(l.id)}`);
     if (showPractice) { clearResult(); autoPreview(); }
+    const tryLink = doc.getElementById("tryLink");
+    if (tryLink) {
+      tryLink.hidden = !["html", "css", "dom-js", "js", "ts"].includes(runtime);
+      tryLink.href = `/try.html?t=${track.id}&l=${l.id}`;
+      tryLink.textContent = lang === "en" ? "Open in full page ⤢" : "جرّب في صفحة كاملة ⤢";
+      tryLink.onclick = () => { try { win.sessionStorage.setItem(`fayad-try:${l.id}`, el.jsEditor.value); } catch { /* the starter code is used */ } };
+    }
     exerciseHandle?.destroy(); exerciseHandle = null;
     if (l.exercise) exerciseHandle = mountExercise({ doc, host: el.practiceCard, runnerHost: el.previewHost, x: l.exercise, lang, getCode: () => el.jsEditor.value, setCode: (c) => { el.jsEditor.value = c; } });
     if (runtime === "css" && ex) runExampleStage();

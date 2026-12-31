@@ -1,0 +1,34 @@
+/* "Try it yourself": the two panes take the whole screen under the navbar */
+body.fayad-page { display: flow-root; margin: 0; padding: 0; overflow-x: hidden; background: var(--fy-bg); color: var(--fy-text); }
+main.try { display: flex; flex-direction: column; box-sizing: border-box; margin-top: var(--nav-height, 64px); height: calc(100dvh - var(--nav-height, 64px) - var(--try-bottom, 0px)); min-height: 420px; padding: 8px; gap: 8px; }
+.try-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.try-bar h1 { flex: 1; min-width: 0; margin: 0; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.try-back, .try-reset, .try-run, .try-tabs button { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--fy-border-strong); background: transparent; color: var(--fy-text); font-family: inherit; font-size: .9rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+.try-run { border-color: var(--fy-brand); background: var(--fy-brand); color: var(--fy-on-brand, #04201d); }
+.try-tabs { display: none; gap: 4px; }
+.try-tabs button[aria-pressed="true"] { border-color: var(--fy-brand); color: var(--fy-brand); }
+.try-split { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; min-height: 0; direction: ltr; }
+.try-split[hidden] { display: none; }
+.try-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; border: 1px solid var(--fy-border-strong); border-radius: 12px; }
+.try-head { padding: 8px 14px; font-size: .8rem; font-weight: 700; color: var(--fy-text-muted); border-bottom: 1px solid var(--fy-border); }
+.try-view .try-head { direction: rtl; }
+html[dir="ltr"] .try-view .try-head { direction: ltr; }
+.try-code { background: var(--fy-code-surface); }
+.try-code textarea { flex: 1; width: 100%; box-sizing: border-box; padding: 14px; border: 0; resize: none; background: var(--fy-code-bg); color: var(--fy-code-text); font: 14px/1.7 var(--fy-font-code); }
+.try-code > .fy-cm { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.try-code > .fy-cm > .cm-editor { flex: 1; min-height: 0; max-height: none !important; }
+.try-code .fy-cm-status { display: none; }
+.try-view { background: #fff; }
+.try-view .try-head { background: var(--fy-surface); }
+.try-frame { flex: 1; min-height: 0; }
+.try-frame iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+.try-console { margin: 0; max-height: 40%; overflow: auto; padding: 10px 14px; white-space: pre-wrap; background: var(--fy-code-bg); color: var(--fy-code-text); font: 13px/1.6 var(--fy-font-code); border-top: 1px solid var(--fy-code-border); }
+@media (max-width: 760px) {
+  main.try { --try-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  body.fayad-page { padding-bottom: 0; }
+  .try-tabs { display: inline-flex; }
+  .try-bar h1 { flex-basis: 100%; order: -1; }
+  .try-back, .try-reset, .try-run, .try-tabs button { padding: 0 10px; font-size: .8rem; }
+  .try-split { grid-template-columns: minmax(0, 1fr); }
+  .try-split[data-show="code"] .try-view, .try-split[data-show="view"] .try-code { display: none; }
+}

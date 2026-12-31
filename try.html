@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-page="try">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="robots" content="noindex" />
+    <title>جرّب بنفسك | FAYBIT</title>
+    <script src="/js/tracks.js"></script>
+    <script src="/js/prefs.js"></script>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0D9488" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/theme.css" />
+    <link rel="stylesheet" href="/css/theme-overrides.css" />
+    <link rel="stylesheet" href="/css/shell.css" />
+    <link rel="stylesheet" href="/css/editorial.css" />
+    <link rel="stylesheet" href="/css/w3.css" />
+    <link rel="stylesheet" href="/css/code-themes.css" data-code-themes />
+    <link rel="stylesheet" href="/css/try.css" />
+    <script src="/js/sw-register.js" defer></script>
+    <script src="/js/i18n.js" defer></script>
+    <script src="/js/shell.js" defer></script>
+  </head>
+  <body class="fayad-page">
+    <header class="navbar" id="navbar">
+      <a href="/index.html" class="logo" aria-label="FAYBIT">
+        <span class="logo-mark" aria-hidden="true"><img src="/assets/brand/logo-mark.svg" alt="" width="36" height="36" /></span>
+        <span class="logo-text">FAYBIT</span>
+      </a>
+      <nav class="nav-links" aria-label="التنقل الرئيسي" data-i18n-attr="aria-label:nav.label">
+        <a href="/index.html" class="nav-link" data-i18n="nav.home">الرئيسية</a>
+        <a href="/paths/index.html" class="nav-link" data-i18n="nav.courses">المسارات</a>
+        <a href="/play/index.html" class="nav-link" data-i18n="menu.game">الألعاب</a>
+        <a href="/reference/index.html" class="nav-link nav-lab"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg><span data-i18n="nav.lab">مختبر الكود</span></a>
+        <a href="/about/about.html" class="nav-link" data-i18n="nav.about">عن المنصة</a>
+      </nav>
+      <div class="nav-actions"><div id="auth-container" class="auth-container" aria-live="polite" hidden></div></div>
+    </header>
+
+    <main id="main" class="try">
+      <div class="try-bar">
+        <a class="try-back" id="tryBack" href="/paths/index.html"></a>
+        <h1 id="tryTitle"></h1>
+        <div class="try-tabs" role="group">
+          <button type="button" id="tabCode" aria-pressed="true"></button>
+          <button type="button" id="tabView" aria-pressed="false"></button>
+        </div>
+        <button type="button" class="try-reset" id="tryReset"></button>
+        <button type="button" class="try-run" id="tryRun"></button>
+      </div>
+      <div class="try-split" id="trySplit" data-show="code">
+        <section class="try-pane try-code">
+          <div class="try-head" dir="ltr" id="tryLang"></div>
+          <textarea id="tryEditor" spellcheck="false" dir="ltr"></textarea>
+        </section>
+        <section class="try-pane try-view">
+          <div class="try-head" id="tryViewHead"></div>
+          <div class="try-frame" id="tryFrame"></div>
+          <pre class="try-console" id="tryConsole" dir="ltr" hidden aria-live="polite"></pre>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/js/try.js"></script>
+  </body>
+</html>
