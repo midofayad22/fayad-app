@@ -149,6 +149,35 @@ const exportsHolder = {};
       });
   }
 
+  // Vendored libraries are inlined into the preview. The sandboxed iframe has an opaque origin, so its own requests carry no
+  // cookies: on a protected deployment a <link>/<script src="/vendor/..."> is redirected to a login page and the preview
+  // shows with no styles at all. The parent page is allowed to fetch the file, so it does, once, and pastes the text in.
+  var VENDOR_TAG = /<link\b[^>]*\bhref="(\/vendor\/[^"]+\.css)"[^>]*>|<script\b[^>]*\bsrc="(\/vendor\/[^"]+\.js)"[^>]*>\s*<\/script>/g;
+  var vendorText = {};
+  var vendorDone = {};
+
+  function vendorUrls(head) {
+    var urls = [];
+    String(head || "").replace(VENDOR_TAG, function (tag, css, js) { urls.push(css || js); return tag; });
+    return urls;
+  }
+
+  function loadVendor(url) {
+    return (vendorText[url] = vendorText[url] || fetch(url, { credentials: "same-origin" }).then(function (r) {
+      if (!r.ok || r.redirected) throw new Error("HTTP " + r.status);
+      return r.text();
+    }).then(function (text) { vendorDone[url] = text; }, function () { delete vendorText[url]; }));
+  }
+
+  function inlineVendor(head) {
+    return head.replace(VENDOR_TAG, function (tag, css, js) {
+      var text = vendorDone[css || js];
+      if (text === undefined) return tag; // could not be fetched: leave the reference as written
+      if (css) return "<style>" + text.replace(/<\/style/gi, "<\\/style") + "</style>";
+      return "<script>" + text.replace(/<\/script/gi, "<\\/script").replace(/<!--/g, "<\\!--") + "</scr" + "ipt>";
+    });
+  }
+
   function htmlDocument(token, files, opts) {
     var css = files.css ? "<style>" + String(files.css).replace(/<\/style/gi, "<\\/style") + "</style>" : "";
     var body = files.html != null ? String(files.html) : "";
@@ -160,7 +189,7 @@ const exportsHolder = {};
       js = "<script>__fyRun(" + jsonForScript(guarded) + "," + jsonForScript(original) + ")<\/script>";
     }
     // files.head: authored, trusted markup (e.g. vendored library <link>/<script>), never learner input
-    var head = typeof files.head === "string" ? files.head : "";
+    var head = typeof files.head === "string" ? inlineVendor(files.head) : "";
     return "<!doctype html><meta charset=utf-8>" + htmlBootstrap(token, opts.loopBudget, opts.collect) + head + css + body + js;
   }
 
@@ -230,7 +259,15 @@ const exportsHolder = {};
         entries = 0;
         mount();
         status("running");
-        frame.srcdoc = runtime === "js" ? jsFrameSource(token, files.js || "", timeoutMs, opts.format === "json" ? "json" : "text") : htmlDocument(token, files, { loopGuard: opts.loopGuard, loopBudget: loopBudget, collect: collect });
+        if (runtime === "js") { frame.srcdoc = jsFrameSource(token, files.js || "", timeoutMs, opts.format === "json" ? "json" : "text"); return; }
+        var mine = token, target = frame;
+        var write = function () {
+          if (destroyed || token !== mine || frame !== target) return; // stopped, or a newer run replaced this one
+          target.srcdoc = htmlDocument(mine, files, { loopGuard: opts.loopGuard, loopBudget: loopBudget, collect: collect });
+        };
+        var missing = vendorUrls(files.head).filter(function (u) { return vendorDone[u] === undefined; });
+        if (missing.length) Promise.all(missing.map(loadVendor)).then(write);
+        else write();
       },
       stop: function () {
         token = null; // late messages from the old run are now ignored

@@ -58,17 +58,24 @@
     return value;
   }
 
+  function has(key) {
+    return dict.ar[key] !== undefined || dict.en[key] !== undefined;
+  }
+
   function apply(root) {
     root = root || document;
+    // A page's own dictionary (account, settings, games) arrives after this file first runs. Until a key is known the markup
+    // keeps its authored text; writing the key itself would flash "st.title"-style names on screen.
     root.querySelectorAll("[data-i18n]").forEach(function (el) {
-      el.textContent = t(el.getAttribute("data-i18n"));
+      var key = el.getAttribute("data-i18n");
+      if (has(key)) el.textContent = t(key);
     });
     root.querySelectorAll("[data-i18n-attr]").forEach(function (el) {
       el.getAttribute("data-i18n-attr")
         .split(";")
         .forEach(function (pair) {
           var parts = pair.split(":");
-          if (parts.length === 2) el.setAttribute(parts[0].trim(), t(parts[1].trim()));
+          if (parts.length === 2 && has(parts[1].trim())) el.setAttribute(parts[0].trim(), t(parts[1].trim()));
         });
     });
   }

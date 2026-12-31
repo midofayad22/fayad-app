@@ -1,6 +1,8 @@
 // "In the official docs" table for every Bootstrap and Tailwind lesson: the docs page(s) and what each class really does.
 // Written for Bootstrap 5.3 and Tailwind CSS v4. It only APPENDS to lesson.body. Cells are code, identical in both languages.
+// Arabic descriptions live in _ref-ar.js (tests check the two stay row for row).
 // Row format: "Docs title|path ; …" then one "class = CSS" per line.
+import { REF_AR } from "./_ref-ar.js";
 const BASE = { bs: "https://getbootstrap.com/docs/5.3/", tw: "https://tailwindcss.com/docs/" };
 export const REF = {
 bs: {
@@ -54,10 +56,14 @@ const UI = {
 };
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-function card(track, [pages, list], lang) {
+// isolate characters, not elements: the Arabic and English bodies must keep identical tags
+const arabic = (s) => esc(s).replace(/‹([^›]*)›/g, "\u2066$1\u2069");
+
+function card(track, n, [pages, list], lang) {
   const u = UI[lang];
   const links = pages.split(" ; ").map((p) => { const [t, path] = p.split("|"); return `<a href="${BASE[track]}${path}" target="_blank" rel="noopener noreferrer" dir="ltr">${t}</a>`; }).join(" · ");
-  const rows = list.split("\n").map((r) => { const i = r.indexOf(" = "); return `<tr><td dir="ltr"><code>${esc(r.slice(0, i))}</code></td><td dir="ltr">${esc(r.slice(i + 3))}</td></tr>`; }).join("");
+  const ar = lang === "ar" ? REF_AR[track][n].split("\n") : null;
+  const rows = list.split("\n").map((r, k) => { const i = r.indexOf(" = "); return `<tr><td><code dir="ltr">${esc(r.slice(0, i))}</code></td>${ar ? `<td>${arabic(ar[k])}</td>` : `<td>${esc(r.slice(i + 3))}</td>`}</tr>`; }).join("");
   return `<article class="content-card ref-card"><div class="info-label">${u.label}</div><h2>${u.h}</h2><div class="ref-scroll"><table class="ref-table"><thead><tr><th>${u.cls}</th><th>${u.css}</th></tr></thead><tbody>${rows}</tbody></table></div><p class="ref-links">${u.open} ${links}</p></article>`;
 }
 
@@ -67,6 +73,6 @@ export function applyRef(track, lessons) {
     if (!l) throw new Error("reference table for unknown lesson " + track + " " + n);
     const body = l.body && typeof l.body === "object" ? l.body : (l.body = { ar: "" });
     const en = typeof body.en === "string" && body.en ? body.en : body.ar;
-    body.en = en + card(track, entry, "en"); body.ar = body.ar + card(track, entry, "ar");
+    body.en = en + card(track, n, entry, "en"); body.ar = body.ar + card(track, n, entry, "ar");
   }
 }

@@ -426,6 +426,8 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
   function runExampleStageJs(code) {
     if (exampleRunner) exampleRunner.destroy();
     el.jsResultStage.textContent = "";
+    // a module example (import/export across files) cannot run as one classic script: show no result instead of an error
+    if (/^\s*(?:export|import)\s/m.test(code)) { el.resultCard.hidden = true; return; }
     exampleRunner = createRunner(el.jsResultStage, { runtime: "html", title: S("preview.title"), loopBudget: 5000000 });
     const { css, html } = stageDocument();
     exampleRunner.run({ css, html, js: code });

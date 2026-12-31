@@ -92,7 +92,7 @@ function statCard(value, label, sub, icon) {
 function stats() { return computeStats(progress.snapshot(), tracks); }
 
 const lessonHash = (cur) => { const m = /(\d+)\s*$/.exec(cur || ""); return m ? `#lesson-${Number(m[1])}` : ""; };
-const SHORT = { com: "PC", prg: "{ }", html: "HTML", css: "CSS", js: "JS", ajs: "JS+", ts: "TS", react: "Re", vue: "Vue", angular: "Ng", bs: "B5", tw: "TW" };
+const SHORT = window.FAYAD.trackMap("short");
 const tile = (id) => { const t = el("span", "dv2-tile", SHORT[id] || id.toUpperCase()); t.setAttribute("aria-hidden", "true"); t.dataset.t = id; return t; };
 function renderContinue(s, n) {
   const box = $("dContinue"); box.textContent = "";

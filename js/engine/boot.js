@@ -3,6 +3,7 @@
   It imports /content/<id>/index.js, validates it, wires progress + state + view, and starts.
   If anything fails the page shows a visible error instead of a silent blank course.
 */
+import { watchBidi } from "./bidi.js";
 import { validateTrack } from "./schema.js";
 import { createProgress } from "./progress.js";
 import { createState } from "./state.js";
@@ -39,6 +40,7 @@ async function main() {
       view = mountCourse({ track, lessons, state });
     }
     view.start();
+    watchBidi(document.getElementById("courseRoot") || document.querySelector("main") || document.body);
     window.FAYAD = window.FAYAD || {};
     window.FAYAD.course = { track, state, progress, view };
     document.documentElement.setAttribute("data-engine", "ready");

@@ -11,12 +11,14 @@ const UI = {
   en: { deep: "Go deeper", interview: "Interview questions", refs: "Trusted references", junior: "Junior", mid: "Mid", senior: "Senior", open: "Open reference", intro: "Questions that keep coming up in job interviews. Answer out loud first, then open the model answer." },
 };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// A heading may name a tag ("<video> and <audio>"): that must show as text, not create the element. Inline formatting stays.
+export const heading = (s) => String(s).replace(/<(?!\/?(?:code|strong|em|bdi)\b)/gi, "&lt;");
 const SRC = { TS: "TypeScript Docs", NODE: "Node.js Docs", MDN: "MDN Web Docs", W3S: "W3Schools", WEB: "web.dev", W3C: "W3C", WHATWG: "WHATWG", JSI: "javascript.info", DOCS: "Official docs" };
 
 export function cards(entry, l) {
   const u = UI[l], out = [];
-  for (const d of entry.deep || []) out.push(`<article class="content-card deep-card"><div class="info-label">${u.deep}</div><h2>${d.t[l]}</h2>${d.html[l]}</article>`);
-  if (entry.interview?.length) out.push(`<article class="content-card iq-card"><div class="info-label">${u.interview}</div><h2>${u.interview}</h2><p>${u.intro}</p>${entry.interview.map((q) => `<details class="iq iq-${q.lv || "junior"}"><summary><span class="iq-lv">${u[q.lv || "junior"]}</span><span class="iq-q">${q.q[l]}</span></summary><div class="iq-a">${q.a[l]}</div></details>`).join("")}</article>`);
+  for (const d of entry.deep || []) out.push(`<article class="content-card deep-card"><div class="info-label">${u.deep}</div><h2>${heading(d.t[l])}</h2>${d.html[l]}</article>`);
+  if (entry.interview?.length) out.push(`<article class="content-card iq-card"><div class="info-label">${u.interview}</div><h2>${u.interview}</h2><p>${u.intro}</p>${entry.interview.map((q) => `<details class="iq iq-${q.lv || "junior"}"><summary><span class="iq-lv">${u[q.lv || "junior"]}</span><span class="iq-q">${heading(q.q[l])}</span></summary><div class="iq-a">${q.a[l]}</div></details>`).join("")}</article>`);
   if (entry.refs?.length) out.push(`<article class="content-card refs-card"><div class="info-label">${u.refs}</div><h2>${u.refs}</h2><ul class="refs">${entry.refs.map((r) => `<li><a href="${esc(r.u)}" target="_blank" rel="noopener noreferrer"><span class="refs-src">${SRC[r.s] || esc(r.s)}</span><span class="refs-t" dir="auto">${r.t[l]}</span></a></li>`).join("")}</ul></article>`);
   return out.join("");
 }

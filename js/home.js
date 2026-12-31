@@ -555,8 +555,8 @@
   }
 
   // ---- next step (hero card + hero button) ----
-  var NAMES = { com: "Computer Fundamentals", prg: "Programming Fundamentals", html: "HTML", css: "CSS", js: "JavaScript", ajs: "Advanced JavaScript", ts: "TypeScript", bs: "Bootstrap 5", tw: "Tailwind CSS", react: "React", vue: "Vue", angular: "Angular" };
-  var BADGES = { com: "CS", prg: "{ }", html: "HTML", css: "CSS", js: "JS", ajs: "+JS", ts: "TS", bs: "BS", tw: "TW", react: "Re", vue: "Vue", angular: "Ng" };
+  var NAMES = window.FAYAD.trackMap("title");
+  var BADGES = window.FAYAD.trackMap("badge");
 
   function pickNext(p) {
     var last = F.catalog.lastTrack();
@@ -620,7 +620,7 @@
     });
   }
   // 4-segment overview of real progress per stage (only tracks that record completed lessons contribute)
-  var STAGES = [["com", "prg"], ["html", "css", "js"], ["ajs", "ts", "bs", "tw"], ["react", "vue", "angular"]];
+  var STAGES = [1, 2, 3, 4].map(function (n) { return window.FAYAD.TRACKS.filter(function (t) { return t.stage === n; }).map(function (t) { return t.id; }); });
   function paintSegments() {
     var p = F.catalog.progress();
     STAGES.forEach(function (ids, i) {
