@@ -1991,7 +1991,8 @@ html body .lesson-content .explanation-card { border-inline-start: 4px solid var
 .ref-table th, .ref-table td { padding: 9px 12px; border-bottom: 1px solid var(--fy-border); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
 .ref-table th { background: color-mix(in srgb, var(--fy-course, var(--fy-brand)) 12%, var(--fy-surface)); font-weight: 700; }
 .ref-table tr:last-child td { border-bottom: 0; }
-.ref-table td { direction: ltr; text-align: left; font-family: var(--fy-font-en); }
+.ref-table td code { display: inline-block; max-width: 100%; unicode-bidi: isolate; font-family: var(--fy-font-code); }
+html[lang="en"] .ref-table td { font-family: var(--fy-font-en); }
 .ref-table td code { overflow-wrap: anywhere; white-space: normal; }
 .ref-links { margin: 12px 0 0; line-height: 2; }
 .ref-links a { color: var(--fy-course, var(--fy-brand)); font-weight: 700; }
@@ -2001,3 +2002,17 @@ html body .lesson-content .explanation-card { border-inline-start: 4px solid var
 .ref-table td:first-child code { overflow-wrap: normal; word-break: normal; }
 .pv-wide { grid-template-columns: minmax(0, 1fr) !important; }
 .preview-host.pv-scaled { position: relative; flex: none; height: 380px; overflow: hidden; direction: ltr; }
+
+/* narrow screens: a two-column reference table squeezes the Arabic description to one letter per line, so rows stack */
+@media (max-width: 600px) {
+  .ref-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ref-table, .ref-table tbody, .ref-table tr, .ref-table td { display: block; width: auto; }
+  .ref-table tr { padding: 10px 12px; border-bottom: 1px solid var(--fy-border); }
+  .ref-table tr:last-child { border-bottom: 0; }
+  .ref-table td { padding: 0; border: 0; }
+  .ref-table td + td { margin-top: 6px; }
+}
+
+/* any code block written inside lesson text scrolls on its own instead of widening the page */
+.learning-layout pre { max-width: 100%; overflow-x: auto; direction: ltr; text-align: left; }
+.learning-layout .content-card { min-width: 0; }

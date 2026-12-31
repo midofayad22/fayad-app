@@ -5,7 +5,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 
 const src = fs.readFileSync("js/catalog.js", "utf8");
-const sandbox = { window: { localStorage: null } }; vm.createContext(sandbox); vm.runInContext(src, sandbox);
+const sandbox = { window: { localStorage: null } }; vm.createContext(sandbox); vm.runInContext(fs.readFileSync("js/tracks.js", "utf8"), sandbox); vm.runInContext(src, sandbox);
 const tracks = sandbox.window.FAYAD.catalog.tracks;
 
 function texts(node, out = []) {

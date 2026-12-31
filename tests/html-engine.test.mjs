@@ -50,10 +50,10 @@ test("every lesson (incl. the 8 the old sidebar never reached) opens from the si
     await pick(page, i + 1);
     assert.equal(await page.locator("#lessonTitle").innerText(), l.title.ar, `title ${i + 1}`);
     assert.equal(await page.locator("#lessonDescription").innerText(), l.description.ar);
-    assert.equal((await page.locator("#lessonBody").innerHTML()).trim(), (await dom(page, l.body.ar)).trim());
+    assert.equal((await page.locator("#lessonBody").innerHTML()).replace(/[\u2066\u2069]/g, "").trim(), (await dom(page, l.body.ar)).trim());
     assert.equal(await page.locator("#exampleCode").textContent(), l.example.code);
-    assert.equal(strip(await page.locator("#exampleResult").innerHTML()), await dom(page, l.example.result.ar));
-    assert.equal(strip(await page.locator("#exampleExplanation").innerHTML()), await dom(page, l.example.explanation.ar));
+    assert.equal(strip((await page.locator("#exampleResult").innerHTML()).replace(/[\u2066\u2069]/g, "")), await dom(page, l.example.result.ar));
+    assert.equal(strip((await page.locator("#exampleExplanation").innerHTML()).replace(/[\u2066\u2069]/g, "")), await dom(page, l.example.explanation.ar));
     assert.equal(await page.locator("#practiceText").textContent(), l.practice.prompt.ar);
     assert.equal(await page.locator("#jsEditor").inputValue(), l.practice.starterCode);
     assert.equal(await page.locator(".sidebar a.cn-lesson.active").getAttribute("data-lesson"), String(i + 1));

@@ -44,3 +44,25 @@
   html body .hm-act .hm-act-cells i { width: 100%; aspect-ratio: 1; border-radius: 2px; }
 }
 
+
+/* ===== The activity section as its own card (profile) =====
+   Self-contained on purpose: it used to borrow its card and tile styles from the home page and lost them when it moved. */
+.hm-act { margin-block: 14px; padding: clamp(14px, 3vw, 26px); border: 1px solid var(--fy-border); border-radius: 22px; background: var(--fy-surface); container-type: inline-size; }
+.hm-act-head { flex-direction: column; align-items: flex-start; gap: 4px; margin-block-end: 18px; }
+html[dir="rtl"] .hm-act-k { letter-spacing: 0; }
+.hm-act-grid { gap: 22px 32px; align-items: start; grid-template-columns: minmax(0, 1fr); justify-content: stretch; }
+.hm-act-map { gap: 12px; width: 100%; max-width: 560px; margin-inline: auto; }
+.hm-act-side { align-content: start; gap: 12px; min-width: 0; }
+.hm-act-stats li { display: grid; gap: 6px; align-content: start; min-width: 0; padding: 14px 16px; border: 1px solid var(--fy-border); border-radius: 16px; background: color-mix(in srgb, var(--fy-text) 3%, transparent); }
+.hm-act-stats b, .hm-act-stats span { display: block; min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
+.hm-act-goal { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px dashed var(--fy-border-strong); border-radius: 16px; }
+.hm-act-goal strong, .hm-act-goal > div > span { display: block; line-height: 1.6; }
+.hm-act-ring { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 4px solid color-mix(in srgb, var(--fy-text) 12%, transparent); }
+.hm-act-goal[data-done="1"] .hm-act-ring { border-color: var(--fy-brand); background: color-mix(in srgb, var(--fy-brand) 35%, transparent); }
+@container (min-width: 600px) { .hm-act-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container (min-width: 900px) {
+  .hm-act-grid { grid-template-columns: auto minmax(0, 1fr); }
+  .hm-act-map { width: auto; max-width: none; margin: 0; }
+  .hm-act-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 360px) { .hm-act-stats li { padding: 12px 10px; } .hm-act-goal { padding: 12px 10px; gap: 10px; } }

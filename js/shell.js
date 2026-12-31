@@ -456,7 +456,7 @@
   // Remember which course page was opened last (read by the homepage "continue learning" section).
   function rememberTrack() {
     var track = document.documentElement.getAttribute("data-track");
-    if (["com", "prg", "html", "css", "js", "react", "vue", "angular"].indexOf(track) === -1) return;
+    if (!window.FAYAD.TRACKS.some(function (t) { return t.id === track; })) return;
     try { localStorage.setItem("fayad-last-track", JSON.stringify({ id: track, ts: Date.now() })); } catch (e) {}
   }
   // site-wide interaction layer (progress bar, reveals, ripple, back-to-top); loaded once, never blocks rendering
@@ -502,7 +502,8 @@ function addStrip() {
   try {
     var root = document.documentElement, bar = document.querySelector("header.navbar");
     if (!bar || !root.classList.contains("fy-hasstrip") || bar.querySelector(".fy-strip")) return;
-    var C = [["html", "HTML", "/html-learning/html-learning.html"], ["css", "CSS", "/css-learning/css-learning.html"], ["js", "JavaScript", "/javascript-learning/javascript-learning.html"], ["ts", "TypeScript", "/typescript-learning/typescript-learning.html"], ["ajs", "Advanced JS", "/advanced-javascript/advanced-javascript.html"], ["bs", "Bootstrap", "/bootstrap-learning/bootstrap-learning.html"], ["tw", "Tailwind", "/tailwind-learning/tailwind-learning.html"], ["react", "React", "/react-learning/react-learning.html"], ["vue", "Vue", "/vue-learning/vue-learning.html"], ["angular", "Angular", "/angular-learning/angular-learning.html"], ["com", "Computer", "/fundamentals/computer-basics/com.html"], ["prg", "Programming", "/fundamentals/programming-basics/prg.html"]];
+    var C = ["html", "css", "js", "ts", "ajs", "bs", "tw", "react", "vue", "angular", "com", "prg"].map(function (id) { var t = window.FAYAD.TRACKS.filter(function (x) { return x.id === id; })[0]; return [id, { com: "Computer", prg: "Programming", bs: "Bootstrap", tw: "Tailwind", ajs: "Advanced JS" }[id] || t.name[1], t.path]; });
+    window.FAYAD.TRACKS.forEach(function (t) { if (!C.some(function (c) { return c[0] === t.id; })) C.push([t.id, t.name[1], t.path]); });
     var nav = document.createElement("nav"); nav.className = "fy-strip"; nav.setAttribute("aria-label", "Courses");
     var sc = document.createElement("div"); sc.className = "fy-strip-sc";
     C.forEach(function (c) { var a = document.createElement("a"); a.href = c[2]; a.textContent = c[1]; a.setAttribute("data-strip", c[0]); a.dir = "ltr"; sc.appendChild(a); });

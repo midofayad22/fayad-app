@@ -12,7 +12,7 @@ async function run(type) {
   await ctx.route("**/api/version", (r) => r.fulfill({ json: { v } }));
   const page = await ctx.newPage(); page.on("load", () => loads++);
   await page.goto(base + "/index.html"); await page.waitForTimeout(600);
-  if (type) await page.locator("#hmCode").pressSequentially("x");
+  if (type) { await page.evaluate(() => { const t = document.createElement("textarea"); t.id = "typed"; t.style.cssText = "position:fixed;top:0;left:0;z-index:2147483646"; document.body.appendChild(t); }); await page.locator("#typed").pressSequentially("x", { timeout: 8000 }); }
   v = "b"; await page.evaluate(() => window.__later()); await page.waitForTimeout(1200);
   const prompt = await page.locator("#fy-update").count(); await ctx.close(); return { loads, prompt };
 }
