@@ -2,6 +2,7 @@
 import "./tracks.js";
 import { create as createRunner } from "./playground/playground.js";
 import { upgradeEditor } from "./engine/editor.js";
+import { runPython } from "./engine/py-client.js";
 import { compileTs, formatDiagnostics, PRELUDE } from "./engine/ts-client.js";
 
 const STR = {
@@ -23,7 +24,7 @@ async function load() {
   const { track, lessons } = await import(`../content/${meta.id}/index.js`);
   const n = lessons.findIndex((l) => l.id === q.get("l"));
   const runtime = track.runtime;
-  if (n < 0 || !["html", "css", "dom-js", "js", "ts"].includes(runtime)) return null;
+  if (n < 0 || !["html", "css", "dom-js", "js", "ts", "python"].includes(runtime)) return null;
   const lesson = lessons[n];
   return { track, lesson, number: n + 1, runtime, starter: lesson.practice?.starterCode ?? lesson.example?.code ?? "" };
 }
@@ -66,6 +67,16 @@ async function run() {
     if (lines.length) say(lines.join("\n"));
     js = PRELUDE + res.js;
   }
+  if (runtime === "python") {
+    frame.hidden = true; $("tryConsole").classList.add("is-full");
+    say(S().loading);
+    try {
+      const r = await runPython(code);
+      if (my !== runId) return;
+      say(r.timeout ? S().timeout : [r.out, r.error ? S().err(r.error) : ""].filter(Boolean).join("\n") || S().ran);
+    } catch (e) { if (my === runId) say(S().err(e.message)); }
+    return;
+  }
   if (runtime === "js" || runtime === "ts") {
     runner = createRunner(frame, { runtime: "js", format: "text", title: S().view, timeoutMs: 3000, onConsole: log, onError: fail, onStatus: done });
     runner.run({ js });
@@ -94,7 +105,7 @@ async function start() {
   try { carried = sessionStorage.getItem(`fayad-try:${data.lesson.id}`); } catch { /* storage blocked */ }
   editor.value = carried ?? data.starter;
   $("tryLang").textContent = data.track.editorLabel || "Code";
-  const edLang = data.runtime === "css" ? "css" : data.runtime === "html" ? "html" : data.runtime === "ts" ? "ts" : "js";
+  const edLang = data.runtime === "css" ? "css" : data.runtime === "html" ? "html" : data.runtime === "ts" ? "ts" : data.runtime === "python" ? "py" : "js";
   $("tryRun").addEventListener("click", () => { show("view"); run(); });
   $("tryReset").addEventListener("click", () => { editor.value = data.starter; run(); });
   $("tabCode").addEventListener("click", () => show("code"));

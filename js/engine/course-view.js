@@ -25,6 +25,7 @@ import { normalize } from "../course/structure.js";
 import { mountLab } from "./labs.js";
 import { structureLesson } from "./lesson-structure.js";
 import { mountExercise } from "./exercise.js";
+import { runPython } from "./py-client.js";
 import { mountDrills } from "./drills.js";
 
 const DEFAULT_RESULT = "Hello FAYBIT";
@@ -60,7 +61,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
   let lang = initialLang || readLang();
   let S = strings(lang);
   const runtime = track.runtime;
-  const hasPlayground = ["dom-js", "js", "ts", "html", "css"].includes(runtime) || runtime.startsWith("sim-");
+  const hasPlayground = ["dom-js", "js", "ts", "html", "css", "python"].includes(runtime) || runtime.startsWith("sim-");
   const livePreview = runtime === "html" || runtime === "css" || runtime.startsWith("sim-");
 
   const root = doc.getElementById("courseRoot");
@@ -214,7 +215,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     if (ex?.title) el.exampleHeading.textContent = text(ex.title); else el.exampleHeading.textContent = text(track.exampleHeading) || S("example.heading");
 
     const staticResult = ex?.result ? text(ex.result) : "";
-    el.exampleResult.classList.toggle("is-console", runtime === "ts" || runtime === "js"); el.exampleResult.hidden = !staticResult; el.exampleResult.innerHTML = staticResult; // authored, trusted content
+    el.exampleResult.classList.toggle("is-console", runtime === "ts" || runtime === "js" || runtime === "python"); el.exampleResult.hidden = !staticResult; el.exampleResult.innerHTML = staticResult; // authored, trusted content
     // a rendered example is lesson content, not the page structure: keep exactly one real <h1> per page for assistive tech
     el.exampleResult.querySelectorAll("h1").forEach((h) => { h.setAttribute("role", "heading"); h.setAttribute("aria-level", "3"); });
     el.jsResultStage.hidden = runtime !== "dom-js" && runtime !== "css";
@@ -237,7 +238,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     if (showPractice) { clearResult(); autoPreview(); }
     const tryLink = doc.getElementById("tryLink");
     if (tryLink) {
-      tryLink.hidden = !["html", "css", "dom-js", "js", "ts"].includes(runtime);
+      tryLink.hidden = !["html", "css", "dom-js", "js", "ts", "python"].includes(runtime);
       tryLink.href = `/try.html?t=${track.id}&l=${l.id}`;
       tryLink.textContent = lang === "en" ? "Open in full page ⤢" : "جرّب في صفحة كاملة ⤢";
       tryLink.onclick = () => { try { win.sessionStorage.setItem(`fayad-try:${l.id}`, el.jsEditor.value); } catch { /* the starter code is used */ } };
@@ -372,6 +373,8 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
 
     if (runtime === "dom-js") { runDomJs(my, code); return; }
 
+    if (runtime === "python") { runPy(my, code); return; }
+
     if (runtime === "js" || runtime === "ts") {
       const lines = []; let err = null, timedOut = false;
       showOutput(S("output.running"));
@@ -402,6 +405,16 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
       const pv = track.preview || {};
       runner.run({ css: pv.baseCss === false ? "" : BASE_PREVIEW_CSS, head: pv.head || "", html: code });
     }
+  }
+
+  async function runPy(my, code) {
+    const en = lang === "en";
+    showOutput(en ? "Running… the first run downloads Python (about 12 MB)." : "جارٍ التشغيل… أول مرة بتحمّل Python (حوالي 12 ميجا).");
+    let r;
+    try { r = await runPython(code); } catch { if (my === runId) showOutput(en ? "Python could not be loaded. Check your connection and try again." : "تعذّر تحميل Python. اتأكد من الاتصال وجرّب تاني."); return; }
+    if (my !== runId) return;
+    if (r.timeout) { showOutput(S("output.timeout")); return; }
+    showOutput([r.out, r.error ? S("output.error", { message: r.error }) : ""].filter(Boolean).join("\n") || S("output.ran"));
   }
 
   function runDomJs(my, code) {
@@ -502,7 +515,7 @@ export function mountCourse({ doc = document, track, lessons, state, lang: initi
     });
     el.runButton.addEventListener("click", run);
     // VS Code-like editor (lazy, optional): never blocks the lesson, the plain textarea keeps working if it fails to load
-    const edLang = runtime === "css" ? "css" : runtime === "sim-react" ? "jsx" : runtime === "html" || runtime === "sim-angular" ? "html" : runtime === "ts" ? "ts" : "js";
+    const edLang = runtime === "css" ? "css" : runtime === "sim-react" ? "jsx" : runtime === "html" || runtime === "sim-angular" ? "html" : runtime === "ts" ? "ts" : runtime === "python" ? "py" : "js";
     const idle = win.requestIdleCallback || ((f) => win.setTimeout(f, 200));
     idle(() => upgradeEditor(el.jsEditor, { language: edLang, onRun: () => el.runButton.click(), labelOf: () => S("editor.aria") }));
     el.resetButton.addEventListener("click", () => { el.jsEditor.value = starterOf(state.lesson); clearResult(); if (livePreview) run(); });

@@ -33,6 +33,12 @@ export function candidates(code, track) {
     add(js, /\.([a-zA-Z_]\w*)\s*\(/g, 1);
     add(js, /(?<![\w.])(use[A-Z]\w*|signal|computed|effect|ref|reactive)\s*[(<]/g, 1);
   }
+  if (track === "py") {
+    const py = mask(mask(code, /#.*$/gm), /(["'])(?:\\.|(?!\1)[^\\\n])*\1/g);
+    add(py, /(?<![\w.])(def|return|if|elif|else|for|while|in|import|from|class|try|except|with|as|and|or|not|lambda|yield|raise|finally|break|continue)(?!\w)/g, 1);
+    add(py, /(?<![\w.])(print|len|range|int|float|str|list|dict|set|sum|sorted|enumerate|zip|max|min|open|isinstance|super)\s*\(/g, 1);
+    add(py, /\.([a-zA-Z_]\w*)\s*\(/g, 1);
+  }
   found.sort((a, b) => a.at - b.at);
   return found.filter((c, i) => !i || c.at >= found[i - 1].at + found[i - 1].word.length);
 }
@@ -102,6 +108,14 @@ export function paint(code, track) {
     }
   };
   mark(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g, "cmt");
+  if (track === "py") {
+    mark(/(["'])(?:\\.|(?!\1)[^\\\n])*\1/g, "str");
+    mark(/#.*$/gm, "cmt");
+    mark(/\b(def|return|if|elif|else|for|while|in|import|from|class|try|except|with|as|and|or|not|lambda|yield|raise|finally|break|continue|True|False|None|self)\b/g, "kw");
+    mark(/\b([a-zA-Z_]\w*)\s*\(/g, "fn", 1);
+    mark(/\b\d+(?:\.\d+)?\b/g, "num");
+    return cls;
+  }
   if (!["html", "bs", "tw", "css"].includes(track)) mark(/(?<![:\\])\/\/.*$/gm, "cmt");
   mark(/(["'`])(?:\\.|(?!\1)[^\\\n])*\1/g, "str");
   if (MARKUP.includes(track) || track === "react") { mark(/<\/?([A-Za-z][\w-]*)/g, "tag", 1); mark(/\s([\w@*#:.\-[\]()]+)=/g, "attr", 1); }

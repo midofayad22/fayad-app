@@ -6,11 +6,11 @@
   undo/redo, Ctrl/Cmd+Enter to run, Esc to leave the editor (keyboard-trap safe), live Ln/Col status bar.
 */
 let cmPromise = null;
-const loadCM = () => (cmPromise = cmPromise || import("/vendor/codemirror-6/cm.js"));
+const loadCM = () => (cmPromise = cmPromise || import("/vendor/codemirror-6/cm-py.js"));
 const rawGet = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").get;
 const rawSet = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
 
-const LANG_NAME = { html: "HTML", css: "CSS", js: "JavaScript", jsx: "JSX", ts: "TypeScript" };
+const LANG_NAME = { html: "HTML", css: "CSS", js: "JavaScript", jsx: "JSX", ts: "TypeScript", py: "Python" };
 
 export async function upgradeEditor(textarea, { language = "js", onRun, labelOf } = {}) {
   if (!textarea || textarea.__fyEditor) return null;
@@ -59,7 +59,7 @@ export async function upgradeEditor(textarea, { language = "js", onRun, labelOf 
     ".cm-foldPlaceholder": { backgroundColor: "transparent", border: "none", color: "#9db4bb" },
   }, { dark: true });
 
-  const lang = language === "html" ? cm.html() : language === "css" ? cm.css() : cm.javascript({ jsx: language === "jsx", typescript: language === "ts" });
+  const lang = language === "html" ? cm.html() : language === "css" ? cm.css() : language === "py" ? cm.python() : cm.javascript({ jsx: language === "jsx", typescript: language === "ts" });
   let applyingExternal = false;
   const runKey = { key: "Mod-Enter", preventDefault: true, run: () => { if (onRun) onRun(); return true; } };
   const leaveKey = { key: "Escape", run: (v) => { v.contentDOM.blur(); textarea.dispatchEvent(new CustomEvent("fy-editor-escape")); return true; } };
@@ -75,7 +75,7 @@ export async function upgradeEditor(textarea, { language = "js", onRun, labelOf 
     extensions: [
       cm.lineNumbers(), cm.highlightActiveLineGutter(), cm.history(), cm.drawSelection(), cm.dropCursor(),
       cm.indentOnInput(), cm.bracketMatching(), cm.closeBrackets(), cm.autocompletion({ activateOnTyping: true }), cm.highlightActiveLine(),
-      cm.EditorView.lineWrapping, cm.indentUnit.of("  "), cm.EditorState.tabSize.of(2),
+      cm.EditorView.lineWrapping, cm.indentUnit.of(language === "py" ? "    " : "  "), cm.EditorState.tabSize.of(language === "py" ? 4 : 2),
       cm.keymap.of([runKey, leaveKey, ...cm.closeBracketsKeymap, ...cm.defaultKeymap, ...cm.historyKeymap, ...cm.completionKeymap, cm.indentWithTab]),
       lang, cm.syntaxHighlighting(highlight), theme,
       cm.EditorView.contentAttributes.of({ "aria-label": labelOf ? labelOf() : (textarea.getAttribute("aria-label") || "Code editor"), spellcheck: "false", autocorrect: "off", autocapitalize: "off" }),
@@ -88,7 +88,7 @@ export async function upgradeEditor(textarea, { language = "js", onRun, labelOf 
       }),
     ],
   });
-  hint.textContent = `Spaces: 2   UTF-8   ${LANG_NAME[language] || "Code"}   Ctrl+Enter ▶`;
+  hint.textContent = `Spaces: ${language === "py" ? 4 : 2}   UTF-8   ${LANG_NAME[language] || "Code"}   Ctrl+Enter ▶`;
   updateStatus(view.state);
 
   // external writes (starter code, reset) go through textarea.value; native edits (autofill, tests) arrive as "input" events
