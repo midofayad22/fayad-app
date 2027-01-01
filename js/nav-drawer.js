@@ -21,6 +21,7 @@ export const PATH = globalThis.FAYAD.trackMap("path");
 const GROUPS = ["g1", "g2", "g3"].map((g) => [g, globalThis.FAYAD.TRACKS.filter((t) => t.group === g).map((t) => t.id)]);
 export const ROUTES = Object.values(PATH);
 const COURSE_ICON = globalThis.FAYAD.trackMap("icon");
+const BURGER = '<svg class="fy-burger" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="b1" d="M4 7h16"/><path class="b2" d="M4 12h16"/><path class="b3" d="M4 17h16"/></svg>';
 
 const lang = () => (document.documentElement.lang === "en" ? "en" : "ar");
 const T = (k) => L[lang()][k];
@@ -44,7 +45,7 @@ function build() {
   const panel = el("nav", "nd-panel"); panel.setAttribute("aria-label", T("menu")); panel.dir = document.documentElement.dir || "rtl";
   const head = el("div", "nd-head");
   const brand = el("a", "nd-brand"); brand.href = "/index.html"; const img = new Image(); img.src = "/assets/brand/faybit-mark.svg"; img.alt = ""; img.width = img.height = 28; brand.append(img, el("span", "", "FAYBIT"));
-  const x = el("button", "nd-x"); x.type = "button"; x.setAttribute("aria-label", T("close")); x.innerHTML = icon("x", 20); x.addEventListener("click", () => close());
+  const x = el("button", "nd-x"); x.type = "button"; x.setAttribute("aria-label", T("close")); x.innerHTML = BURGER; x.addEventListener("click", () => close());
   head.append(brand, x);
   const body = el("div", "nd-body");
 
@@ -59,8 +60,7 @@ function build() {
   }
 
   const main = group(T("main"));
-  main.append(item("/index.html", "house", T("home")));
-  // courses: expandable, grouped, with progress
+    // courses: expandable, grouped, with progress
   const cg = el("div", "nd-courses"); const toggle = el("button", "nd-item nd-expand"); toggle.type = "button"; toggle.id = "nd-courses-btn"; toggle.setAttribute("aria-controls", "nd-courses-list");
   toggle.innerHTML = icon("graduation-cap", 20, "nd-ico"); toggle.append(el("span", "nd-label", T("courses"))); const chev = el("span", "nd-chev"); chev.innerHTML = icon("chevron-down", 16, "nd-chev-i"); toggle.append(chev);
   const list = el("div", "nd-sub"); list.id = "nd-courses-list"; const open0 = !!cur; toggle.setAttribute("aria-expanded", String(open0)); list.hidden = !open0;
@@ -75,18 +75,19 @@ function build() {
     }
   }
   cg.append(toggle, list); main.append(cg);
-  main.append(item("/play/index.html", "gamepad-2", T("games")), item("/leaderboard.html", "trophy", T("lb")), item("/dashboard.html", "layout-dashboard", T("dash")));
+  main.append(item("/leaderboard.html", "trophy", T("lb")), item("/dashboard.html", "layout-dashboard", T("dash")));
   body.append(main);
 
   if (user) {
     const acct = group(T("acct"));
-    acct.append(item("/profile.html", "user", T("profile")));
-    { const nl = item("/settings/notifications.html", "bell", T("notif")); if (window.FAYAD?.unread) nl.append(el("span", "nd-badge", String(window.FAYAD.unread))); acct.append(nl); }
+        { const nl = item("/settings/notifications.html", "bell", T("notif")); if (window.FAYAD?.unread) nl.append(el("span", "nd-badge", String(window.FAYAD.unread))); acct.append(nl); }
     acct.append(item("/settings/index.html", "settings", T("settings")));
     body.append(acct);
   }
 
-  const plat = group(T("platform")); plat.classList.add("nd-sec-end"); if (!user) plat.append(item("/settings/index.html", "settings", T("settings"))); plat.append(item("/reference/index.html", "book-open", T("ref"))); plat.append(item("/about/about.html", "info", T("about"))); body.append(plat);
+  // games, Code Lab and About sit in the navbar on wide screens, so the drawer only shows them where the navbar links are hidden
+  const plat = group(T("platform")); plat.classList.add("nd-sec-end", "nd-dup"); plat.append(item("/play/index.html", "gamepad-2", T("games")), item("/reference/index.html", "book-open", T("ref")), item("/about/about.html", "info", T("about"))); body.append(plat);
+  if (!user) { const st = group(T("settings")); st.append(item("/settings/index.html", "settings", T("settings"))); body.append(st); }
   if (matchMedia("(max-width: 720px)").matches) { // phones: the header keeps only logo/search/account, so theme and language live here
     const pf = group(T("prefs")); pf.classList.add("nd-prefs");
     for (const [cls, ic, label] of [[".fy-btn-theme", "moon", T("theme")], [".fy-btn-lang", "languages", T("langNext")]]) {
@@ -103,6 +104,7 @@ function build() {
   if (user) { const av = el("span", "nd-av", (user.name || user.email || "?").trim()[0].toUpperCase()); av.setAttribute("aria-hidden", "true"); if (user.avatar) { const im = new Image(); im.alt = ""; im.referrerPolicy = "no-referrer"; im.onload = () => { av.textContent = ""; av.append(im); }; im.src = user.avatar; } const w = el("span", "nd-who"); w.append(el("b", "", user.name || user.email.split("@")[0]), el("small", "", user.email)); const a = el("a", "nd-acct"); a.href = "/profile.html"; a.append(av, w); a.insertAdjacentHTML("beforeend", icon(lang() === "en" ? "chevron-right" : "chevron-left", 16, "nd-acct-go")); const row = el("div", "nd-acct-row"); row.append(a);
     const so = el("button", "nd-signout", T("signout")); so.type = "button"; so.addEventListener("click", async () => { so.disabled = true; try { await window.FAYAD_AUTH?.client?.auth.signOut(); } catch { /* offline */ } try { Object.keys(localStorage).filter((k) => /^(sb-.*-auth-token|fayad-supabase-auth)$/.test(k) || k === "fayad-profile-v1").forEach((k) => localStorage.removeItem(k)); } catch { /* blocked */ } window.dispatchEvent(new CustomEvent("fayad-auth-changed", { detail: { event: "SIGNED_OUT", loggedIn: false, user: null, session: null } })); close(); }); row.append(so); acctBox.append(row); }
   else { const row = el("div", "nd-cta-row"); const si = el("a", "nd-cta nd-cta-main", T("signin")); si.href = "/login.html"; const su = el("a", "nd-cta nd-cta-ghost", T("signup")); su.href = "/login.html?mode=signup"; row.append(si, su); acctBox.append(el("p", "nd-guest-note", T("guestNote")), row); }
+  [...body.children].forEach((n, i) => n.style.setProperty("--i", i));
   panel.append(head, body, acctBox); wrap.append(back, panel); return wrap;
 }
 let cssReady = null;
@@ -119,12 +121,12 @@ export async function open(from) {
 }
 export function close() {
   if (!root) return; const r = root; root = null; r.classList.remove("on"); document.body.classList.remove("nd-lock"); document.removeEventListener("keydown", onKey);
-  setTimeout(() => r.remove(), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 260); opener?.focus?.({ preventScroll: true });
+  setTimeout(() => r.remove(), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 380); opener?.focus?.({ preventScroll: true });
 }
 function onKey(e) {
   if (e.key === "Escape") return close();
   if (e.key !== "Tab" || !root) return;
-  const f = [...root.querySelectorAll("a[href],button")].filter((n) => !n.hidden && !n.closest("[hidden]")); if (!f.length) return;
+  const f = [...root.querySelectorAll("a[href],button")].filter((n) => n.getClientRects().length); if (!f.length) return;
   const first = f[0], last = f[f.length - 1];
   if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus({ preventScroll: true }); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus({ preventScroll: true }); }
 }

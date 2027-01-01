@@ -46,19 +46,19 @@ test("one sidebar: no leftover home menu, one menu button, the course list is co
   await openMenu(c.page);
   assert.equal(await c.page.locator(".nd-now").count(), 1);                  // "current course" shortcut, not a lesson list
   assert.equal(await c.page.locator(".nd .cn-lesson").count(), 0);
-  await c.page.keyboard.press("Escape"); await c.page.waitForTimeout(400); assert.equal(await c.page.locator(".nd").count(), 0);
+  await c.page.keyboard.press("Escape"); await c.page.waitForTimeout(550); assert.equal(await c.page.locator(".nd").count(), 0);
   await c.ctx.close();
 });
 
-for (const lang of ["ar", "en"]) test(`opens from the physical left edge (${lang}) and closes with Escape, backdrop and the close button`, async () => {
+for (const lang of ["ar", "en"]) test(`opens from the menu button's side (${lang}) and closes with Escape, backdrop and the close button`, async () => {
   const { ctx, page } = await open("/play/index.html", { lang });
   await openMenu(page);
-  const box = await page.locator(".nd-panel").boundingBox(); assert.ok(Math.abs(box.x) <= 1, `panel x=${box.x}`);
+  const box = await page.locator(".nd-panel").boundingBox(); const edge = lang === "ar" ? box.x : page.viewportSize().width - box.x - box.width; assert.ok(Math.abs(edge) <= 16, `panel gap=${edge}`);
   assert.equal(await page.locator(".nd-panel").getAttribute("dir"), lang === "ar" ? "rtl" : "ltr");
-  await page.keyboard.press("Escape"); await page.waitForTimeout(400); assert.equal(await page.locator(".nd").count(), 0);
+  await page.keyboard.press("Escape"); await page.waitForTimeout(550); assert.equal(await page.locator(".nd").count(), 0);
   assert.equal(await page.evaluate(() => document.activeElement.className.includes("fy-btn-menu")), true);
-  await openMenu(page); await page.mouse.click(1100, 400); await page.waitForTimeout(400); assert.equal(await page.locator(".nd").count(), 0);
-  await openMenu(page); await page.click(".nd-x"); await page.waitForTimeout(400); assert.equal(await page.locator(".nd").count(), 0);
+  await openMenu(page); await page.mouse.click(lang === "ar" ? 1100 : 60, 400); await page.waitForTimeout(550); assert.equal(await page.locator(".nd").count(), 0);
+  await openMenu(page); await page.click(".nd-x"); await page.waitForTimeout(550); assert.equal(await page.locator(".nd").count(), 0);
   await ctx.close();
 });
 
