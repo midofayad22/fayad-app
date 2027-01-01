@@ -152,7 +152,7 @@ function onKey(e) {
 export async function open(opts = {}) {
   if (root) return;
   lastFocus = document.activeElement; ui = build(); document.body.classList.add("sx-lock"); state = { q: "", filter: "all", items: [], active: -1 };
-  root.classList.add("on");
+  grow();
   ui.input.value = opts.query || ""; ui.clr.hidden = !ui.input.value; ui.input.focus({ preventScroll: true });
   const t = S();
   if (!engine) {
@@ -165,8 +165,22 @@ export async function open(opts = {}) {
   }
   update(ui.input.value);
 }
+/* The palette is the navbar's own search field stretching out: it starts as the exact box that was pressed, then widens to the bar and drops its results. */
+function grow() {
+  const panel = root.querySelector(".sx-panel");
+  const from = [...document.querySelectorAll(".fy-search-field, .fy-btn-search")].map((n) => n.getBoundingClientRect()).find((r) => r.width);
+  if (from) {
+    const to = panel.getBoundingClientRect(), px = (v) => Math.max(0, Math.round(v)) + "px";
+    panel.style.setProperty("--sx-from", `inset(${px(from.top - to.top)} ${px(to.right - from.right)} ${px(to.bottom - Math.min(to.bottom, from.bottom))} ${px(from.left - to.left)} round 10px)`);
+  }
+  void panel.offsetWidth; root.classList.add("on");
+}
 export function close(keepFocus) {
-  if (!root) return; clearTimeout(debounce); cancelAnimationFrame(frame); root.remove(); root = null; ui = null; document.body.classList.remove("sx-lock");
+  if (!root) return; clearTimeout(debounce); cancelAnimationFrame(frame);
+  /* fold back into the field; the leaving copy no longer answers clicks or lookups */
+  const old = root; root = null; ui = null; document.body.classList.remove("sx-lock");
+  if (keepFocus || matchMedia("(prefers-reduced-motion: reduce)").matches) old.remove();
+  else { old.classList.remove("on"); old.classList.add("sx-leaving"); old.inert = true; setTimeout(() => old.remove(), 260); }
   if (!keepFocus && lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch { /* element gone */ }
 }
 export const isOpen = () => !!root;

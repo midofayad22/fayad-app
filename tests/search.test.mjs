@@ -76,7 +76,7 @@ test("the navbar search icon opens the overlay; typing shows grouped, highlighte
   await Promise.all([page.waitForURL(/css-learning\.html/), page.keyboard.press("Enter")]); assert.match(page.url(), /#lesson-9$/); await ctx.close(); });
 test("Ctrl+K and / open it from anywhere; Escape closes and restores focus; / is ignored while typing in a field", async () => {
   const { ctx, page } = await open("/css-learning/css-learning.html"); await page.keyboard.press("Control+k"); await page.waitForSelector(".sx.on");
-  await page.keyboard.press("Escape"); await page.waitForTimeout(100); assert.equal(await page.locator(".sx").count(), 0);
+  await page.keyboard.press("Escape"); await page.waitForTimeout(350); assert.equal(await page.locator(".sx").count(), 0);
   await page.keyboard.press("/"); await page.waitForSelector(".sx.on"); await page.keyboard.press("Escape");
   await page.locator(".fy-btn-search:visible, .fy-search-field:visible").first().click(); await page.waitForSelector(".sx.on"); await page.keyboard.press("Escape"); await page.waitForTimeout(100);
   assert.equal(await page.evaluate(() => /fy-btn-search|fy-search-field/.test(document.activeElement.className)), true); await ctx.close(); });

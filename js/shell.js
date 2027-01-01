@@ -222,7 +222,7 @@
     var k = e.key;
     var typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "") || (e.target && e.target.isContentEditable);
     if (((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (k === "k" || k === "K")) || (k === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey)) {
-      if (document.querySelector(".sx")) return;
+      if (document.querySelector(".sx:not(.sx-leaving)")) return;
       e.preventDefault(); openSearch();
     }
   });
