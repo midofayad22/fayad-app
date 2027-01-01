@@ -644,7 +644,7 @@
     var p = F.catalog.progress(), done = 0, total = 0;
     F.catalog.tracks.forEach(function (t) { if (p[t.id].done !== null) { done += p[t.id].done; total += t.total; } });
     var av = $("#hmWelcomeAv", box);
-    av.textContent = "";
+    av.textContent = ""; av.setAttribute("aria-label", F.i18n.t("menu.profile"));
     if (u.avatar && /^https:\/\//.test(u.avatar)) { var im = document.createElement("img"); im.alt = ""; im.width = im.height = 44; im.referrerPolicy = "no-referrer"; im.src = u.avatar; av.appendChild(im); }
     else av.textContent = (name.charAt(0) || "?").toUpperCase();
     $("#hmWelcomeHi", box).textContent = F.i18n.t("w.hi", { name: name.split(/\s+/)[0] || "" }).replace(/[،,]\s*$/, "");
@@ -653,13 +653,13 @@
     var started = 0; F.catalog.tracks.forEach(function (t) { if (p[t.id].done) started++; });
     var chips = $("#hmWelcomeChips", box), pct = total ? Math.round((done / total) * 100) : 0;
     $("#hmWelcomeK", box).textContent = F.i18n.t("w.k");
+    av.style.setProperty("--p", pct); // the ring around the picture is the real share of finished lessons
     chips.textContent = "";
     [[done, F.i18n.t("w.c.done"), "done"], [started, F.i18n.t("w.c.tracks"), "tracks"], [pct + "%", F.i18n.t("w.c.pct"), "pct"]].forEach(function (c) {
       var li = document.createElement("li"); li.dataset.k = c[2];
       var b = document.createElement("b"); b.textContent = c[0]; var sp = document.createElement("span"); sp.textContent = c[1];
       li.append(b, sp); chips.appendChild(li);
     });
-    if (F.mountMascot) F.mountMascot($("#hmWelcomeStage", box), { say: F.i18n.t("w.say", { name: (name || "").split(/\s+/)[0] }) });
     box.hidden = false;
   }
   function render() { renderWelcome(); fillStats(); paintProgress(); renderNext(); stageMeta(); paintSegments(); }

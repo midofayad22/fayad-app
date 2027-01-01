@@ -1,0 +1,33 @@
+/* Signed-in home: the first screen is about the person and one next step, with room to breathe. Nothing else competes with it;
+   courses, games and the rest start below. */
+html[data-auth="in"] body .hm-hero { padding-block: 0 24px; }
+html[data-auth="in"] body .hm-hero .hm-hero-grid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(20px, 4vh, 36px); box-sizing: border-box; width: min(600px, 100% - 32px); margin-inline: auto; padding-block: 32px; min-height: calc(100vh - 140px); min-height: calc(100svh - 140px); }
+html[data-auth="in"] body .hm-hero :is(.hm-win, .hm-quick, .hm-app, .hm-checks, .hm-actions, .hm-kicker, .hm-lead) { display: none; }
+html[data-auth="in"] body .hm-hero #heroTitle { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+html[data-auth="in"] body .hm-hero .hm-hero-copy { display: block; width: 100%; min-height: 0; margin: 0; padding: 0; }
+
+html[data-auth="in"] body .hm-hero .hm-welcome:not([hidden]) { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; text-align: center; }
+html[data-auth="in"] body .hm-welcome :is(.hm-welcome-stage, .hm-welcome-k, .hm-welcome-chips, .hm-welcome-act) { display: none; }
+html[data-auth="in"] body .hm-welcome .hm-welcome-id { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+html[data-auth="in"] body .hm-welcome .hm-welcome-av { --p: 0; position: relative; display: grid; place-items: center; width: 116px; height: 116px; padding: 5px; box-sizing: border-box; border-radius: 50%; background: conic-gradient(var(--fy-brand) calc(var(--p) * 1%), color-mix(in srgb, var(--fy-text) 14%, transparent) 0); color: var(--fy-text); font-size: 2.6rem; font-weight: 800; text-decoration: none; transition: scale .3s ease; }
+html[data-auth="in"] body .hm-welcome .hm-welcome-av::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--fy-surface); border: 3px solid var(--fy-bg); }
+html[data-auth="in"] body .hm-welcome .hm-welcome-av { isolation: isolate; }
+html[data-auth="in"] body .hm-welcome .hm-welcome-av::before { z-index: -1; }
+html[data-auth="in"] body .hm-welcome .hm-welcome-av img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--fy-bg); box-sizing: border-box; }
+html[data-auth="in"] body .hm-welcome .hm-welcome-av:hover { scale: 1.04; }
+html[data-auth="in"] body .hm-welcome .hm-welcome-t { display: grid; gap: 6px; }
+html[data-auth="in"] body .hm-welcome #hmWelcomeHi { font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.35; color: var(--fy-text); overflow-wrap: anywhere; }
+html[data-auth="in"] body .hm-welcome #hmWelcomeSum { color: var(--fy-text-soft); line-height: 1.7; }
+
+/* the one next step */
+html[data-auth="in"] body .hm-hero #nextStep { width: 100%; margin: 0; padding: clamp(18px, 4vw, 28px); box-sizing: border-box; border: 1px solid var(--fy-border); border-radius: 18px; background: var(--fy-surface); box-shadow: none; }
+html[data-auth="in"] body #nextStep :is(.hm-seg-title, .hm-segs, .hm-next-more, .hm-next-note) { display: none; }
+html[data-auth="in"] body #nextStep #nextGo { width: 100%; justify-content: center; min-height: 52px; margin-top: 18px; }
+@media (max-width: 720px) { html[data-auth="in"] body .hm-hero .hm-hero-grid { min-height: calc(100svh - 132px); padding-block: 20px; gap: 24px; } }
+html[data-auth="in"] body #home .hm-welcome .hm-welcome-chips { display: none !important; }
+html[data-auth="in"] body #home .hm-hero-grid > #nextStep { align-self: center; justify-self: center; inset: auto; translate: none; transform: none; margin-inline: auto; max-width: 100%; position: static; }
+html[data-auth="in"] body #home .hm-hero-grid { display: flex !important; flex-direction: column !important; align-items: center !important; width: min(600px, 100% - 32px) !important; max-width: 600px !important; margin-inline: auto !important; }
+html[data-auth="in"] body #home .hm-hero-grid > :is(.hm-hero-copy, #nextStep) { width: 100% !important; }
+html[data-auth="in"] body #home :is(.hm-welcome, .hm-hero-copy, .hm-hero-grid, #nextStep)::before, html[data-auth="in"] body #home :is(.hm-welcome, .hm-hero-copy, .hm-hero-grid, #nextStep)::after { display: none !important; }
+html[data-auth="in"] body #home #nextStep :is(.hm-seg-title, .hm-segs, .hm-next-more, .hm-next-note) { display: none !important; }
+html[data-auth="in"] body #home :is(.hm-welcome, .hm-welcome-body, .hm-welcome-id, .hm-welcome-t) { width: 100%; margin-inline: 0; padding-inline: 0; justify-items: center; text-align: center; }
