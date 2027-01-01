@@ -413,26 +413,6 @@
     if (window.FY_READY) window.FY_READY.done("navigation");
   }
 
-  function showUpdatePrompt(worker) {
-    if (document.getElementById("fy-update")) return;
-    var bar = document.createElement("div");
-    bar.id = "fy-update";
-    bar.className = "fy-update";
-    bar.setAttribute("role", "status");
-    bar.innerHTML =
-      '<span data-i18n="update.ready"></span>' +
-      '<button type="button" class="fy-update-go" data-i18n="update.refresh"></button>' +
-      '<button type="button" class="fy-update-later" data-i18n="update.dismiss"></button>';
-    document.body.appendChild(bar);
-    i18n.apply(bar);
-    bar.querySelector(".fy-update-go").addEventListener("click", function () {
-      if (!worker) { window.location.reload(); return; } // a newer release, no waiting service worker
-      navigator.serviceWorker.addEventListener("controllerchange", function () { window.location.reload(); }, { once: true });
-      worker.postMessage({ type: "SKIP_WAITING" });
-    });
-    bar.querySelector(".fy-update-later").addEventListener("click", function () { bar.remove(); });
-  }
-
   // Pages whose lesson/interface content already has English; others show a one-time honest notice.
   var TRANSLATED_TRACKS = ["css", "angular", "home", "about", "com", "prg", "html", "js", "ajs", "ts", "bs", "tw", "react", "vue"];
 
@@ -478,7 +458,6 @@
   document.addEventListener("DOMContentLoaded", maybeNotifyUntranslated);
   window.addEventListener("fayad:themechange", refresh);
   window.addEventListener("fayad:langchange", refresh);
-  window.addEventListener("fayad:update-ready", function (e) { showUpdatePrompt(e.detail && e.detail.worker); });
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
   else mount();

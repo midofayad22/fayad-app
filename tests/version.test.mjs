@@ -13,8 +13,10 @@ async function run(type) {
   const page = await ctx.newPage(); page.on("load", () => loads++);
   await page.goto(base + "/index.html"); await page.waitForTimeout(600);
   if (type) { await page.evaluate(() => { const t = document.createElement("textarea"); t.id = "typed"; t.style.cssText = "position:fixed;top:0;left:0;z-index:2147483646"; document.body.appendChild(t); }); await page.locator("#typed").pressSequentially("x", { timeout: 8000 }); }
-  v = "b"; await page.evaluate(() => window.__later()); await page.waitForTimeout(1200);
-  const prompt = await page.locator("#fy-update").count(); await ctx.close(); return { loads, prompt };
+  v = "b"; await page.evaluate(() => window.__later()); await page.waitForTimeout(2400);
+  const prompt = await page.locator("#fy-update, #fy-updating").count(); const before = loads;
+  await page.evaluate(() => { location.hash = "next"; }); await page.waitForTimeout(2200);
+  await ctx.close(); return { loads: before, prompt, after: loads };
 }
-test("a new release reloads an untouched page", async () => { assert.deepEqual(await run(false), { loads: 2, prompt: 0 }); });
-test("a new release never reloads over typed code: it offers the refresh button", async () => { assert.deepEqual(await run(true), { loads: 1, prompt: 1 }); });
+test("a new release reloads an untouched page by itself, once", async () => { assert.deepEqual(await run(false), { loads: 2, prompt: 0, after: 2 }); });
+test("typed code is never reloaded over; the update goes in at the next lesson", async () => { assert.deepEqual(await run(true), { loads: 1, prompt: 0, after: 2 }); });
