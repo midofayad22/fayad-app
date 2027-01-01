@@ -135,10 +135,10 @@ test("sidebar account area: guests get Sign in + Create account and no account-o
   assert.equal(await page.locator(".nd-account a.nd-acct").getAttribute("href"), "/profile.html"); assert.match(await page.locator(".nd-account .nd-who").innerText(), /Sara/); assert.equal(await page.locator(".nd-account .nd-acct-alt").count(), 0); await ctx.close();
 });
 
-test("motion: hover/focus transitions are short, panel timing is ≤ 220ms with a decelerating curve, reduced-motion disables them", async () => {
+test("motion: hover transitions are short, the drawer opens and closes gradually (≤ 380ms, decelerating), reduced-motion disables them", async () => {
   const { ctx, page } = await open("/index.html", { lang: "en" }); await openMenu(page);
   const t = await page.evaluate(() => { const d = (e) => getComputedStyle(e).transitionDuration.split(",").map((x) => parseFloat(x) * (x.includes("ms") ? 1 : 1000)); return { item: d(document.querySelector(".nd-item")), panel: d(document.querySelector(".nd-panel")), back: d(document.querySelector(".nd-back")), btn: d(document.querySelector(".fy-controls--inline .fy-btn")), ease: getComputedStyle(document.querySelector(".nd-panel")).transitionTimingFunction }; });
-  for (const [k, v] of Object.entries({ item: t.item, panel: t.panel, back: t.back })) assert.ok(Math.max(...v) <= 220, `${k}: ${v}`); assert.ok(Math.max(...t.btn) <= 300, `navbar button hover: ${t.btn}`); assert.match(t.ease, /cubic-bezier\(0\.2, 0\.8, 0\.2, 1\)/); await ctx.close();
+  for (const [k, v, max] of [["item", t.item, 300], ["panel", t.panel, 380], ["back", t.back, 380]]) assert.ok(Math.max(...v) <= max, `${k}: ${v}`); assert.ok(Math.max(...t.btn) <= 300, `navbar button hover: ${t.btn}`); assert.match(t.ease, /cubic-bezier\(0\.32, 0\.72, 0, 1\)/); await ctx.close();
   const c2 = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: "block", reducedMotion: "reduce" }); await c2.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
   const p2 = await c2.newPage(); await p2.goto(base + "/index.html"); await p2.waitForTimeout(800); await openMenu(p2);
   const rd = await p2.evaluate(() => [".nd-panel", ".nd-back", ".nd-item"].map((s) => parseFloat(getComputedStyle(document.querySelector(s)).transitionDuration))); assert.ok(rd.every((v) => v < 0.001), `reduced motion: ${rd}`); await c2.close();
