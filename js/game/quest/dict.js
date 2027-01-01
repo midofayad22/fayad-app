@@ -12,7 +12,7 @@ export const DICT = {
     "review.pick": "اختر كل الملاحظات الحقيقية (قد توجد أكثر من واحدة):", submitReview: "أرسل المراجعة", "review.wrong": "فاتك {m} وأضفت {x} غير صحيحة.",
     toNext: "باقي {n} مرحلة لرتبة «{r}»", topRank: "وصلت لأعلى رتبة. استمر!", rank: "رتبتك", solved: "مراحل محلولة", points: "نقاط اللعبة",
     "hero.k": "لعبة FAYBIT الأهم", "hero.t": "مسار JavaScript المهني", "hero.s": "ليست أكواد وناتج فقط: مقابلات، حوادث إنتاج، مراجعات كود، مشاكل فريلانس وأخطاء حقيقية، في عوالم متدرجة من الأساسيات إلى مستوى Senior.",
-    "worlds.t": "عوالم المسار", streak: "أيام متتالية", "continue": "تابع من حيث توقفت", start: "ابدأ الرحلة", "how.4": "العب كل يوم: الستريك يحسب الأيام المتتالية التي حللت فيها مرحلة.", "fq.home": "الرئيسية", "fq.hub": "الألعاب", "fq.dash": "لوحة التقدم", "common.skip": "تخطي إلى المحتوى", "how.t": "كيف تلعب؟",
+    "worlds.t": "عوالم المسار", streak: "أيام متتالية", "continue": "تابع من حيث توقفت", start: "ابدأ الرحلة", "how.4": "العب كل يوم: الستريك يحسب الأيام المتتالية التي حللت فيها مرحلة.", "fq.home": "الرئيسية", "fq.hub": "الألعاب", "fq.board": "الترتيب", "fq.dash": "لوحة التقدم", "common.skip": "تخطي إلى المحتوى", "how.t": "كيف تلعب؟",
     "how.1": "اختر عالمًا من الخريطة. كل عالم له قصة وأنواع أسئلة مختلفة.", "how.2": "كل مرحلة تأتي كتذكرة عمل أو سؤال مقابلة: اكتب كودًا، توقّع الناتج، اصطد الخطأ، رتّب الخطوات، أو راجع الكود.", "how.3": "التلميح يخصم 5 نقاط. كل حل يظهر لك «لماذا» و«في الشغل الحقيقي».",
   },
   en: {
@@ -28,7 +28,7 @@ export const DICT = {
     "review.pick": "Select every real issue (there may be more than one):", submitReview: "Submit review", "review.wrong": "You missed {m} and added {x} that are not real.",
     toNext: "{n} more levels to reach “{r}”", topRank: "Top rank reached. Keep going!", rank: "Your rank", solved: "Levels solved", points: "Game points",
     "hero.k": "FAYBIT's flagship game", "hero.t": "JavaScript Career Quest", "hero.s": "Not just code and output: interviews, production incidents, code reviews, freelance problems and real bugs, in graded worlds from the basics to Senior level.",
-    "worlds.t": "Quest worlds", streak: "Day streak", "continue": "Continue where you left off", start: "Start the journey", "how.4": "Play daily: the streak counts consecutive days with at least one solved level.", "fq.home": "Home", "fq.hub": "Games", "fq.dash": "Progress dashboard", "common.skip": "Skip to content", "how.t": "How to play",
+    "worlds.t": "Quest worlds", streak: "Day streak", "continue": "Continue where you left off", start: "Start the journey", "how.4": "Play daily: the streak counts consecutive days with at least one solved level.", "fq.home": "Home", "fq.hub": "Games", "fq.board": "Leaderboard", "fq.dash": "Progress dashboard", "common.skip": "Skip to content", "how.t": "How to play",
     "how.1": "Pick a world on the map. Each world has its own story and question types.", "how.2": "Every level arrives as a work ticket or interview question: write code, predict output, hunt the bug, order the steps or review the code.", "how.3": "A hint costs 5 points. Every solve shows “Why” and “In real work”.",
   },
 };

@@ -383,7 +383,7 @@
     h.innerHTML = '<a href="/index.html" class="logo" aria-label="FAYBIT"><span class="logo-mark" aria-hidden="true"><img src="/assets/brand/logo-mark.svg" alt="" width="36" height="36" /></span><span class="logo-text">FAYBIT</span></a><nav class="nav-links" data-i18n-attr="aria-label:nav.label">' +
       NAV.map(function (l) { return '<a href="' + l[0] + '" class="nav-link' + (l[0] === on ? ' active" aria-current="page' : "") + '" data-i18n="' + l[1] + '">' + l[2] + "</a>"; }).join("") + '</nav><div class="nav-actions"></div>';
     document.body.insertBefore(h, document.body.firstChild);
-    document.documentElement.classList.add("fy-sub", "fy-hasstrip");
+    document.documentElement.classList.add("fy-sub");
     var words = { ar: {}, en: {} }, en = ["Home", "Courses", "Games", "Code Lab", "About"];
     NAV.forEach(function (l, i) { words.ar[l[1]] = l[2]; words.en[l[1]] = en[i]; });
     words.ar["nav.label"] = "التنقل الرئيسي"; words.en["nav.label"] = "Main navigation";
@@ -480,7 +480,11 @@
 function addStrip() {
   try {
     var root = document.documentElement, bar = document.querySelector("header.navbar");
-    if (!bar || !root.classList.contains("fy-hasstrip") || bar.querySelector(".fy-strip")) return;
+    if (!bar || bar.querySelector(".fy-strip")) return;
+    // context-aware: the course strip belongs to learning pages only (lessons, roadmap, reference), never to games or account pages
+    var track = root.getAttribute("data-track"), learning = /^\/(paths|reference)(\/|$)/.test(location.pathname) || window.FAYAD.TRACKS.some(function (t) { return t.id === track; });
+    root.classList.toggle("fy-hasstrip", learning);
+    if (!learning) return;
     var C = ["html", "css", "js", "ts", "ajs", "bs", "tw", "react", "vue", "angular", "com", "prg"].map(function (id) { var t = window.FAYAD.TRACKS.filter(function (x) { return x.id === id; })[0]; return [id, { com: "Computer", prg: "Programming", bs: "Bootstrap", tw: "Tailwind", ajs: "Advanced JS" }[id] || t.name[1], t.path]; });
     window.FAYAD.TRACKS.forEach(function (t) { if (!C.some(function (c) { return c[0] === t.id; })) C.push([t.id, t.name[1], t.path]); });
     var nav = document.createElement("nav"); nav.className = "fy-strip"; nav.setAttribute("aria-label", "Courses");

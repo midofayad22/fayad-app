@@ -703,3 +703,8 @@ header.navbar .logo:focus-visible { outline: 2px solid #14b8a6; outline-offset: 
 
 /* iOS zooms the whole page when a focused editable is under 16px, which pushes the layout off screen */
 @supports (-webkit-touch-callout: none) { html body .fy-cm .cm-editor .cm-content, html body .fy-cm .cm-editor .cm-gutters { font-size: 16px; } }
+
+/* ===== one navigation per screen =====
+   The old page sub-bars only repeated Home / Games / Dashboard, which the navbar, drawer and bottom bar already offer. */
+html.fy-sub body .ac-top { display: none; }
+html.fy-sub .gnav .gnav-brand, html.fy-sub .gnav .gnav-crumbs, html.fy-sub .gnav .nav-actions { display: none; }

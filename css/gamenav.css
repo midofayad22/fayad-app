@@ -72,3 +72,15 @@ html[dir="rtl"] .gnav-back > span:first-child { transform: scaleX(-1); }
   .gnav-back { padding: 0; width: 40px; justify-content: center; } .gnav-back > span:last-child { display: none; }
   .gnav-pill { padding: 0 8px; gap: 4px; } .gnav-pill small { display: none; }
 }
+
+/* ---- Game toolbar: one shared bar under the site navbar (back, game name, sections, live numbers). Each game only repaints the tokens. ---- */
+html.fy-sub .gnav { position: relative; margin: 0 0 14px; }
+.gnav-name { font: 800 .95rem/1.2 var(--fy-font, system-ui); color: var(--g-ink); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-inline-end: auto; }
+html.fy-sub .gnav:has(.gnav-sec) .gnav-name { margin-inline-end: 0; }
+.hub-nav { --g-ink: var(--fy-text); --g-soft: var(--fy-muted, var(--fy-text)); --g-chip: color-mix(in srgb, var(--fy-text) 5%, transparent); --g-line: var(--fy-border); --g-accent: var(--fy-brand); --g-focus: var(--fy-brand); border-bottom: 1px solid var(--fy-border); background: color-mix(in srgb, var(--fy-bg) 94%, var(--fy-brand)); }
+.hub-nav .gnav-back { text-decoration: none; border-width: 1px; }
+.hub-nav .gnav-pill { border-width: 1px; }
+.hub-nav .gnav-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; font: 700 .85rem/1 var(--fy-font, system-ui); color: var(--g-soft); text-decoration: none; transition: color .3s ease; }
+.hub-nav .gnav-link:hover { color: var(--g-accent); }
+@media (max-width: 760px) { html.fy-sub .gnav .gnav-sec { order: 5; flex: 1 1 100%; margin: 0; justify-content: center; } }
+@media (max-width: 380px) { .hub-nav .gnav-link { display: none; } }
