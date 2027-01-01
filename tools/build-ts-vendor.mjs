@@ -8,7 +8,7 @@ const pkg = process.argv[2]; if (!pkg) throw new Error("usage: node tools/build-
 const { transformSync } = createRequire(import.meta.url)("esbuild");
 const out = "vendor/typescript-6.0.3"; fs.mkdirSync(out, { recursive: true });
 const min = transformSync(fs.readFileSync(path.join(pkg, "lib/typescript.js"), "utf8"), { minify: true, legalComments: "none", target: "es2020" }).code;
-fs.writeFileSync(path.join(out, "typescript.min.js"), min.replace(/\n?\/\/# sourceMappingURL=[^\n]*\s*$/, ""));
+fs.writeFileSync(path.join(out, "typescript.min.js"), min.replace(/\n?\/\/# sourceMappingURL=[^\n]*\s*$/, "") + "\nglobalThis.ts = ts;\n");
 const seen = new Set(); const parts = [];
 const add = (name) => {
   if (seen.has(name)) return; seen.add(name);

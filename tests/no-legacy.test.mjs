@@ -23,7 +23,7 @@ test("no deployed file links to or redirects into legacy/, and none offers ?engi
 // js/playground/playground.js is the one sanctioned exception: its eval/new Function strings are emitted INTO the sandboxed iframe / Worker only (learner code never runs in the site origin).
 test("no site-origin code uses eval / new Function (only the sandbox bootstrap strings in the playground)", () => {
   for (const f of walk("js")) {
-    if (!f.endsWith(".js") || f.endsWith("playground.js") || f.endsWith("zombie/sim.js")) continue; // sim.js: fetched as text and injected INTO the sandboxed frame, mission-defined bonus checks only
+    if (!f.endsWith(".js") || f.endsWith("playground.js") || f.endsWith("zombie/sim.js") || f.endsWith("playground/reference-worker.js")) continue; // sim.js: fetched as text and injected INTO the sandboxed frame, mission-defined bonus checks only. reference-worker.js: a DOM-less Worker that runs only the authored reference examples (the page CSP forbids a scripted sandbox frame there)
     const code = fs.readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
     assert.ok(!/\beval\s*\(|new\s+Function\s*\(/.test(code), `${f} uses eval/new Function`);
   }
