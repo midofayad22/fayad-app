@@ -3,12 +3,12 @@
   drag (or tap) words into blanks, type the missing word, and put the lines back in order. Practice only: nothing is saved.
 */
 const STR = {
-  ar: { title: "تمرين على الكود", sub: "من مثال الدرس نفسه", fill: "اسحب الكلمة", type: "اكتب بإيدك", order: "رتّب السطور",
-    fillQ: "اسحب كل كلمة لمكانها، أو اضغط عليها. اضغط على الفراغ لو عايز تفضّيه.", typeQ: "اكتب الكلمة الناقصة في كل فراغ بنفسك.", orderQ: "رتّب السطور بنفس ترتيب مثال الدرس.",
-    check: "تحقّق", again: "من الأول", show: "اعرض الحل", ok: "✓ صح كله، برافو.", bad: (n, t) => `✕ صح ${n} من ${t}. الغلط متعلّم بالأحمر.`, empty: "فيه فراغات لسه فاضية.", up: "لفوق", down: "لتحت", blank: (i) => `فراغ ${i}` },
-  en: { title: "Code exercise", sub: "Built from this lesson's example", fill: "Drag the word", type: "Type it", order: "Order the lines",
-    fillQ: "Drag each word into place, or tap it. Tap a blank to empty it.", typeQ: "Type the missing word into each blank yourself.", orderQ: "Put the lines in the same order as the lesson's example.",
-    check: "Check", again: "Start over", show: "Show answer", ok: "✓ All correct, well done.", bad: (n, t) => `✕ ${n} of ${t} correct. Mistakes are marked in red.`, empty: "Some blanks are still empty.", up: "Move up", down: "Move down", blank: (i) => `Blank ${i}` },
+  ar: { title: "تمرين على الكود", sub: "من مثال الدرس نفسه", fill: "أكمل", type: "اكتب", order: "رتّب",
+    fillQ: "اسحب كل كلمة لمكانها أو اضغط عليها.", typeQ: "اكتب الكلمة الناقصة في كل فراغ.", orderQ: "اضغط على سطرين عشان تبدّل مكانهم، أو اسحب السطر.",
+    check: "تحقّق", again: "من الأول", show: "اعرض الحل", ok: "✓ صح كله، برافو.", bad: (n, t) => `صح ${n} من ${t}. الغلط متعلّم بالأحمر.`, empty: "فيه فراغات لسه فاضية.", blank: (i) => `فراغ ${i}` },
+  en: { title: "Code exercise", sub: "Built from this lesson's example", fill: "Fill", type: "Type", order: "Order",
+    fillQ: "Drag each word into place, or tap it.", typeQ: "Type the missing word into each blank.", orderQ: "Tap two lines to swap them, or drag a line.",
+    check: "Check", again: "Start over", show: "Show answer", ok: "✓ All correct, well done.", bad: (n, t) => `${n} of ${t} correct. Mistakes are marked in red.`, empty: "Some blanks are still empty.", blank: (i) => `Blank ${i}` },
 };
 
 const MARKUP = ["html", "bs", "tw", "vue", "angular"];
@@ -92,6 +92,28 @@ export function buildDrills(code, track) {
   return out;
 }
 
+// one token class per character, so the code can be cut anywhere (around blanks) and stay coloured
+export function paint(code, track) {
+  const cls = new Array(code.length).fill("");
+  const mark = (re, name, group = 0) => {
+    for (const m of code.matchAll(re)) {
+      const at = m.index + m[0].indexOf(m[group]);
+      if (!cls[at]) cls.fill(name, at, at + m[group].length);
+    }
+  };
+  mark(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g, "cmt");
+  if (!["html", "bs", "tw", "css"].includes(track)) mark(/(?<![:\\])\/\/.*$/gm, "cmt");
+  mark(/(["'`])(?:\\.|(?!\1)[^\\\n])*\1/g, "str");
+  if (MARKUP.includes(track) || track === "react") { mark(/<\/?([A-Za-z][\w-]*)/g, "tag", 1); mark(/\s([\w@*#:.\-[\]()]+)=/g, "attr", 1); }
+  if (track === "css") { mark(/[{;]\s*([a-z-]+)\s*:/g, "attr", 1); mark(/([^{}\n;]+?)\s*\{/g, "tag", 1); mark(/#[0-9a-fA-F]{3,8}\b|-?\b\d+(?:\.\d+)?(?:px|rem|em|%|fr|s|ms|vh|vw|ch)?/g, "num"); }
+  if (["js", "ajs", "ts", "react", "vue", "angular"].includes(track)) {
+    mark(/\b(const|let|var|function|return|await|async|class|new|import|export|from|interface|type|extends|for|of|in|if|else|try|catch|throw|this)\b/g, "kw");
+    mark(/\b([a-zA-Z_]\w*)\s*\(/g, "fn", 1);
+    mark(/\b(true|false|null|undefined|\d+(?:\.\d+)?)\b/g, "num");
+  }
+  return cls;
+}
+
 export function mountDrills({ doc, before, code, track, lang }) {
   doc.getElementById("drillCard")?.remove();
   const drills = buildDrills(code, track);
@@ -99,63 +121,92 @@ export function mountDrills({ doc, before, code, track, lang }) {
   const S = STR[lang] || STR.ar;
   const el = (tag, cls, text) => { const e = doc.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   const button = (cls, text, fn) => { const b = el("button", cls, text); b.type = "button"; b.addEventListener("click", fn); return b; };
+  // coloured copy of code[from..to], appended to the current numbered line
+  const writer = (box, source) => {
+    const cls = paint(source, track);
+    let line = el("span", "dl"); box.append(line);
+    return {
+      text(from, to) {
+        for (let i = from; i < to;) {
+          if (source[i] === "\n") { line = el("span", "dl"); box.append(line); i++; continue; }
+          let j = i + 1;
+          while (j < to && source[j] !== "\n" && cls[j] === cls[i]) j++;
+          line.append(cls[i] ? el("span", `tk-${cls[i]}`, source.slice(i, j)) : source.slice(i, j));
+          i = j;
+        }
+      },
+      add(node) { line.append(node); },
+    };
+  };
 
   const card = el("section", "drill-card"); card.id = "drillCard";
   const head = el("div", "drill-head"); head.append(el("h2", "", S.title), el("p", "", S.sub));
+  const win = el("div", "drill-win");
+  const bar = el("div", "drill-bar");
+  const dots = el("span", "drill-dots"); dots.setAttribute("aria-hidden", "true"); dots.append(el("i"), el("i"), el("i"));
   const tabs = el("div", "drill-tabs"); tabs.setAttribute("role", "tablist");
+  const again = button("drill-again", "↺", () => render(current)); again.title = S.again; again.setAttribute("aria-label", S.again);
+  bar.append(dots, tabs, again);
   const body = el("div", "drill-body");
-  card.append(head, tabs, body);
+  win.append(bar, body);
+  card.append(head, win);
+  let current = drills[0];
 
   function render(drill) {
+    current = drill;
     body.textContent = "";
+    body.className = "drill-body";
     body.append(el("p", "drill-q", S[drill.kind + "Q"]));
     const status = el("p", "drill-status"); status.setAttribute("role", "status");
-    const actions = el("div", "drill-actions");
     let check, solve;
 
     if (drill.kind === "order") {
-      const list = el("ol", "drill-lines"); list.dir = "ltr";
-      let order = [...drill.start], dragged = null;
-      const move = (from, to) => { if (to < 0 || to >= order.length || from === to) return; order.splice(to, 0, order.splice(from, 1)[0]); draw(); status.textContent = ""; };
+      const list = el("div", "drill-code drill-lines"); list.dir = "ltr";
+      const source = drill.lines.join("\n");
+      let order = [...drill.start], picked = null, dragged = null;
+      const swap = (a, b) => { [order[a], order[b]] = [order[b], order[a]]; picked = null; status.textContent = ""; draw(); };
       const draw = () => {
         list.textContent = "";
         order.forEach((line, i) => {
-          const li = el("li"); li.draggable = true;
-          li.addEventListener("dragstart", (e) => { dragged = i; e.dataTransfer.setData("text/plain", line); });
-          li.addEventListener("dragover", (e) => e.preventDefault());
-          li.addEventListener("drop", (e) => { e.preventDefault(); if (dragged !== null) move(dragged, i); dragged = null; });
-          const up = button("drill-move", "▲", () => move(i, i - 1)), down = button("drill-move", "▼", () => move(i, i + 1));
-          up.setAttribute("aria-label", S.up); down.setAttribute("aria-label", S.down); up.disabled = i === 0; down.disabled = i === order.length - 1;
-          li.append(el("code", "", line), up, down); list.append(li);
+          const row = button("dl drill-row", "", () => { if (picked === null) { picked = i; draw(); list.children[i].focus(); } else if (picked === i) { picked = null; draw(); } else swap(picked, i); });
+          row.draggable = true; row.setAttribute("aria-pressed", String(picked === i));
+          row.addEventListener("dragstart", (e) => { dragged = i; e.dataTransfer.setData("text/plain", line); });
+          row.addEventListener("dragover", (e) => e.preventDefault());
+          row.addEventListener("drop", (e) => { e.preventDefault(); if (dragged !== null && dragged !== i) swap(dragged, i); dragged = null; });
+          const cls = paint(source, track), start = drill.lines.slice(0, drill.lines.indexOf(line)).join("\n").length + (drill.lines.indexOf(line) ? 1 : 0);
+          for (let a = 0; a < line.length;) { let b = a + 1; while (b < line.length && cls[start + b] === cls[start + a]) b++; row.append(cls[start + a] ? el("span", `tk-${cls[start + a]}`, line.slice(a, b)) : line.slice(a, b)); a = b; }
+          list.append(row);
         });
       };
       draw(); body.append(list);
       check = () => {
         let right = 0;
-        [...list.children].forEach((li, i) => { const ok = order[i] === drill.lines[i]; if (ok) right++; li.className = ok ? "is-right" : "is-wrong"; });
+        [...list.children].forEach((row, i) => { const ok = order[i] === drill.lines[i]; if (ok) right++; row.classList.add(ok ? "is-right" : "is-wrong"); });
         return { right, total: order.length };
       };
-      solve = () => { order = [...drill.lines]; draw(); };
+      solve = () => { order = [...drill.lines]; picked = null; draw(); };
     } else {
       const pre = el("pre", "drill-code"); pre.dir = "ltr";
+      const out = writer(pre, drill.code);
       const slots = [];
       let last = 0;
       drill.blanks.forEach((b, i) => {
-        pre.append(drill.code.slice(last, b.at)); last = b.at + b.word.length;
+        out.text(last, b.at); last = b.at + b.word.length;
         let slot;
         if (drill.kind === "type") {
           slot = el("input", "drill-slot"); slot.type = "text"; slot.autocomplete = "off"; slot.spellcheck = false; slot.autocapitalize = "off";
           slot.size = Math.max(3, b.word.length + 1); slot.addEventListener("input", () => { slot.classList.remove("is-right", "is-wrong"); status.textContent = ""; });
+          slot.addEventListener("keydown", (e) => { if (e.key === "Enter") verify(); });
         } else {
           slot = button("drill-slot", "", () => put(slot, ""));
-          slot.style.minWidth = `${Math.max(4, b.word.length + 2)}ch`;
+          slot.style.minWidth = `${Math.max(4, b.word.length + 1)}ch`;
           slot.addEventListener("dragover", (e) => e.preventDefault());
           slot.addEventListener("drop", (e) => { e.preventDefault(); put(slot, e.dataTransfer.getData("text/plain")); });
         }
         slot.setAttribute("aria-label", S.blank(i + 1));
-        slots.push(slot); pre.append(slot);
+        slots.push(slot); out.add(slot);
       });
-      pre.append(drill.code.slice(last));
+      out.text(last, drill.code.length);
       body.append(pre);
       const value = (s) => (drill.kind === "type" ? s.value.trim() : s.textContent);
       const set = (s, v) => { if (drill.kind === "type") s.value = v; else s.textContent = v; s.classList.remove("is-right", "is-wrong"); };
@@ -185,20 +236,24 @@ export function mountDrills({ doc, before, code, track, lang }) {
       solve = () => { slots.forEach((s, i) => set(s, drill.blanks[i].word)); sync(); };
     }
 
-    actions.append(
-      button("drill-btn is-main", S.check, () => {
-        const r = check();
-        status.textContent = !r ? S.empty : r.right === r.total ? S.ok : S.bad(r.right, r.total);
-        status.className = "drill-status " + (!r ? "" : r.right === r.total ? "is-right" : "is-wrong");
-      }),
-      button("drill-btn", S.again, () => render(drill)),
-      button("drill-btn", S.show, () => { solve(); status.textContent = ""; }),
-    );
-    body.append(actions, status);
+    // the answer is offered only after a real attempt
+    const show = button("drill-show", S.show, () => { solve(); status.textContent = ""; show.hidden = true; });
+    show.hidden = true;
+    function verify() {
+      const r = check();
+      status.textContent = !r ? S.empty : r.right === r.total ? S.ok : S.bad(r.right, r.total);
+      status.className = "drill-status " + (!r ? "" : r.right === r.total ? "is-right" : "is-wrong");
+      show.hidden = !r || r.right === r.total;
+    }
+    const foot = el("div", "drill-foot");
+    foot.append(status, show, button("drill-check", S.check, verify));
+    body.append(foot);
   }
 
+  const pill = el("span", "drill-pill"); pill.setAttribute("aria-hidden", "true"); tabs.append(pill);
+  tabs.style.setProperty("--n", drills.length);
   drills.forEach((d, i) => {
-    const t = button("drill-tab", S[d.kind], () => { [...tabs.children].forEach((x) => x.setAttribute("aria-selected", String(x === t))); render(d); });
+    const t = button("drill-tab", S[d.kind], () => { [...tabs.querySelectorAll(".drill-tab")].forEach((x) => x.setAttribute("aria-selected", String(x === t))); tabs.style.setProperty("--i", i); render(d); });
     t.setAttribute("role", "tab"); t.setAttribute("aria-selected", String(i === 0)); tabs.append(t);
   });
   render(drills[0]);

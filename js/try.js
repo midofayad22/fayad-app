@@ -5,8 +5,8 @@ import { upgradeEditor } from "./engine/editor.js";
 import { compileTs, formatDiagnostics, PRELUDE } from "./engine/ts-client.js";
 
 const STR = {
-  ar: { back: "→ الرجوع للدرس", run: "▶ تشغيل", reset: "إعادة ضبط", code: "الكود", view: "النتيجة", missing: "الدرس ده مالوش محرر كامل. ارجع للمسار واختار درس تاني.", ran: "تم التشغيل.", err: (m) => `خطأ: ${m}`, timeout: "انتهت مهلة التنفيذ. هل هناك حلقة لا تنتهي؟", loading: "جارٍ التحميل…" },
-  en: { back: "← Back to the lesson", run: "▶ Run", reset: "Reset", code: "Code", view: "Result", missing: "This lesson has no full-page editor. Go back to the course and pick another one.", ran: "Ran.", err: (m) => `Error: ${m}`, timeout: "Execution timed out. Is there a loop that never ends?", loading: "Loading…" },
+  ar: { back: "الرجوع للدرس", run: "▶ تشغيل", reset: "إعادة ضبط", code: "الكود", view: "النتيجة", missing: "الدرس ده مالوش محرر كامل. ارجع للمسار واختار درس تاني.", ran: "تم التشغيل.", err: (m) => `خطأ: ${m}`, timeout: "انتهت مهلة التنفيذ. هل هناك حلقة لا تنتهي؟", loading: "جارٍ التحميل…" },
+  en: { back: "Back to the lesson", run: "▶ Run", reset: "Reset", code: "Code", view: "Result", missing: "This lesson has no full-page editor. Go back to the course and pick another one.", ran: "Ran.", err: (m) => `Error: ${m}`, timeout: "Execution timed out. Is there a loop that never ends?", loading: "Loading…" },
 };
 const BASE_CSS = "body{font-family:Arial,Helvetica,sans-serif;padding:16px;line-height:1.7;color:#1b2b34;background:#fff}img{max-width:100%;height:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:8px}a{color:#0066cc}";
 const $ = (id) => document.getElementById(id);
@@ -29,9 +29,12 @@ async function load() {
 }
 
 function paintText() {
-  $("tryBack").textContent = S().back;
+  $("tryBack").textContent = lang() === "en" ? "←" : "→";
+  $("tryBack").title = S().back;
+  $("tryBack").setAttribute("aria-label", S().back);
   $("tryRun").textContent = S().run;
-  $("tryReset").textContent = S().reset;
+  $("tryReset").title = S().reset;
+  $("tryReset").setAttribute("aria-label", S().reset);
   $("tabCode").textContent = S().code;
   $("tabView").textContent = S().view;
   $("tryViewHead").textContent = S().view;
