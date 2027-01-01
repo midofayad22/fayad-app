@@ -487,4 +487,4 @@ function veil(d, root) {
 })();
 
 /* every page with the site navbar shows the course strip: reserve its height before first paint (no layout shift) */
-(function () { try { if (!/^\/(login|offline|try)|^\/play\/(adventure|zombie|js-arena|flex-quest|js-interview-game)/.test(location.pathname)) document.documentElement.classList.add("fy-hasstrip"); } catch (e) {} })();
+(function () { try { var r = document.documentElement; if (/^\/(paths|reference)(\/|$)/.test(location.pathname) || (r.hasAttribute("data-track") && !/^(home|about)$/.test(r.getAttribute("data-track")))) r.classList.add("fy-hasstrip"); } catch (e) {} })();

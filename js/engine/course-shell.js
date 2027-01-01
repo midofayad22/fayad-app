@@ -92,8 +92,8 @@ export function buildShell(doc, root, { editorLabel = "Code", multiPane = false 
       <nav class="lesson-navigation" data-s-attr="aria-label:nav.aria">
         <div class="ln-track" aria-hidden="true"><i id="navBar"></i></div>
         <span class="ln-pos" id="navPos" dir="ltr"></span>
-        <button type="button" class="ln-step ln-prev" id="previousButton"><span class="nav-arrow" aria-hidden="true">→</span><span class="ln-text"><small data-s="nav.prev"></small><strong></strong></span></button>
-        <button type="button" class="ln-step ln-next" id="nextButton"><span class="ln-text"><small data-s="nav.next"></small><strong></strong></span><span class="nav-arrow" aria-hidden="true">←</span></button>
+        <button type="button" class="ln-step ln-prev" id="previousButton"><span class="nav-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span><span class="ln-text"><small data-s="nav.prev"></small><strong></strong></span></button>
+        <button type="button" class="ln-step ln-next" id="nextButton"><span class="ln-text"><small data-s="nav.next"></small><strong></strong></span><span class="nav-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span></button>
       </nav>
     </section>`;
   return root;

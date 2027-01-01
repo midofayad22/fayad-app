@@ -410,7 +410,7 @@ html .ac-top, html .gnav, html .learning-navbar, html .fy-bar, html .sidebar[dat
 .fy-controls--inline .fy-btn:hover { background: color-mix(in srgb, var(--fy-brand) 12%, transparent); color: var(--fy-brand); }
 .fy-controls--inline .fy-btn-theme:hover svg { transform: rotate(24deg); }
 .fy-controls--inline .fy-btn-search:hover svg { transform: scale(1.1); }
-.fy-controls--inline .fy-btn-menu:hover svg { transform: scaleX(.88); }
+
 .fy-controls--inline .fy-btn:active { transform: scale(.92); background: color-mix(in srgb, var(--fy-brand) 20%, transparent); }
 .fy-controls--inline .fy-btn:focus-visible { outline: none; box-shadow: var(--fy-focus); }
 @media (hover: none) { .fy-controls--inline .fy-btn:hover { background: transparent; color: var(--fy-text-muted, var(--fy-text)); } .fy-controls--inline .fy-btn:hover svg { transform: none; } .fy-controls--inline .fy-btn:active { background: color-mix(in srgb, var(--fy-brand) 16%, transparent); } }
@@ -703,3 +703,13 @@ header.navbar .logo:focus-visible { outline: 2px solid #14b8a6; outline-offset: 
 
 /* iOS zooms the whole page when a focused editable is under 16px, which pushes the layout off screen */
 @supports (-webkit-touch-callout: none) { html body .fy-cm .cm-editor .cm-content, html body .fy-cm .cm-editor .cm-gutters { font-size: 16px; } }
+
+/* ===== one navigation per screen =====
+   The old page sub-bars only repeated Home / Games / Dashboard, which the navbar, drawer and bottom bar already offer. */
+html.fy-sub body .ac-top { display: none; }
+html.fy-sub .gnav .gnav-brand, html.fy-sub .gnav .gnav-crumbs, html.fy-sub .gnav .nav-actions { display: none; }
+
+/* menu button: a quiet framed square; only the colour and frame answer the pointer, the icon never changes size */
+html body .fy-controls--inline .fy-btn.fy-btn-menu { border: 1px solid var(--fy-border); border-radius: 10px; transition: border-color .3s ease, color .3s ease; }
+@media (hover: hover) { html body .fy-controls--inline .fy-btn.fy-btn-menu:hover { border-color: var(--fy-brand); color: var(--fy-brand); } }
+html body .fy-btn-menu:active, html body .fy-btn-menu:active svg { transform: none !important; }

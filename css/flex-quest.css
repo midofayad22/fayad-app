@@ -248,3 +248,58 @@ html .fqg .lab-tab[aria-selected="true"] { background: var(--fq-accent); color: 
   .fqg-stage { grid-template-columns: minmax(0, 1fr); } /* one full-width board each, so the crates stay readable */
   .fqg .fy-cm-status > :last-child { display: none; } /* keyboard shortcut hint means nothing on a phone */
 }
+
+/* =================================================================================================================
+   Harbor v2: one inspector panel instead of stacked cards, two "windows" (preview, code) like the home page,
+   sliding switches, and panes that ease in.
+   ================================================================================================================= */
+.fqg-tabs, .lab-tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 4px; border-radius: 12px; }
+.fqg-tabs { width: min(320px, 100%); } .lab-tabs { width: min(260px, 100%); }
+.fqg-tabs::before, .lab-tabs::before { content: ""; position: absolute; inset-block: 4px; inset-inline-start: 4px; width: calc(50% - 4px); border-radius: 9px; background: var(--fq-accent); transition: translate .38s cubic-bezier(.32,.72,0,1), background-color .3s ease; }
+.fqg-tabs:has([aria-selected="true"] ~ [aria-selected="false"])::before, .lab-tabs:has([aria-selected="true"] ~ [aria-selected="false"])::before { translate: 0 0; }
+.fqg-tabs:has([aria-selected="false"] ~ [aria-selected="true"])::before { translate: 100% 0; }
+.lab-tabs:has([aria-selected="false"] ~ [aria-selected="true"])::before { translate: 100% 0; }
+[dir="rtl"] .fqg-tabs:has([aria-selected="false"] ~ [aria-selected="true"])::before, [dir="rtl"] .lab-tabs:has([aria-selected="false"] ~ [aria-selected="true"])::before { translate: -100% 0; }
+html .fqg .fqg-tab[aria-selected="true"], html .fqg .lab-tab[aria-selected="true"] { background: transparent; color: var(--fq-on); }
+.fqg-tab, .lab-tab { position: relative; z-index: 1; padding-inline: 8px; }
+
+#fqLevelsPane:not([hidden]), #fqLabPane:not([hidden]), .lab-pane:not([hidden]), .fqg-play:not([hidden]) { animation: fq-in .4s cubic-bezier(.32,.72,0,1) both; }
+@keyframes fq-in { from { opacity: 0; translate: 0 12px; } }
+
+.fqg-hero { border: 0; border-block-end: 1px solid var(--fq-line); border-radius: 0; background: none; padding: 0 0 14px; }
+
+/* the controls read as one inspector: sections divided by hairlines */
+.lab-pane { gap: 20px; }
+.lab-controls { gap: 0; border: 1px solid var(--fq-line); border-radius: 14px; background: var(--fq-card); overflow: hidden; }
+.lab-card { gap: 12px; padding: 16px 18px; border: 0; border-radius: 0; background: none; }
+.lab-card + .lab-card { border-block-start: 1px solid var(--fq-line); }
+.lab-controls > .lab-reset { margin: 0; border: 0; border-block-start: 1px solid var(--fq-line); border-radius: 0; min-height: 52px; color: var(--fq-dim); transition: color .3s ease, background-color .3s ease; }
+.lab-controls > .lab-reset:hover { color: var(--fq-ink); background: var(--fq-soft); }
+.lab-head { font-size: .92rem; }
+.lab-head code { background: none; padding: 0; color: var(--fq-dim); font-weight: 600; }
+.lab-opts { gap: 6px; padding: 4px; border-radius: 12px; background: var(--fq-soft); }
+.lab-opt { border: 0; border-radius: 9px; padding: 8px 4px; transition: background-color .3s ease, color .3s ease, box-shadow .3s ease; }
+.lab-opt:hover { background: color-mix(in srgb, var(--fq-ink) 6%, transparent); color: var(--fq-ink); }
+.lab-opt[aria-pressed="true"] { border: 0; background: var(--fq-card); color: var(--fq-ink); box-shadow: 0 2px 10px rgba(0, 0, 0, .22); }
+.lab-step { border-color: var(--fq-line); background: var(--fq-soft); transition: color .3s ease, border-color .3s ease; }
+.lab-step:hover { color: var(--fq-accent); }
+
+/* preview and code: two editor windows with the traffic lights of the home page */
+.lab-screen { position: sticky; gap: 0; padding: 0; overflow: hidden; border-radius: 14px; }
+.lab-screen::before { content: "● ● ●"; display: block; direction: ltr; padding: 9px 14px; font: 12px/1 system-ui; letter-spacing: 2px; color: var(--fq-codedim); background: var(--fq-codebar); border-block-end: 1px solid var(--fq-codeline); }
+.lab-screen > .lab-hint { padding: 10px 14px 0; } .lab-screen > .lab-hint:empty { display: none; }
+.lab-stage { margin: 12px; border: 0; border-radius: 10px; background-color: rgba(255, 255, 255, .02); background-image: radial-gradient(rgba(255, 255, 255, .09) 1px, transparent 1px); background-size: 16px 16px; }
+.lab-box { border-radius: 10px; transition: width .35s cubic-bezier(.32,.72,0,1), height .35s cubic-bezier(.32,.72,0,1), flex-basis .35s cubic-bezier(.32,.72,0,1); }
+.lab-codebox { border-radius: 14px; }
+.lab-codebar { padding: 8px 12px; direction: ltr; }
+.lab-codebar::before { content: "● ● ●"; font: 12px/1 system-ui; letter-spacing: 2px; color: var(--fq-codedim); }
+.lab-codebar .lab-ctabs { margin-inline-end: auto; }
+.lab-ctab { transition: background-color .3s ease, color .3s ease; }
+
+/* play boards: no coloured outlines, the label says which is yours */
+.fqg-fig.is-mine { border-color: var(--fq-line2); }
+.fqg-part:hover, .fqg-part:focus-visible { border-color: var(--fq-line2); }
+
+@media (max-width: 860px) { .lab-screen { top: 8px; } }
+@media (max-width: 640px) { .fqg-hero { padding: 6px 0 10px; } .fqg-tabs, .lab-tabs { width: 100%; } .lab-card { padding: 14px 12px; } }
+@media (prefers-reduced-motion: reduce) { #fqLevelsPane, #fqLabPane, .lab-pane, .fqg-play { animation: none !important; } .fqg-tabs::before, .lab-tabs::before { transition: none; } }
