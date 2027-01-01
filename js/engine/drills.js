@@ -5,10 +5,10 @@
 const STR = {
   ar: { title: "تمرين على الكود", sub: "من مثال الدرس نفسه", fill: "أكمل", type: "اكتب", order: "رتّب",
     fillQ: "اسحب كل كلمة لمكانها أو اضغط عليها.", typeQ: "اكتب الكلمة الناقصة في كل فراغ.", orderQ: "اضغط على سطرين عشان تبدّل مكانهم، أو اسحب السطر.",
-    check: "تحقّق", again: "من الأول", show: "اعرض الحل", ok: "✓ صح كله، برافو.", bad: (n, t) => `صح ${n} من ${t}. الغلط متعلّم بالأحمر.`, empty: "فيه فراغات لسه فاضية.", blank: (i) => `فراغ ${i}` },
+    check: "تأكيد الإجابة", next: "التمرين التالي ←", finish: "إنهاء التمرين ✓", done: "خلّصت تمارين الدرس", doneSub: "جاهز للاختبار اللي تحت.", of: (a, b) => `تمرين ${a} من ${b}`, again: "من الأول", show: "اعرض الحل", ok: "✓ صح كله، برافو.", bad: (n, t) => `صح ${n} من ${t}. الغلط متعلّم بالأحمر.`, empty: "فيه فراغات لسه فاضية.", blank: (i) => `فراغ ${i}` },
   en: { title: "Code exercise", sub: "Built from this lesson's example", fill: "Fill", type: "Type", order: "Order",
     fillQ: "Drag each word into place, or tap it.", typeQ: "Type the missing word into each blank.", orderQ: "Tap two lines to swap them, or drag a line.",
-    check: "Check", again: "Start over", show: "Show answer", ok: "✓ All correct, well done.", bad: (n, t) => `${n} of ${t} correct. Mistakes are marked in red.`, empty: "Some blanks are still empty.", blank: (i) => `Blank ${i}` },
+    check: "Submit answer", next: "Next exercise →", finish: "Finish ✓", done: "All exercises done", doneSub: "You are ready for the quiz below.", of: (a, b) => `Exercise ${a} of ${b}`, again: "Start over", show: "Show answer", ok: "✓ All correct, well done.", bad: (n, t) => `${n} of ${t} correct. Mistakes are marked in red.`, empty: "Some blanks are still empty.", blank: (i) => `Blank ${i}` },
 };
 
 const MARKUP = ["html", "bs", "tw", "vue", "angular"];
@@ -79,7 +79,7 @@ export function buildDrills(code, track) {
   if (!clean) return [];
   const all = candidates(clean, track);
   const out = [];
-  const fill = withClosers(spread(all.filter((c) => clean.slice(c.at - 2, c.at) !== "</"), 4), all, clean);
+  const fill = withClosers(spread(all.filter((c) => clean.slice(c.at - 2, c.at) !== "</"), MARKUP.includes(track) ? 3 : 4), all, clean);
   if (fill.length >= 2) {
     const words = fill.map((c) => c.word);
     const extra = [...new Set(all.map((c) => c.word))].filter((w) => !words.includes(w)).slice(0, 2);
@@ -140,20 +140,30 @@ export function mountDrills({ doc, before, code, track, lang }) {
   };
 
   const card = el("section", "drill-card"); card.id = "drillCard";
-  const head = el("div", "drill-head"); head.append(el("h2", "", S.title), el("p", "", S.sub));
-  const win = el("div", "drill-win");
-  const bar = el("div", "drill-bar");
-  const dots = el("span", "drill-dots"); dots.setAttribute("aria-hidden", "true"); dots.append(el("i"), el("i"), el("i"));
+  // one exercise on screen at a time: answer, submit, move on
+  const head = el("div", "drill-head");
+  const count = el("p", "drill-count");
   const tabs = el("div", "drill-tabs"); tabs.setAttribute("role", "tablist");
-  const again = button("drill-again", "↺", () => render(current)); again.title = S.again; again.setAttribute("aria-label", S.again);
-  bar.append(dots, tabs, again);
+  const again = button("drill-again", "↺", () => open(current)); again.title = S.again; again.setAttribute("aria-label", S.again);
+  head.append(el("h2", "", S.title), count, again, tabs);
   const body = el("div", "drill-body");
-  win.append(bar, body);
-  card.append(head, win);
-  let current = drills[0];
+  card.append(head, body);
+  let current = 0;
+  const solved = drills.map(() => false);
+
+  function open(i) {
+    current = i;
+    [...tabs.children].forEach((t, k) => { t.setAttribute("aria-selected", String(k === i)); t.classList.toggle("is-done", solved[k]); });
+    count.textContent = S.of(i + 1, drills.length);
+    render(drills[i]);
+  }
+  function finish() {
+    body.textContent = ""; body.className = "drill-body is-done";
+    body.append(el("p", "drill-done", S.done), el("p", "drill-q", S.doneSub), button("drill-check", S.again, () => { solved.fill(false); open(0); }));
+    [...tabs.children].forEach((t) => t.setAttribute("aria-selected", "false"));
+  }
 
   function render(drill) {
-    current = drill;
     body.textContent = "";
     body.className = "drill-body";
     body.append(el("p", "drill-q", S[drill.kind + "Q"]));
@@ -236,26 +246,31 @@ export function mountDrills({ doc, before, code, track, lang }) {
       solve = () => { slots.forEach((s, i) => set(s, drill.blanks[i].word)); sync(); };
     }
 
-    // the answer is offered only after a real attempt
+    // the answer is offered only after a real attempt; a correct answer turns the button into "next"
     const show = button("drill-show", S.show, () => { solve(); status.textContent = ""; show.hidden = true; });
     show.hidden = true;
+    const last = current === drills.length - 1;
+    const next = button("drill-next", last ? S.finish : S.next, () => (last ? finish() : open(current + 1)));
+    next.hidden = true;
+    const submit = button("drill-check", S.check, verify);
     function verify() {
       const r = check();
-      status.textContent = !r ? S.empty : r.right === r.total ? S.ok : S.bad(r.right, r.total);
-      status.className = "drill-status " + (!r ? "" : r.right === r.total ? "is-right" : "is-wrong");
-      show.hidden = !r || r.right === r.total;
+      const ok = !!r && r.right === r.total;
+      status.textContent = !r ? S.empty : ok ? S.ok : S.bad(r.right, r.total);
+      status.className = "drill-status " + (!r ? "" : ok ? "is-right" : "is-wrong");
+      show.hidden = !r || ok;
+      submit.hidden = ok; next.hidden = !ok;
+      if (ok) { solved[current] = true; tabs.children[current].classList.add("is-done"); next.focus({ preventScroll: true }); }
     }
     const foot = el("div", "drill-foot");
-    foot.append(status, show, button("drill-check", S.check, verify));
+    foot.append(status, submit, next, show);
     body.append(foot);
   }
 
-  const pill = el("span", "drill-pill"); pill.setAttribute("aria-hidden", "true"); tabs.append(pill);
-  tabs.style.setProperty("--n", drills.length);
   drills.forEach((d, i) => {
-    const t = button("drill-tab", S[d.kind], () => { [...tabs.querySelectorAll(".drill-tab")].forEach((x) => x.setAttribute("aria-selected", String(x === t))); tabs.style.setProperty("--i", i); render(d); });
-    t.setAttribute("role", "tab"); t.setAttribute("aria-selected", String(i === 0)); tabs.append(t);
+    const t = button("drill-tab", S[d.kind], () => open(i));
+    t.setAttribute("role", "tab"); tabs.append(t);
   });
-  render(drills[0]);
+  open(0);
   before.before(card);
 }
