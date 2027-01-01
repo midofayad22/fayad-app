@@ -8,9 +8,9 @@ const BASE = new URL("../../vendor/typescript-6.0.3/", import.meta.url);
 let checker = null, loading = null;
 
 async function load() {
-  const [src, lib, globals] = await Promise.all([BASE + "typescript.min.js", BASE + "lib.bundle.d.ts", BASE + "globals.d.ts"].map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error("fetch " + u); return r.text(); })));
-  const holder = {}; new Function("__out", src + "\n;__out.ts = ts;")(holder);   // the bundle declares `var ts`; capture it without leaking a global
-  checker = makeChecker(holder.ts, { lib, globals });
+  // the vendored bundle sets globalThis.ts (tools/build-ts-vendor.mjs), so it loads as an ordinary module: no eval
+  const [, lib, globals] = await Promise.all([import(BASE + "typescript.min.js?esm"), /* ?esm: /vendor/ is cached for a year, so the changed file needs a new URL */ ...[BASE + "lib.bundle.d.ts", BASE + "globals.d.ts"].map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error("fetch " + u); return r.text(); }))]);
+  checker = makeChecker(globalThis.ts, { lib, globals });
 }
 
 self.onmessage = async (e) => {

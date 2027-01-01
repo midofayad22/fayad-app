@@ -19,7 +19,7 @@ export function cards(entry, l) {
   const u = UI[l], out = [];
   for (const d of entry.deep || []) out.push(`<article class="content-card deep-card"><div class="info-label">${u.deep}</div><h2>${heading(d.t[l])}</h2>${d.html[l]}</article>`);
   if (entry.interview?.length) out.push(`<article class="content-card iq-card"><div class="info-label">${u.interview}</div><h2>${u.interview}</h2><p>${u.intro}</p>${entry.interview.map((q) => `<details class="iq iq-${q.lv || "junior"}"><summary><span class="iq-lv">${u[q.lv || "junior"]}</span><span class="iq-q">${heading(q.q[l])}</span></summary><div class="iq-a">${q.a[l]}</div></details>`).join("")}</article>`);
-  if (entry.refs?.length) out.push(`<article class="content-card refs-card"><div class="info-label">${u.refs}</div><h2>${u.refs}</h2><ul class="refs">${entry.refs.map((r) => `<li><a href="${esc(r.u)}" target="_blank" rel="noopener noreferrer"><span class="refs-src">${SRC[r.s] || esc(r.s)}</span><span class="refs-t" dir="auto">${r.t[l]}</span></a></li>`).join("")}</ul></article>`);
+  if (entry.refs?.length) out.push(`<article class="content-card refs-card"><div class="info-label">${u.refs}</div><h2>${u.refs}</h2><ul class="refs">${entry.refs.map((r) => `<li><a href="${esc(r.u)}" target="_blank" rel="noopener noreferrer"><span class="refs-src">${r.s === "DOCS" && l === "ar" ? "التوثيق الرسمي" : SRC[r.s] || esc(r.s)}</span><span class="refs-t" dir="auto">${r.t[l]}</span></a></li>`).join("")}</ul></article>`);
   return out.join("");
 }
 

@@ -45,16 +45,15 @@
       <div class="try-bar">
         <a class="try-back" id="tryBack" href="/paths/index.html"></a>
         <h1 id="tryTitle"></h1>
+        <button type="button" class="try-run" id="tryRun"></button>
+      </div>
+      <div class="try-win" id="trySplit" data-show="code">
         <div class="try-tabs" role="group">
           <button type="button" id="tabCode" aria-pressed="true"></button>
           <button type="button" id="tabView" aria-pressed="false"></button>
         </div>
-        <button type="button" class="try-reset" id="tryReset"></button>
-        <button type="button" class="try-run" id="tryRun"></button>
-      </div>
-      <div class="try-split" id="trySplit" data-show="code">
         <section class="try-pane try-code">
-          <div class="try-head" dir="ltr" id="tryLang"></div>
+          <div class="try-head" dir="ltr"><span class="try-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="tryLang"></span><button type="button" class="try-reset" id="tryReset">↺</button></div>
           <textarea id="tryEditor" spellcheck="false" dir="ltr"></textarea>
         </section>
         <section class="try-pane try-view">

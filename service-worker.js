@@ -11,15 +11,15 @@
   - Bump CACHE_VERSION on any change to this strategy; old caches are deleted.
 */
 
-const CACHE_VERSION = "v5"; // v5: styles and scripts are always revalidated with the server
+const CACHE_VERSION = "v6"; // v6: a new worker takes over at once and pages are revalidated too
 const CACHE_NAME = `fayad-static-${CACHE_VERSION}`;
 const OFFLINE_URL = "/offline.html";
 const PRECACHE = [OFFLINE_URL, "/icons/icon-192.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE)));
-  // No automatic skipWaiting: a new worker activates when old tabs close, or when
-  // the page asks for it via the SKIP_WAITING message (see js/sw-register.js).
+  // Network-first, so taking over at once can only make responses newer.
+  self.skipWaiting();
 });
 
 self.addEventListener("message", (event) => {
@@ -63,8 +63,8 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.startsWith("/_vercel/")) return;
   if (request.headers.has("range") || request.headers.has("authorization")) return;
 
-  // Styles and scripts must match the HTML of the same release: skip the HTTP cache's stale copy and revalidate.
-  const revalidate = request.destination === "style" || request.destination === "script" ? { cache: "no-cache" } : undefined;
+  // Pages, styles and scripts must match the same release: skip the HTTP cache's stale copy and revalidate.
+  const revalidate = request.mode === "navigate" || request.destination === "style" || request.destination === "script" ? { cache: "no-cache" } : undefined;
 
   event.respondWith(
     fetch(request, revalidate)

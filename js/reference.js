@@ -46,7 +46,7 @@
   var TL = window.FAYBIT_TOOLS, NORUN = { "querySelector()": 1, "addEventListener()": 1, "localStorage": 1, "<video> / <audio>": 1, "fetch()": 1 };
   var L = function () { return document.documentElement.lang === "en" ? "en" : "ar"; };
   var tr = function (k, v) { return F.i18n.t(k, v); };
-  var nf = function (n) { return new Intl.NumberFormat(L() === "en" ? "en" : "ar-EG").format(n); };
+  var nf = function (n) { return new Intl.NumberFormat(L() === "en" ? "en" : "ar-EG-u-nu-latn").format(n); };
   var ICON = {
     ref: '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6M8 11h6"/>',
     ask: '<path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15v4M17 17h4"/>',
