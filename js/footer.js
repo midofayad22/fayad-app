@@ -6,10 +6,10 @@
     F.i18n.extend({
       ar: { "ft.tag": "تعلّم الويب والبرمجة بالممارسة: اكتب، جرّب، أخطئ، ثم أصلح.", "ft.learn": "تعلّم", "ft.practice": "تدرّب", "ft.platform": "المنصة",
         "ft.html": "HTML", "ft.css": "CSS", "ft.js": "JavaScript", "ft.adv": "JavaScript المتقدم", "ft.ts": "TypeScript", "ft.fund": "أساسيات الحاسب", "ft.prg": "أساسيات البرمجة",
-        "ft.games": "الألعاب والتحديات", "ft.arena": "مسار JavaScript المهني", "ft.dash": "لوحة التقدم", "ft.profile": "ملفي", "ft.settings": "الإعدادات", "ft.about": "عن المنصة", "ft.rights": "© 2026 FAYBIT. جميع الحقوق محفوظة." },
+        "ft.games": "الألعاب والتحديات", "ft.arena": "مسار JavaScript المهني", "ft.dash": "لوحة التقدم", "ft.profile": "ملفي", "ft.settings": "الإعدادات", "ft.about": "عن المنصة", "ft.rights": "© FAYBIT. جميع الحقوق محفوظة." },
       en: { "ft.tag": "Learn web development and programming by doing: write, try, fail, fix.", "ft.learn": "Learn", "ft.practice": "Practice", "ft.platform": "Platform",
         "ft.html": "HTML", "ft.css": "CSS", "ft.js": "JavaScript", "ft.adv": "Advanced JavaScript", "ft.ts": "TypeScript", "ft.fund": "Computer basics", "ft.prg": "Programming basics",
-        "ft.games": "Games & challenges", "ft.arena": "JavaScript career quest", "ft.dash": "Progress dashboard", "ft.profile": "My profile", "ft.settings": "Settings", "ft.about": "About", "ft.rights": "© 2026 FAYBIT. All rights reserved." }
+        "ft.games": "Games & challenges", "ft.arena": "JavaScript career quest", "ft.dash": "Progress dashboard", "ft.profile": "My profile", "ft.settings": "Settings", "ft.about": "About", "ft.rights": "© FAYBIT. All rights reserved." }
     });
   }
   var GLYPHS = {

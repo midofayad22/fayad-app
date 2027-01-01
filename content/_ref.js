@@ -57,7 +57,8 @@ const UI = {
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 // isolate characters, not elements: the Arabic and English bodies must keep identical tags
-const arabic = (s) => esc(s).replace(/‹([^›]*)›/g, "\u2066$1\u2069");
+// short code stays on one line, so the bidi order never splits across two rows
+const arabic = (s) => esc(s).replace(/‹([^›]*)›/g, (_, t) => `\u2066${t.length <= 34 ? t.replace(/ /g, "\u00a0") : t}\u2069`);
 
 function card(track, n, [pages, list], lang) {
   const u = UI[lang];
