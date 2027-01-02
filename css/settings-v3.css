@@ -260,3 +260,9 @@ html body #stRoot .st-guest > * { order: 0 !important; }
 .st-guest > * { grid-column: 1; margin: 0; }
 .st-guest > p:last-child { grid-column: 2; grid-row: 1 / span 3; }
 @media (max-width: 560px) { .st-guest { grid-template-columns: minmax(0, 1fr); } .st-guest > p:last-child { grid-column: 1; grid-row: auto; margin-block-start: 10px; } }
+
+/* loading: the same ring as every other page, not a block skeleton */
+.st-skel { min-height: 60vh; place-content: center; justify-items: center; }
+.st-skel i { display: none; }
+.st-skel::after { content: ""; width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--fy-brand) 22%, transparent); border-top-color: var(--fy-brand); animation: st-ring .8s linear infinite; }
+@keyframes st-ring { to { rotate: 360deg; } }

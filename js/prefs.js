@@ -442,27 +442,19 @@
 })();
 
 /* ===== Page veil =====
-   While a page is being built only its content is held back: the background and the top bar paint at once, a light skeleton
-   stands in for the content (after a short delay, so fast loads never flash it) and the content then fades in once. */
+   While a page is being built only its content is held back: the background and the top bar paint at once, one ring (the same on
+   every page, in the visitor's accent colour) turns in the middle of the screen after a short delay, and the content then fades in once. */
 function veil(d, root) {
   if (!d.getElementById("fy-veil-css")) {
-    var bar = "linear-gradient(var(--sk),var(--sk))";
     var st = d.createElement("style"); st.id = "fy-veil-css";
     st.textContent = "html.fy-veil main,html.fy-veil footer{opacity:0}"
-      + "html.fy-veil body::after{content:'';position:fixed;z-index:1;pointer-events:none;top:84px;left:50%;width:min(880px,calc(100% - 32px));height:380px;--sk:rgba(128,150,155,.16);opacity:0;"
-      + "translate:-50% 0;background:" + bar + " 100% 0/34% 18px," + bar + " 100% 44px/62% 34px," + bar + " 100% 104px/100% 12px," + bar + " 100% 128px/88% 12px," + bar + " 0 176px/100% 200px;background-repeat:no-repeat;"
-      + "animation:fy-sk-in .3s .2s ease forwards,fy-sk 1.1s .5s ease-in-out infinite alternate}"
-      + "html[dir=ltr].fy-veil body::after{scale:-1 1}"
-      + "@media (min-width:721px){html.fy-veil.fy-hasstrip body::after{top:132px}}"
-      + "@keyframes fy-sk-in{to{opacity:1}}@keyframes fy-sk{to{opacity:.5}}"
-      // games: one whole ring in the middle of the screen, never a skeleton that slides under the bars
-      + "html.fy-veil.fy-veil-game body::after{top:50%;width:46px;height:46px;border-radius:50%;background:none;border:3px solid rgba(45,212,191,.22);border-top-color:#2dd4bf;translate:-50% -50%;scale:none;box-sizing:border-box;animation:fy-sk-in .25s .2s ease forwards,fy-spin .8s linear infinite}"
-      + "@keyframes fy-spin{to{rotate:360deg}}"
+      + "html.fy-veil body::after{content:'';position:fixed;z-index:1;pointer-events:none;top:50%;left:50%;width:46px;height:46px;box-sizing:border-box;border-radius:50%;translate:-50% -50%;opacity:0;"
+      + "border:3px solid color-mix(in srgb,var(--fy-brand,#14b8a6) 22%,transparent);border-top-color:var(--fy-brand,#14b8a6);animation:fy-sk-in .25s .2s ease forwards,fy-spin .8s linear infinite}"
+      + "@keyframes fy-sk-in{to{opacity:1}}@keyframes fy-spin{to{rotate:360deg}}"
       + "html.fy-veil-in main,html.fy-veil-in footer{animation:fy-veil-in .32s ease-out}@keyframes fy-veil-in{from{opacity:0}to{opacity:1}}"
-      + "@media (prefers-reduced-motion:reduce){html.fy-veil body::after,html.fy-veil.fy-veil-game body::after{animation:fy-sk-in 0s .2s forwards}html.fy-veil-in main,html.fy-veil-in footer{animation:none}}";
+      + "@media (prefers-reduced-motion:reduce){html.fy-veil body::after{animation:fy-sk-in 0s .2s forwards}html.fy-veil-in main,html.fy-veil-in footer{animation:none}}";
     (d.head || root).appendChild(st);
   }
-  if (/^\/play\//.test(location.pathname)) root.classList.add("fy-veil-game");
   root.classList.add("fy-veil");
 }
 
