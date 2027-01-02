@@ -248,3 +248,15 @@ html[data-motion="reduce"] .st-skel i { animation: none; }
   .st-seg.st-seg-cards { gap: 6px; }
   .st-seg-cards button { padding-inline: 4px; }
 }
+
+/* fixes: the preview stays inside its card; swatches share one row; the guest card reads text first, button beside it */
+.st-prev { height: auto; flex: 1 0 auto; }
+.st-sw-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(32px, 1fr)); justify-items: center; gap: 8px 2px; }
+.st-sw-row .st-sw-b { width: 32px; height: 32px; }
+.st-sw-row .st-sw-b i { width: 23px; height: 23px; }
+.st-guest { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 20px; }
+html body #stRoot .st-guest { display: grid !important; }
+html body #stRoot .st-guest > * { order: 0 !important; }
+.st-guest > * { grid-column: 1; margin: 0; }
+.st-guest > p:last-child { grid-column: 2; grid-row: 1 / span 3; }
+@media (max-width: 560px) { .st-guest { grid-template-columns: minmax(0, 1fr); } .st-guest > p:last-child { grid-column: 1; grid-row: auto; margin-block-start: 10px; } }

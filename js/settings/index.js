@@ -74,7 +74,7 @@ async function renderNotifPrefs(body, { user }) {
 mount("index", async (body, account) => {
   const { user } = account;
   const A = el("div", { class: "st-stack" }), L = el("div", { class: "st-stack" }), NN = el("div", { class: "st-stack" }), S = el("div", { class: "st-stack" });
-  if (!user) body.append(card(T("sx.guestA"), T("sx.guestAD"), el("p", {}, el("a", { class: "st-btn", href: "/login.html" }, T("st.signin")))));
+  if (!user) { const g = card(T("sx.guestA"), T("sx.guestAD"), el("p", {}, el("a", { class: "st-btn", href: "/login.html" }, T("st.signin")))); g.classList.add("st-guest"); body.append(g); }
   body.append(sec("look", T("sx.look"), L), ...(user ? [sec("account", T("sx.account"), A), sec("notif", T("sx.notif"), NN), sec("sec", T("sx.sec"), S)] : []));
   if (user) await Promise.all([renderAccount(A, account), renderNotifPrefs(NN, account), renderSecurity(S, account)]);
 
