@@ -347,3 +347,7 @@ html.fy-morph, html.fy-morph body, html.fy-morph body *, html.fy-morph body *::b
   transition: background-color .4s ease, color .4s ease, border-color .4s ease, fill .4s ease, stroke .4s ease, box-shadow .4s ease, outline-color .4s ease !important;
 }
 html[data-motion="reduce"].fy-morph, html[data-motion="reduce"].fy-morph * { transition: none !important; }
+
+/* The logo follows the accent the learner picked: the artwork is pushed out of the box and the mark shape is painted in the accent.
+   The default teal keeps the original two-tone artwork. */
+html[data-accent]:not([data-accent="teal"]) img:is([src$="logo-mark.svg"], [src$="faybit-mark.svg"]) { object-position: -999px 0; background: var(--fy-brand); -webkit-mask: url("/assets/brand/mark-mono.svg") center / contain no-repeat; mask: url("/assets/brand/mark-mono.svg") center / contain no-repeat; }
