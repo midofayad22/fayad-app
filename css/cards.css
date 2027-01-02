@@ -35,3 +35,22 @@ html[data-theme="light"] .fx-rose { --c: #be123c; --c-on: #fff; --c-ink: #9f1239
 html body :is(.gh-card, .gh-lbcta, .qh, .qworld, .qw, .qabout, .lbp-list) { border-radius: 10px; }
 html body .gh-steps { display: none; } /* the three-step strip only repeated the line above it */
 html body #qLadder { display: none; }   /* the current rank is already named beside the bar */
+
+/* games hub: one quiet row per game (picture, then what it is, then play); hover only changes the border */
+html body .gh-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 900px; margin-inline: auto; }
+html body .gh-grid > li > a.gh-card { display: grid; grid-template-columns: 220px minmax(0, 1fr); height: auto; background: var(--fy-surface); border: 1px solid var(--fy-border); box-shadow: none; transform: none; opacity: 1; transition: border-color .3s ease, background-color .3s ease; }
+html body .gh-grid > li > a.gh-card:is(:hover, :focus-visible) { transform: none; box-shadow: none; border-color: var(--gx); background: color-mix(in srgb, var(--gx) 5%, var(--fy-surface)); }
+html body .gh-grid > li > a.gh-card:active { background: color-mix(in srgb, var(--gx) 10%, var(--fy-surface)); }
+html body .gh-card .gh-vis { display: block; height: 100%; min-height: 150px; border: 0; border-inline-end: 1px solid var(--fy-border); }
+html body .gh-card:hover .gh-vis svg, html body .gh-card:hover .gh-go { transform: none; }
+html body .gh-card .gh-glyph { display: none; }
+html body .gh-card .gh-body { padding: 16px 18px; gap: 8px; justify-items: start; }
+html body .gh-card .gh-body > :is(.gh-bar, .gh-foot) { justify-self: stretch; }
+html body .gh-card .gh-body p { display: block; }
+html body .gh-card .gh-go { border-radius: 6px; }
+.gh-lbcta { max-width: 900px; margin-inline: auto; box-sizing: border-box; }
+@media (max-width: 620px) {
+  html body .gh-grid > li > a.gh-card { grid-template-columns: minmax(0, 1fr); }
+  html body .gh-card .gh-vis { height: 104px; min-height: 0; border-inline-end: 0; border-bottom: 1px solid var(--fy-border); }
+}
+html body .gh-card .gh-go { display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; }
