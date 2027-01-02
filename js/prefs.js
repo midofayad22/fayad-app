@@ -455,10 +455,14 @@ function veil(d, root) {
       + "html[dir=ltr].fy-veil body::after{scale:-1 1}"
       + "@media (min-width:721px){html.fy-veil.fy-hasstrip body::after{top:132px}}"
       + "@keyframes fy-sk-in{to{opacity:1}}@keyframes fy-sk{to{opacity:.5}}"
+      // games: one whole ring in the middle of the screen, never a skeleton that slides under the bars
+      + "html.fy-veil.fy-veil-game body::after{top:50%;width:46px;height:46px;border-radius:50%;background:none;border:3px solid rgba(45,212,191,.22);border-top-color:#2dd4bf;translate:-50% -50%;scale:none;box-sizing:border-box;animation:fy-sk-in .25s .2s ease forwards,fy-spin .8s linear infinite}"
+      + "@keyframes fy-spin{to{rotate:360deg}}"
       + "html.fy-veil-in main,html.fy-veil-in footer{animation:fy-veil-in .32s ease-out}@keyframes fy-veil-in{from{opacity:0}to{opacity:1}}"
-      + "@media (prefers-reduced-motion:reduce){html.fy-veil body::after{animation:fy-sk-in 0s .2s forwards}html.fy-veil-in main,html.fy-veil-in footer{animation:none}}";
+      + "@media (prefers-reduced-motion:reduce){html.fy-veil body::after,html.fy-veil.fy-veil-game body::after{animation:fy-sk-in 0s .2s forwards}html.fy-veil-in main,html.fy-veil-in footer{animation:none}}";
     (d.head || root).appendChild(st);
   }
+  if (/^\/play\//.test(location.pathname)) root.classList.add("fy-veil-game");
   root.classList.add("fy-veil");
 }
 

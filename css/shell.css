@@ -713,3 +713,7 @@ html.fy-sub .gnav .gnav-brand, html.fy-sub .gnav .gnav-crumbs, html.fy-sub .gnav
 html body .fy-controls--inline .fy-btn.fy-btn-menu { border: 1px solid var(--fy-border); border-radius: 10px; transition: border-color .3s ease, color .3s ease; }
 @media (hover: hover) { html body .fy-controls--inline .fy-btn.fy-btn-menu:hover { border-color: var(--fy-brand); color: var(--fy-brand); } }
 html body .fy-btn-menu:active, html body .fy-btn-menu:active svg { transform: none !important; }
+
+/* Solid bars: nothing shows through the top navbar or the phone tab bar while the page scrolls under them. */
+html body header.navbar, html body header.navbar.is-scrolled, html body .bn { background: var(--fy-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html body header.navbar { border-block-end: 1px solid var(--fy-border); }

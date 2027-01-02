@@ -45,6 +45,8 @@ function paintHero() {
   const from = rk.min, to = nx ? nx.min : total, pct = nx ? Math.round(((solved - from) / (to - from)) * 100) : 100;
   $("qBar").style.setProperty("--p", pct + "%"); $("qNext").textContent = nx ? T("toNext", { n: NF().format(nx.min - solved), r: L(nx.t) }) : T("topRank");
   $("qPts").textContent = NF().format(d.points);
+  const ladder = $("qLadder");
+  if (ladder) { ladder.textContent = ""; RANKS.forEach((r) => { const li = h("li", solved >= r.min ? "on" : ""); if (r === rk) li.setAttribute("aria-current", "step"); li.append(h("i"), h("span", "", L(r.t))); ladder.appendChild(li); }); }
   const st = streak(); $("qStreak").textContent = NF().format(st); $("qStreakBox").classList.toggle("is-hot", st > 0);
   const nxt = nextOpen(); const cb = $("qCont"); cb.hidden = !nxt; if (nxt) { cb.textContent = (solved ? T("continue") : T("start")) + " ›"; cb.onclick = () => openStage(nxt); }
 }
@@ -82,6 +84,7 @@ function paintWorld() {
     if (!isDone && first) first = false;
     const top = h("span", "qcard-top"); top.append(h("span", "qcard-no", NF().format(i + 1)), h("span", "qcard-ty", `${TYPE_IC[lv.type] || "•"} ${T("ty." + lv.type)}`), h("span", "qcard-ck", isDone ? "✓" : ""));
     a.append(top, h("strong", "qcard-t", L(lv.title)));
+    const go = h("span", "qcard-go"); go.setAttribute("aria-hidden", "true"); go.append(h("b", "", `+${BASE[lv.diff] || 10}`), h("i", "", isDone ? "✓" : "▶")); a.appendChild(go);
     const meta = h("span", "qcard-m"); meta.append(h("span", "qdf", L(DIFF[lv.diff])), h("span", "", srcLabel(lv))); a.appendChild(meta);
     a.addEventListener("click", () => openStage(n)); li.appendChild(a); grid.appendChild(li);
   });
