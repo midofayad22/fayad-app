@@ -282,7 +282,7 @@
     menuBtn.type = "button";
     menuBtn.className = "fy-btn fy-btn-menu";
     menuBtn.setAttribute("aria-haspopup", "dialog");
-    menuBtn.innerHTML = '<svg class="fy-burger" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+    menuBtn.innerHTML = '<svg class="fy-burger" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="b1" d="M4 7h16"/><path class="b2" d="M4 12h16"/><path class="b3" d="M4 17h16"/></svg>';
     function loadDrawer() { return import("/js/nav-drawer.js"); }
     menuBtn.addEventListener("pointerenter", function () { loadDrawer().then(function (m) { m.preload(); }); }, { once: true });
     menuBtn.addEventListener("focus", function () { loadDrawer().then(function (m) { m.preload(); }); }, { once: true });
