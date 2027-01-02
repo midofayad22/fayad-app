@@ -10,7 +10,7 @@
 
   F.i18n.extend({
     ar: {
-      "w.k": "أهلًا بعودتك", "w.say": "يلا نكمل!", "w.c.done": "درسًا مكتملًا", "w.c.tracks": "مسارات بدأتها", "w.c.pct": "من كل الدروس", "w.hi": "أهلًا بعودتك، {name}", "w.sum": "أكملت {done} من {total} درسًا في المسارات المحفوظة", "w.sumNone": "ابدأ أول درس وسنحفظ تقدمك هنا", "w.me": "حسابي",
+      "w.k": "أهلًا بعودتك", "w.ask": "نكمّل من المكان اللي وقفت عنده؟", "w.askNew": "جاهز تبدأ أول درس؟", "w.mine": "مساراتك", "w.start": "ابدأ من هنا", "w.all": "كل المسارات", "w.say": "يلا نكمل!", "w.c.done": "درسًا مكتملًا", "w.c.tracks": "مسارات بدأتها", "w.c.pct": "من كل الدروس", "w.hi": "أهلًا بعودتك، {name}", "w.sum": "أكملت {done} من {total} درسًا في المسارات المحفوظة", "w.sumNone": "ابدأ أول درس وسنحفظ تقدمك هنا", "w.me": "حسابي",
       "nav.home": "الرئيسية",
       "menu.game": "الألعاب", "menu.account": "حسابي", "menu.dashboard": "لوحة التقدم", "menu.dashboard.sub": "دروسك ونقاطك وإنجازاتك", "menu.profile": "الملف الشخصي", "menu.profile.sub": "الحساب وبيانات التقدم",
       "nav.courses": "المسارات",
@@ -159,7 +159,7 @@
       "n.resume": "تابع", "n.more": "مساراتك الأخرى",
     },
     en: {
-      "w.k": "Welcome back", "w.say": "Let's go!", "w.c.done": "lessons completed", "w.c.tracks": "tracks started", "w.c.pct": "of all lessons", "w.hi": "Welcome back, {name}", "w.sum": "{done} of {total} lessons completed in tracks that record progress", "w.sumNone": "Start your first lesson and your progress will appear here", "w.me": "My account",
+      "w.k": "Welcome back", "w.ask": "Shall we pick up where you stopped?", "w.askNew": "Ready for your first lesson?", "w.mine": "Your paths", "w.start": "Start here", "w.all": "All paths", "w.say": "Let's go!", "w.c.done": "lessons completed", "w.c.tracks": "tracks started", "w.c.pct": "of all lessons", "w.hi": "Welcome back, {name}", "w.sum": "{done} of {total} lessons completed in tracks that record progress", "w.sumNone": "Start your first lesson and your progress will appear here", "w.me": "My account",
       "nav.home": "Home",
       "menu.game": "Games", "menu.account": "My account", "menu.dashboard": "Progress dashboard", "menu.dashboard.sub": "Your lessons, points and achievements", "menu.profile": "Profile", "menu.profile.sub": "Account and progress data",
       "nav.courses": "Courses",
@@ -636,10 +636,28 @@
   }
 
   // ---- signed-in welcome (real session from FAYAD.user(); real saved progress) ----
+  /* Below the greeting: the paths this learner has opened (or three to start with), each one a direct way back in. */
+  function paintMine(mine, p, begun) {
+    if (!mine) return;
+    var chips = $("#hmWelcomeChips"); if (chips) chips.toggleAttribute("data-empty", !begun.length);
+    $("#hmMineT").textContent = F.i18n.t(begun.length ? "w.mine" : "w.start"); $("#hmMineAll").textContent = F.i18n.t("w.all");
+    var list = $("#hmMineList"); list.textContent = "";
+    (begun.length ? begun : F.catalog.tracks.slice(0, 3)).forEach(function (t) {
+      var info = p[t.id], li = document.createElement("li"), a = document.createElement("a"), name = document.createElement("b"), count = document.createElement("span"), bar = document.createElement("i");
+      a.href = t.path + (info.current !== null ? "#lesson-" + (info.current + 1) : ""); li.dataset.course = t.id;
+      name.textContent = NAMES[t.id]; name.dir = "auto";
+      count.textContent = F.i18n.t("c.done", { done: info.done || 0, total: t.total });
+      bar.style.setProperty("--p", (info.percent || 0) + "%");
+      a.append(name, count, bar); li.appendChild(a); list.appendChild(li);
+    });
+    mine.hidden = false;
+  }
+
   function renderWelcome() {
     var box = $("#hmWelcome"), u = F.user && F.user();
     if (!box) return;
-    if (!u) { box.hidden = true; return; }
+    var mine = $("#hmMine");
+    if (!u) { box.hidden = true; if (mine) mine.hidden = true; return; }
     var name = (u.name || (u.email || "").split("@")[0] || "").trim();
     var p = F.catalog.progress(), done = 0, total = 0;
     F.catalog.tracks.forEach(function (t) { if (p[t.id].done !== null) { done += p[t.id].done; total += t.total; } });
@@ -648,10 +666,13 @@
     if (u.avatar && /^https:\/\//.test(u.avatar)) { var im = document.createElement("img"); im.alt = ""; im.width = im.height = 44; im.referrerPolicy = "no-referrer"; im.src = u.avatar; av.appendChild(im); }
     else av.textContent = (name.charAt(0) || "?").toUpperCase();
     $("#hmWelcomeHi", box).textContent = F.i18n.t("w.hi", { name: name.split(/\s+/)[0] || "" }).replace(/[،,]\s*$/, "");
-    $("#hmWelcomeSum", box).textContent = done > 0 ? F.i18n.t("w.sum", { done: done, total: total }) : F.i18n.t("w.sumNone");
+    var begun = F.catalog.tracks.filter(function (t) { return p[t.id].done || p[t.id].current !== null; });
+    $("#hmWelcomeSum", box).textContent = F.i18n.t(begun.length ? "w.ask" : "w.askNew");
+    if (F.mountMascot) F.mountMascot($("#hmWelcomeStage", box), { say: F.i18n.t("w.say") });
+    paintMine(mine, p, begun);
     $("#hmWelcomeMe", box).textContent = F.i18n.t("w.me");
     var started = 0; F.catalog.tracks.forEach(function (t) { if (p[t.id].done) started++; });
-    var chips = $("#hmWelcomeChips", box), pct = total ? Math.round((done / total) * 100) : 0;
+    var chips = $("#hmWelcomeChips"), pct = total ? Math.round((done / total) * 100) : 0;
     $("#hmWelcomeK", box).textContent = F.i18n.t("w.k");
     av.style.setProperty("--p", pct); // the ring around the picture is the real share of finished lessons
     chips.textContent = "";
