@@ -7,14 +7,14 @@ const D = {
     "au.btnIn": "تسجيل الدخول", "au.btnUp": "إنشاء الحساب", "au.forgot": "نسيت كلمة المرور؟", "au.back": "العودة إلى الرئيسية", "au.hNew": "كلمة مرور جديدة", "au.sNew": "اختر كلمة مرور جديدة لحسابك.", "au.save": "حفظ كلمة المرور",
     "au.working": "جارٍ التنفيذ...", "au.ok.in": "تم تسجيل الدخول. جارٍ فتح المنصة...", "au.ok.up": "تم إنشاء الحساب. جارٍ فتح المنصة...", "au.ok.confirm": "تم إنشاء الحساب. افتح رسالة التأكيد في بريدك ثم سجّل الدخول.", "au.ok.reset": "إن كان البريد مسجلًا فقد أرسلنا رابط إعادة التعيين إليه.", "au.ok.saved": "تم حفظ كلمة المرور الجديدة. جارٍ فتح المنصة...",
     "au.e.email": "أدخل بريدًا إلكترونيًا صحيحًا.", "au.e.pass": "أدخل كلمة المرور.", "au.e.len": "كلمة المرور يجب ألا تقل عن 8 أحرف.", "au.e.weak": "أضف حرفًا ورقمًا واحدًا على الأقل إلى كلمة المرور.", "au.e.match": "كلمتا المرور غير متطابقتين.",
-    "au.e.cred": "البريد الإلكتروني أو كلمة المرور غير صحيحة.", "au.e.unconf": "أكّد بريدك الإلكتروني أولًا من الرسالة التي وصلتك.", "au.e.rate": "محاولات كثيرة. حاول بعد قليل.", "au.e.exists": "هذا البريد مسجل بالفعل. سجّل الدخول بدلًا من إنشاء حساب.", "au.e.net": "تعذر الاتصال بالخادم. تحقق من الإنترنت.", "au.e.load": "تعذر تحميل نظام الحساب. أعد تحميل الصفحة.", "au.e.gen": "حدث خطأ غير متوقع. حاول مرة أخرى.", "au.m.weak": "ضعيفة", "au.m.ok": "متوسطة", "au.m.good": "جيدة", "au.m.strong": "قوية" },
+    "au.e.cred": "البريد الإلكتروني أو كلمة المرور غير صحيحة.", "au.e.unconf": "أكّد بريدك الإلكتروني أولًا من الرسالة التي وصلتك.", "au.e.rate": "محاولات كثيرة. حاول بعد قليل.", "au.e.exists": "هذا البريد مسجل بالفعل. سجّل الدخول بدلًا من إنشاء حساب.", "au.e.net": "تعذر الاتصال بالخادم. تحقق من الإنترنت.", "au.e.load": "تعذر تحميل نظام الحساب. أعد تحميل الصفحة.", "au.e.gen": "حدث خطأ غير متوقع. حاول مرة أخرى.", "au.m.weak": "ضعيفة", "au.m.ok": "متوسطة", "au.m.good": "جيدة", "au.m.strong": "قوية", "au.orIn": "أو سجّل دخولك باستخدام", "au.orUp": "أو أنشئ حسابك باستخدام", "au.soon": "قريبًا", "au.e.provider": "الدخول بـ {name} لسه مش مفعّل. استخدم البريد وكلمة المرور.", "au.e.oauth": "لم يكتمل الدخول. حاول مرة أخرى." },
   en: { "au.title": "Learn, practise, and track your progress", "au.p1": "Interactive lessons with an editor and live preview", "au.p2": "Your progress is saved and synced across your devices", "au.p3": "Coding games and challenges with a leaderboard", "au.guest": "You can learn without an account; an account only adds syncing.",
     "au.tabIn": "Sign in", "au.tabUp": "Create account", "au.welcome": "Welcome back", "au.use": "Use", "au.hIn": "Welcome back", "au.sIn": "Sign in to continue where you left off.", "au.hUp": "Create your account", "au.sUp": "It keeps your progress across devices.",
     "au.name": "Display name (optional)", "au.email": "Email", "au.pass": "Password", "au.confirm": "Confirm password", "au.hint": "At least 8 characters, with a letter and a number.", "au.show": "Show password", "au.hide": "Hide password",
     "au.btnIn": "Sign in", "au.btnUp": "Create account", "au.forgot": "Forgot your password?", "au.back": "Back to home", "au.hNew": "New password", "au.sNew": "Choose a new password for your account.", "au.save": "Save password",
     "au.working": "Working...", "au.ok.in": "Signed in. Opening the platform...", "au.ok.up": "Account created. Opening the platform...", "au.ok.confirm": "Account created. Open the confirmation email, then sign in.", "au.ok.reset": "If that email is registered, we sent a reset link to it.", "au.ok.saved": "New password saved. Opening the platform...",
     "au.e.email": "Enter a valid email address.", "au.e.pass": "Enter your password.", "au.e.len": "The password must be at least 8 characters.", "au.e.weak": "Add at least one letter and one number to the password.", "au.e.match": "The passwords do not match.",
-    "au.e.cred": "Incorrect email or password.", "au.e.unconf": "Confirm your email first using the message we sent.", "au.e.rate": "Too many attempts. Try again shortly.", "au.e.exists": "This email is already registered. Sign in instead.", "au.e.net": "Could not reach the server. Check your connection.", "au.e.load": "The account system could not load. Reload the page.", "au.e.gen": "Something went wrong. Please try again.", "au.m.weak": "Weak", "au.m.ok": "Fair", "au.m.good": "Good", "au.m.strong": "Strong" },
+    "au.e.cred": "Incorrect email or password.", "au.e.unconf": "Confirm your email first using the message we sent.", "au.e.rate": "Too many attempts. Try again shortly.", "au.e.exists": "This email is already registered. Sign in instead.", "au.e.net": "Could not reach the server. Check your connection.", "au.e.load": "The account system could not load. Reload the page.", "au.e.gen": "Something went wrong. Please try again.", "au.m.weak": "Weak", "au.m.ok": "Fair", "au.m.good": "Good", "au.m.strong": "Strong", "au.orIn": "Or sign in with", "au.orUp": "Or create an account with", "au.soon": "Soon", "au.e.provider": "{name} sign-in is not enabled yet. Use your email and password.", "au.e.oauth": "Sign-in did not finish. Please try again." },
 };
 F.i18n?.extend?.(D);
 const T = (k) => (F.i18n?.t ? F.i18n.t(k) : D.ar[k]) || k;
@@ -44,8 +44,46 @@ function setMode(m) {
   el.head.setAttribute("data-i18n", up ? "au.hUp" : "au.hIn"); el.sub.setAttribute("data-i18n", up ? "au.sUp" : "au.sIn"); el.submitText.setAttribute("data-i18n", up ? "au.btnUp" : "au.btnIn");
   el.pass.autocomplete = up ? "new-password" : "current-password"; F.i18n?.apply?.(); say("");
   el.head.textContent = T(up ? "au.hUp" : "au.hIn"); el.sub.textContent = T(up ? "au.sUp" : "au.sIn"); el.submitText.textContent = T(up ? "au.btnUp" : "au.btnIn");
+  const or = $("orText"); or.setAttribute("data-i18n", up ? "au.orUp" : "au.orIn"); or.textContent = T(up ? "au.orUp" : "au.orIn");
+  paintProviders();
   if (up) meter();
 }
+
+/* Social sign-in. Which providers are switched on is read from the project's public auth settings, so a button never leads to a raw error page. */
+const NAMES = { google: "Google", azure: "Microsoft", github: "GitHub" };
+let enabled = null; // null = unknown: let the provider flow answer
+const providerButtons = document.querySelectorAll("[data-provider]");
+function paintProviders() {
+  for (const b of providerButtons) {
+    const off = !!enabled && enabled[b.dataset.provider] !== true;
+    b.classList.toggle("is-off", off);
+    if (off) b.dataset.tag = T("au.soon"); else delete b.dataset.tag;
+  }
+}
+async function loadProviders(auth) {
+  try {
+    const url = auth.client.supabaseUrl, key = auth.client.supabaseKey; if (!url || !key) return;
+    const r = await fetch(`${url}/auth/v1/settings`, { headers: { apikey: key } });
+    if (r.ok) { enabled = (await r.json()).external || null; paintProviders(); }
+  } catch { /* offline: buttons stay as they are */ }
+}
+for (const b of providerButtons) {
+  b.addEventListener("click", async () => {
+    const provider = b.dataset.provider, node = $("status3");
+    if (b.classList.contains("is-off")) return say(T("au.e.provider").replace("{name}", NAMES[provider]), "error", node);
+    say(T("au.working"), "loading", node);
+    try {
+      const { client } = await waitForAuth();
+      const options = { redirectTo: location.origin + "/login.html" + location.search }; // keeps ?next=
+      if (provider === "google") options.queryParams = { prompt: "select_account" };
+      if (provider === "azure") options.scopes = "email";
+      const { error } = await client.auth.signInWithOAuth({ provider, options });
+      if (error) throw error;
+    } catch (e) { say(T(mapError(e)), "error", node); }
+  });
+}
+// coming back from the provider's page with the "back" button: clear the "working" line
+addEventListener("pageshow", (e) => { if (e.persisted) say("", "", $("status3")); });
 for (const b of document.querySelectorAll(".au-tabs button")) {
   b.addEventListener("click", () => setMode(b.dataset.mode));
   b.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { const next = document.querySelector(`.au-tabs button:not([data-mode="${mode}"])`); setMode(next.dataset.mode); next.focus(); } });
@@ -107,7 +145,7 @@ el.reset.addEventListener("submit", async (ev) => {
   catch (e) { say(T(mapError(e)), "error", el.status2); }
 });
 
-function showRecovery() { el.form.hidden = true; document.querySelector(".au-tabs").hidden = true; $("welcomeBack").hidden = true; el.reset.hidden = false; $("newPw").focus(); }
+function showRecovery() { el.form.hidden = true; document.querySelector(".au-tabs").hidden = true; $("welcomeBack").hidden = true; $("social").hidden = true; el.reset.hidden = false; $("newPw").focus(); }
 
 (async function init() {
   setMode(new URLSearchParams(location.search).get("mode") === "signup" ? "signup" : "signin"); // ?mode=signup opens the registration tab (entry point only)
@@ -115,6 +153,8 @@ function showRecovery() { el.form.hidden = true; document.querySelector(".au-tab
     const auth = await waitForAuth();
     auth.client.auth.onAuthStateChange((ev) => { if (ev === "PASSWORD_RECOVERY") showRecovery(); });
     if (isRecovery) { showRecovery(); return; }
+    if (/[?#&]error(_description)?=/.test(location.search + location.hash)) say(T("au.e.oauth"), "error", $("status3"));
+    loadProviders(auth);
     const { data } = await auth.client.auth.getSession();
     if (data?.session?.user) { location.replace(target()); return; }
     const email = auth.getLastUserEmail?.() || localStorage.getItem("fayad_last_user_email");
