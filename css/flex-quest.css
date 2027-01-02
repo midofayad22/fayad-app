@@ -352,3 +352,103 @@ html { scrollbar-gutter: stable; }
   .lab-controls .lab-opt { flex: 1 0 84px; scroll-snap-align: start; }
 }
 @media (min-width: 1000px) { .lab-controls .lab-card .lab-opts[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ===== Harbor v4: the lesson-page card language. Blue = Flexbox, violet = Grid, one colour per chapter and per control. ===== */
+html[data-theme] .fqg { --fq-accent: #60a5fa; --fq-on: #06173a; --fq-two: #a78bfa; --c1: #60a5fa; --c2: #a78bfa; --c3: #f5b942; --c4: #4ade80; --c5: #fb7185; --c6: #38bdf8; --c7: #fb923c; }
+html[data-theme="light"] .fqg { --fq-accent: #1d4ed8; --fq-on: #fff; --fq-two: #6d28d9; --c1: #1d4ed8; --c2: #6d28d9; --c3: #8a5a00; --c4: #166534; --c5: #be123c; --c6: #0369a1; --c7: #c2410c; }
+html[data-theme] .fqg-lab[data-lab="grid"], html[data-theme] .fqg-play[data-part="grid"] { --fq-accent: var(--fq-two); }
+
+/* switches: a quiet track with a raised choice, no loud fill */
+.fqg-map .fqg-tabs, .fqg-map .fqg-tabs::before, .fqg-map .fqg-tabs .fqg-tab, .lab-tabs, .lab-tabs::before, .lab-tab { border-radius: 8px; }
+.fqg-tabs::before, .lab-tabs::before { background: var(--fq-card); border-block-end: 3px solid var(--fq-accent); box-sizing: border-box; }
+html .fqg .fqg-tab[aria-selected="true"], html .fqg .lab-tab[aria-selected="true"] { color: var(--fq-ink); }
+
+/* how to play: a small card, not a teal banner */
+html body .fqg .gd-howto { border: 1px solid var(--fq-line); border-radius: 10px; background: var(--fq-card); }
+
+/* the two routes */
+.fqg-part { grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; padding: 0 0 16px; border: 1px solid var(--fq-line); border-radius: 10px; overflow: hidden; }
+.fqg-part-flex { --pt: var(--c1); } .fqg-part-grid { --pt: var(--c2); }
+.fqg-part > * { padding-inline: 16px; }
+.fqg-part strong, .fqg-part-k { grid-row: 1; align-self: stretch; display: flex; align-items: center; min-height: 54px; margin: 0; border-block-end: 1px solid var(--fq-line); background: var(--fq-soft); border-radius: 0; }
+.fqg-part strong { grid-column: 1; font-size: 1.1rem; }
+.fqg-part-k { grid-column: 2; justify-self: stretch; color: var(--pt); }
+.fqg-part p { padding-block: 14px 8px; }
+.fqg-part-bar { margin-inline: 16px; padding: 0; height: 6px; }
+.fqg-part small { padding-block-start: 12px; }
+.fqg-part em { grid-column: 2; justify-self: end; margin-block-start: 12px; margin-inline-end: 16px; min-height: 40px; border: 0; border-radius: 8px; background: var(--pt); color: var(--fq-on); }
+.fqg-part em:empty { display: none; }
+.fqg-part:hover, .fqg-part:focus-visible { border-color: var(--pt); background: var(--fq-card); }
+.fqg-part:hover em { color: var(--fq-on); filter: brightness(1.08); }
+
+/* chapters: one card each, its own colour */
+.fqg-parthead { display: flex; align-items: center; gap: 14px; }
+.fqg-parthead::after { content: ""; flex: 1; height: 1px; background: var(--fq-line); }
+.fqg-group .fqg-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 16px; background: none; border: 0; border-radius: 0; overflow: visible; }
+.fqg-chap { --pt: var(--c1); display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; border: 1px solid var(--fq-line); border-radius: 10px; background: var(--fq-card); overflow: hidden; }
+.fqg-chap + .fqg-chap { border-block-start: 1px solid var(--fq-line); }
+.fqg-chap:nth-child(7n+2) { --pt: var(--c2); } .fqg-chap:nth-child(7n+3) { --pt: var(--c3); } .fqg-chap:nth-child(7n+4) { --pt: var(--c4); }
+.fqg-chap:nth-child(7n+5) { --pt: var(--c5); } .fqg-chap:nth-child(7n+6) { --pt: var(--c6); } .fqg-chap:nth-child(7n) { --pt: var(--c7); }
+.fqg-chap header { padding: 0 0 12px; gap: 8px 10px; }
+.fqg-chap header > :is(.fqg-chap-n, h3, .fqg-chap-c) { align-self: stretch; display: flex; align-items: center; min-height: 52px; border-radius: 0; background: var(--fq-soft); border-block-end: 1px solid var(--fq-line); }
+.fqg-chap header { column-gap: 0; }
+.fqg-chap-n { width: auto; height: auto; justify-content: center; padding-inline: 14px 10px; color: var(--pt); font-size: 1.1rem; background: var(--fq-soft) !important; }
+.fqg-chap-c { padding-inline: 10px 14px; color: var(--pt); }
+.fqg-chap header p { padding: 4px 16px 0; }
+.fqg-lv { padding: 0 16px 16px; margin-block-start: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 10px; }
+.fqg-node { width: auto; min-height: 50px; margin: 0; border-radius: 8px; border-width: 1px; }
+.fqg-node::after { display: none; }
+.fqg-node:not(.is-done):not(.is-locked) { box-shadow: none; background: color-mix(in srgb, var(--pt) 14%, transparent); }
+.fqg-node.is-done { background: var(--pt); color: var(--fq-on); }
+
+/* simulator: every control is a card with a header band and its own colour */
+.lab-controls, html .fqg .lab-controls { gap: 12px; border: 0; border-radius: 0; background: none; overflow: visible; }
+.lab-controls > .lab-card { --k: var(--c1); gap: 10px; padding: 0 12px 12px; border: 1px solid var(--fq-line); border-radius: 10px; background: var(--fq-card); overflow: hidden; }
+.lab-controls .lab-card + .lab-card { border: 1px solid var(--fq-line); }
+.lab-controls > .lab-card:nth-child(7n+2) { --k: var(--c2); } .lab-controls > .lab-card:nth-child(7n+3) { --k: var(--c3); } .lab-controls > .lab-card:nth-child(7n+4) { --k: var(--c4); }
+.lab-controls > .lab-card:nth-child(7n+5) { --k: var(--c5); } .lab-controls > .lab-card:nth-child(7n+6) { --k: var(--c6); } .lab-controls > .lab-card:nth-child(7n) { --k: var(--c7); }
+.lab-controls .lab-head { min-height: 44px; margin-inline: -12px; padding: 8px 12px; background: var(--fq-soft); border-block-end: 1px solid var(--fq-line); }
+.lab-controls .lab-head code { padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--k) 16%, transparent); color: var(--k); }
+.lab-controls .lab-opts { padding: 0; background: none; }
+.lab-controls .lab-opt { border: 1px solid var(--fq-line); border-radius: 8px; }
+.lab-controls .lab-opt[aria-pressed="true"] { border: 1px solid var(--k); background: color-mix(in srgb, var(--k) 14%, transparent); box-shadow: none; }
+html .fqg.fqg .lab-controls .lab-opt[aria-pressed="true"] .lab-mini i { background: var(--k); }
+.lab-controls .lab-slider input { accent-color: var(--k); }
+.lab-controls .lab-step:hover { color: var(--k); border-color: var(--k); }
+.lab-controls > .lab-reset { grid-column: 1 / -1; border: 1px solid var(--fq-line); border-radius: 8px; }
+
+/* preview and code read like the lesson page's editor: titled bar, line numbers, calm syntax colours */
+.lab-screen, .lab-codebox, .fqg-editor { border-radius: 10px; }
+.lab-screen::before { content: "Preview"; letter-spacing: 0; font: 700 .8rem/1.4 ui-monospace, Menlo, Consolas, monospace; }
+.lab-codebox { background: #0d1117; }
+.lab-codebar::before { display: none; }
+.lab-codebar { padding: 6px 8px; background: #161b22; }
+.lab-codebar .lab-ctabs { margin: 0; }
+.lab-file { margin-inline: auto; color: #7d8590; font: 600 .78rem ui-monospace, Menlo, Consolas, monospace; }
+.lab-ctab { border-radius: 6px; }
+.lab-ctab[aria-pressed="true"] { background: #0d1117; color: #e6edf3; box-shadow: inset 0 -2px 0 var(--fq-accent); }
+.lab-copy { border-radius: 6px; background: transparent; border: 1px solid #30363d; color: #e6edf3; min-height: 36px; }
+.lab-copy:hover { border-color: var(--fq-accent); }
+.lab-code { padding: 10px 0; color: #e6edf3; counter-reset: ln; line-height: 1.9; max-height: 340px; }
+.lab-ln { counter-increment: ln; padding-inline-end: 14px; }
+.lab-ln::before { content: counter(ln); display: inline-block; width: 3ch; margin-inline-end: 14px; padding-inline-end: 10px; border-inline-end: 1px solid #21262d; color: #545d68; text-align: right; user-select: none; }
+.lc-p { color: #79c0ff; } .lc-v { color: #ffa657; } .lc-c { color: #8b949e; } .lc-s { color: #d2a8ff; } .lc-t { color: #7ee787; }
+
+/* play: mission as a titled card, run button in the part colour */
+.fqg-mission { border-radius: 10px; background: var(--fq-card); border: 1px solid var(--fq-line); border-inline-start: 3px solid var(--fq-accent); }
+.fqg-bar, .fqg-fig, .fqg-card { border-radius: 10px; }
+.fqg-editor .gk-apply-btn { background: var(--fq-accent); border-color: var(--fq-accent); color: var(--fq-on); border-radius: 8px; }
+.fqg-file i { background: var(--fq-accent); }
+@media (max-width: 640px) {
+  .lab-controls .lab-card { padding: 0 10px 10px; }
+  .lab-controls .lab-head { margin-inline: -10px; }
+  .lab-file { display: none; } .lab-codebar .lab-ctabs { margin-inline-end: auto; }
+  .lab-ln::before { width: 2ch; margin-inline-end: 8px; padding-inline-end: 6px; }
+}
+.fqg-part { column-gap: 0; }
+.fqg-part-k { padding-inline: 16px; }
+.lab-controls > .lab-card { align-content: start; }
+.lab-controls .lab-head { min-height: 52px; flex-wrap: nowrap; }
+.lab-controls .lab-head span { min-width: 0; font-size: .85rem; line-height: 1.5; }
+.lab-controls .lab-head code { flex: none; font-size: .72rem; }
+html body .fqg .gd-howto :is(li::before, .gd-howto-steps li > b) { background: var(--fq-accent); color: var(--fq-on); }

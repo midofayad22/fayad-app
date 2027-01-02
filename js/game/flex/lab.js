@@ -44,13 +44,15 @@ const span = (cls, txt) => { const n = el("span", { class: cls }); n.textContent
 function highlight(pre, lines) {
   pre.textContent = "";
   lines.forEach((l, i) => {
+    const row = el("span", { class: "lab-ln" });
     const m = /^(\s*)([\w-]+)(:\s*)(.*?)(;)(\s*\/\*.*\*\/)?$/.exec(l);
-    if (m) pre.append(m[1], span("lc-p", m[2]), m[3], span("lc-v", m[4]), m[5], m[6] ? span("lc-c", m[6]) : "");
-    else if (/^\s*(\/\*|<!--)/.test(l)) pre.append(span("lc-c", l));
-    else if (/^\s*grid-template-areas:/.test(l)) { const [a, ...r] = l.split("/*"); pre.append(span("lc-p", a.trimEnd()), r.length ? span("lc-c", "  /*" + r.join("/*")) : ""); }
-    else if (/^\s*"/.test(l)) pre.append(span("lc-v", l));
-    else if (/^\s*<\/?\w/.test(l)) pre.append(span("lc-t", l));
-    else pre.append(span("lc-s", l));
+    if (m) row.append(m[1], span("lc-p", m[2]), m[3], span("lc-v", m[4]), m[5], m[6] ? span("lc-c", m[6]) : "");
+    else if (/^\s*(\/\*|<!--)/.test(l)) row.append(span("lc-c", l));
+    else if (/^\s*grid-template-areas:/.test(l)) { const [a, ...r] = l.split("/*"); row.append(span("lc-p", a.trimEnd()), r.length ? span("lc-c", "  /*" + r.join("/*")) : ""); }
+    else if (/^\s*"/.test(l)) row.append(span("lc-v", l));
+    else if (/^\s*<\/?\w/.test(l)) row.append(span("lc-t", l));
+    else row.append(span("lc-s", l));
+    pre.append(row);
     if (i < lines.length - 1) pre.append("\n");
   });
 }
@@ -65,7 +67,7 @@ function codeView(S) {
     btn.textContent = T("lab.copied"); setTimeout(() => (btn.textContent = T("lab.copy")), 1400);
   });
   show(S.code || "css");
-  return { root: el("div", { class: "lab-codebox" }, el("div", { class: "lab-codebar", dir: "ltr" }, el("div", { class: "lab-ctabs" }, tabs), btn), pres.css, pres.html), set: (css, html) => { highlight(pres.css, css); highlight(pres.html, html); } };
+  return { root: el("div", { class: "lab-codebox" }, el("div", { class: "lab-codebar", dir: "ltr" }, el("div", { class: "lab-ctabs" }, tabs), el("span", { class: "lab-file" }, "layout"), btn), pres.css, pres.html), set: (css, html) => { highlight(pres.css, css); highlight(pres.html, html); } };
 }
 const decl = (prop, val, note) => `  ${prop}: ${val};${note ? `  /* ${note} */` : ""}`;
 

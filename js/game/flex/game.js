@@ -90,6 +90,7 @@ async function openLevel(n) {
   $("fqChap").textContent = (CHAPTERS.find((c) => c.id === l.chapter) || CHAPTERS[0]).name[lang()]; $("fqTitle").textContent = T("level", { n: l.id });
   $("fqBrief").textContent = l.brief[lang()]; $("fqTeach").textContent = l.teach[lang()];
   $("fqHintBox").hidden = true; $("fqHints").textContent = ""; hintLabel(); $("fqWin").hidden = true; $("fqMsg").textContent = ""; $("fqCount").textContent = ""; $("fqChips").textContent = "";
+  $("fqPlay").dataset.part = (CHAPTERS.find((c) => c.id === l.chapter) || CHAPTERS[0]).part;
   paintStars($("fqStarsNow"), readStars()[l.id] || (solvedMap()[l.id] ? 1 : 0));
   show("play");
   target = makeBoard($("fqTarget"), l, { label: T("fq.target") }); mine = makeBoard($("fqMine"), l, { label: T("fq.yours") });
