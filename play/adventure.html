@@ -134,17 +134,12 @@
             <p class="adv-live" id="advLive" role="status" aria-live="polite"></p>
           </div>
           <div class="adv-editor">
-            <div class="adv-tools">
-              <button class="adv-btn adv-btn-primary adv-run" type="button" id="advRun"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span data-i18n="adv.run">تشغيل</span></button>
-              <button class="adv-btn adv-run" type="button" id="advStop" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg><span data-i18n="adv.stop">إيقاف</span></button>
-              <button class="adv-btn adv-ico" type="button" id="advUndo" aria-label="undo" data-i18n-attr="aria-label:adv.undo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 010 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -3)"/></svg></button>
-              <button class="adv-btn adv-ico" type="button" id="advClear" aria-label="clear" data-i18n-attr="aria-label:adv.clear"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <button class="adv-btn adv-ico" type="button" id="advSpeed" aria-label="speed" data-i18n-attr="aria-label:adv.speed">1×</button>
-              <button class="adv-btn adv-ico" type="button" id="advHint" aria-label="hint" data-i18n-attr="aria-label:fq.hint">?</button>
-            </div>
-            <div class="adv-mode" role="tablist" id="advMode" aria-label="mode">
+            <div class="adv-head">
+              <div class="adv-mode" role="tablist" id="advMode" aria-label="mode">
               <button type="button" role="tab" id="advModeBlocks" class="on" aria-selected="true" data-i18n="adv.mBlocks">كتل</button>
               <button type="button" role="tab" id="advModeCode" aria-selected="false">JavaScript</button>
+            </div>
+              <div class="adv-mini"><button class="adv-btn adv-ico" type="button" id="advUndo" aria-label="undo" data-i18n-attr="aria-label:adv.undo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 010 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -3)"/></svg></button><button class="adv-btn adv-ico" type="button" id="advClear" aria-label="clear" data-i18n-attr="aria-label:adv.clear"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="adv-btn adv-ico" type="button" id="advSpeed" aria-label="speed" data-i18n-attr="aria-label:adv.speed">1×</button><button class="adv-btn adv-ico" type="button" id="advHint" aria-label="hint" data-i18n-attr="aria-label:fq.hint">?</button></div>
             </div>
             <div class="adv-code" id="advCode" hidden>
               <textarea id="advCodeTa" class="adv-ta" dir="ltr" spellcheck="false" autocomplete="off" aria-label="JavaScript"></textarea>
@@ -152,6 +147,10 @@
             </div>
             <div class="adv-palette" id="advPalette" role="toolbar" data-i18n-attr="aria-label:adv.blocks" aria-label="الكتل"></div>
             <div class="adv-prog" id="advProg" dir="ltr"></div>
+            <div class="adv-tools">
+              <button class="adv-btn adv-btn-primary adv-run" type="button" id="advRun"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span data-i18n="adv.run">تشغيل</span></button>
+              <button class="adv-btn adv-run" type="button" id="advStop" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg><span data-i18n="adv.stop">إيقاف</span></button>
+            </div>
             <div class="adv-feedback" id="advMsg" role="status" aria-live="polite"></div>
           </div>
         </div>

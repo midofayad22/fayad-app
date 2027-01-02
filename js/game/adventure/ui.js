@@ -302,7 +302,7 @@ function go(id) {
 function setTools(on) { running = on; $("advRun").hidden = on; $("advStop").hidden = !on; $("advHint").disabled = on; renderProg(); }
 function stopRun() { token++; if (running) { running = false; $("advRun").hidden = false; $("advStop").hidden = true; $("advHint").disabled = false; } clearHi(); }
 function clearHi() { document.querySelectorAll(".adv-blk.is-run,.adv-blk.is-run-p,.adv-blk.is-bad").forEach((n) => n.classList.remove("is-run", "is-run-p", "is-bad")); }
-function hi(trail, cls) { clearHi(); trail.forEach((b, k) => blockEls.get(b)?.classList.add(k === trail.length - 1 ? cls : "is-run-p")); const t = blockEls.get(trail[trail.length - 1]); if (t && !reduced()) t.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+function hi(trail, cls) { clearHi(); trail.forEach((b, k) => blockEls.get(b)?.classList.add(k === trail.length - 1 ? cls : "is-run-p")); const t = blockEls.get(trail[trail.length - 1]); const box = $("advProg"); if (!t || box.scrollHeight <= box.clientHeight) return; const a = t.getBoundingClientRect(), b = box.getBoundingClientRect(); if (a.top < b.top || a.bottom > b.bottom) box.scrollBy({ top: a.top - b.top - (b.height - a.height) / 2, behavior: reduced() ? "auto" : "smooth" }); }
 function spark(x, y, bad) { const f = el("div", "adv-fx" + (bad ? " bad" : "")); f.style.setProperty("--fx", x); f.style.setProperty("--fy", y); for (let i = 0; i < 6; i++) f.appendChild(el("i")); $("advBoard").appendChild(f); setTimeout(() => f.remove(), 800); }
 const cellAt = (x, y) => H.grid.children[y * H.C + x];
 function applyEv(ev, ms) {
@@ -345,6 +345,10 @@ async function play() {
     if (s.bump) { h.classList.add("is-bump"); board.classList.add("is-shake"); setTimeout(() => board.classList.remove("is-shake"), 400); }
     else h.classList.add("is-hop");
     const first = portal ? portal.from : s.path ? s.path[0] : [s.x, s.y];
+    // consecutive straight steps glide at one speed; only the first eases in and the last eases out
+    const straight = (a, b) => !!a && !!b && !a.bump && !b.bump && a.dir === b.dir && (a.x !== b.x || a.y !== b.y);
+    const prev = res.steps[n - 1], next = res.steps[n + 1], inRun = straight(prev, s) && n > 1, outRun = straight(s, next);
+    h.style.setProperty("--ease", inRun && outRun ? "linear" : inRun ? "cubic-bezier(.25,.6,.5,1)" : outRun ? "cubic-bezier(.5,0,.75,.6)" : "cubic-bezier(.45,.05,.55,.95)");
     if (!s.bump || s.dir !== undefined) placeHero(first[0], first[1], ms);
     applyEv(s.ev.filter((e) => e.t !== "portal" && e.t !== "slide"), ms);
     $("advLive").textContent = T("step", { n }) + " · " + T(s.trail[s.trail.length - 1].op);
