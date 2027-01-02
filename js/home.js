@@ -656,7 +656,8 @@
   function renderWelcome() {
     var box = $("#hmWelcome"), u = F.user && F.user();
     if (!box) return;
-    var mine = $("#hmMine");
+    var mine = $("#hmMine"), tpl = $("#hmMineTpl"), courses = $("#courses");
+    if (u && !mine && tpl && courses) { courses.before(tpl.content.cloneNode(true)); mine = $("#hmMine"); } // signed-in learners only
     if (!u) { box.hidden = true; if (mine) mine.hidden = true; return; }
     var name = (u.name || (u.email || "").split("@")[0] || "").trim();
     var p = F.catalog.progress(), done = 0, total = 0;
