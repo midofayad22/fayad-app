@@ -5,10 +5,10 @@
 const STR = {
   ar: { title: "تمرين على الكود", sub: "من مثال الدرس نفسه", fill: "أكمل", type: "اكتب", order: "رتّب",
     fillQ: "اسحب كل كلمة لمكانها أو اضغط عليها.", typeQ: "اكتب الكلمة الناقصة في كل فراغ.", orderQ: "اضغط على سطرين عشان تبدّل مكانهم، أو اسحب السطر.",
-    check: "تأكيد الإجابة", next: "التمرين التالي ←", finish: "إنهاء التمرين ✓", done: "خلّصت تمارين الدرس", doneSub: "جاهز للاختبار اللي تحت.", of: (a, b) => `تمرين ${a} من ${b}`, again: "من الأول", show: "اعرض الحل", ok: "✓ صح كله، برافو.", bad: (n, t) => `صح ${n} من ${t}. الغلط متعلّم بالأحمر.`, empty: "فيه فراغات لسه فاضية.", blank: (i) => `فراغ ${i}` },
+    check: "تأكيد الإجابة", next: "التمرين التالي ←", finish: "إنهاء التمرين ✓", done: "خلّصت تمارين الدرس", doneSub: "جاهز للاختبار اللي تحت.", of: (a, b) => `تمرين ${a} من ${b}`, again: "من الأول", show: "اعرض الحل", ok: "إجابة صحيحة", okSub: "كل حاجة في مكانها، كمّل للتمرين اللي بعده.", bad: "محتاج مراجعة", close: "قربت جدًا", badSub: (n, t) => `${n} من ${t} في مكانها الصح. عدّل المعلَّم بالأحمر وجرّب تاني.`, empty: "لسه ما خلصتش", emptySub: "املا كل الفراغات الأول وبعدها تحقّق.", shown: "ده الحل", shownSub: "اقرأه كويس، وبعدها جرّب تحلّه بنفسك.", retry: "جرّب بنفسك", blank: (i) => `فراغ ${i}` },
   en: { title: "Code exercise", sub: "Built from this lesson's example", fill: "Fill", type: "Type", order: "Order",
     fillQ: "Drag each word into place, or tap it.", typeQ: "Type the missing word into each blank.", orderQ: "Tap two lines to swap them, or drag a line.",
-    check: "Submit answer", next: "Next exercise →", finish: "Finish ✓", done: "All exercises done", doneSub: "You are ready for the quiz below.", of: (a, b) => `Exercise ${a} of ${b}`, again: "Start over", show: "Show answer", ok: "✓ All correct, well done.", bad: (n, t) => `${n} of ${t} correct. Mistakes are marked in red.`, empty: "Some blanks are still empty.", blank: (i) => `Blank ${i}` },
+    check: "Submit answer", next: "Next exercise →", finish: "Finish ✓", done: "All exercises done", doneSub: "You are ready for the quiz below.", of: (a, b) => `Exercise ${a} of ${b}`, again: "Start over", show: "Show answer", ok: "Correct", okSub: "Everything is in place. Move on to the next one.", bad: "Needs another look", close: "Very close", badSub: (n, t) => `${n} of ${t} in the right place. Fix the red ones and try again.`, empty: "Not finished yet", emptySub: "Fill every blank first, then check.", shown: "Here is the answer", shownSub: "Read it through, then try it yourself.", retry: "Try it myself", blank: (i) => `Blank ${i}` },
 };
 
 const MARKUP = ["html", "bs", "tw", "vue", "angular"];
@@ -167,14 +167,23 @@ export function mountDrills({ doc, before, code, track, lang }) {
     body.textContent = "";
     body.className = "drill-body";
     body.append(el("p", "drill-q", S[drill.kind + "Q"]));
-    const status = el("p", "drill-status"); status.setAttribute("role", "status");
+    // result panel: icon, short verdict, one line of guidance and one pip per blank or line
+    const status = el("div", "drill-result"); status.setAttribute("role", "status");
+    const clear = () => { status.textContent = ""; status.removeAttribute("data-state"); };
+    const report = (state, title, sub, marks) => {
+      clear(); status.dataset.state = state;
+      const mark = el("span", "drill-mark", { ok: "✓", part: "!", empty: "…", shown: "i" }[state]); mark.setAttribute("aria-hidden", "true");
+      const text = el("div", "drill-verdict"); text.append(el("strong", "", title), el("span", "", sub));
+      if (marks) { const pips = el("div", "drill-pips"); pips.setAttribute("aria-hidden", "true"); marks.forEach((ok) => pips.append(el("i", ok ? "is-on" : ""))); text.append(pips); }
+      status.append(mark, text);
+    };
     let check, solve;
 
     if (drill.kind === "order") {
       const list = el("div", "drill-code drill-lines"); list.dir = "ltr";
       const source = drill.lines.join("\n");
       let order = [...drill.start], picked = null, dragged = null;
-      const swap = (a, b) => { [order[a], order[b]] = [order[b], order[a]]; picked = null; status.textContent = ""; draw(); };
+      const swap = (a, b) => { [order[a], order[b]] = [order[b], order[a]]; picked = null; clear(); draw(); };
       const draw = () => {
         list.textContent = "";
         order.forEach((line, i) => {
@@ -205,7 +214,7 @@ export function mountDrills({ doc, before, code, track, lang }) {
         let slot;
         if (drill.kind === "type") {
           slot = el("input", "drill-slot"); slot.type = "text"; slot.autocomplete = "off"; slot.spellcheck = false; slot.autocapitalize = "off";
-          slot.size = Math.max(3, b.word.length + 1); slot.addEventListener("input", () => { slot.classList.remove("is-right", "is-wrong"); status.textContent = ""; });
+          slot.size = Math.max(3, b.word.length + 1); slot.addEventListener("input", () => { slot.classList.remove("is-right", "is-wrong"); clear(); });
           slot.addEventListener("keydown", (e) => { if (e.key === "Enter") verify(); });
         } else {
           slot = button("drill-slot", "", () => put(slot, ""));
@@ -227,7 +236,7 @@ export function mountDrills({ doc, before, code, track, lang }) {
         slots.forEach((s) => { const v = value(s); if (v) used[v] = (used[v] || 0) + 1; });
         chips.forEach((c) => { const w = c.textContent; c.disabled = used[w] > 0; if (used[w]) used[w]--; });
       };
-      function put(slot, word) { set(slot, word); status.textContent = ""; sync(); }
+      function put(slot, word) { set(slot, word); clear(); sync(); }
       if (drill.kind === "fill") {
         const bank = el("div", "drill-bank"); bank.dir = "ltr";
         chips = drill.bank.map((w) => {
@@ -247,8 +256,10 @@ export function mountDrills({ doc, before, code, track, lang }) {
     }
 
     // the answer is offered only after a real attempt; a correct answer turns the button into "next"
-    const show = button("drill-show", S.show, () => { solve(); status.textContent = ""; show.hidden = true; });
+    const show = button("drill-show", S.show, () => { solve(); report("shown", S.shown, S.shownSub); show.hidden = true; submit.hidden = true; retry.hidden = false; });
     show.hidden = true;
+    const retry = button("drill-check", S.retry, () => open(current));
+    retry.hidden = true;
     const last = current === drills.length - 1;
     const next = button("drill-next", last ? S.finish : S.next, () => (last ? finish() : open(current + 1)));
     next.hidden = true;
@@ -256,14 +267,16 @@ export function mountDrills({ doc, before, code, track, lang }) {
     function verify() {
       const r = check();
       const ok = !!r && r.right === r.total;
-      status.textContent = !r ? S.empty : ok ? S.ok : S.bad(r.right, r.total);
-      status.className = "drill-status " + (!r ? "" : ok ? "is-right" : "is-wrong");
+      if (!r) report("empty", S.empty, S.emptySub);
+      else if (ok) report("ok", S.ok, S.okSub);
+      else report("part", r.right * 2 >= r.total ? S.close : S.bad, S.badSub(r.right, r.total), [...body.querySelectorAll(".drill-slot, .drill-row")].map((n) => n.classList.contains("is-right")));
       show.hidden = !r || ok;
       submit.hidden = ok; next.hidden = !ok;
       if (ok) { solved[current] = true; tabs.children[current].classList.add("is-done"); next.focus({ preventScroll: true }); }
     }
-    const foot = el("div", "drill-foot");
-    foot.append(status, submit, next, show);
+    const foot = el("div", "drill-foot"), actions = el("div", "drill-actions");
+    actions.append(show, submit, retry, next);
+    foot.append(status, actions);
     body.append(foot);
   }
 
