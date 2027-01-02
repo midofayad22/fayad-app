@@ -303,3 +303,52 @@ html .fqg .fqg-tab[aria-selected="true"], html .fqg .lab-tab[aria-selected="true
 @media (max-width: 860px) { .lab-screen { top: 8px; } }
 @media (max-width: 640px) { .fqg-hero { padding: 6px 0 10px; } .fqg-tabs, .lab-tabs { width: 100%; } .lab-card { padding: 14px 12px; } }
 @media (prefers-reduced-motion: reduce) { #fqLevelsPane, #fqLabPane, .lab-pane, .fqg-play { animation: none !important; } .fqg-tabs::before, .lab-tabs::before { transition: none; } }
+
+/* ===== Harbor v3: one route per part, a centred pill switch, no layout jumps ===== */
+html { scrollbar-gutter: stable; }
+.fqg-map { gap: 22px; }
+.fqg-map .fqg-tabs { justify-self: center; width: min(360px, 100%); border-radius: 999px; }
+.fqg-map .fqg-tabs::before, .fqg-map .fqg-tabs .fqg-tab { border-radius: 999px; }
+.fqg-hero { display: flex; align-items: center; gap: 16px; }
+.fqg-parts { gap: 16px; margin-bottom: 30px; }
+.fqg-part { padding: 18px 20px; gap: 6px 14px; border-inline-start: 4px solid var(--pt); transition: border-color .3s ease, background-color .3s ease; }
+.fqg-part:hover, .fqg-part:focus-visible { transform: none; box-shadow: none; background: color-mix(in srgb, var(--pt) 7%, var(--fq-card)); }
+.fqg-part em { min-height: 38px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 999px; border: 1px solid var(--pt); transition: background-color .3s ease, color .3s ease; }
+.fqg-part:hover em { background: var(--pt); color: var(--fy-on-brand); }
+.fqg-chapters { gap: 36px; }
+.fqg-parthead { border: 0; padding: 0; }
+.fqg-group .fqg-grid { grid-template-columns: minmax(0, 1fr); gap: 0; background: var(--fq-card); border: 1px solid var(--fq-line); border-radius: 18px; overflow: hidden; }
+.fqg-chap { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); grid-template-rows: auto; align-items: center; gap: 14px 28px; padding: 18px 22px; border: 0; border-radius: 0; background: none; }
+.fqg-chap + .fqg-chap { border-block-start: 1px solid var(--fq-line); }
+.fqg-lv { display: flex; flex-wrap: wrap; gap: 0; row-gap: 10px; }
+.fqg-node { position: relative; width: 52px; min-height: 52px; margin-inline-end: 14px; border-radius: 50%; border: 2px solid var(--fq-line); background: var(--fq-soft); transition: border-color .3s ease, background-color .3s ease; }
+.fqg-node:not(:last-child)::after { content: ""; position: absolute; top: 50%; inset-inline-start: 100%; width: 14px; height: 2px; margin-top: -1px; background: var(--fq-line); }
+.fqg-node b { font-size: .98rem; }
+.fqg-node .fqg-st svg { width: 9px; height: 9px; }
+.fqg-node:not(.is-locked):hover { transform: none; border-color: var(--pt); }
+.fqg-node.is-done { border-color: var(--pt); background: color-mix(in srgb, var(--pt) 18%, transparent); }
+.fqg-node:not(.is-done):not(.is-locked) { border-color: var(--pt); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pt) 20%, transparent); }
+.fqg-node:not(.is-done):not(.is-locked)::after { box-shadow: none; }
+@media (max-width: 780px) {
+  .fqg-chap { grid-template-columns: minmax(0, 1fr); padding: 16px 14px; }
+  .fqg-lv { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 10px; justify-items: center; }
+  .fqg-node { width: 48px; min-height: 48px; margin: 0; } .fqg-node::after { display: none; }
+}
+@media (max-width: 640px) { .fqg-parts { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 20px; } }
+
+/* simulator: controls in two columns on wide screens so the whole panel fits next to the preview; compact on phones */
+@media (min-width: 1000px) {
+  .lab-pane { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .lab-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--fq-line); align-content: start; }
+  .lab-controls > * { background: var(--fq-card); }
+  .lab-controls .lab-card + .lab-card { border: 0; }
+  .lab-controls > .lab-card:first-child, .lab-controls > .lab-reset { grid-column: 1 / -1; }
+  .lab-controls .lab-card .lab-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lab-controls .lab-opt code { font-size: .68rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+}
+@media (max-width: 640px) {
+  .lab-controls .lab-card { padding: 12px; gap: 8px; }
+  .lab-controls .lab-opts { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .lab-controls .lab-opt { flex: 1 0 84px; scroll-snap-align: start; }
+}
+@media (min-width: 1000px) { .lab-controls .lab-card .lab-opts[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
