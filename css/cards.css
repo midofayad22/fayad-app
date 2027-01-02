@@ -1,0 +1,21 @@
+/* FAYBIT card language, taken from the lesson pages: a header band, a small coloured tag, one accent per subject.
+   Set --c (fill), --c-on (text on fill) and --c-ink (accent text); a track card gets them from [data-course]. */
+.fx-card { --c: var(--fy-course, var(--fy-brand)); --c-on: var(--fy-course-on, var(--fy-on-brand)); --c-ink: var(--fy-course-ink, var(--fy-brand)); display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--fy-border); border-radius: 10px; background: var(--fy-surface); color: var(--fy-text); overflow: hidden; }
+.fx-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 10px 16px; border-bottom: 1px solid var(--fy-border); background: var(--fy-surface-2); }
+.fx-head h3, .fx-head h2 { margin: 0; min-width: 0; font-size: 1.05rem; line-height: 1.5; color: var(--fy-text); overflow-wrap: anywhere; }
+.fx-tag { display: inline-flex; flex: none; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 6px; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c-ink); font-size: .75rem; font-weight: 700; }
+.fx-body { display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 16px; }
+.fx-body p { margin: 0; color: var(--fy-text-soft); font-size: .92rem; line-height: 1.85; }
+.fx-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.fx-btn { display: inline-flex; flex: 1 1 auto; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 1px solid transparent; border-radius: 8px; background: var(--c); color: var(--c-on); font-weight: 700; text-decoration: none; transition: filter .3s ease, border-color .3s ease, color .3s ease; }
+.fx-btn:hover { filter: brightness(1.08); color: var(--c-on); }
+.fx-btn.is-ghost { border-color: var(--fy-border-strong); background: none; color: var(--fy-text); }
+.fx-btn.is-ghost:hover { border-color: var(--c-ink); color: var(--c-ink); filter: none; }
+.fx-title { display: flex; align-items: center; gap: 14px; margin: 14px 0 0; font-size: 1.3rem; color: var(--fy-text); }
+.fx-title::after { content: ""; flex: 1; height: 1px; background: var(--fy-border); }
+.fx-ico { flex: none; width: 28px; height: 28px; background: var(--c-ink); -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+.fx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 16px; }
+[data-course="com"] { --fy-course: #a78bfa; --fy-course-on: #160c33; --fy-course-ink: #c4b5fd; }
+html[data-theme="light"] [data-course="com"] { --fy-course: #6d28d9; --fy-course-on: #fff; --fy-course-ink: #5b21b6; }
+@media (min-width: 640px) { .fx-grid[style*="--n"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .fx-grid[style*="--n"] { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); } }

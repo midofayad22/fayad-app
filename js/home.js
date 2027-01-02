@@ -10,7 +10,7 @@
 
   F.i18n.extend({
     ar: {
-      "w.k": "أهلًا بعودتك", "w.ask": "نكمّل من المكان اللي وقفت عنده؟", "w.askNew": "جاهز تبدأ أول درس؟", "w.mine": "مساراتك", "w.start": "ابدأ من هنا", "w.all": "كل المسارات", "w.say": "يلا نكمل!", "w.c.done": "درسًا مكتملًا", "w.c.tracks": "مسارات بدأتها", "w.c.pct": "من كل الدروس", "w.hi": "أهلًا بعودتك، {name}", "w.sum": "أكملت {done} من {total} درسًا في المسارات المحفوظة", "w.sumNone": "ابدأ أول درس وسنحفظ تقدمك هنا", "w.me": "حسابي",
+      "w.k": "أهلًا بعودتك", "w.ask": "نكمّل من المكان اللي وقفت عنده؟", "w.askNew": "جاهز تبدأ أول درس؟", "w.mine": "مساراتك", "w.cont": "أكمل", "w.open": "افتح", "st.lessons": "{n} درسًا", "w.start": "ابدأ من هنا", "w.all": "كل المسارات", "w.say": "يلا نكمل!", "w.c.done": "درسًا مكتملًا", "w.c.tracks": "مسارات بدأتها", "w.c.pct": "من كل الدروس", "w.hi": "أهلًا بعودتك، {name}", "w.sum": "أكملت {done} من {total} درسًا في المسارات المحفوظة", "w.sumNone": "ابدأ أول درس وسنحفظ تقدمك هنا", "w.me": "حسابي",
       "nav.home": "الرئيسية",
       "menu.game": "الألعاب", "menu.account": "حسابي", "menu.dashboard": "لوحة التقدم", "menu.dashboard.sub": "دروسك ونقاطك وإنجازاتك", "menu.profile": "الملف الشخصي", "menu.profile.sub": "الحساب وبيانات التقدم",
       "nav.courses": "المسارات",
@@ -159,7 +159,7 @@
       "n.resume": "تابع", "n.more": "مساراتك الأخرى",
     },
     en: {
-      "w.k": "Welcome back", "w.ask": "Shall we pick up where you stopped?", "w.askNew": "Ready for your first lesson?", "w.mine": "Your paths", "w.start": "Start here", "w.all": "All paths", "w.say": "Let's go!", "w.c.done": "lessons completed", "w.c.tracks": "tracks started", "w.c.pct": "of all lessons", "w.hi": "Welcome back, {name}", "w.sum": "{done} of {total} lessons completed in tracks that record progress", "w.sumNone": "Start your first lesson and your progress will appear here", "w.me": "My account",
+      "w.k": "Welcome back", "w.ask": "Shall we pick up where you stopped?", "w.askNew": "Ready for your first lesson?", "w.mine": "Your paths", "w.cont": "Continue", "w.open": "Open", "st.lessons": "{n} lessons", "w.start": "Start here", "w.all": "All paths", "w.say": "Let's go!", "w.c.done": "lessons completed", "w.c.tracks": "tracks started", "w.c.pct": "of all lessons", "w.hi": "Welcome back, {name}", "w.sum": "{done} of {total} lessons completed in tracks that record progress", "w.sumNone": "Start your first lesson and your progress will appear here", "w.me": "My account",
       "nav.home": "Home",
       "menu.game": "Games", "menu.account": "My account", "menu.dashboard": "Progress dashboard", "menu.dashboard.sub": "Your lessons, points and achievements", "menu.profile": "Profile", "menu.profile.sub": "Account and progress data",
       "nav.courses": "Courses",
@@ -636,20 +636,66 @@
   }
 
   // ---- signed-in welcome (real session from FAYAD.user(); real saved progress) ----
-  /* Below the greeting: the paths this learner has opened (or three to start with), each one a direct way back in. */
-  function paintMine(mine, p, begun) {
+  /* Below the greeting: every path grouped by subject, then the practice tools. Same cards as the lesson pages. */
+  var GROUPS = [["basics", ["com", "prg"]], ["web", ["html", "css", "js"]], ["more", ["ajs", "ts", "bs", "tw"]], ["fw", ["react", "vue", "angular"]]];
+  var GTITLE = { basics: ["ابدأ بالأساسيات", "Start with the basics"], web: ["أساسيات الويب", "Web foundations"], more: ["تعمّق وأدوات التنسيق", "Deeper JavaScript and styling tools"], fw: ["أطر العمل", "Frameworks"] };
+  var ABOUT = {
+    com: ["كيف يعمل الكمبيوتر والإنترنت قبل أول سطر كود.", "How computers and the internet work, before any code."],
+    prg: ["المتغيرات والشروط والحلقات: طريقة تفكير المبرمج.", "Variables, conditions and loops: how programmers think."],
+    html: ["هيكل صفحة الويب: العناوين والروابط والصور والنماذج.", "The structure of a page: headings, links, images and forms."],
+    css: ["الألوان والخطوط والتخطيط المتجاوب بـ Flexbox و Grid.", "Colour, type and responsive layout with Flexbox and Grid."],
+    js: ["اجعل الصفحة تتفاعل: الأحداث و DOM والبيانات.", "Make pages react: events, the DOM and data."],
+    ajs: ["الإغلاقات وغير المتزامن والوحدات كما في العمل الحقيقي.", "Closures, async code and modules as used at work."],
+    ts: ["أنواع البيانات التي تكشف الأخطاء قبل التشغيل.", "Types that catch mistakes before the code runs."],
+    bs: ["شبكة ومكوّنات جاهزة لبناء واجهات بسرعة.", "A grid and ready components for building fast."],
+    tw: ["تنسيق بأصناف صغيرة مباشرة داخل HTML.", "Style with small utility classes inside your HTML."],
+    react: ["واجهات من مكوّنات، مع الحالة والـ hooks.", "Interfaces from components, with state and hooks."],
+    vue: ["إطار تدريجي سهل البداية وقوي في المشاريع.", "A progressive framework that is easy to start."],
+    angular: ["إطار متكامل للتطبيقات الكبيرة بـ TypeScript.", "A complete framework for large TypeScript apps."]
+  };
+  var TOOLS = [
+    ["/play/flex-quest.html", "is-sky", ["ميناء التخطيط", "Layout Harbor"], "CSS", ["رتّب السفن بـ Flexbox و Grid، مع محاكي يكتب الكود.", "Dock ships with Flexbox and Grid, plus a code simulator."]],
+    ["/play/js-arena.html", "is-amber", ["مسار JavaScript المهني", "JavaScript Career Quest"], "JS", ["مقابلات وأعطال ومراجعات كود في مراحل.", "Interviews, incidents and code reviews, level by level."]],
+    ["/play/adventure.html", "", ["المغامرة الكبرى", "Grand Adventure"], "{ }", ["قُد البطل بالكتل: تسلسل وحلقات وشروط.", "Guide the hero with blocks: sequences, loops, conditions."]],
+    ["/play/zombie.html", "is-green", ["النجاة من الزومبي", "Zombie Survival"], "HTML", ["دافع عن الناجين بكود حقيقي.", "Defend the survivors with real code."]],
+    ["/reference/index.html#ask", "is-rose", ["مختبر الكود", "Code Lab"], "AI", ["اكتب طلبك واحصل على كود تجرّبه.", "Describe what you need and try the code."]],
+    ["/leaderboard.html", "is-blue", ["المتصدرون", "Leaderboard"], "XP", ["ترتيبك بين المتعلمين في الألعاب.", "Where you stand among other players."]]
+  ];
+  function node(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function card(title, tag, text, icon) {
+    var c = node("article", "fx-card"), head = node("header", "fx-head"), body = node("div", "fx-body");
+    var h = node("h3", "", title); h.dir = "auto"; head.append(h);
+    if (icon) { var im = node("i", "fx-ico"); im.setAttribute("aria-hidden", "true"); im.style.setProperty("--i", "url(" + icon + ")"); head.append(im); }
+    else head.append(node("span", "fx-tag", tag));
+    body.append(node("p", "", text)); c.append(head, body); return c;
+  }
+  function paintMine(mine, p) {
     if (!mine) return;
-    var chips = $("#hmWelcomeChips"); if (chips) chips.toggleAttribute("data-empty", !begun.length);
-    $("#hmMineT").textContent = F.i18n.t(begun.length ? "w.mine" : "w.start"); $("#hmMineAll").textContent = F.i18n.t("w.all");
-    var list = $("#hmMineList"); list.textContent = "";
-    (begun.length ? begun : F.catalog.tracks.slice(0, 3)).forEach(function (t) {
-      var info = p[t.id], li = document.createElement("li"), a = document.createElement("a"), name = document.createElement("b"), count = document.createElement("span"), bar = document.createElement("i");
-      a.href = t.path + (info.current !== null ? "#lesson-" + (info.current + 1) : ""); li.dataset.course = t.id;
-      name.textContent = NAMES[t.id]; name.dir = "auto";
-      count.textContent = F.i18n.t("c.done", { done: info.done || 0, total: t.total });
-      bar.style.setProperty("--p", (info.percent || 0) + "%");
-      a.append(name, count, bar); li.appendChild(a); list.appendChild(li);
+    var i = F.i18n.lang === "en" ? 1 : 0, list = $("#hmMineList"); list.textContent = "";
+    var byId = {}, label = F.trackMap("name"); F.catalog.tracks.forEach(function (t) { byId[t.id] = t; });
+    GROUPS.forEach(function (g) {
+      list.append(node("h2", "fx-title", GTITLE[g[0]][i]));
+      var grid = node("div", "fx-grid"); grid.style.setProperty("--n", g[1].length);
+      g[1].forEach(function (id) {
+        var t = byId[id]; if (!t) return;
+        var info = p[id], started = !!(info.done || info.current !== null), c = card(label[id][i], "", ABOUT[id][i], "/assets/icons/tech/" + id + ".svg"), body = c.lastChild;
+        c.dataset.course = id;
+        body.append(node("small", "", started ? F.i18n.t("c.done", { done: info.done || 0, total: t.total }) : F.i18n.t("st.lessons", { n: t.total })));
+        if (info.done) { var bar = node("span", "fx-bar"); bar.style.setProperty("--p", (info.percent || 0) + "%"); body.append(bar); }
+        var acts = node("div", "fx-acts"), a = node("a", started ? "fx-btn" : "fx-btn is-ghost", F.i18n.t(started ? "w.cont" : "w.open"));
+        a.href = t.path + (info.current !== null ? "#lesson-" + (info.current + 1) : ""); a.setAttribute("aria-label", a.textContent + " " + NAMES[id]);
+        acts.append(a); body.append(acts); grid.append(c);
+      });
+      list.append(grid);
     });
+    list.append(node("h2", "fx-title", i ? "Practice and play" : "تدرّب والعب"));
+    var tools = node("div", "fx-grid"); tools.style.setProperty("--n", 3);
+    TOOLS.forEach(function (x) {
+      var c = card(x[2][i], x[3], x[4][i]); c.className = "fx-card hm-tool " + x[1];
+      var acts = node("div", "fx-acts"), a = node("a", "fx-btn is-ghost", F.i18n.t("w.open")); a.href = x[0]; a.setAttribute("aria-label", a.textContent + " " + x[2][i]);
+      acts.append(a); c.lastChild.append(acts); tools.append(c);
+    });
+    list.append(tools);
     mine.hidden = false;
   }
 
@@ -670,7 +716,7 @@
     var begun = F.catalog.tracks.filter(function (t) { return p[t.id].done || p[t.id].current !== null; });
     $("#hmWelcomeSum", box).textContent = F.i18n.t(begun.length ? "w.ask" : "w.askNew");
     if (F.mountMascot) F.mountMascot($("#hmWelcomeStage", box), { say: F.i18n.t("w.say") });
-    paintMine(mine, p, begun);
+    paintMine(mine, p);
     $("#hmWelcomeMe", box).textContent = F.i18n.t("w.me");
     var started = 0; F.catalog.tracks.forEach(function (t) { if (p[t.id].done) started++; });
     var chips = $("#hmWelcomeChips"), pct = total ? Math.round((done / total) * 100) : 0;

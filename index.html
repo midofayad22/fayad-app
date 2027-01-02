@@ -103,6 +103,7 @@
     <link rel="stylesheet" href="/css/w3.css" />
     <link rel="stylesheet" href="/css/home-v7.css" />
     <link rel="stylesheet" href="/css/welcome.css" />
+    <link rel="stylesheet" href="/css/cards.css" />
     <link rel="stylesheet" href="/css/home-welcome.css" />
   </head>
   <body class="fayad-page has-bn">
@@ -151,6 +152,7 @@
                 <p class="hm-welcome-k" id="hmWelcomeK"></p>
                 <div class="hm-welcome-id"><a class="hm-welcome-av" id="hmWelcomeAv" href="/profile.html"></a><div class="hm-welcome-t"><strong id="hmWelcomeHi"></strong><span id="hmWelcomeSum"></span></div></div>
               </div>
+              <ul class="hm-welcome-chips" id="hmWelcomeChips" aria-label="stats"></ul>
               <div class="hm-welcome-act"><a class="hm-welcome-me" href="/profile.html" id="hmWelcomeMe"></a></div>
             </div>
             <p class="hm-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg><span data-i18n="h.kicker">منصة FAYBIT التعليمية</span></p>
@@ -207,12 +209,9 @@
 
       <!-- signed-in only: what the learner has done so far -->
       <template id="hmMineTpl">
-      <section id="hmMine" class="hm-mine" aria-labelledby="hmMineT" hidden>
+      <section id="hmMine" class="hm-mine" hidden>
         <div class="hm-mine-in">
-          <h2 id="hmMineT"></h2>
-          <ul class="hm-welcome-chips" id="hmWelcomeChips" aria-label="stats"></ul>
-          <ul class="hm-mine-list" id="hmMineList"></ul>
-          <a class="hm-mine-all" id="hmMineAll" href="/paths/index.html"></a>
+          <div id="hmMineList" class="hm-mine-in"></div>
         </div>
       </section>
       </template>
